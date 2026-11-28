@@ -1,0 +1,479 @@
+{
+ "title": "How Engines Survive 4,500\u00b0F Combustion",
+ "hook_text": "4,500\u00b0 INFERNO",
+ "scenes": [
+  {
+   "id": "hook",
+   "narration": "Your engine burns at forty-five hundred degrees. So why doesn't the metal melt instantly?",
+   "objective": "single cylinder of a 4-stroke engine in cutaway: sliced open (front half removed) to show the internal parts working",
+   "background": "light",
+   "keywords": [
+    "forty-five hundred degrees"
+   ],
+   "objects": [
+    {
+     "id": "piston_engine",
+     "kit": "piston_engine",
+     "cut": [
+      0,
+      -1,
+      0
+     ]
+    },
+    {
+     "id": "callout_label",
+     "kind": "label",
+     "material": "ink",
+     "position": [
+      0.0,
+      -1.0,
+      1.9
+     ],
+     "params": {
+      "text": "4,500\u00b0F",
+      "size": 0.32
+     }
+    }
+   ],
+   "actions": [
+    {
+     "target": "piston_engine_crank",
+     "do": "spin",
+     "at": 0.0,
+     "params": {
+      "rate": 180,
+      "axis": "y"
+     }
+    },
+    {
+     "target": [
+      "piston_engine_piston",
+      "piston_engine_ring_0",
+      "piston_engine_ring_1"
+     ],
+     "do": "cycle",
+     "at": 0.0,
+     "params": {
+      "prop": "location",
+      "axis": "z",
+      "hz": 0.5,
+      "keys": [
+       [
+        0,
+        0.45
+       ],
+       [
+        0.25,
+        0
+       ],
+       [
+        0.5,
+        -0.45
+       ],
+       [
+        0.75,
+        0
+       ],
+       [
+        1,
+        0.45
+       ]
+      ]
+     }
+    },
+    {
+     "target": "piston_engine_conrod",
+     "do": "cycle",
+     "at": 0.0,
+     "params": {
+      "prop": "location",
+      "axis": "z",
+      "hz": 0.5,
+      "keys": [
+       [
+        0,
+        0.22
+       ],
+       [
+        0.25,
+        0
+       ],
+       [
+        0.5,
+        -0.22
+       ],
+       [
+        0.75,
+        0
+       ],
+       [
+        1,
+        0.22
+       ]
+      ]
+     }
+    },
+    {
+     "target": "piston_engine_spark_tip",
+     "do": "highlight",
+     "at": 0.2,
+     "duration": 0.3,
+     "params": {
+      "color": "#FFD24A",
+      "strength": 4
+     }
+    },
+    {
+     "target": "piston_engine_piston",
+     "do": "highlight",
+     "at": "burns at forty-five hundred",
+     "duration": 2.0,
+     "params": {
+      "color": "#FFD24A",
+      "strength": 1.2
+     },
+     "sfx": "pop"
+    },
+    {
+     "target": "callout_label",
+     "do": "pop_in",
+     "at": 0.6,
+     "sfx": "pop"
+    }
+   ],
+   "shots": [
+    {
+     "type": "orbit",
+     "target": "piston_engine",
+     "frame": [
+      "piston_engine",
+      "callout_label"
+     ],
+     "azimuth": -22,
+     "elevation": 18,
+     "orbit": 24
+    }
+   ]
+  },
+  {
+   "id": "pump_intro",
+   "narration": "The savior is a hidden vortex pump. It sucks cold liquid straight into its spinning center. But how does it move it?",
+   "objective": "centrifugal pump: the whole part, slowly orbiting, moving as it does in reality",
+   "background": "dark",
+   "keywords": [
+    "vortex pump"
+   ],
+   "objects": [
+    {
+     "id": "centrifugal_pump",
+     "kit": "centrifugal_pump"
+    }
+   ],
+   "actions": [
+    {
+     "target": "centrifugal_pump_impeller",
+     "do": "spin",
+     "at": 0.0,
+     "params": {
+      "rate": 150,
+      "axis": "y"
+     }
+    },
+    {
+     "target": "centrifugal_pump_inlet",
+     "do": "highlight",
+     "at": "spinning center",
+     "duration": 2.0,
+     "params": {
+      "color": "#FFD24A",
+      "strength": 1.2
+     },
+     "sfx": "pop"
+    }
+   ],
+   "shots": [
+    {
+     "type": "orbit",
+     "target": "centrifugal_pump",
+     "frame": [
+      "centrifugal_pump"
+     ],
+     "azimuth": -32,
+     "elevation": 20,
+     "orbit": 24
+    }
+   ]
+  },
+  {
+   "id": "impeller_action",
+   "narration": "Curved blades spin furiously, slinging coolant outward under massive pressure. And where it rushes next is wild.",
+   "objective": "centrifugal pump: sliced open (front half removed) to show the internal parts working",
+   "background": "blue",
+   "keywords": [
+    "massive pressure"
+   ],
+   "objects": [
+    {
+     "id": "centrifugal_pump",
+     "kit": "centrifugal_pump",
+     "cut": [
+      0,
+      -1,
+      0
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "target": "centrifugal_pump_impeller",
+     "do": "spin",
+     "at": 0.0,
+     "params": {
+      "rate": 150,
+      "axis": "y"
+     }
+    },
+    {
+     "target": "centrifugal_pump_impeller",
+     "do": "highlight",
+     "at": "Curved blades spin",
+     "duration": 2.0,
+     "params": {
+      "color": "#FFD24A",
+      "strength": 1.2
+     },
+     "sfx": "pop"
+    },
+    {
+     "target": "centrifugal_pump_outlet",
+     "do": "highlight",
+     "at": "coolant outward",
+     "duration": 2.0,
+     "params": {
+      "color": "#FFD24A",
+      "strength": 1.2
+     },
+     "sfx": "pop"
+    }
+   ],
+   "shots": [
+    {
+     "type": "orbit",
+     "target": "centrifugal_pump",
+     "frame": [
+      "centrifugal_pump"
+     ],
+     "azimuth": -22,
+     "elevation": 18,
+     "orbit": 24
+    }
+   ]
+  },
+  {
+   "id": "bearing_seal",
+   "narration": "Steel balls spin beside boiling two-hundred-fifty degree fluid, shielded by a razor-thin seal. If that seal fails, the pump seizes.",
+   "objective": "ball bearing: the whole part, slowly orbiting, moving as it does in reality",
+   "background": "light",
+   "keywords": [
+    "two-hundred-fifty degree"
+   ],
+   "objects": [
+    {
+     "id": "ball_bearing",
+     "kit": "ball_bearing"
+    },
+    {
+     "id": "callout_label",
+     "kind": "label",
+     "material": "ink",
+     "position": [
+      0.0,
+      -1.0,
+      1.9
+     ],
+     "params": {
+      "text": "250\u00b0F SEAL",
+      "size": 0.32
+     }
+    }
+   ],
+   "actions": [
+    {
+     "target": "ball_bearing_inner_race",
+     "do": "spin",
+     "at": 0.0,
+     "params": {
+      "rate": 100,
+      "axis": "z"
+     }
+    },
+    {
+     "target": "ball_bearing_balls_cage",
+     "do": "spin",
+     "at": 0.0,
+     "params": {
+      "rate": 40,
+      "axis": "z"
+     }
+    },
+    {
+     "target": "ball_bearing_ball_0",
+     "do": "highlight",
+     "at": "Steel balls",
+     "duration": 2.0,
+     "params": {
+      "color": "#FFD24A",
+      "strength": 1.2
+     },
+     "sfx": "pop"
+    },
+    {
+     "target": "callout_label",
+     "do": "pop_in",
+     "at": 0.6,
+     "sfx": "pop"
+    }
+   ],
+   "shots": [
+    {
+     "type": "orbit",
+     "target": "ball_bearing",
+     "frame": [
+      "ball_bearing",
+      "callout_label"
+     ],
+     "azimuth": -32,
+     "elevation": 20,
+     "orbit": 24
+    }
+   ]
+  },
+  {
+   "id": "payoff",
+   "narration": "The pressurized flood rips heat right through the cylinder walls. That stops forty-five hundred degrees from ever melting it.",
+   "objective": "single cylinder of a 4-stroke engine in cutaway: the whole part, slowly orbiting, moving as it does in reality",
+   "background": "dark",
+   "keywords": [
+    "cylinder walls"
+   ],
+   "objects": [
+    {
+     "id": "piston_engine",
+     "kit": "piston_engine"
+    }
+   ],
+   "actions": [
+    {
+     "target": "piston_engine_crank",
+     "do": "spin",
+     "at": 0.0,
+     "params": {
+      "rate": 180,
+      "axis": "y"
+     }
+    },
+    {
+     "target": [
+      "piston_engine_piston",
+      "piston_engine_ring_0",
+      "piston_engine_ring_1"
+     ],
+     "do": "cycle",
+     "at": 0.0,
+     "params": {
+      "prop": "location",
+      "axis": "z",
+      "hz": 0.5,
+      "keys": [
+       [
+        0,
+        0.45
+       ],
+       [
+        0.25,
+        0
+       ],
+       [
+        0.5,
+        -0.45
+       ],
+       [
+        0.75,
+        0
+       ],
+       [
+        1,
+        0.45
+       ]
+      ]
+     }
+    },
+    {
+     "target": "piston_engine_conrod",
+     "do": "cycle",
+     "at": 0.0,
+     "params": {
+      "prop": "location",
+      "axis": "z",
+      "hz": 0.5,
+      "keys": [
+       [
+        0,
+        0.22
+       ],
+       [
+        0.25,
+        0
+       ],
+       [
+        0.5,
+        -0.22
+       ],
+       [
+        0.75,
+        0
+       ],
+       [
+        1,
+        0.22
+       ]
+      ]
+     }
+    },
+    {
+     "target": "piston_engine_spark_tip",
+     "do": "highlight",
+     "at": 0.2,
+     "duration": 0.3,
+     "params": {
+      "color": "#FFD24A",
+      "strength": 4
+     }
+    },
+    {
+     "target": "piston_engine_cylinder",
+     "do": "highlight",
+     "at": "cylinder walls",
+     "duration": 2.0,
+     "params": {
+      "color": "#FFD24A",
+      "strength": 1.2
+     },
+     "sfx": "pop"
+    }
+   ],
+   "shots": [
+    {
+     "type": "orbit",
+     "target": "piston_engine",
+     "frame": [
+      "piston_engine"
+     ],
+     "azimuth": -32,
+     "elevation": 20,
+     "orbit": 24
+    }
+   ]
+  }
+ ]
+}

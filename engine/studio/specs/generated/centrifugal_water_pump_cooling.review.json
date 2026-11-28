@@ -1,0 +1,123 @@
+{
+ "passed": true,
+ "drafter": "gemini",
+ "history": [
+  {
+   "drafter": "gemini",
+   "board": {
+    "title": "How Engines Survive 4,500\u00b0F Combustion",
+    "hook_text": "4,500\u00b0 INFERNO",
+    "scenes": [
+     {
+      "id": "hook",
+      "shot": "piston_engine_cutaway",
+      "narration": "Your engine burns at forty-five hundred degrees. So why doesn't the metal melt instantly?",
+      "keywords": [
+       "forty-five hundred degrees"
+      ],
+      "callouts": [
+       {
+        "part": "piston_engine_piston",
+        "at": "burns at forty-five hundred"
+       }
+      ],
+      "label": "4,500\u00b0F"
+     },
+     {
+      "id": "pump_intro",
+      "shot": "centrifugal_pump",
+      "narration": "The savior is a hidden vortex pump. It sucks cold liquid straight into its spinning center. But how does it move it?",
+      "keywords": [
+       "vortex pump"
+      ],
+      "callouts": [
+       {
+        "part": "centrifugal_pump_inlet",
+        "at": "spinning center"
+       }
+      ]
+     },
+     {
+      "id": "impeller_action",
+      "shot": "centrifugal_pump_cutaway",
+      "narration": "Curved blades spin furiously, slinging coolant outward under massive pressure. And where it rushes next is wild.",
+      "keywords": [
+       "massive pressure"
+      ],
+      "callouts": [
+       {
+        "part": "centrifugal_pump_impeller",
+        "at": "Curved blades spin"
+       },
+       {
+        "part": "centrifugal_pump_outlet",
+        "at": "coolant outward"
+       }
+      ]
+     },
+     {
+      "id": "bearing_seal",
+      "shot": "ball_bearing",
+      "narration": "Steel balls spin beside boiling two-hundred-fifty degree fluid, shielded by a razor-thin seal. If that seal fails, the pump seizes.",
+      "keywords": [
+       "two-hundred-fifty degree"
+      ],
+      "callouts": [
+       {
+        "part": "ball_bearing_ball_0",
+        "at": "Steel balls"
+       }
+      ],
+      "label": "250\u00b0F SEAL"
+     },
+     {
+      "id": "payoff",
+      "shot": "piston_engine",
+      "narration": "The pressurized flood rips heat right through the cylinder walls. That stops forty-five hundred degrees from ever melting it.",
+      "keywords": [
+       "cylinder walls"
+      ],
+      "callouts": [
+       {
+        "part": "piston_engine_cylinder",
+        "at": "cylinder walls"
+       }
+      ]
+     }
+    ]
+   },
+   "review": [
+    {
+     "id": "hook",
+     "score": 10,
+     "problems": "None.",
+     "fix": "None."
+    },
+    {
+     "id": "pump_intro",
+     "score": 9,
+     "problems": "Minor lighting and angle variations, but visual clearly introduces the pump suction mechanism.",
+     "fix": "Ensure seamless background lighting transitions between scenes."
+    },
+    {
+     "id": "impeller_action",
+     "score": 9,
+     "problems": "Background color abruptly switches to bright blue, breaking visual continuity with other scenes.",
+     "fix": "Keep the dark gradient background consistent with the rest of the reel."
+    },
+    {
+     "id": "bearing_seal",
+     "score": 10,
+     "problems": "None.",
+     "fix": "None."
+    },
+    {
+     "id": "payoff",
+     "score": 6,
+     "problems": "The image fails to show the coolant fluid/flood surrounding and drawing heat away from the cylinder walls as described in the narration.",
+     "fix": "Add visual blue coolant particles or a water jacket surrounding the outer cylinder wall to clearly illustrate heat transfer."
+    }
+   ]
+  }
+ ]
+}

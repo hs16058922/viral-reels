@@ -575,129 +575,154 @@
     "video_path": null
   },
   {
-    "id": "car_shock_absorber",
-    "title": "How Car Shock Absorbers Tame Violent Bounces",
-    "hook": "Your car springs don't actually stop bumps. Without this fluid cylinder, you'd bounce uncontrollably off the highway.",
-    "script": "When your tire hits a pothole, the heavy steel suspension spring compresses to absorb the impact. But springs store energy instead of dissipating it, meaning your chassis would oscillate violently for miles without damping. Inside the coil sits the hydraulic shock absorber. As the piston rod plunges down, it forces viscous hydraulic fluid through microscopic shim valves and calibrated orifices under extreme pressure. This fluid friction converts massive kinetic rebound energy directly into thermal heat. At high compression speeds, spring-loaded blow-off valving flexes open to prevent hydraulic lockup, while a pressurized nitrogen gas chamber prevents the oil from foaming and cavitating. This dynamic fluid resistance instantly neutralizes spring resonance, planting thousands of pounds of steel firmly onto the road within fractions of a second. Tap follow on @CurioMotion for daily 3D mechanical breakdowns. What should we cut open next?",
+    "id": "car_shock_absorber_valving",
+    "title": "Why Springs Alone Would Flip Your Car",
+    "hook": "Springs don't stop your car from bouncing. Without this fluid valve, hitting a bump would launch you off the road.",
+    "script": "A suspension spring stores kinetic impact energy, but it cannot get rid of it. Left alone, your car would bounce uncontrollably until friction slowly bleeds the motion. Enter the hydraulic shock absorber. Bolted inside the coil is a precision-machined steel piston submerged in hydraulic fluid. When the wheel hits a pothole, the piston forces oil through microscopic blow-off ports and deflection shims. Fluid cannot be compressed, so squeezing it through these tiny orifices forces extreme viscous shear, instantly transforming violent mechanical motion into harmless thermal heat. Low-speed undulations pass through bypass orifices for a plush ride, while high-velocity impacts deflect spring-steel shim stacks to prevent bottoming out. A floating nitrogen gas chamber keeps the oil under 300 PSI, preventing foaming during rapid cycles. Tap follow on @CurioMotion for daily 3D mechanical breakdowns. What should we cut open next?",
     "bullets": [
-      "Hydraulic fluid forced through calibrated orifice shims converts kinetic energy to heat",
-      "Suspension springs store impact energy while the internal damper dissipates oscillations",
-      "Pressurized nitrogen gas reservoir prevents oil foaming and cavitation under high load",
-      "Velocity-sensitive valving automatically adjusts flow resistance during sudden wheel impacts"
+      "Viscous dissipation converts kinetic suspension motion directly into heat",
+      "Deflection shim stacks bend to regulate multi-stage damping resistance",
+      "Pressurized nitrogen chamber prevents oil aeration and hydraulic cavitation",
+      "Independent rebound and compression orifices control wheel oscillation"
     ],
     "niche_tags": [
-      "#MechanicalEngineering",
-      "#AutomotiveEngineering",
-      "#SuspensionTech",
-      "#PhysicsExplained",
-      "#3DAnimation"
+      "#SuspensionEngineering",
+      "#MechanicalDesign",
+      "#AutomotivePhysics",
+      "#ShockAbsorbers",
+      "#HowItWorks"
     ],
-    "cover_hook_1": "CAR SHOCK ABSORBER",
-    "cover_hook_2": "WHY SPRINGS DON'T STOP BUMPS?!",
+    "cover_hook_1": "CAR SUSPENSION",
+    "cover_hook_2": "WHY SPRINGS WOULD FLIP YOU?!",
     "cover_tag": "AUTOMOTIVE PHYSICS",
     "cover_sticker": "HYDRAULIC VALVING",
-    "status": "published",
-    "video_path": "export/car_shock_absorber_reel.mp4",
-    "permalink": "https://www.instagram.com/reel/DgSRXJrxJ6p/",
-    "published_at": "2026-11-28T12:38:11.877076"
-  },
-  {
-    "id": "ev_regenerative_braking",
-    "title": "How Electric Cars Brake Without Brake Pads",
-    "hook": "Electric cars stop without squeezing their brake calipers. Where does that kinetic energy actually go?",
-    "script": "When you lift off the accelerator pedal, the physical friction brakes remain completely disengaged. Instead, the vehicle's power inverter reverses the alternating current phase fed into the brushless motor stator. The spinning car wheels now mechanically drive the motor's rotor, sweeping permanent neodymium magnets past stationary copper coils. According to Faraday\u2019s and Lenz\u2019s laws, this motion generates an opposing electromagnetic counter-torque\u2014known as back-EMF\u2014that violently resists the rotor's rotation. This magnetic drag acts like an invisible hydraulic brake, rapidly decelerating the vehicle while simultaneously forcing generated electrical current back through rectifiers into the lithium-ion battery pack. By transmuting kinetic momentum into chemical potential energy, your electric drivetrain stops thousands of pounds using pure electrodynamics rather than brake pad wear. Tap follow on @CurioMotion for daily 3D mechanical breakdowns. What should we cut open next?",
-    "bullets": [
-      "Inverter shifts stator magnetic phase angle to convert the traction motor into an AC generator",
-      "Lenz's Law generates opposing back-electromotive force (back-EMF) to brake the spinning rotor",
-      "Vehicle kinetic energy converts into electrical wattage instead of wasted friction heat",
-      "Lithium-ion cells absorb recovered current to extend range while preserving friction pads"
-    ],
-    "niche_tags": [
-      "#ElectricVehicles",
-      "#Electromagnetism",
-      "#RegenerativeBraking",
-      "#PhysicsVisualized",
-      "#EngineeringPorn"
-    ],
-    "cover_hook_1": "REGENERATIVE BRAKING",
-    "cover_hook_2": "STOPPING WITH ZERO BRAKE PADS?!",
-    "cover_tag": "EV TECHNOLOGY",
-    "cover_sticker": "MAGNETIC DRAG",
-    "status": "pending",
+    "status": "needs_spec",
     "video_path": null
   },
   {
-    "id": "four_stroke_engine_cycle",
-    "title": "Why Three Engine Strokes Actually Steal Energy",
-    "hook": "Three out of four engine strokes steal energy. How does an engine produce continuous forward speed?",
-    "script": "An internal combustion cylinder only creates mechanical power twenty-five percent of the time. During the intake stroke, the piston descends, drawing atomized fuel past an open poppet valve. Next, the crankshaft drives the piston upward, compressing the fuel-air charge to over two hundred PSI. Only on stroke three does the spark plug ignite the mixture, expanding superheated gas against the piston crown with thousands of pounds of downward force. This single power stroke accelerates the heavy rotating flywheel, storing enough rotational inertia to drag the piston back up for the exhaust stroke to purge spent gas. The heavy counterweighted crankshaft maintains angular momentum between firing events, driving the three non-powered strokes smoothly between violent bursts of chemical combustion. Tap follow on @CurioMotion for daily 3D mechanical breakdowns. What should we cut open next?",
+    "id": "centrifugal_water_pump_cooling",
+    "title": "How Engines Survive 4,500\u00b0F Combustion",
+    "hook": "Combustion temperatures inside your engine peak at 4,500 degrees. Why doesn't the aluminum cylinder block liquefy?",
+    "script": "Every second, thousands of controlled explosions blast your engine pistons with heat hot enough to melt cast iron. The only reason your engine block survives is this continuous fluid vortex: the centrifugal water pump. Driven directly by the serpentine belt, a high-speed impeller rotates inside a spiral volute casing. Coolant enters the low-pressure center eye of the spinning impeller. Curved radial vanes fling the pressurized fluid outward using centrifugal force, accelerating the liquid through tight cast jackets wrapping directly around each combustion cylinder. As the fluid races past the cylinder walls, forced thermal convection strips away critical heat before rushing to the front radiator. Precision ceramic mechanical face seals prevent boiling 250-degree pressurized fluid from leaking into the lubricated ball bearings, preserving continuous hydrodynamic circulation under extreme thermal stress. Tap follow on @CurioMotion for daily 3D mechanical breakdowns. What should we cut open next?",
     "bullets": [
-      "Only the expansion power stroke generates positive torque during the four-phase Otto cycle",
-      "Intake, compression, and exhaust strokes consume parasitic energy from the rotating flywheel",
-      "Camshaft-driven poppet valves synchronize gas exchange at thousands of cycles per minute",
-      "Crankshaft counterweights maintain rotational inertia to smooth out violent peak cylinder pressures"
-    ],
-    "niche_tags": [
-      "#InternalCombustion",
-      "#EngineBuilding",
-      "#MechanicalDesign",
-      "#PhysicsInMotion",
-      "#3DCutaway"
-    ],
-    "cover_hook_1": "FOUR-STROKE ENGINE",
-    "cover_hook_2": "75% OF STROKES STEAL POWER?!",
-    "cover_tag": "INTERNAL COMBUSTION",
-    "cover_sticker": "THE POWER STROKE",
-    "status": "pending",
-    "video_path": null
-  },
-  {
-    "id": "centrifugal_water_pump",
-    "title": "How Centrifugal Pumps Move Water Without Pistons",
-    "hook": "This spinning wheel pushes thousands of gallons effortlessly. Where does all that pressure come from?",
-    "script": "Look inside an industrial water pump and you will find no pistons, gears, or squeezing chambers. Fluid enters axially straight into the center eye of a high-speed rotating impeller. As curved backward vanes whip the liquid outward, centrifugal acceleration imparts massive kinetic velocity to the water mass. But fast-moving liquid does not produce discharge pressure on its own. The fluid flings outward into an expanding spiral housing called the volute. As the cross-sectional area of the volute casing widens toward the exit, Bernoulli\u2019s principle takes over: fluid velocity plummets while static hydraulic pressure skyrockets. This fluid deceleration forces pressurized water out the discharge pipe, creating a deep central vacuum at the impeller hub that continuously siphons fresh liquid inside. Tap follow on @CurioMotion for daily 3D mechanical breakdowns. What should we cut open next?",
-    "bullets": [
-      "Impeller vanes convert rotational mechanical torque directly into high-velocity kinetic fluid flow",
-      "Expanding volute casing converts fluid velocity into static pressure via Bernoulli's principle",
-      "Dynamic pressure conversion enables continuous non-pulsing discharge without reciprocating valves",
-      "Impeller eye depression generates low-pressure suction to pull continuous inlet water"
+      "Impeller eye generates negative pressure to draw coolant into the volute",
+      "Centrifugal acceleration converts rotational velocity into hydraulic pressure",
+      "Forced fluid convection strips thermal energy directly from cylinder liners",
+      "Spring-loaded carbon-ceramic dynamic face seals prevent coolant loss"
     ],
     "niche_tags": [
       "#FluidDynamics",
-      "#Hydraulics",
-      "#PumpEngineering",
-      "#IndustrialDesign",
-      "#PhysicsAnimation"
+      "#EngineCooling",
+      "#MechanicalEngineering",
+      "#CentrifugalPump",
+      "#Thermodynamics"
     ],
-    "cover_hook_1": "CENTRIFUGAL PUMP",
-    "cover_hook_2": "PRESSURE WITHOUT PISTONS?!",
-    "cover_tag": "FLUID DYNAMICS",
-    "cover_sticker": "BERNOULLI'S PRINCIPLE",
+    "cover_hook_1": "ENGINE WATER PUMP",
+    "cover_hook_2": "SURVIVING 4,500\u00b0F HEAT?!",
+    "cover_tag": "THERMAL ENGINEERING",
+    "cover_sticker": "VORTEX IMPELLER",
+    "status": "published",
+    "video_path": "export/centrifugal_water_pump_cooling_reel.mp4",
+    "permalink": "https://www.instagram.com/reel/DgScisShh2G/",
+    "published_at": "2026-11-28T14:15:46.939231"
+  },
+  {
+    "id": "brushless_dc_motor_stator",
+    "title": "How Brushless Motors Spin at 20,000 RPM Without Touching",
+    "hook": "This motor spins at 20,000 RPM without any parts touching. Where does its brutal rotational force actually come from?",
+    "script": "Traditional motors rely on physical carbon brushes that scrape, spark, and quickly wear out. Brushless motors eliminate contact entirely through synchronized electromagnetic choreography. The central rotor carries ultra-strong neodymium permanent magnets. Surrounding it is a stationary ring of copper wire coils known as the stator. When an electronic controller pulses three-phase alternating current through paired stator windings, it creates an invisible, rapidly rotating magnetic field. The opposing magnetic poles of the rotor are magnetically locked to this traveling field, dragged along by immense electromagnetic attraction. Hall-effect sensors track the rotor's exact angular position in microseconds, switching current polarity just ahead of the permanent magnets to keep the rotor in perpetual pursuit. Because the only physical wear occurs on the outer ball bearings, thermal efficiency easily surpasses ninety percent. Tap follow on @CurioMotion for daily 3D mechanical breakdowns. What should we cut open next?",
+    "bullets": [
+      "Neodymium permanent magnets create a fixed dipolar magnetic rotor",
+      "Sequential three-phase stator excitation produces a rotating magnetic field",
+      "Hall-effect micro-sensors continuously track rotor position in real time",
+      "Zero mechanical commutation friction yields over 90% power efficiency"
+    ],
+    "niche_tags": [
+      "#ElectricMotors",
+      "#Electromagnetism",
+      "#BrushlessTech",
+      "#RoboticsEngineering",
+      "#MotorDesign"
+    ],
+    "cover_hook_1": "BRUSHLESS MOTOR",
+    "cover_hook_2": "20,000 RPM ZERO CONTACT?!",
+    "cover_tag": "ELECTROMAGNETISM",
+    "cover_sticker": "ROTATING FIELD",
     "status": "pending",
     "video_path": null
   },
   {
-    "id": "deep_groove_ball_bearing",
-    "title": "How Ball Bearings Survive Three Gigapascals",
-    "hook": "Steel on steel should weld under tons of weight. Why don't ball bearings instantly melt?",
-    "script": "In high-speed machinery, ball bearings support tons of dynamic force across contact patches no wider than a human hair. Under such colossal localized pressures\u2014often exceeding three gigapascals\u2014the hardened steel balls and raceways actually deform elastically like dense rubber. At these micro-scale contact zones, lubricating oil undergoes elastohydrodynamic transition, turning momentarily into a glass-like solid under the extreme squeeze. This microscopic solid film physically separates the rolling sphere from the steel race by less than a single micron. Because pure rolling kinematics replaces sliding friction, rotational resistance drops by ninety-nine percent, keeping operating temperatures well below the steel's thermal softening threshold. Precision retainer cages maintain uniform ball spacing, preventing adjacent spheres from grinding counter-rotational surfaces together. Tap follow on @CurioMotion for daily 3D mechanical breakdowns. What should we cut open next?",
+    "id": "ev_single_speed_reduction_gearbox",
+    "title": "Why Electric Cars Never Need to Shift Gears",
+    "hook": "Gas cars require ten gears just to drive efficiently. Why does an electric supercar only need one?",
+    "script": "Internal combustion engines only produce peak power inside an extremely narrow band between two and six thousand RPM. Stalling at low speeds requires multiple clutch plates and complex planetary gear sets. Electric motors behave completely differently. They generate one hundred percent of their maximum torque at zero RPM, spinning smoothly up to twenty thousand revolutions per minute. Instead of heavy multi-speed gearboxes, engineers install a single compact helical gear reduction set. A miniature input pinion gear on the motor shaft meshes with a larger intermediate gear, multiplying motor torque roughly nine to one while dropping shaft rotation down to wheel speed. Precision helical gear teeth remain continuously engaged, transferring hundreds of horsepower with near-zero backlash, minimal friction, and zero clutch slip. Tap follow on @CurioMotion for daily 3D mechanical breakdowns. What should we cut open next?",
     "bullets": [
-      "Elastohydrodynamic lubrication transforms liquid oil into a transient solid separating film",
-      "Contact pressures exceeding 3 GPa cause micro-scale elastic deformation of hardened steel raceways",
-      "Pure rolling motion replaces sliding contact to eliminate 99% of rotational friction resistance",
-      "Internal retainer cage maintains uniform ball spacing to avoid counter-rotating surface scuffing"
+      "Instant torque production eliminates the need for multi-gear ratios",
+      "Single-stage helical reduction gear delivers roughly 9:1 torque multiplication",
+      "Angled helical gear teeth ensure smooth tooth transition without shock loads",
+      "Total absence of friction clutches guarantees zero shift lag or slip"
     ],
     "niche_tags": [
-      "#Tribology",
-      "#MechanicalParts",
-      "#PrecisionEngineering",
-      "#MaterialsScience",
-      "#3DVisualization"
+      "#EVEngineering",
+      "#GearboxDesign",
+      "#TorqueMultiplication",
+      "#MechanicalGears",
+      "#DrivetrainPhysics"
     ],
-    "cover_hook_1": "BALL BEARINGS",
-    "cover_hook_2": "3 GIGAPASCALS WITHOUT MELTING?!",
-    "cover_tag": "TRIBOLOGY",
-    "cover_sticker": "MICRON-THIN FILM",
+    "cover_hook_1": "EV GEARBOX",
+    "cover_hook_2": "WHY ONLY ONE GEAR?!",
+    "cover_tag": "DRIVETRAIN DYNAMICS",
+    "cover_sticker": "HELICAL REDUCTION",
+    "status": "pending",
+    "video_path": null
+  },
+  {
+    "id": "cylindrical_lithium_battery_jellyroll",
+    "title": "Inside a Lithium Battery's Microscopic Swiss Roll",
+    "hook": "A single puncture turns this battery into a runaway blowtorch. What holds that volatile energy safely inside?",
+    "script": "Inside an electric vehicle's cylindrical 21700 cell is an ultra-dense, tightly wound spiral known as the jelly roll. Over three feet of microscopic aluminum foil coated with cathode lithium metal oxide is interleaved against copper foil coated with graphite anode material. Preventing them from touching is a porous polyethylene separator membrane just fifteen microns thick\u2014one fifth the diameter of human hair. When charging, lithium ions deintercalate from the cathode, migrating through the liquid electrolyte pores to nest inside the graphite structure. If overpressure builds from overheating, a clever mechanical current interrupt device snaps upward under pressure, physically breaking the electrical circuit before thermal runaway occurs. An integrated positive temperature coefficient switch chokes current during short circuits, keeping high-energy chemical volatility safely confined within nickel-plated steel. Tap follow on @CurioMotion for daily 3D mechanical breakdowns. What should we cut open next?",
+    "bullets": [
+      "Jelly-roll winding packs multi-foot electrode foils into a rigid cylinder",
+      "Porous 15-micron polymer separator prevents internal electrical shorting",
+      "Mechanical current interrupt device disconnects circuit during pressure buildup",
+      "Positive temperature coefficient ring throttles excessive current spikes"
+    ],
+    "niche_tags": [
+      "#BatteryEngineering",
+      "#LithiumIon",
+      "#CleanTechPhysics",
+      "#MaterialsScience",
+      "#EnergyStorage"
+    ],
+    "cover_hook_1": "LITHIUM CELL",
+    "cover_hook_2": "HOW IS IT NOT EXPLODING?!",
+    "cover_tag": "ENERGY DYNAMICS",
+    "cover_sticker": "INTERNAL SAFETY DISC",
+    "status": "pending",
+    "video_path": null
+  },
+  {
+    "id": "centrifugal_pump_physics",
+    "title": "Why Water Pumps Don't Actually Suck Liquid",
+    "hook": "Your water pump doesn't actually suck anything. In fact, physics makes that physically impossible.",
+    "script": "Your water pump doesn't actually suck anything. In fact, physics makes that physically impossible.\n\nInside a centrifugal pump, an electric motor spins a curved impeller at over 3,000 RPM on precision ball bearings. Water enters axially right at the center, known as the impeller eye. Instead of pulling fluid through, the backward-curved vanes fling the water outward at blistering speed using centrifugal acceleration.\n\nAs this high-velocity liquid shoots into the outer casing, it hits the volute\u2014a spiral chamber with a continuously expanding cross-sectional area. According to Bernoulli\u2019s principle, as the flow area widens, the liquid decelerates, directly converting kinetic velocity into massive static head pressure. This sudden evacuation at the core creates a localized low-pressure vacuum, allowing external atmospheric pressure to shove new liquid into the inlet continuously.\n\nTap follow on @CurioMotion for daily 3D mechanical breakdowns. What should we cut open next?",
+    "bullets": [
+      "Impeller Eye: Liquid enters axially into a low-pressure zone before rapid radial redirection",
+      "Centrifugal Acceleration: Backward-curved blades rapidly transfer kinetic energy to the fluid",
+      "Volute Geometry: Spiral diffuser widens downstream to convert fluid velocity into static pressure",
+      "Ball Bearing Assembly: Absorbs substantial radial and axial thrust loads during continuous operation"
+    ],
+    "niche_tags": [
+      "#FluidDynamics",
+      "#MechanicalEngineering",
+      "#CentrifugalPump",
+      "#PhysicsExplained",
+      "#EngineeringDesign"
+    ],
+    "cover_hook_1": "CENTRIFUGAL PUMP",
+    "cover_hook_2": "IT NEVER ACTUALLY SUCKS?!",
+    "cover_tag": "FLUID DYNAMICS",
+    "cover_sticker": "3,000 RPM FLOW",
     "status": "pending",
     "video_path": null
   }

@@ -1,0 +1,6 @@
+{
+ "passed": false,
+ "unsupported": "shock_absorber_piston_valves, hydraulic_fluid_flow, deflection_shim_stack, nitrogen_chamber",
+ "drafter": "gemini",
+ "history": []
+}
