@@ -187,6 +187,17 @@ jobs:
           INSTAGRAM_ACCESS_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: python automation/scheduler.py --now --topic "${{ needs.prepare.outputs.topic }}"
+      - name: Cross-post to YouTube Shorts
+        if: >-
+          !cancelled() &&
+          (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.publish)) &&
+          (needs.prepare.outputs.mode == 'ready' || steps.asm.outputs.ready == 'true')
+        continue-on-error: true  # YouTube trouble never blocks Instagram or the queue commit
+        env:
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+        run: python -m automation.youtube_publisher --topic "${{ needs.prepare.outputs.topic }}"
       - name: Commit queue, history, analytics, generated specs
         if: always()
         run: |

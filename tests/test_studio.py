@@ -414,6 +414,32 @@ class TestHook(unittest.TestCase):
         self.assertIsNotNone(img.getbbox())  # something was drawn
 
 
+class TestYouTube(unittest.TestCase):
+    def test_posts_once_and_skips_without_secrets(self):
+        import os
+        from unittest import mock
+        from automation import youtube_publisher as yt
+        from automation.topic_queue import TopicQueue
+        with tempfile.TemporaryDirectory() as tmp:
+            q = TopicQueue(Path(tmp) / "topics.json", Path(tmp) / "history.json")
+            video = Path(tmp) / "r.mp4"
+            video.write_bytes(b"x" * 10)
+            q.save_topics([{"id": "gear", "title": "Gears", "video_path": str(video), "niche_tags": ["#A"]}])
+            with mock.patch.dict(os.environ, {}, clear=True):
+                self.assertEqual(yt.publish("gear"), 0)  # not configured: quiet no-op
+            env = {"YOUTUBE_CLIENT_ID": "i", "YOUTUBE_CLIENT_SECRET": "s", "YOUTUBE_REFRESH_TOKEN": "r"}
+            with mock.patch.dict(os.environ, env), mock.patch.object(yt, "TopicQueue", lambda: q), \
+                 mock.patch.object(yt, "ROOT", Path(tmp)), \
+                 mock.patch.object(yt, "upload", return_value="abc123") as up:
+                self.assertEqual(yt.publish("gear"), 0)
+                self.assertEqual(yt.publish("gear"), 0)  # second call: already posted
+            self.assertEqual(up.call_count, 1)
+            meta = up.call_args[0][1]
+            self.assertTrue(meta["snippet"]["title"].endswith("#Shorts"))
+            self.assertLessEqual(meta["snippet"]["description"].count("#"), 15)
+            self.assertEqual(q.load_topics()[0]["youtube_url"], "https://youtube.com/shorts/abc123")
+
+
 class TestDirectorBudget(unittest.TestCase):
     def test_rate_limited_model_is_skipped_for_the_rest_of_the_run(self):
         from unittest import mock
