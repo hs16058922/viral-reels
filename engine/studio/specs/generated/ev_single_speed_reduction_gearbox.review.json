@@ -1,0 +1,119 @@
+{
+ "passed": true,
+ "drafter": "gemini",
+ "history": [
+  {
+   "drafter": "gemini",
+   "board": {
+    "title": "Why Electric Cars Never Need to Shift Gears",
+    "hook_text": "ONLY ONE GEAR?",
+    "scenes": [
+     {
+      "id": "hook",
+      "shot": "electric_motor_cutaway",
+      "narration": "Gas cars need ten gears to stay alive. So why does an electric supercar destroy them with only one?",
+      "keywords": [
+       "an electric supercar"
+      ],
+      "callouts": [
+       {
+        "part": "electric_motor_rotor",
+        "at": "an electric supercar"
+       }
+      ]
+     },
+     {
+      "id": "gas_engine",
+      "shot": "piston_engine_cutaway",
+      "narration": "A gas engine only makes power in a narrow band. Drop below two thousand RPM, and it stalls. But electric power works differently.",
+      "keywords": [
+       "narrow band"
+      ],
+      "callouts": [
+       {
+        "part": "piston_engine_piston",
+        "at": "A gas engine"
+       }
+      ]
+     },
+     {
+      "id": "electric_torque",
+      "shot": "electric_motor",
+      "narration": "An electric motor delivers maximum torque at zero RPM. It spins smoothly up to twenty thousand revolutions per minute. So how does that hit the road?",
+      "keywords": [
+       "twenty thousand revolutions"
+      ],
+      "callouts": [
+       {
+        "part": "electric_motor_winding_0",
+        "at": "An electric motor"
+       }
+      ],
+      "label": "20,000 RPM"
+     },
+     {
+      "id": "single_gear",
+      "shot": "gear_pair",
+      "narration": "A small pinion gear meshes with a larger gear. This multiplies torque nine to one in a single step. And there are zero clutches to slip.",
+      "keywords": [
+       "nine to one"
+      ],
+      "callouts": [
+       {
+        "part": "gear_pair_gear_small",
+        "at": "small pinion gear"
+       }
+      ],
+      "label": "9:1 RATIO"
+     },
+     {
+      "id": "payoff",
+      "shot": "car_wheel",
+      "narration": "That continuous gear drive transfers instant horsepower straight to the wheels. That is why an electric supercar only needs one gear.",
+      "keywords": [
+       "one gear"
+      ],
+      "callouts": [
+       {
+        "part": "car_wheel_rim",
+        "at": "to the wheels"
+       }
+      ]
+     }
+    ]
+   },
+   "review": [
+    {
+     "id": "hook",
+     "score": 9,
+     "problems": "The electric motor cutaway is accurate to the objective, though adding visual contrast representing ten gears vs. one gear would make the hook even stronger.",
+     "fix": "Consider adding a subtle motion blur or a text/graphic overlay comparing '10 Gears' to '1 Gear' to match the opening line."
+    },
+    {
+     "id": "gas_engine",
+     "score": 10,
+     "problems": "None. The single-cylinder 4-stroke cutaway accurately depicts internal engine components corresponding to the narration about gas engines.",
+     "fix": "None needed."
+    },
+    {
+     "id": "electric_torque",
+     "score": 10,
+     "problems": "None. The motor cutaway model with the '20,000 RPM' callout clearly aligns with the narration.",
+     "fix": "None needed."
+    },
+    {
+     "id": "single_gear",
+     "score": 10,
+     "problems": "None. The meshing pinion and spur gear setup with the '9:1 RATIO' label directly visually supports the narration.",
+     "fix": "None needed."
+    },
+    {
+     "id": "payoff",
+     "score": 10,
+     "problems": "None. The car wheel asset clearly visualizes the transfer of power to the road.",
+     "fix": "None needed."
+    }
+   ]
+  }
+ ]
+}

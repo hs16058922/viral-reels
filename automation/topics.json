@@ -675,8 +675,10 @@
     "cover_hook_2": "WHY ONLY ONE GEAR?!",
     "cover_tag": "DRIVETRAIN DYNAMICS",
     "cover_sticker": "HELICAL REDUCTION",
-    "status": "pending",
-    "video_path": null
+    "status": "published",
+    "video_path": "export/ev_single_speed_reduction_gearbox_reel.mp4",
+    "permalink": "https://www.instagram.com/reel/DgTT9Ias-GL/",
+    "published_at": "2026-11-28T22:20:09.101332"
   },
   {
     "id": "cylindrical_lithium_battery_jellyroll",
@@ -750,6 +752,31 @@
     "cover_hook_2": "CRANKING 400 LBS OF STEEL?!",
     "cover_tag": "AUTOMOTIVE",
     "cover_sticker": "15:1 TORQUE MULTIPLIER",
+    "status": "pending",
+    "video_path": null
+  },
+  {
+    "id": "how_regenerative_braking_works",
+    "title": "Why Electric Cars Brake Without Touching the Pads",
+    "hook": "A 4,000-pound car can stop without touching its brakes. Clamping friction pads against spinning steel throws away massive kinetic energy.",
+    "script": "A 4,000-pound car can stop without touching its brakes. Clamping friction pads against spinning steel throws away massive kinetic energy as pure, wasted heat. Instead, modern electric cars rely on regenerative braking. When you ease off the accelerator, the drivetrain reverses the electrical flow to the drive motor. The motor instantly transforms into an electric generator. As the wheels force the permanent-magnet rotor to spin through tightly wound stator coils, it induces an alternating magnetic field. By Lenz's law, this electromagnetic field creates a powerful counter-torque, or back-electromotive force, that aggressively drags the spinning rotor to a halt. This invisible magnetic resistance slows the wheels while converting the vehicle's momentum back into high-voltage direct current, pumping raw energy straight into the lithium battery pack. Friction brakes only fire during emergency stops. Tap follow on @CurioMotion for daily 3D mechanical breakdowns. What should we cut open next?",
+    "bullets": [
+      "Motor-to-Generator Transition: Easing off the throttle reverses current flow, using the car's rolling momentum to drive the rotor rather than consuming battery power.",
+      "Lenz's Law & Back-EMF: Spinning rotor magnets through stator coils induce an opposing magnetic field, creating counter-electromotive torque that physically resists rotation.",
+      "Kinetic Energy Recovery: The generated alternating current passes through an inverter, converting into direct current that recharges the lithium-ion cells at up to 70% efficiency.",
+      "Blended Friction Braking: Hydraulic disc calipers remain disengaged during normal deceleration, only clamping the rotor during emergency stops or below 5 mph."
+    ],
+    "niche_tags": [
+      "#evengineering",
+      "#mechanicalengineering",
+      "#physicsfacts",
+      "#regenerativebraking",
+      "#howitworks"
+    ],
+    "cover_hook_1": "REGENERATIVE BRAKES",
+    "cover_hook_2": "STOPPING WITHOUT BRAKE PADS?!",
+    "cover_tag": "AUTOMOTIVE PHYSICS",
+    "cover_sticker": "ZERO FRICTION",
     "status": "pending",
     "video_path": null
   }
