@@ -648,8 +648,10 @@
     "cover_hook_2": "20,000 RPM ZERO CONTACT?!",
     "cover_tag": "ELECTROMAGNETISM",
     "cover_sticker": "ROTATING FIELD",
-    "status": "pending",
-    "video_path": null
+    "status": "published",
+    "video_path": "export/brushless_dc_motor_stator_reel.mp4",
+    "permalink": "https://www.instagram.com/reel/DgSz6rAB92_/",
+    "published_at": "2026-11-28T17:40:09.993381"
   },
   {
     "id": "ev_single_speed_reduction_gearbox",
@@ -723,6 +725,31 @@
     "cover_hook_2": "IT NEVER ACTUALLY SUCKS?!",
     "cover_tag": "FLUID DYNAMICS",
     "cover_sticker": "3,000 RPM FLOW",
+    "status": "pending",
+    "video_path": null
+  },
+  {
+    "id": "how-starter-motors-crank-engines",
+    "title": "How a Tiny Starter Motor Cranks a 400-Pound Engine",
+    "hook": "Your engine weighs 400 pounds of frozen metal. Yet a motor the size of a soda can forces it to life instantly.",
+    "script": "Turning your ignition sends a brutal burst of over two hundred cold-cranking amps straight from the battery into the starter motor. Inside, intense electromagnetic fields generate enormous instantaneous torque across copper windings. But spinning a massive crankshaft against hundreds of pounds per square inch of cylinder compression requires extreme mechanical advantage. That is where gear reduction takes over. An internal solenoid thrusts a small pinion gear forward into mesh with the gigantic flywheel ring gear, creating an aggressive fifteen-to-one gear ratio. This multiplies motor torque by fifteen times, violently spinning the heavy crankshaft, forcing pistons through their compression strokes until fuel ignites and combustion takes over. The moment the engine fires, an overrunning roller clutch disengages the pinion before the engine can spin the starter to destruction. Tap follow on @CurioMotion for daily 3D mechanical breakdowns. What should we cut open next?",
+    "bullets": [
+      "Cold-cranking surge: Over 200 amps of direct current generate high instantaneous electromagnetic torque across the armature",
+      "Solenoid shift fork: An electromagnetic plunger physically drives the pinion gear into the teeth of the flywheel ring gear",
+      "15:1 Gear reduction: High mechanical advantage multiplies rotational torque to overcome cylinder compression resistance",
+      "Overrunning roller clutch: Freewheels automatically the millisecond the engine starts to prevent centrifugal explosion"
+    ],
+    "niche_tags": [
+      "#mechanicalengineering",
+      "#howitworks",
+      "#startermotor",
+      "#automotiveengineering",
+      "#enginecutaway"
+    ],
+    "cover_hook_1": "STARTER MOTOR",
+    "cover_hook_2": "CRANKING 400 LBS OF STEEL?!",
+    "cover_tag": "AUTOMOTIVE",
+    "cover_sticker": "15:1 TORQUE MULTIPLIER",
     "status": "pending",
     "video_path": null
   }
