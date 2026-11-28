@@ -1,0 +1,124 @@
+{
+ "passed": true,
+ "drafter": "gemini",
+ "history": [
+  {
+   "drafter": "gemini",
+   "board": {
+    "title": "How Car Shock Absorbers Tame Violent Bounces",
+    "hook_text": "SPRINGS DON'T STOP BUMPS",
+    "scenes": [
+     {
+      "id": "hook",
+      "shot": "car_wheel",
+      "narration": "Your car springs never actually stop bumps. Hit one pothole, and you would bounce uncontrollably for miles.",
+      "keywords": [
+       "never actually stop bumps",
+       "bounce uncontrollably"
+      ],
+      "callouts": [
+       {
+        "part": "car_wheel_tyre",
+        "at": "Hit one pothole"
+       }
+      ]
+     },
+     {
+      "id": "spring_energy",
+      "shot": "spring_damper",
+      "narration": "This heavy steel coil compresses under impact. But springs only store energy, so it violently rebounds. Something has to kill that recoil.",
+      "keywords": [
+       "heavy steel coil",
+       "store energy"
+      ],
+      "callouts": [
+       {
+        "part": "spring_damper_spring",
+        "at": "steel coil"
+       }
+      ]
+     },
+     {
+      "id": "hydraulic_damper",
+      "shot": "spring_damper_cutaway",
+      "narration": "Right inside sits a hydraulic cylinder. A plunging piston rod forces thick oil through microscopic valves. And that fluid friction does something wild.",
+      "keywords": [
+       "piston rod",
+       "microscopic valves"
+      ],
+      "callouts": [
+       {
+        "part": "spring_damper_rod",
+        "at": "piston rod"
+       }
+      ],
+      "label": "MICRO-VALVES"
+     },
+     {
+      "id": "energy_conversion",
+      "shot": "spring_damper",
+      "narration": "It instantly converts thousands of pounds of kinetic force directly into heat. That fluid resistance crushes spring bounce in milliseconds. Notice what happens next.",
+      "keywords": [
+       "kinetic force directly into heat",
+       "milliseconds"
+      ],
+      "callouts": [
+       {
+        "part": "spring_damper_body",
+        "at": "fluid resistance"
+       }
+      ],
+      "label": "HEAT DISSIPATION"
+     },
+     {
+      "id": "payoff",
+      "shot": "car_wheel",
+      "narration": "Instead of bouncing for miles, that hidden cylinder absorbs the shock. Your tires stay glued to the road.",
+      "keywords": [
+       "hidden cylinder",
+       "glued to the road"
+      ],
+      "callouts": [
+       {
+        "part": "car_wheel_tyre",
+        "at": "Your tires stay glued"
+       }
+      ]
+     }
+    ]
+   },
+   "review": [
+    {
+     "id": "hook",
+     "score": 9,
+     "problems": "None",
+     "fix": "None"
+    },
+    {
+     "id": "spring_energy",
+     "score": 9,
+     "problems": "None",
+     "fix": "None"
+    },
+    {
+     "id": "hydraulic_damper",
+     "score": 5,
+     "problems": "The internal components such as the piston rod, hydraulic cylinder, and micro-valves are not clearly visible through a proper cross-section cutaway.",
+     "fix": "Model a detailed cross-section of the damper cylinder to visually reveal the internal fluid, piston head, and micro-valves."
+    },
+    {
+     "id": "energy_conversion",
+     "score": 6,
+     "problems": "The top plate is disconnected and floating above the damper rod, making the assembly look broken rather than a complete coil-over.",
+     "fix": "Connect the top cap back onto the piston rod and spring so the entire coil-over model appears intact."
+    },
+    {
+     "id": "payoff",
+     "score": 9,
+     "problems": "None",
+     "fix": "None"
+    }
+   ]
+  }
+ ]
+}

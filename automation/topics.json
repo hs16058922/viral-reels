@@ -573,5 +573,132 @@
     "cover_sticker": "50,000x ELECTRON POP",
     "status": "needs_spec",
     "video_path": null
+  },
+  {
+    "id": "car_shock_absorber",
+    "title": "How Car Shock Absorbers Tame Violent Bounces",
+    "hook": "Your car springs don't actually stop bumps. Without this fluid cylinder, you'd bounce uncontrollably off the highway.",
+    "script": "When your tire hits a pothole, the heavy steel suspension spring compresses to absorb the impact. But springs store energy instead of dissipating it, meaning your chassis would oscillate violently for miles without damping. Inside the coil sits the hydraulic shock absorber. As the piston rod plunges down, it forces viscous hydraulic fluid through microscopic shim valves and calibrated orifices under extreme pressure. This fluid friction converts massive kinetic rebound energy directly into thermal heat. At high compression speeds, spring-loaded blow-off valving flexes open to prevent hydraulic lockup, while a pressurized nitrogen gas chamber prevents the oil from foaming and cavitating. This dynamic fluid resistance instantly neutralizes spring resonance, planting thousands of pounds of steel firmly onto the road within fractions of a second. Tap follow on @CurioMotion for daily 3D mechanical breakdowns. What should we cut open next?",
+    "bullets": [
+      "Hydraulic fluid forced through calibrated orifice shims converts kinetic energy to heat",
+      "Suspension springs store impact energy while the internal damper dissipates oscillations",
+      "Pressurized nitrogen gas reservoir prevents oil foaming and cavitation under high load",
+      "Velocity-sensitive valving automatically adjusts flow resistance during sudden wheel impacts"
+    ],
+    "niche_tags": [
+      "#MechanicalEngineering",
+      "#AutomotiveEngineering",
+      "#SuspensionTech",
+      "#PhysicsExplained",
+      "#3DAnimation"
+    ],
+    "cover_hook_1": "CAR SHOCK ABSORBER",
+    "cover_hook_2": "WHY SPRINGS DON'T STOP BUMPS?!",
+    "cover_tag": "AUTOMOTIVE PHYSICS",
+    "cover_sticker": "HYDRAULIC VALVING",
+    "status": "published",
+    "video_path": "export/car_shock_absorber_reel.mp4",
+    "permalink": "https://www.instagram.com/reel/DgSRXJrxJ6p/",
+    "published_at": "2026-11-28T12:38:11.877076"
+  },
+  {
+    "id": "ev_regenerative_braking",
+    "title": "How Electric Cars Brake Without Brake Pads",
+    "hook": "Electric cars stop without squeezing their brake calipers. Where does that kinetic energy actually go?",
+    "script": "When you lift off the accelerator pedal, the physical friction brakes remain completely disengaged. Instead, the vehicle's power inverter reverses the alternating current phase fed into the brushless motor stator. The spinning car wheels now mechanically drive the motor's rotor, sweeping permanent neodymium magnets past stationary copper coils. According to Faraday\u2019s and Lenz\u2019s laws, this motion generates an opposing electromagnetic counter-torque\u2014known as back-EMF\u2014that violently resists the rotor's rotation. This magnetic drag acts like an invisible hydraulic brake, rapidly decelerating the vehicle while simultaneously forcing generated electrical current back through rectifiers into the lithium-ion battery pack. By transmuting kinetic momentum into chemical potential energy, your electric drivetrain stops thousands of pounds using pure electrodynamics rather than brake pad wear. Tap follow on @CurioMotion for daily 3D mechanical breakdowns. What should we cut open next?",
+    "bullets": [
+      "Inverter shifts stator magnetic phase angle to convert the traction motor into an AC generator",
+      "Lenz's Law generates opposing back-electromotive force (back-EMF) to brake the spinning rotor",
+      "Vehicle kinetic energy converts into electrical wattage instead of wasted friction heat",
+      "Lithium-ion cells absorb recovered current to extend range while preserving friction pads"
+    ],
+    "niche_tags": [
+      "#ElectricVehicles",
+      "#Electromagnetism",
+      "#RegenerativeBraking",
+      "#PhysicsVisualized",
+      "#EngineeringPorn"
+    ],
+    "cover_hook_1": "REGENERATIVE BRAKING",
+    "cover_hook_2": "STOPPING WITH ZERO BRAKE PADS?!",
+    "cover_tag": "EV TECHNOLOGY",
+    "cover_sticker": "MAGNETIC DRAG",
+    "status": "pending",
+    "video_path": null
+  },
+  {
+    "id": "four_stroke_engine_cycle",
+    "title": "Why Three Engine Strokes Actually Steal Energy",
+    "hook": "Three out of four engine strokes steal energy. How does an engine produce continuous forward speed?",
+    "script": "An internal combustion cylinder only creates mechanical power twenty-five percent of the time. During the intake stroke, the piston descends, drawing atomized fuel past an open poppet valve. Next, the crankshaft drives the piston upward, compressing the fuel-air charge to over two hundred PSI. Only on stroke three does the spark plug ignite the mixture, expanding superheated gas against the piston crown with thousands of pounds of downward force. This single power stroke accelerates the heavy rotating flywheel, storing enough rotational inertia to drag the piston back up for the exhaust stroke to purge spent gas. The heavy counterweighted crankshaft maintains angular momentum between firing events, driving the three non-powered strokes smoothly between violent bursts of chemical combustion. Tap follow on @CurioMotion for daily 3D mechanical breakdowns. What should we cut open next?",
+    "bullets": [
+      "Only the expansion power stroke generates positive torque during the four-phase Otto cycle",
+      "Intake, compression, and exhaust strokes consume parasitic energy from the rotating flywheel",
+      "Camshaft-driven poppet valves synchronize gas exchange at thousands of cycles per minute",
+      "Crankshaft counterweights maintain rotational inertia to smooth out violent peak cylinder pressures"
+    ],
+    "niche_tags": [
+      "#InternalCombustion",
+      "#EngineBuilding",
+      "#MechanicalDesign",
+      "#PhysicsInMotion",
+      "#3DCutaway"
+    ],
+    "cover_hook_1": "FOUR-STROKE ENGINE",
+    "cover_hook_2": "75% OF STROKES STEAL POWER?!",
+    "cover_tag": "INTERNAL COMBUSTION",
+    "cover_sticker": "THE POWER STROKE",
+    "status": "pending",
+    "video_path": null
+  },
+  {
+    "id": "centrifugal_water_pump",
+    "title": "How Centrifugal Pumps Move Water Without Pistons",
+    "hook": "This spinning wheel pushes thousands of gallons effortlessly. Where does all that pressure come from?",
+    "script": "Look inside an industrial water pump and you will find no pistons, gears, or squeezing chambers. Fluid enters axially straight into the center eye of a high-speed rotating impeller. As curved backward vanes whip the liquid outward, centrifugal acceleration imparts massive kinetic velocity to the water mass. But fast-moving liquid does not produce discharge pressure on its own. The fluid flings outward into an expanding spiral housing called the volute. As the cross-sectional area of the volute casing widens toward the exit, Bernoulli\u2019s principle takes over: fluid velocity plummets while static hydraulic pressure skyrockets. This fluid deceleration forces pressurized water out the discharge pipe, creating a deep central vacuum at the impeller hub that continuously siphons fresh liquid inside. Tap follow on @CurioMotion for daily 3D mechanical breakdowns. What should we cut open next?",
+    "bullets": [
+      "Impeller vanes convert rotational mechanical torque directly into high-velocity kinetic fluid flow",
+      "Expanding volute casing converts fluid velocity into static pressure via Bernoulli's principle",
+      "Dynamic pressure conversion enables continuous non-pulsing discharge without reciprocating valves",
+      "Impeller eye depression generates low-pressure suction to pull continuous inlet water"
+    ],
+    "niche_tags": [
+      "#FluidDynamics",
+      "#Hydraulics",
+      "#PumpEngineering",
+      "#IndustrialDesign",
+      "#PhysicsAnimation"
+    ],
+    "cover_hook_1": "CENTRIFUGAL PUMP",
+    "cover_hook_2": "PRESSURE WITHOUT PISTONS?!",
+    "cover_tag": "FLUID DYNAMICS",
+    "cover_sticker": "BERNOULLI'S PRINCIPLE",
+    "status": "pending",
+    "video_path": null
+  },
+  {
+    "id": "deep_groove_ball_bearing",
+    "title": "How Ball Bearings Survive Three Gigapascals",
+    "hook": "Steel on steel should weld under tons of weight. Why don't ball bearings instantly melt?",
+    "script": "In high-speed machinery, ball bearings support tons of dynamic force across contact patches no wider than a human hair. Under such colossal localized pressures\u2014often exceeding three gigapascals\u2014the hardened steel balls and raceways actually deform elastically like dense rubber. At these micro-scale contact zones, lubricating oil undergoes elastohydrodynamic transition, turning momentarily into a glass-like solid under the extreme squeeze. This microscopic solid film physically separates the rolling sphere from the steel race by less than a single micron. Because pure rolling kinematics replaces sliding friction, rotational resistance drops by ninety-nine percent, keeping operating temperatures well below the steel's thermal softening threshold. Precision retainer cages maintain uniform ball spacing, preventing adjacent spheres from grinding counter-rotational surfaces together. Tap follow on @CurioMotion for daily 3D mechanical breakdowns. What should we cut open next?",
+    "bullets": [
+      "Elastohydrodynamic lubrication transforms liquid oil into a transient solid separating film",
+      "Contact pressures exceeding 3 GPa cause micro-scale elastic deformation of hardened steel raceways",
+      "Pure rolling motion replaces sliding contact to eliminate 99% of rotational friction resistance",
+      "Internal retainer cage maintains uniform ball spacing to avoid counter-rotating surface scuffing"
+    ],
+    "niche_tags": [
+      "#Tribology",
+      "#MechanicalParts",
+      "#PrecisionEngineering",
+      "#MaterialsScience",
+      "#3DVisualization"
+    ],
+    "cover_hook_1": "BALL BEARINGS",
+    "cover_hook_2": "3 GIGAPASCALS WITHOUT MELTING?!",
+    "cover_tag": "TRIBOLOGY",
+    "cover_sticker": "MICRON-THIN FILM",
+    "status": "pending",
+    "video_path": null
   }
 ]

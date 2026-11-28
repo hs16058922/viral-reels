@@ -1,0 +1,420 @@
+{
+ "title": "How Car Shock Absorbers Tame Violent Bounces",
+ "hook_text": "SPRINGS DON'T STOP BUMPS",
+ "scenes": [
+  {
+   "id": "hook",
+   "narration": "Your car springs never actually stop bumps. Hit one pothole, and you would bounce uncontrollably for miles.",
+   "objective": "car wheel: the whole part, slowly orbiting, moving as it does in reality",
+   "background": "light",
+   "keywords": [
+    "never actually stop bumps",
+    "bounce uncontrollably"
+   ],
+   "objects": [
+    {
+     "id": "car_wheel",
+     "kit": "car_wheel"
+    }
+   ],
+   "actions": [
+    {
+     "target": "car_wheel",
+     "do": "spin",
+     "at": 0.0,
+     "params": {
+      "rate": 90,
+      "axis": "y"
+     }
+    },
+    {
+     "target": "car_wheel_tyre",
+     "do": "highlight",
+     "at": "Hit one pothole",
+     "duration": 2.0,
+     "params": {
+      "color": "#FFD24A",
+      "strength": 1.2
+     },
+     "sfx": "pop"
+    }
+   ],
+   "shots": [
+    {
+     "type": "orbit",
+     "target": "car_wheel",
+     "frame": [
+      "car_wheel"
+     ],
+     "azimuth": -32,
+     "elevation": 20,
+     "orbit": 24
+    }
+   ]
+  },
+  {
+   "id": "spring_energy",
+   "narration": "This heavy steel coil compresses under impact. But springs only store energy, so it violently rebounds. Something has to kill that recoil.",
+   "objective": "car suspension coil-over: the whole part, slowly orbiting, moving as it does in reality",
+   "background": "dark",
+   "keywords": [
+    "heavy steel coil",
+    "store energy"
+   ],
+   "objects": [
+    {
+     "id": "spring_damper",
+     "kit": "spring_damper"
+    }
+   ],
+   "actions": [
+    {
+     "target": "spring_damper_rod",
+     "do": "cycle",
+     "at": 0.0,
+     "params": {
+      "prop": "location",
+      "axis": "z",
+      "hz": 0.8,
+      "keys": [
+       [
+        0,
+        0
+       ],
+       [
+        0.5,
+        -0.3
+       ],
+       [
+        1,
+        0
+       ]
+      ]
+     }
+    },
+    {
+     "target": "spring_damper_spring",
+     "do": "cycle",
+     "at": 0.0,
+     "params": {
+      "prop": "scale",
+      "axis": "z",
+      "hz": 0.8,
+      "keys": [
+       [
+        0,
+        1
+       ],
+       [
+        0.5,
+        0.86
+       ],
+       [
+        1,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "target": "spring_damper_spring",
+     "do": "highlight",
+     "at": "steel coil",
+     "duration": 2.0,
+     "params": {
+      "color": "#FFD24A",
+      "strength": 1.2
+     },
+     "sfx": "pop"
+    }
+   ],
+   "shots": [
+    {
+     "type": "orbit",
+     "target": "spring_damper",
+     "frame": [
+      "spring_damper"
+     ],
+     "azimuth": -32,
+     "elevation": 20,
+     "orbit": 24
+    }
+   ]
+  },
+  {
+   "id": "hydraulic_damper",
+   "narration": "Right inside sits a hydraulic cylinder. A plunging piston rod forces thick oil through microscopic valves. And that fluid friction does something wild.",
+   "objective": "car suspension coil-over: sliced open (front half removed) to show the internal parts working",
+   "background": "blue",
+   "keywords": [
+    "piston rod",
+    "microscopic valves"
+   ],
+   "objects": [
+    {
+     "id": "spring_damper",
+     "kit": "spring_damper",
+     "cut": [
+      0,
+      -1,
+      0
+     ]
+    },
+    {
+     "id": "callout_label",
+     "kind": "label",
+     "material": "ink",
+     "position": [
+      0.0,
+      -1.0,
+      1.9
+     ],
+     "params": {
+      "text": "MICRO-VALVES",
+      "size": 0.32
+     }
+    }
+   ],
+   "actions": [
+    {
+     "target": "spring_damper_rod",
+     "do": "cycle",
+     "at": 0.0,
+     "params": {
+      "prop": "location",
+      "axis": "z",
+      "hz": 0.8,
+      "keys": [
+       [
+        0,
+        0
+       ],
+       [
+        0.5,
+        -0.3
+       ],
+       [
+        1,
+        0
+       ]
+      ]
+     }
+    },
+    {
+     "target": "spring_damper_spring",
+     "do": "cycle",
+     "at": 0.0,
+     "params": {
+      "prop": "scale",
+      "axis": "z",
+      "hz": 0.8,
+      "keys": [
+       [
+        0,
+        1
+       ],
+       [
+        0.5,
+        0.86
+       ],
+       [
+        1,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "target": "spring_damper_rod",
+     "do": "highlight",
+     "at": "piston rod",
+     "duration": 2.0,
+     "params": {
+      "color": "#FFD24A",
+      "strength": 1.2
+     },
+     "sfx": "pop"
+    },
+    {
+     "target": "callout_label",
+     "do": "pop_in",
+     "at": 0.6,
+     "sfx": "pop"
+    }
+   ],
+   "shots": [
+    {
+     "type": "orbit",
+     "target": "spring_damper",
+     "frame": [
+      "spring_damper",
+      "callout_label"
+     ],
+     "azimuth": -22,
+     "elevation": 18,
+     "orbit": 24
+    }
+   ]
+  },
+  {
+   "id": "energy_conversion",
+   "narration": "It instantly converts thousands of pounds of kinetic force directly into heat. That fluid resistance crushes spring bounce in milliseconds. Notice what happens next.",
+   "objective": "car suspension coil-over: the whole part, slowly orbiting, moving as it does in reality",
+   "background": "light",
+   "keywords": [
+    "kinetic force directly into heat",
+    "milliseconds"
+   ],
+   "objects": [
+    {
+     "id": "spring_damper",
+     "kit": "spring_damper"
+    },
+    {
+     "id": "callout_label",
+     "kind": "label",
+     "material": "ink",
+     "position": [
+      0.0,
+      -1.0,
+      1.9
+     ],
+     "params": {
+      "text": "HEAT DISSIPATION",
+      "size": 0.32
+     }
+    }
+   ],
+   "actions": [
+    {
+     "target": "spring_damper_rod",
+     "do": "cycle",
+     "at": 0.0,
+     "params": {
+      "prop": "location",
+      "axis": "z",
+      "hz": 0.8,
+      "keys": [
+       [
+        0,
+        0
+       ],
+       [
+        0.5,
+        -0.3
+       ],
+       [
+        1,
+        0
+       ]
+      ]
+     }
+    },
+    {
+     "target": "spring_damper_spring",
+     "do": "cycle",
+     "at": 0.0,
+     "params": {
+      "prop": "scale",
+      "axis": "z",
+      "hz": 0.8,
+      "keys": [
+       [
+        0,
+        1
+       ],
+       [
+        0.5,
+        0.86
+       ],
+       [
+        1,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "target": "spring_damper_body",
+     "do": "highlight",
+     "at": "fluid resistance",
+     "duration": 2.0,
+     "params": {
+      "color": "#FFD24A",
+      "strength": 1.2
+     },
+     "sfx": "pop"
+    },
+    {
+     "target": "callout_label",
+     "do": "pop_in",
+     "at": 0.6,
+     "sfx": "pop"
+    }
+   ],
+   "shots": [
+    {
+     "type": "orbit",
+     "target": "spring_damper",
+     "frame": [
+      "spring_damper",
+      "callout_label"
+     ],
+     "azimuth": -32,
+     "elevation": 20,
+     "orbit": 24
+    }
+   ]
+  },
+  {
+   "id": "payoff",
+   "narration": "Instead of bouncing for miles, that hidden cylinder absorbs the shock. Your tires stay glued to the road.",
+   "objective": "car wheel: the whole part, slowly orbiting, moving as it does in reality",
+   "background": "dark",
+   "keywords": [
+    "hidden cylinder",
+    "glued to the road"
+   ],
+   "objects": [
+    {
+     "id": "car_wheel",
+     "kit": "car_wheel"
+    }
+   ],
+   "actions": [
+    {
+     "target": "car_wheel",
+     "do": "spin",
+     "at": 0.0,
+     "params": {
+      "rate": 90,
+      "axis": "y"
+     }
+    },
+    {
+     "target": "car_wheel_tyre",
+     "do": "highlight",
+     "at": "Your tires stay glued",
+     "duration": 2.0,
+     "params": {
+      "color": "#FFD24A",
+      "strength": 1.2
+     },
+     "sfx": "pop"
+    }
+   ],
+   "shots": [
+    {
+     "type": "orbit",
+     "target": "car_wheel",
+     "frame": [
+      "car_wheel"
+     ],
+     "azimuth": -32,
+     "elevation": 20,
+     "orbit": 24
+    }
+   ]
+  }
+ ]
+}
