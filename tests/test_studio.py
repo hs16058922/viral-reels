@@ -370,7 +370,7 @@ class TestDirector(unittest.TestCase):
                 mock.patch.object(director, "_drafters", return_value=drafters), \
                 mock.patch("engine.studio.pipeline.render_stills", side_effect=still), \
                 mock.patch.object(director, "_review", return_value=([], "")), \
-                mock.patch.object(director, "prepare_models", side_effect=lambda t, w: t):
+                mock.patch.object(director, "ready_models", return_value={}):
             res = director.direct({"id": "t"}, Path(d) / "out.json", Path(d))
             if res.get("passed"):
                 VideoSpec.model_validate_json((Path(d) / "out.json").read_text())
@@ -538,3 +538,24 @@ def shots_build(names):
     from engine.studio import shots
     return shots.build({"title": "t", "scenes": [{"id": f"s{i}", "shot": n, "narration": "It moves."}
                                                 for i, n in enumerate(names)]})
+
+
+class TestModelBuilder(unittest.TestCase):
+    def test_builds_ahead_and_revives_parked_topics(self):
+        from unittest import mock
+        from automation import model_builder as mb
+        from automation.topic_queue import TopicQueue
+        from engine.studio import director
+        with tempfile.TemporaryDirectory() as tmp:
+            q = TopicQueue(Path(tmp) / "topics.json", Path(tmp) / "history.json")
+            q.save_topics([{"id": "a", "title": "A", "status": "pending"},
+                           {"id": "b", "title": "B", "status": "needs_spec"},
+                           {"id": "c", "title": "C", "status": "published"}])
+            fake = lambda t, w: {**t, "kit": "gear_pair", "real": None}  # noqa: E731
+            with mock.patch.object(mb, "INDEX", Path(tmp) / "idx.json"), \
+                    mock.patch.object(director, "prepare_models", side_effect=fake):
+                self.assertEqual(mb.run(limit=5, minutes=60, queue=q), 2)
+                idx = mb.load_index()
+            self.assertEqual(set(idx), {"a", "b"})
+            self.assertEqual(idx["b"]["kit"], "gear_pair")
+            self.assertEqual({t["id"]: t["status"] for t in q.load_topics()}["b"], "pending")

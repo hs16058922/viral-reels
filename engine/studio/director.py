@@ -17,7 +17,7 @@ from pathlib import Path
 import requests
 from pydantic import ValidationError
 
-from engine.studio import shots
+from engine.studio import kit, shots
 from engine.studio.pipeline import resolve_assets
 from engine.studio.spec import VideoSpec, resolve, tokens
 
@@ -304,6 +304,13 @@ def draft_board(topic: dict, call=None, attempts: int = 3) -> dict:
     raise RuntimeError(f"no valid storyboard for {topic.get('id')}: {err[:300]}")
 
 
+def ready_models(topic: dict) -> dict:
+    """The CAD kit / real-model shot the model-builder action prepared for this topic (if they still exist)."""
+    p = SPECS / "generated" / "models_index.json"
+    got = (json.loads(p.read_text()) if p.exists() else {}).get(topic.get("id"), {})
+    return {k: v for k, v in got.items() if k in ("kit", "real") and v and (v in shots.SHOTS or v in kit.KIT)}
+
+
 def prepare_models(topic: dict, work: Path) -> dict:
     """Before writing: make sure the topic's device has a moving 3D model (CAD, built by the AI) and a photoreal
     model of the real thing (CC0 download). Both are advisory; existing shots still work without them."""
@@ -334,7 +341,7 @@ def direct(topic: dict, out_path: Path, work: Path, budget_s: float = 40 * 60) -
     history, outage = [], True
     _DEADLINE[0] = time.time() + budget_s
     try:
-        topic = prepare_models(topic, work)
+        topic = {**topic, **ready_models(topic)}  # built ahead of time by the model-builder action
         for name, call in _drafters():
             try:
                 res = draft_board(topic, call)

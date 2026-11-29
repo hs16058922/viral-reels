@@ -55,7 +55,6 @@ jobs:
         run: |
           pip install -q torch --index-url https://download.pytorch.org/whl/cpu
           pip install -q -r requirements.txt
-          pip install -q cadquery "git+https://github.com/meadiode/cq_gears.git@main" || echo "::warning::CAD libs unavailable; new machines will not be built this run"  # AI-written CAD
       - uses: actions/cache@v4
         with:
           path: ~/.cache/whisper
