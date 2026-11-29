@@ -68,8 +68,9 @@ Rules:
 3. Labels: at most 2 in the whole reel, only for a key number or term. 0-2 callouts per scene: highlight the part at the moment the narration names it. `at` and keywords must be
    copied word for word from that scene's narration.
 4. Physically correct facts only; the shots are already marked "Illustrative" where they are slowed down.
-5. If the SHOT LIBRARY cannot show this topic's mechanism (most scenes would not match), return
-   {"unsupported": "<which shots would be needed>"} instead of a storyboard.
+5. If no shot shows the exact device, still tell the story with the closest shots: a similar mechanism, a
+   real object, a principle diagram (narrate what they show, e.g. "inside, a coil like this one..."). Only if
+   fewer than 3 scenes could match anything at all, return {"unsupported": "<which shots would be needed>"}.
 """
 
 EXAMPLE = {"title": "Why an Electric Toothbrush Hums", "hook_text": "30,000 RPM. IN YOUR MOUTH.", "scenes": [
@@ -186,6 +187,29 @@ def _drafters() -> list[tuple[str, callable]]:
     return out
 
 
+def _any(parts: list) -> str:
+    """First free text model that answers."""
+    for name, call in _drafters():
+        try:
+            return call(parts)
+        except Exception as e:  # noqa: BLE001
+            log.warning("%s failed (%s), trying next", name, str(e)[:150])
+    raise GeminiUnavailable("no free model available")
+
+
+def _vision_any(parts: list) -> str:
+    """First free vision model that answers (Gemini, then the OpenRouter reviewer)."""
+    key = os.getenv("GEMINI_API_KEY") or os.getenv("GOOGLE_API_KEY")
+    for m in MODELS if key else []:
+        try:
+            return _call_gemini(parts, m, key, temperature=0.2)
+        except Exception as e:  # noqa: BLE001
+            log.warning("vision %s failed (%s)", m, str(e)[:150])
+    if os.getenv("OPENROUTER_API_KEY"):
+        return _call_openrouter(parts, OPENROUTER_REVIEWER, os.environ["OPENROUTER_API_KEY"], temperature=0.2)
+    raise GeminiUnavailable("no vision model available")
+
+
 def _clean(text: str) -> str:
     """Strip reasoning blocks, code fences and chatty prose around the JSON object."""
     text = re.sub(r"<think>.*?</think>", "", text, flags=re.S)
@@ -242,6 +266,11 @@ def draft_board(topic: dict, call=None, attempts: int = 3) -> dict:
     """{"board", "spec"} (spec = SceneSpec source dict) or {"unsupported": reason}; RuntimeError if no valid draft."""
     call = call or _gemini_any
     brief = {k: topic.get(k) for k in ("title", "hook", "script", "bullets") if topic.get(k)}
+    if topic.get("kit"):
+        brief["main_model"] = (f"use the '{topic['kit']}' shots (and its _cutaway) for most scenes: "
+                               "they show this exact device")
+    if topic.get("real"):
+        brief["real_model"] = f"open or close on the '{topic['real']}' shot: the real device"
     recent = topic.get("recent") or {}
     looks = "\n".join(f"   - {k}: {v}" for k, v in shots.LOOKS.items())
     base = (f"{RULES}\nSHOT LIBRARY:\n{shots.catalog()}\n\nLOOKS:\n{looks}\n\n"
@@ -275,6 +304,24 @@ def draft_board(topic: dict, call=None, attempts: int = 3) -> dict:
     raise RuntimeError(f"no valid storyboard for {topic.get('id')}: {err[:300]}")
 
 
+def prepare_models(topic: dict, work: Path) -> dict:
+    """Before writing: make sure the topic's device has a moving 3D model (CAD, built by the AI) and a photoreal
+    model of the real thing (CC0 download). Both are advisory; existing shots still work without them."""
+    try:  # the device has no 3D model yet? the AI builds its insides in CAD first (advisory)
+        from engine.studio.kit_author import ensure_kit
+        topic = {**topic, "kit": ensure_kit(topic, work, _any, _vision_any)}
+    except Exception as e:  # noqa: BLE001
+        log.warning("automatic kit building skipped (%s)", str(e)[:200])
+    try:  # ...and fetches a photoreal CC0 model of the real device for the hook / payoff (advisory)
+        from automation.fetch_models import MANIFEST, ensure_real
+        aid = ensure_real(str(topic.get("title")), _any, _vision_any)
+        if aid:
+            topic = {**topic, "real": shots.register_real_shot(aid, json.loads(MANIFEST.read_text())[aid]["description"])}
+    except Exception as e:  # noqa: BLE001
+        log.warning("real-model fetch skipped (%s)", str(e)[:200])
+    return topic
+
+
 def direct(topic: dict, out_path: Path, work: Path, budget_s: float = 40 * 60) -> dict:
     """Topic -> storyboard over the shot library -> SceneSpec at out_path.
 
@@ -287,6 +334,7 @@ def direct(topic: dict, out_path: Path, work: Path, budget_s: float = 40 * 60) -
     history, outage = [], True
     _DEADLINE[0] = time.time() + budget_s
     try:
+        topic = prepare_models(topic, work)
         for name, call in _drafters():
             try:
                 res = draft_board(topic, call)

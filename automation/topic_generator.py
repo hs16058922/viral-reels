@@ -325,7 +325,7 @@ Requirements:
    gears, rotors, fans, pistons, valves, pumps, springs, coils, magnets, bearings, lenses, chambers, pipes
    (e.g. a lock cylinder, a car differential, a toilet flush valve, a hard drive, a bicycle hub).
    Avoid subjects that are mostly fabric, chemistry, software, electronics on circuit boards, or people.
-   It MUST be explainable with the existing 3D shots below (most of its 4-6 scenes need a matching shot):
+   A 3D model of any new device is built automatically, so new devices are welcome; the existing shots are:
 {shot_list}
    VARIETY: each topic must come from a DIFFERENT everyday world than the already-covered list (kitchen, car,
    home, power tools, timekeeping, bathroom, garden, office, sport, energy) and prefer devices that have a

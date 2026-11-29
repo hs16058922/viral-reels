@@ -13,7 +13,9 @@ Conventions: Z up, camera looks along +Y (front faces -Y), each kit is centred o
 from __future__ import annotations
 
 import copy
+import json
 import math
+from pathlib import Path
 from typing import Any
 
 
@@ -414,6 +416,13 @@ kit("wind_turbine", "wind turbine: tall tower, three long blades on a hub, and a
           wire=0.025, height=0.5, nocut=True),
         P("wind", "flow", "air", nocut=True, count=30, radius=0.04, speed=2.0, radial_copies=5, axis="x",
           points=[[-4.5, 0, 2.5], [-2.0, 0, 2.6], [0.5, 0, 2.9], [3.0, 0, 3.0]])])
+
+# ── Kits the AI built automatically (engine/studio/kit_author.py), saved as JSON and reused by every later reel ──
+GENERATED_KITS = Path(__file__).parent / "specs" / "generated" / "kits"
+for _f in sorted(GENERATED_KITS.glob("*.json")):
+    _e = json.loads(_f.read_text())
+    KIT.setdefault(_e["name"], {**{k: _e[k] for k in ("desc", "moving", "parts", "motion", "cutaway", "callouts")},
+                                "generated": True})
 
 # ── Expansion ────────────────────────────────────────────────────────────
 

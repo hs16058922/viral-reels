@@ -55,6 +55,7 @@ jobs:
         run: |
           pip install -q torch --index-url https://download.pytorch.org/whl/cpu
           pip install -q -r requirements.txt
+          pip install -q cadquery "git+https://github.com/meadiode/cq_gears.git@main" || echo "::warning::CAD libs unavailable; new machines will not be built this run"  # AI-written CAD
       - uses: actions/cache@v4
         with:
           path: ~/.cache/whisper
@@ -78,6 +79,7 @@ jobs:
           path: |
             automation/topics.json
             engine/studio/specs/generated
+            assets/models
           retention-days: 7
           overwrite: true  # re-runs of failed jobs upload under the same name
 
@@ -111,6 +113,10 @@ jobs:
         with:
           path: tmp/studio_cache/${{ matrix.shard.key }}
           key: shard-${{ matrix.shard.key }}
+      - uses: actions/download-artifact@v4  # CAD parts of a machine the AI built in this run
+        with:
+          name: queue-state
+          path: .
       - name: Render shard ${{ matrix.shard.index }}
         run: python -m automation.studio_ci render --build build --index ${{ matrix.shard.index }}
       - uses: actions/upload-artifact@v4
@@ -203,5 +209,5 @@ jobs:
         run: |
           git config --local user.email "action@github.com"
           git config --local user.name "GitHub Action Bot"
-          for p in automation/topics.json automation/published_history.json data engine/studio/specs/generated; do if [ -e "$p" ]; then git add "$p"; fi; done
+          for p in automation/topics.json automation/published_history.json data engine/studio/specs/generated assets/models; do if [ -e "$p" ]; then git add "$p"; fi; done
           git diff --staged --quiet || (git commit -m "chore(automation): sync topics, history, and analytics [skip ci]" && git pull --rebase -X theirs && git push)

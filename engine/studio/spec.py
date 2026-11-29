@@ -53,11 +53,12 @@ KIND_PARAMS: dict[str, set[str]] = {
     "asset": {"asset_id", "size"},
     "blob": {"elements", "resolution"},
     "empty": set(),
+    "mesh": {"file"},  # a CAD part (STL, path relative to the repo), see engine/studio/cad.py
 }
 
 ObjectKind = Literal[
     "gear", "rotor", "lathe", "spring", "tube", "flow", "box", "sphere",
-    "cylinder", "torus", "label", "arrow", "stage", "asset", "empty", "blob",
+    "cylinder", "torus", "label", "arrow", "stage", "asset", "empty", "blob", "mesh",
 ]
 Material = Literal[
     "clay", "clay_dark", "accent", "accent2", "blue", "brass", "steel", "chrome",

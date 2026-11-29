@@ -253,6 +253,19 @@ def build_gear(name, p):
     return obj
 
 
+def build_mesh(name, p):
+    """A CAD part exported as STL (already centred on its pivot and scaled)."""
+    before = set(bpy.data.objects)
+    bpy.ops.wm.stl_import(filepath=str(Path(__file__).resolve().parents[2] / p["file"]))
+    obj = next(o for o in bpy.data.objects if o not in before)
+    obj.name = name
+    for c in list(obj.users_collection):  # the importer links it; the builder links every object itself
+        c.objects.unlink(obj)
+    obj.data.shade_smooth()
+    obj.data.set_sharp_from_angle(angle=math.radians(35))  # smooth curves, crisp gear teeth and edges
+    return obj
+
+
 def build_rotor(name, p):
     n = int(p.get("blades", 18))
     r_in, r_out = float(p.get("r_in", 0.4)), float(p.get("r_out", 1.2))
@@ -543,6 +556,8 @@ class Build:
                 obj, members = build_flow(oid, p, self.fps, self.link, mat)
             elif kind == "asset":
                 obj = self.import_asset(oid, p)
+            elif kind == "mesh":
+                obj = build_mesh(oid, p)
             elif kind == "empty":
                 obj = bpy.data.objects.new(oid, None)
             else:  # unreachable: schema rejects unknown kinds

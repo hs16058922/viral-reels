@@ -82,6 +82,18 @@ def find_spec(topic: str) -> Path:
     return best
 
 
+def scene_credits(spec: VideoSpec) -> list[Optional[str]]:
+    """Per scene: the attribution line for CC-BY models it shows (CC0 needs none), else None."""
+    manifest = json.loads((ASSETS / "manifest.json").read_text()) if (ASSETS / "manifest.json").exists() else {}
+    out = []
+    for sc in spec.scenes:
+        lines = [f'3D model "{e.get("title") or e["description"]}" by {e.get("author") or "unknown"}, CC BY 4.0, via Sketchfab'
+                 for o in sc.objects if o.kind == "asset"
+                 for e in [manifest.get(o.params.get("asset_id"), {})] if e.get("license") == "CC-BY-4.0"]
+        out.append(" · ".join(dict.fromkeys(lines)) or None)
+    return out
+
+
 def resolve_assets(spec: VideoSpec) -> list[dict]:
     """License-gate imported models; returns provenance rows for the QC report."""
     manifest_path = ASSETS / "manifest.json"
@@ -266,7 +278,8 @@ def draw_hook(d: ImageDraw.ImageDraw, text: str, W: int, H: int) -> None:
 
 
 def draw_caption(words: list[dict], group: list[int], spoken: int, bg: str, note: Optional[str],
-                 W: int, H: int, hook: Optional[str] = None, label: Optional[str] = None) -> tuple[Image.Image, bool]:
+                 W: int, H: int, hook: Optional[str] = None, label: Optional[str] = None,
+                 credit: Optional[str] = None) -> tuple[Image.Image, bool]:
     img = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     d = ImageDraw.Draw(img)
     if hook:
@@ -302,6 +315,10 @@ def draw_caption(words: list[dict], group: list[int], spoken: int, bg: str, note
                     d.text((x, y), text, font=font, fill=ink + ((255,) if done else (70,)))
                 x += wlen + font.getlength(" ")
             y += fs * 1.3
+    if credit:  # CC-BY model attribution: small and faint at the very bottom
+        f = _font(int(H * 0.0115))
+        tw = f.getlength(credit)
+        d.text(((W - tw) / 2, H * 0.972), credit, font=f, fill=(255, 255, 255, 110))
     if label:  # key number / term for this scene
         f = _font(int(H * 0.04))
         tw = f.getlength(label)
@@ -330,6 +347,7 @@ def render_captions(plan: dict, spec: VideoSpec, W: int, H: int, out: Path) -> t
             for j in range(k, k + len(tokens(kw))) if k is not None else []:
                 words[idx[j]]["key"] = True
     groups = caption_groups(words)
+    credits = scene_credits(spec)
     starts = [words[g[0]]["start"] - 0.05 for g in groups]
     scene_f0 = [s["frame_offset"] for s in plan["scenes"]]
     total = round(plan["duration"] * fps)
@@ -348,7 +366,7 @@ def render_captions(plan: dict, spec: VideoSpec, W: int, H: int, out: Path) -> t
         if state not in cache:
             img, ov = draw_caption(words, groups[g] if g is not None else [], spoken,
                                    plan["scenes"][si]["background"], spec.scenes[si].note, W, H,
-                                   spec.hook_text if si == 0 else None, spec.scenes[si].label)
+                                   spec.hook_text if si == 0 else None, spec.scenes[si].label, credits[si])
             name = f"cap_{len(cache):04d}.png"
             img.save(out / name)
             cache[state] = name

@@ -369,7 +369,8 @@ class TestDirector(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d, \
                 mock.patch.object(director, "_drafters", return_value=drafters), \
                 mock.patch("engine.studio.pipeline.render_stills", side_effect=still), \
-                mock.patch.object(director, "_review", return_value=([], "")):
+                mock.patch.object(director, "_review", return_value=([], "")), \
+                mock.patch.object(director, "prepare_models", side_effect=lambda t, w: t):
             res = director.direct({"id": "t"}, Path(d) / "out.json", Path(d))
             if res.get("passed"):
                 VideoSpec.model_validate_json((Path(d) / "out.json").read_text())
@@ -508,3 +509,32 @@ class TestDirectorBudget(unittest.TestCase):
         finally:
             director._DEADLINE[0] = float("inf")
         self.assertEqual(director._timeout(), director.CALL_TIMEOUT)
+
+
+class TestCad(unittest.TestCase):
+    def test_sandbox_rejects_anything_but_modelling_code(self):
+        from engine.studio import cad
+        for bad in ("import os", "open('x')", "__import__('os')", "x = (1).__class__", "from subprocess import run"):
+            with self.assertRaises(ValueError):
+                cad.check_code(bad)
+        cad.check_code("import math\nimport cadquery as cq\nfrom cq_gears import SpurGear\nPARTS = []")
+
+    @unittest.skipUnless(__import__("importlib").util.find_spec("cadquery"), "cadquery not installed")
+    def test_worked_example_builds_into_a_moving_kit(self):
+        from engine.studio import kit_author as ka
+        with tempfile.TemporaryDirectory() as tmp:
+            e = ka.build_entry(json.loads(ka._example()), Path(tmp))
+            self.assertEqual({p["kind"] for p in e["parts"]}, {"mesh"})
+            self.assertTrue(all(Path(p["params"]["file"]).exists() for p in e["parts"]))
+            names = ka.register(e)
+            try:
+                spec = VideoSpec.model_validate(shots_build(names))
+                self.assertEqual(len(spec.scenes), 2)  # whole + cutaway
+            finally:
+                ka.unregister(e["name"])
+
+
+def shots_build(names):
+    from engine.studio import shots
+    return shots.build({"title": "t", "scenes": [{"id": f"s{i}", "shot": n, "narration": "It moves."}
+                                                for i, n in enumerate(names)]})

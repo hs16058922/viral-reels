@@ -120,17 +120,29 @@ def _part_ids(kit_name: str, iid: str, closed: bool = False) -> list[str]:
             and not (closed and p.get("nocut"))]
 
 
-for _k, _v in kit.KIT.items():
-    if _k in ("housing_cutaway", "em_wave"):  # building blocks only: nothing to look at on their own
-        continue
-    _first = _v["desc"].split(":")[0]
-    shot(_k, f"{_first}: the whole part, slowly orbiting, moving as it does in reality",
-         [{"id": _k, "kit": _k}], motion(_k, _k), [cam("orbit", _k, [_k], -32, 20, orbit=24)],
-         parts=_part_ids(_k, _k, closed=_k in CUTAWAY))
-    if _k in CUTAWAY:
-        shot(f"{_k}_cutaway", f"{_first}: sliced open (front half removed) to show the internal parts working",
-             [{"id": _k, "kit": _k, "cut": [0, -1, 0]}], motion(_k, _k), [cam("orbit", _k, [_k], -22, 18, orbit=24)],
-             parts=_part_ids(_k, _k))
+def register_kit_shots(name: str) -> list[str]:
+    """Automatic shots for a kit: `<kit>` (whole, moving) and, if it has a casing, `<kit>_cutaway`."""
+    k = kit.KIT[name]
+    if "motion" in k:  # AI-built kits carry their own motion
+        MOTION[name] = k["motion"]
+        if k.get("cutaway"):
+            CUTAWAY.add(name)
+    first = k["desc"].split(":")[0]
+    pick = (lambda ids: [i for i in ids if i.split(name + "_", 1)[-1] in k["callouts"]] or ids) if k.get("callouts") else (lambda ids: ids)
+    shot(name, f"{first}: the whole thing, orbiting, moving as it does in reality",
+         [{"id": name, "kit": name}], motion(name, name), [cam("orbit", name, [name], -32, 20, orbit=24)],
+         parts=pick(_part_ids(name, name, closed=name in CUTAWAY)))
+    if name not in CUTAWAY:
+        return [name]
+    shot(f"{name}_cutaway", f"{first}: sliced open (front half removed) to show the internal parts working",
+         [{"id": name, "kit": name, "cut": [0, -1, 0]}], motion(name, name), [cam("orbit", name, [name], -22, 18, orbit=24)],
+         parts=pick(_part_ids(name, name)))
+    return [name, f"{name}_cutaway"]
+
+
+for _k in list(kit.KIT):
+    if _k not in ("housing_cutaway", "em_wave"):  # building blocks only: nothing to look at on their own
+        register_kit_shots(_k)
 
 
 del SHOTS["pin_tumbler_lock"]  # a closed lock is just a brass block: only the cutaway is worth showing
@@ -171,17 +183,22 @@ shot("microwave_hero", "a real countertop microwave oven, camera slowly pushing 
      [cam("push_in", "oven", ["oven"], -38, 18, lens=50)])
 
 # ── Real objects: every CC0 photoscanned model in assets/models gets a hero shot (hook / outro / "this is it") ──
+def register_real_shot(aid: str, description: str) -> str:
+    """`<asset>_real`: the photoreal model turning while the camera pushes in (hook, outro, 'this is the device')."""
+    shot(f"{aid}_real", f"the REAL object: a photorealistic {description}, turning slowly while the camera "
+         f"pushes in (hook, outro or 'this is the device')", [{"id": "obj", "kind": "asset",
+                                                               "params": {"asset_id": aid, "size": 3.0}}],
+         [A("obj", "spin", rate=6, axis="z")], [cam("push_in", "obj", ["obj"], -35, 16, lens=50)])
+    return f"{aid}_real"
+
+
 def _real_object_shots():
     import json
     from pathlib import Path
     manifest = Path(__file__).resolve().parents[2] / "assets" / "models" / "manifest.json"
     for aid, m in json.loads(manifest.read_text()).items():
-        if aid in ("vintage_microwave", "ceiling_fan", "covered_car"):  # own shot / lies flat / unreadable blob
-            continue
-        shot(f"{aid}_real", f"the REAL object: a photorealistic {m['description']}, turning slowly while the camera "
-             f"pushes in (hook, outro or 'this is the device')", [{"id": "obj", "kind": "asset",
-                                                                   "params": {"asset_id": aid, "size": 3.0}}],
-             [A("obj", "spin", rate=6, axis="z")], [cam("push_in", "obj", ["obj"], -35, 16, lens=50)])
+        if aid not in ("vintage_microwave", "ceiling_fan", "covered_car"):  # own shot / lies flat / unreadable blob
+            register_real_shot(aid, m["description"])
 
 
 _real_object_shots()
