@@ -1,0 +1,6 @@
+{
+ "passed": false,
+ "unsupported": "battery_jelly_roll_unroll, battery_separator_membrane, battery_ion_intercalation, battery_cap_cid_mechanism",
+ "drafter": "gemini",
+ "history": []
+}

@@ -703,7 +703,7 @@
     "cover_hook_2": "HOW IS IT NOT EXPLODING?!",
     "cover_tag": "ENERGY DYNAMICS",
     "cover_sticker": "INTERNAL SAFETY DISC",
-    "status": "pending",
+    "status": "needs_spec",
     "video_path": null
   },
   {
@@ -728,8 +728,10 @@
     "cover_hook_2": "IT NEVER ACTUALLY SUCKS?!",
     "cover_tag": "FLUID DYNAMICS",
     "cover_sticker": "3,000 RPM FLOW",
-    "status": "pending",
-    "video_path": null
+    "status": "published",
+    "video_path": "export/centrifugal_pump_physics_reel.mp4",
+    "permalink": "https://www.instagram.com/reel/DgUnn9Qh_TE/",
+    "published_at": "2026-11-29T10:30:52.064527"
   },
   {
     "id": "how-starter-motors-crank-engines",
@@ -778,6 +780,56 @@
     "cover_hook_2": "STOPPING WITHOUT BRAKE PADS?!",
     "cover_tag": "AUTOMOTIVE PHYSICS",
     "cover_sticker": "ZERO FRICTION",
+    "status": "pending",
+    "video_path": null
+  },
+  {
+    "id": "how_ball_bearings_work",
+    "title": "Why Steel Balls Don't Crush Under a 4,000-Pound Car",
+    "hook": "A four-thousand-pound car rests on tiny points of contact. How do these steel spheres spin smoothly without flattening?",
+    "script": "A four-thousand-pound car rests on tiny points of contact. How do these steel spheres spin smoothly without flattening?\n\nInside every rotating wheel, electric motor, and turbine lies a ball bearing. Instead of two flat metal surfaces sliding against each other\u2014which causes extreme friction and rapid heat buildup\u2014hardened chrome steel balls roll between an inner and outer race.\n\nBecause a sphere touches a circular race at a tiny point, sliding friction transforms into rolling resistance, dropping friction dramatically. Under immense load, deep-groove raceways distribute forces across multiple rolling elements simultaneously. Microscopic clearances allow a micro-thin film of grease to prevent direct metal-to-metal contact, while a lightweight retainer cage keeps the precision balls perfectly spaced so they never collide.\n\nWithout this mechanical engineering miracle, rotating machinery would weld itself shut in seconds.\n\nTap follow on @CurioMotion for daily 3D mechanical breakdowns. What should we cut open next?",
+    "bullets": [
+      "Point contact converts high sliding friction into minimal rolling resistance",
+      "Hardened steel races distribute immense radial and axial loads across balls",
+      "Retainer cages keep rolling elements equally spaced to prevent collisions",
+      "Elastohydrodynamic lubrication prevents direct metal-to-metal contact"
+    ],
+    "niche_tags": [
+      "#MechanicalEngineering",
+      "#Engineering",
+      "#Physics",
+      "#3DAnimation",
+      "#HowItWorks"
+    ],
+    "cover_hook_1": "BALL BEARINGS",
+    "cover_hook_2": "HOW DO THEY NOT CRUSH?!",
+    "cover_tag": "MECHANICAL PHYSICS",
+    "cover_sticker": "FRICTION TECH",
+    "status": "pending",
+    "video_path": null
+  },
+  {
+    "id": "dishwasher_mechanics",
+    "title": "How a Dishwasher Blasts Away Grease Without Brushes",
+    "hook": "Your dishwasher doesn't actually scrub anything. So how does it strip burnt cheese in minutes?",
+    "script": "Inside your dishwasher, a compact electric motor drives a high-speed centrifugal pump. As water enters the bottom basin, a submerged resistive heating coil rapidly raises the water temperature up to 150 degrees Fahrenheit. This thermal energy melts stubborn lipids and animal fats on contact. The motorized pump then forces this scalding water into hollow rotating spray arms. Because the spray nozzles are angled, the reactive thrust of the escaping water spins the arms on ball bearings without any extra drive gears. High-velocity hydro-impact kinetic energy blasts food particles off dirty dishes, while recirculated water passes through a mesh filter before cycling through the impeller again. It\u2019s a closed-loop thermal-hydraulic engine hiding under your kitchen counter. Tap follow on @CurioMotion for daily 3D mechanical breakdowns. What should we cut open next?",
+    "bullets": [
+      "Centrifugal Impeller: Slings water radially outward to build hydrodynamic pressure",
+      "Nichrome Heating Element: Transfers thermal energy to melt baked-on grease",
+      "Reactive Jet Thrust: Angled water jets drive spray arm rotation without extra motors",
+      "Recirculation Loop: Continuously filters and repumps water to maximize kinetic impact"
+    ],
+    "niche_tags": [
+      "#engineering",
+      "#physics",
+      "#appliances",
+      "#fluidmechanics",
+      "#3danimation"
+    ],
+    "cover_hook_1": "DISHWASHER INSIDE",
+    "cover_hook_2": "NO SCRUBBING MOTORS?!",
+    "cover_tag": "HOME ENGINEERING",
+    "cover_sticker": "3D TEARDOWN",
     "status": "pending",
     "video_path": null
   }
