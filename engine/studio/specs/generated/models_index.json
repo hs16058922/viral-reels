@@ -1,0 +1,7 @@
+{
+ "quartz_wall_clock_movement": {
+  "kit": "clock_movement",
+  "real": "wall_clock_real",
+  "checked": "2026-11-29"
+ }
+}
