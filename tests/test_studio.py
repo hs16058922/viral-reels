@@ -414,6 +414,25 @@ class TestHook(unittest.TestCase):
         self.assertIsNotNone(img.getbbox())  # something was drawn
 
 
+class TestDynamics(unittest.TestCase):
+    def test_fast_camera_real_places_and_no_repeat_look(self):
+        from engine.studio import shots
+        from engine.studio.director import pick_look
+        board = {**BOARD, "look": "autoshop"}
+        spec = VideoSpec.model_validate(shots.build(board))
+        self.assertEqual(spec.scenes[0].shots[0].type, "rush")  # crash zoom on the hook
+        for sc in spec.scenes:
+            self.assertTrue(all(c.blend <= 0.35 for c in sc.shots))
+            if sc.note:  # illustrative diagrams keep a clean studio backdrop
+                self.assertIn(sc.background, ("light", "dark", "blue"))
+        self.assertIn("autoshop", [sc.background for sc in spec.scenes])
+        cut = [sc for sc, sb in zip(spec.scenes, BOARD["scenes"]) if sb.get("callouts") and len(sc.shots) > 1]
+        self.assertTrue(cut and cut[0].shots[1].type == "macro")  # cut to the part as it's named
+        self.assertNotEqual(pick_look("autoshop", ["autoshop"], "x"), "autoshop")
+        self.assertEqual(pick_look("neon", ["autoshop"], "x"), "neon")
+        self.assertIn(pick_look("bogus", [], "x"), shots.LOOKS)
+
+
 class TestYouTube(unittest.TestCase):
     def test_posts_once_and_skips_without_secrets(self):
         import os

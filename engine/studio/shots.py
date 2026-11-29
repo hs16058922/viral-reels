@@ -124,7 +124,24 @@ HIDE_PANEL = ["oven_door", "oven_control_panel", "oven_shell_right"] + [f"oven_b
 shot("microwave_hero", "a real countertop microwave oven, camera slowly pushing in (hook / outro)",
      [{"id": "oven", "kind": "asset", "params": {"asset_id": "vintage_microwave", "size": 3.0}}],
      [A("oven", "spin", rate=3, axis="z")],
-     [cam("push_in", "oven", ["oven"], -38, 18, lens=50)], background="light", label_at=(0, -0.6, 1.4))
+     [cam("push_in", "oven", ["oven"], -38, 18, lens=50)], label_at=(0, -0.6, 1.4))
+
+# ── Real objects: every CC0 photoscanned model in assets/models gets a hero shot (hook / outro / "this is it") ──
+def _real_object_shots():
+    import json
+    from pathlib import Path
+    manifest = Path(__file__).resolve().parents[2] / "assets" / "models" / "manifest.json"
+    for aid, m in json.loads(manifest.read_text()).items():
+        if aid in ("vintage_microwave", "ceiling_fan", "covered_car"):  # own shot / lies flat / unreadable blob
+            continue
+        shot(f"{aid}_real", f"the REAL object: a photorealistic {m['description']}, turning slowly while the camera "
+             f"pushes in (hook, outro or 'this is the device')", [{"id": "obj", "kind": "asset",
+                                                                   "params": {"asset_id": aid, "size": 3.0}}],
+             [A("obj", "spin", rate=6, axis="z")], [cam("push_in", "obj", ["obj"], -35, 16, lens=50)],
+             label_at=(0, -0.6, 1.4))
+
+
+_real_object_shots()
 
 _wave_in = [[1.45, 0.2, 0.45], [0.9, 0.1, 0.5], [0.4, 0.3, 0.1], [-0.3, -0.2, 0.55], [-0.9, 0.3, 0.0],
             [-0.4, -0.3, -0.35], [0.3, 0.2, 0.3], [0.9, -0.2, -0.1]]
@@ -199,12 +216,44 @@ def catalog() -> str:
 
 
 LABEL_MAX, MAX_LABELS = 18, 2  # chars per label; labels per reel (more is clutter)
+# One real photographed place per reel (assets/hdri), so consecutive reels never look alike.
+LOOKS = {"autoshop": "car repair workshop", "machine_shop": "metal machine shop", "powerplant": "industrial power plant hall",
+         "neon": "dark studio with neon lights", "garage": "sunlit home garage", "aero_lab": "engineering lab / workshop",
+         "street": "sunny city street outdoors", "hangar": "aircraft hangar"}
+DEFAULT_ORBIT = {"orbit": 40, "top_down": 25, "static": 5}  # the renderer's defaults, used to speed them up
+PACE, BLEND = 2.0, 0.35  # orbits sweep 2x faster; shot changes snap instead of drifting
+
+
+def pace(cams: list[dict], narration: str, callouts: list[dict], scene_no: int) -> list[dict]:
+    """Energetic camera: faster sweeps, a crash zoom on the hook, and a cut to a second angle inside each scene
+    (onto the part being named, else at the second sentence) so no scene is one long slow orbit."""
+    for c in cams:
+        c["orbit"] = (c.get("orbit") if c.get("orbit") is not None else DEFAULT_ORBIT.get(c["type"], 12)) * PACE
+        c["blend"] = BLEND
+    first = cams[0]
+    if scene_no == 0 and first["type"] in ("orbit", "push_in"):
+        first["type"] = "rush"
+    if len(cams) > 1:  # hand-timed multi-shot scenes keep their own cuts
+        return cams
+    sentences = [x for x in re.split(r"(?<=[.?!])\s+", narration.strip()) if x]
+    side = 1 if first.get("azimuth", -30) < 0 else -1
+    if callouts and isinstance(callouts[0].get("at"), str):
+        c = callouts[0]
+        cams.append({"type": "macro", "target": c["part"], "frame": [c["part"]], "at": c["at"],
+                     "azimuth": first.get("azimuth", -30) + 18 * side, "elevation": first.get("elevation", 20) + 8,
+                     "orbit": 16, "blend": BLEND})
+    elif len(sentences) > 1 and len(sentences[1].split()) >= 3:
+        cams.append({**first, "type": "push_in", "at": " ".join(sentences[1].split()[:3]),
+                     "azimuth": first.get("azimuth", -30) + 65 * side,
+                     "elevation": 34 if first.get("elevation", 20) < 25 else 14, "blend": BLEND})
+    return cams
 
 
 def build(board: dict) -> dict:
     """Storyboard {"title", "scenes": [{"id", "shot", "narration", "keywords"?, "callouts"?, "label"?}]}
     -> SceneSpec source dict. Raises ValueError with a message the AI can act on."""
     scenes, errs, labels = [], [], 0
+    look = board.get("look") if board.get("look") in LOOKS else None
     for i, sb in enumerate(board.get("scenes") or []):
         sid = re.sub(r"[^A-Za-z0-9_]", "_", str(sb.get("id") or f"s{i}"))
         name = sb.get("shot")
@@ -228,8 +277,10 @@ def build(board: dict) -> dict:
             acts.append({"target": "callout_label", "do": "pop_in", "at": 0.6, "sfx": "pop"})
             for c in s["shots"]:  # the camera keeps the label inside the frame
                 c["frame"] = c["frame"] + ["callout_label"]
+        s["shots"] = pace(s["shots"], sb.get("narration", ""), sb.get("callouts") or [], i)
+        own = s["background"] or (s["note"] and BACKGROUNDS[i % len(BACKGROUNDS)])  # diagrams keep a clean backdrop
         scenes.append({"id": sid, "narration": sb.get("narration", ""), "objective": s["desc"],
-                       "background": s["background"] or BACKGROUNDS[i % len(BACKGROUNDS)],
+                       "background": own or look or BACKGROUNDS[i % len(BACKGROUNDS)],
                        "keywords": sb.get("keywords") or [], **({"note": s["note"]} if s["note"] else {}),
                        "objects": objs, "actions": acts, "shots": s["shots"]})
     used = [sb.get("shot") for sb in board.get("scenes") or []]

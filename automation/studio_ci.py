@@ -55,13 +55,28 @@ def spec_for(topic: dict) -> Optional[Path]:
     return None
 
 
+def recent_usage(n: int = 3) -> dict:
+    """Shots and looks of the last n posted reels (from their saved storyboards), so the next one looks different."""
+    used = {"shots": [], "looks": []}
+    for h in TopicQueue().load_history()[-n:]:
+        try:
+            hist = json.loads((GENERATED / f"{h['id']}.review.json").read_text()).get("history") or []
+        except (OSError, ValueError, KeyError):
+            continue
+        board = next((e["board"] for e in reversed(hist) if e.get("board") and not e.get("error")), {})
+        used["shots"] = list(dict.fromkeys(used["shots"] + [s.get("shot") for s in board.get("scenes", [])]))
+        if board.get("look"):
+            used["looks"].append(board["look"])
+    return used
+
+
 def direct_spec(topic: dict, work: Path) -> Optional[Path]:
     """Ask the free AI director for a spec; record the review either way. None if it isn't good enough."""
     from engine.studio.director import GeminiUnavailable, direct
 
     out = GENERATED / f"{topic['id']}.json"
     try:
-        res = direct(topic, out, work)
+        res = direct({**topic, "recent": recent_usage()}, out, work)
     except GeminiUnavailable as e:  # Gemini overloaded/down: not the topic's fault, retry next run
         log.warning("director skipped for %s (Gemini unavailable: %s); topic stays pending", topic["id"], e)
         raise

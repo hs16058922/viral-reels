@@ -107,7 +107,7 @@ class Action(Strict):
 class Shot(Strict):
     at: Anchor = 0.0
     offset: float = 0.0
-    type: Literal["orbit", "push_in", "pull_out", "top_down", "static", "macro"] = "orbit"
+    type: Literal["orbit", "push_in", "pull_out", "top_down", "static", "macro", "rush"] = "orbit"  # rush = crash zoom
     target: Union[str, Vec3] = (0, 0, 0)
     frame: list[str] = []      # objects that must stay in the safe area (default: target)
     azimuth: float = -35.0     # degrees around Z, 0 = camera on -Y looking +Y
@@ -122,7 +122,8 @@ class Scene(Strict):
     id: str = Field(pattern=r"^[A-Za-z0-9_]+$")
     narration: str = Field(min_length=1)
     objective: str = ""
-    background: Literal["light", "blue", "dark"] = "light"
+    background: Literal["light", "blue", "dark", "autoshop", "machine_shop", "powerplant", "neon", "garage",
+                        "aero_lab", "street", "hangar"] = "light"  # the named ones are real photographed places
     keywords: list[str] = []   # caption words to highlight
     note: Optional[str] = None  # e.g. "Illustrative · slowed 8×" — shown on screen
     use: list[str] = []        # prefab groups merged into objects (scene objects win by id)

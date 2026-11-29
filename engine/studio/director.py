@@ -37,6 +37,7 @@ write the narration and pick, for each scene, the SHOT from the SHOT LIBRARY tha
 Return ONLY a JSON storyboard:
 {"title": str,
  "hook_text": "2-5 WORD on-screen hook shown huge over scene 1, e.g. IT'S A BOMB",
+ "look": "<one LOOK name: the real place this reel is filmed in>",
  "scenes": [{"id": "hook", "shot": "<shot name>", "narration": "1-3 spoken sentences",
              "keywords": ["exact phrase from this narration"],
              "callouts": [{"part": "<one of that shot's callout parts>", "at": "exact phrase from this narration"}],
@@ -54,6 +55,9 @@ C. ESCALATE: every scene must be more surprising than the last; save the most mi
 D. PAYOFF: the last scene answers the hook's question in one punchy line that echoes the hook's words, so the
    loop closes and replaying feels natural. No summary, no "and that's how".
 E. Talk to "you", short sentences (max 14 words), concrete numbers, vivid verbs. No textbook tone.
+F. FRESH & REAL: if a "<object>_real" shot shows the device (or one like it), use it for the hook or the payoff
+   so viewers see the real thing before the cutaway. Pick a LOOK that suits the topic. Do not reuse the
+   RECENTLY USED shots or look unless the topic truly needs them; every reel must look different from the last.
 Rules:
 1. 5-7 scenes, 85-120 narration words total (about 32-42 s). Plain spoken English, no emojis, no hashtags,
    no "follow us".
@@ -224,11 +228,23 @@ def _check(src: dict) -> tuple[VideoSpec | None, str]:
     return spec, ""
 
 
+def pick_look(wanted, recent: list[str], seed: str) -> str:
+    """The AI's look unless a recent reel used it; else the least recently used one (stable per topic)."""
+    if wanted in shots.LOOKS and wanted not in recent:
+        return wanted
+    fresh = [k for k in shots.LOOKS if k not in recent] or list(shots.LOOKS)
+    return fresh[sum(map(ord, seed)) % len(fresh)]
+
+
 def draft_board(topic: dict, call=None, attempts: int = 3) -> dict:
     """{"board", "spec"} (spec = SceneSpec source dict) or {"unsupported": reason}; RuntimeError if no valid draft."""
     call = call or _gemini_any
     brief = {k: topic.get(k) for k in ("title", "hook", "script", "bullets") if topic.get(k)}
-    base = (f"{RULES}\nSHOT LIBRARY:\n{shots.catalog()}\n\nEXAMPLE (2 of the 5-7 scenes):\n{json.dumps(EXAMPLE)}\n\n"
+    recent = topic.get("recent") or {}
+    looks = "\n".join(f"   - {k}: {v}" for k, v in shots.LOOKS.items())
+    base = (f"{RULES}\nSHOT LIBRARY:\n{shots.catalog()}\n\nLOOKS:\n{looks}\n\n"
+            f"RECENTLY USED (avoid): looks {recent.get('looks') or []}; shots {recent.get('shots') or []}\n\n"
+            f"EXAMPLE (2 of the 5-7 scenes):\n{json.dumps(EXAMPLE)}\n\n"
             f"TOPIC BRIEF (facts to cover; write your own narration):\n{json.dumps(brief, indent=1)}\n")
     prompt, err = base, ""
     for i in range(attempts):
@@ -239,6 +255,8 @@ def draft_board(topic: dict, call=None, attempts: int = 3) -> dict:
             board, err = None, f"Not valid JSON: {e}"
         if isinstance(board, dict) and board.get("unsupported"):
             return {"unsupported": str(board["unsupported"])[:300]}
+        if isinstance(board, dict):
+            board["look"] = pick_look(board.get("look"), recent.get("looks") or [], str(topic.get("id", "")))
         if board is not None:
             try:
                 src = shots.build(board)

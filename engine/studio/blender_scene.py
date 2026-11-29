@@ -25,6 +25,10 @@ from mathutils import Matrix, Vector
 # ── Style ────────────────────────────────────────────────────────────────
 
 BACKGROUNDS = {"light": "#EEECE7", "blue": "#2C55C7", "dark": "#14181F"}
+# Real places (Poly Haven CC0 HDRIs, assets/hdri): the subject sits in the photo with true contact shadows.
+ENVS = {"autoshop": "autoshop_01", "machine_shop": "machine_shop_02", "powerplant": "peppermint_powerplant",
+        "neon": "neon_photostudio", "garage": "skylit_garage", "aero_lab": "aerodynamics_workshop",
+        "street": "wide_street_01", "hangar": "small_hangar_01"}
 # name: (hex, metallic, roughness, alpha, emission_strength, coat)
 PALETTE = {
     "clay": ("#F6F4F0", 0.0, 0.62, 1, 0, 0.0),
@@ -830,16 +834,24 @@ class Build:
         kind, lens = s["type"], max(s["lens"], 85) if s["type"] == "macro" else s["lens"]
         orbit = s["orbit"] if s["orbit"] is not None else {"orbit": 40, "top_down": 25, "static": 5}.get(kind, 12)
         el = 78.0 if kind == "top_down" else s["elevation"]
-        d_scale = {"push_in": (1.15, 0.88), "pull_out": (0.88, 1.2), "macro": (1.1, 0.92)}.get(kind, (1.0, 1.0))
+        d_scale = {"push_in": (1.15, 0.88), "pull_out": (0.88, 1.2), "macro": (1.1, 0.92),
+                   "rush": (2.0, 0.92)}.get(kind, (1.0, 1.0))
         half_v = math.atan(18 / lens)
         half_h = math.atan(18 * self.aspect / lens)
         use = min(math.atan(math.tan(half_h) * (SAFE[1] - SAFE[0])), math.atan(math.tan(half_v) * (SAFE[3] - SAFE[2])))
         d = s["distance"] or s["radius"] / math.sin(use)
-        e = 0.5 - 0.5 * math.cos(math.pi * u)
+        e = 1 - (1 - u) ** 4 if kind == "rush" else 0.5 - 0.5 * math.cos(math.pi * u)  # rush: fast in, settles
         dist = d * s["margin"] * (d_scale[0] + (d_scale[1] - d_scale[0]) * e)
         az, elr = math.radians(s["azimuth"] + orbit * (e - 0.5)), math.radians(el)
         off = Vector((math.sin(az) * math.cos(elr), -math.cos(az) * math.cos(elr), math.sin(elr)))
         return s["center"] + off * dist, lens
+
+    @staticmethod
+    def handheld(f, dist):
+        """Slow operator sway (~0.4% of distance): a real camera never moves on perfect rails."""
+        t = f / 30.0
+        return Vector((math.sin(1.3 * t) + 0.5 * math.sin(2.9 * t + 1), math.sin(1.1 * t + 2) + 0.4 * math.sin(3.7 * t),
+                       0.6 * math.sin(1.7 * t + 4))) * dist * 0.004
 
     def key_camera(self):
         for o in (self.cam, self.tgt, self.cam.data):
@@ -851,6 +863,7 @@ class Build:
             for f in frames:
                 u = (f - a0) / max(1, a1 - a0)
                 loc, lens = self.pose(s, u)
+                loc = loc + self.handheld(f, (loc - s["center"]).length)
                 ease = "linear" if f != frames[-1] else "smooth"
                 for i in range(3):
                     key(self.cam, "location", f, loc[i], i, ease=ease)
@@ -927,8 +940,42 @@ class Build:
         return report
 
     # ── World & lights ──
+    def environment(self, name):
+        """A real photographed place as backdrop + lighting; the floor only catches shadows."""
+        sc = bpy.context.scene
+        sc.world = bpy.data.worlds.new("World")
+        nt = sc.world.node_tree
+        tex = nt.nodes.new("ShaderNodeTexEnvironment")
+        tex.image = bpy.data.images.load(str(Path(self.args.hdri).parent / f"{ENVS[name]}_1k.hdr"))
+        coord, mp = nt.nodes.new("ShaderNodeTexCoord"), nt.nodes.new("ShaderNodeMapping")
+        mp.inputs["Rotation"].default_value[2] = math.radians(self.plan.get("index", 0) * 67)  # new angle each scene
+        nt.links.new(coord.outputs["Generated"], mp.inputs["Vector"])
+        nt.links.new(mp.outputs["Vector"], tex.inputs["Vector"])
+        nt.links.new(tex.outputs["Color"], nt.nodes["Background"].inputs["Color"])
+        nt.nodes["Background"].inputs["Strength"].default_value = 1.0
+        pts = self.subject_points([o["id"] for o in self.plan["objects"] if o["kind"] not in ("flow", "label")], [0])
+        lo = Vector([min(q[i] for q in pts) for i in range(3)])
+        hi = Vector([max(q[i] for q in pts) for i in range(3)])
+        c, R = (lo + hi) / 2, max((hi - lo).length / 2, 1.0)
+        ld = bpy.data.lights.new("Key", "AREA")  # soft key so the subject reads against a busy backdrop
+        ld.size, ld.energy = 2 * R, 8 * (3.2 * R) ** 2 * 0.6
+        lo_ = bpy.data.objects.new("Key", ld)
+        lo_.location = c + Vector((-0.6, -0.9, 1.1)).normalized() * 3.2 * R
+        lo_.rotation_euler = (c - lo_.location).to_track_quat("-Z", "Y").to_euler()
+        self.link(lo_)
+        bm = bmesh.new()
+        bmesh.ops.create_grid(bm, x_segments=1, y_segments=1, size=R * 12)
+        fl = mesh_object("Floor", bm)
+        fl.location = (c.x, c.y, lo.z - 0.05 * R)
+        fl.is_shadow_catcher = True
+        self.link(fl)
+
     def world_and_lights(self):
         sc = bpy.context.scene
+        if self.plan["background"] in ENVS:
+            if self.args.hdri:
+                return self.environment(self.plan["background"])
+            self.plan["background"] = "dark"  # flat preview without HDRIs
         bg = lin(BACKGROUNDS[self.plan["background"]])
         sc.world = bpy.data.worlds.new("World")
         nt = sc.world.node_tree
