@@ -1,0 +1,6 @@
+{
+ "passed": false,
+ "unsupported": "starter_motor, starter_motor_cutaway, starter_solenoid, overrunning_clutch, flywheel_ring_gear",
+ "drafter": "gemini",
+ "history": []
+}

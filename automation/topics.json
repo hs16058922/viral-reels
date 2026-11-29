@@ -755,7 +755,7 @@
     "cover_hook_2": "CRANKING 400 LBS OF STEEL?!",
     "cover_tag": "AUTOMOTIVE",
     "cover_sticker": "15:1 TORQUE MULTIPLIER",
-    "status": "pending",
+    "status": "needs_spec",
     "video_path": null
   },
   {
@@ -780,8 +780,11 @@
     "cover_hook_2": "STOPPING WITHOUT BRAKE PADS?!",
     "cover_tag": "AUTOMOTIVE PHYSICS",
     "cover_sticker": "ZERO FRICTION",
-    "status": "pending",
-    "video_path": null
+    "status": "published",
+    "video_path": "export/how_regenerative_braking_works_reel.mp4",
+    "permalink": "https://www.instagram.com/reel/DgVC03bBY3o/",
+    "published_at": "2026-11-29T14:28:56.316143",
+    "youtube_url": "https://youtube.com/shorts/kpx75ZbOUbM"
   },
   {
     "id": "how_ball_bearings_work",
@@ -830,6 +833,56 @@
     "cover_hook_2": "NO SCRUBBING MOTORS?!",
     "cover_tag": "HOME ENGINEERING",
     "cover_sticker": "3D TEARDOWN",
+    "status": "pending",
+    "video_path": null
+  },
+  {
+    "id": "electric_kettle_auto_shutoff",
+    "title": "How Electric Kettles Know Exactly When to Turn Off",
+    "hook": "Your electric kettle has no thermometer inside. So how does it know the exact second to snap off?",
+    "script": "Your electric kettle has no thermometer inside. So how does it know the exact second to snap off?\n\nAt the base sits a high-resistance heating element converting electrical current directly into intense thermal energy. But the real mechanical genius is the auto-shutoff switch. It doesn't use microchips\u2014it relies on a snap-action bimetallic disc made of two bonded metals.\n\nWhen water reaches 100\u00b0C, steam rushes down a hidden internal vapor channel to reach the disc. Because the two bonded metals expand at different rates under heat, thermal stress builds up until the disc violently snaps inside-out in under a millisecond. This physical popping motion instantly forces the electrical contacts apart, cutting the main circuit.\n\nTap follow on @CurioMotion for daily 3D mechanical breakdowns. What should we cut open next?",
+    "bullets": [
+      "Joule heating in high-resistance alloys converts electricity directly into heat.",
+      "Internal vapor conduit routes pressurized 100\u00b0C steam to the thermal sensor.",
+      "Differential expansion rates in bonded metals generate rapid structural tension.",
+      "Bistable snap-action mechanism physically interrupts the primary power circuit."
+    ],
+    "niche_tags": [
+      "#EngineeringExplained",
+      "#HowItWorks",
+      "#PhysicsInMotion",
+      "#MechanicalEngineering",
+      "#ElectricKettle"
+    ],
+    "cover_hook_1": "ELECTRIC KETTLE",
+    "cover_hook_2": "NO THERMOMETER INSIDE?!",
+    "cover_tag": "APPLIANCE PHYSICS",
+    "cover_sticker": "BIMETALLIC SNAP",
+    "status": "pending",
+    "video_path": null
+  },
+  {
+    "id": "electric_stove_coil",
+    "title": "How Electric Stove Coils Heat Without Shorting",
+    "hook": "This glowing stove coil reaches 1,500 degrees. Why doesn't it short-circuit or melt itself?",
+    "script": "This glowing stove coil reaches 1,500 degrees. Why doesn't it short-circuit or melt itself?\n\nInside every electric stove heating element lies a hidden sandwich of materials. At the center is a coiled wire made of nichrome\u2014an alloy of nickel and chromium. Nichrome possesses high electrical resistance. As electric current pushes through, moving electrons collide violently with metal atoms, converting raw electricity into intense thermal energy.\n\nTo prevent this live 240-volt wire from shocking you, it is suspended inside a rigid stainless steel outer tube. The secret is the white powder packing the space in between: magnesium oxide. Magnesium oxide is an electrical insulator, preventing short circuits, while simultaneously acting as a rapid thermal conductor that transfers heat directly to your pan.\n\nTap follow on @CurioMotion for daily 3D mechanical breakdowns. What should we cut open next?",
+    "bullets": [
+      "Nichrome central core creates resistive atomic friction",
+      "Magnesium oxide powder provides high thermal conductivity",
+      "Electrically insulates 240V live wire from stainless steel sheath",
+      "Sheathed sheath protects core wire from oxidizing rapidly"
+    ],
+    "niche_tags": [
+      "#engineering",
+      "#physics",
+      "#appliances",
+      "#3danimation",
+      "#thermodynamics"
+    ],
+    "cover_hook_1": "ELECTRIC STOVE COIL",
+    "cover_hook_2": "1,500\u00b0F WITHOUT SHORTING?!",
+    "cover_tag": "KITCHEN TECH",
+    "cover_sticker": "3D CUTAWAY",
     "status": "pending",
     "video_path": null
   }
