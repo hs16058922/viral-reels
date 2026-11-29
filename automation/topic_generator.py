@@ -312,16 +312,20 @@ class ViralTopicGenerator:
         from engine.studio import shots
         _, done = cls.get_existing_ids_and_titles_raw()
         shot_list = "\n".join(f"   - {n}: {v['desc']}" for n, v in shots.SHOTS.items())
+        from automation.reel_analytics import channel_insights
+        stats = channel_insights()
         prompt = f"""You are the head science writer for @CurioMotion, a viral 3D animation Instagram page explaining everyday engineering and physics mysteries.
 Generate {count} unique, high-retention topics.
 These subjects are ALREADY covered; do not pick them or the same device/mechanism under another name:
 {done}
+{stats}Learn from these stats: pick objects viewers hold or use every day (watch, pen, car, phone, lock) over
+exotic machines; our worst reels were about things the viewer never touches.
 Requirements:
 1. Subject must be an everyday device whose INSIDE is a rigid mechanism that a 3D cutaway can show clearly:
    gears, rotors, fans, pistons, valves, pumps, springs, coils, magnets, bearings, lenses, chambers, pipes
    (e.g. a lock cylinder, a car differential, a toilet flush valve, a hard drive, a bicycle hub).
    Avoid subjects that are mostly fabric, chemistry, software, electronics on circuit boards, or people.
-   It MUST be explainable with the existing 3D shots below (most of its 5-7 scenes need a matching shot):
+   It MUST be explainable with the existing 3D shots below (most of its 4-6 scenes need a matching shot):
 {shot_list}
    VARIETY: each topic must come from a DIFFERENT everyday world than the already-covered list (kitchen, car,
    home, power tools, timekeeping, bathroom, garden, office, sport, energy) and prefer devices that have a

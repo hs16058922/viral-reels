@@ -288,6 +288,132 @@ kit("housing_cutaway", "generic device enclosure with the front wall removed (be
         P("top", "box", "clay", (0, 0, 0.95), size=[2.0, 2.0, 0.1]),
         P("bottom", "box", "clay", (0, 0, -0.95), size=[2.0, 2.0, 0.1])])
 
+# ── Machines with real insides (cutaway-first). Rotating groups hang off an `empty` spool so one spin drives them ──
+
+kit("jet_engine", "turbofan jet engine lying along X (intake at -X): white nacelle, big front fan, low- and high-pressure "
+    "compressor stages, ring combustor, turbine stages, exhaust cone, cold bypass air and a hot core jet",
+    "spin low_spool and high_spool about X (high faster); combustor glows (highlight); air and exhaust = flow", [
+        P("nacelle", "lathe", "steel", axis="x", profile=[[1.12, -2.1], [1.22, -1.8], [1.24, -0.4], [1.12, 0.6], [0.98, 1.1]],
+          thickness=0.07),
+        P("core_case", "lathe", "steel", axis="x", profile=[[0.66, -1.0], [0.62, 0.2], [0.6, 1.5], [0.45, 2.1]], thickness=0.04),
+        P("low_spool", "empty", nocut=True),
+        P("fan", "rotor", "steel", (-1.6, 0, 0), (0, 0, 180), parent="low_spool", blades=20, r_in=0.24, r_out=1.12,
+          chord=0.42, pitch=45, twist=28, thickness=0.025, axis="x", nose=True, nocut=True),
+        *[P(f"lp_compressor_{i}", "rotor", "steel", (-1.0 + 0.2 * i, 0, 0), parent="low_spool", blades=28, r_in=0.3,
+            r_out=0.62, chord=0.12, pitch=40, twist=15, axis="x", nocut=True) for i in range(2)],
+        *[P(f"lp_turbine_{i}", "rotor", "brass", (1.15 + 0.2 * i, 0, 0), parent="low_spool", blades=34, r_in=0.3,
+            r_out=0.58, chord=0.12, pitch=-40, twist=15, axis="x", nocut=True) for i in range(2)],
+        P("shaft", "cylinder", "chrome", (0.2, 0, 0), parent="low_spool", radius=0.07, depth=3.6, axis="x", nocut=True),
+        P("high_spool", "empty", nocut=True),
+        *[P(f"hp_compressor_{i}", "rotor", "chrome", (-0.45 + 0.16 * i, 0, 0), parent="high_spool", blades=32,
+            r_in=0.32, r_out=0.52 - 0.02 * i, chord=0.1, pitch=40, twist=12, axis="x", nocut=True) for i in range(4)],
+        P("hp_turbine", "rotor", "brass", (0.9, 0, 0), parent="high_spool", blades=36, r_in=0.32, r_out=0.54, chord=0.12,
+          pitch=-40, twist=12, axis="x", nocut=True),
+        P("combustor", "torus", "flame", (0.45, 0, 0), major=0.45, minor=0.1, axis="x", nocut=True),
+        *[P(f"fuel_nozzle_{i}", "cylinder", "brass", (0.3, 0.45 * y, 0.45 * z), radius=0.03, depth=0.15, axis="x")
+          for i, (y, z, _, _) in enumerate(ring(8, 1.0))],
+        P("exhaust_cone", "lathe", "dark_steel", axis="x", profile=[[0.3, 1.5], [0.2, 2.0], [0.0, 2.35]], thickness=0.03),
+        P("bypass_air", "flow", "air", nocut=True, count=36, radius=0.035, speed=1.6, radial_copies=6, axis="x",
+          points=[[-2.6, 0, 0.85], [-1.2, 0, 0.88], [0.4, 0, 0.85], [1.6, 0, 0.8], [2.4, 0, 0.78]]),
+        P("hot_jet", "flow", "flame", nocut=True, count=24, radius=0.04, speed=2.0, radial_copies=4, axis="x",
+          points=[[0.55, 0, 0.42], [1.4, 0, 0.4], [2.3, 0, 0.3], [3.2, 0, 0.25]])])
+
+_PINS = [0.34, 0.5, 0.28, 0.44, 0.38]  # key-pin lengths = the key's bitting
+kit("pin_tumbler_lock", "pin-tumbler door lock cylinder in cutaway: brass housing, rotating plug, five spring-loaded pin "
+    "stacks (key pins + driver pins + springs) and a cut key sliding in; the right key lifts every gap to the shear line",
+    "key slides in X (cycle) while every pin stack rises in Z (cycle, same hz); shear line can highlight", [
+        P("housing", "box", "brass", (0, 0, 0.55), size=[2.6, 1.0, 2.0], bevel=0.06),
+        P("plug", "cylinder", "steel", radius=0.42, depth=2.7, axis="x", bevel=0.02),
+        P("shear_line", "box", "accent", (0, -0.02, 0.42), size=[2.6, 1.02, 0.015], nocut=True),
+        *[P(f"key_pin_{i}", "cylinder", "brass", (-0.9 + 0.45 * i, -0.05, 0.42 - L / 2), radius=0.08, depth=L, bevel=0.02,
+            nocut=True) for i, L in enumerate(_PINS)],
+        *[P(f"driver_pin_{i}", "cylinder", "chrome", (-0.9 + 0.45 * i, -0.05, 0.62), radius=0.08, depth=0.4, bevel=0.02,
+            nocut=True) for i in range(5)],
+        *[P(f"spring_{i}", "spring", "dark_steel", (-0.9 + 0.45 * i, -0.05, 1.08), coils=7, radius=0.07, wire=0.014,
+            height=0.5) for i in range(5)],
+        P("key", "empty", nocut=True),
+        P("key_blade", "box", "brass", (0.0, -0.05, -0.12), parent="key", size=[2.5, 0.07, 0.26], bevel=0.02, nocut=True),
+        *[P(f"key_cut_{i}", "box", "brass", (-0.9 + 0.45 * i, -0.05, 0.08 - (0.5 - L) * 0.5), parent="key", rot=(0, 45, 0),
+            size=[0.18, 0.07, 0.18], nocut=True) for i, L in enumerate(_PINS)],
+        P("key_bow", "torus", "brass", (-1.9, -0.05, -0.1), parent="key", major=0.4, minor=0.1, axis="y", nocut=True)])
+
+kit("ballpoint_pen", "ballpoint pen in cutaway, standing up: clear barrel, ink refill, tiny steel ball in a brass socket "
+    "at the tip, click spring and plunger at the top", "ink = flow down the refill to the ball; plunger cycles in Z (click)", [
+        P("barrel", "lathe", "glass", profile=[[0.12, -1.25], [0.2, -0.9], [0.21, 1.2], [0.19, 1.35]], thickness=0.03),
+        P("grip", "lathe", "clay_dark", profile=[[0.215, -0.9], [0.225, -0.2]], thickness=0.04),
+        P("refill", "cylinder", "white", (0, 0, 0.15), radius=0.07, depth=2.2, nocut=True),
+        P("ink", "cylinder", "blue", (0, 0, -0.25), radius=0.055, depth=1.3, nocut=True),
+        P("tip_cone", "lathe", "brass", profile=[[0.07, -0.95], [0.035, -1.38], [0.02, -1.45]], thickness=0.015),
+        P("ball", "sphere", "chrome", (0, 0, -1.46), radius=0.022, nocut=True),
+        P("spring", "spring", "steel", (0, 0, -0.8), coils=10, radius=0.1, wire=0.012, height=0.3),
+        P("plunger", "cylinder", "accent", (0, 0, 1.45), radius=0.1, depth=0.4, bevel=0.03, nocut=True),
+        P("clip", "box", "chrome", (0, -0.24, 0.9), size=[0.08, 0.03, 0.9], bevel=0.01),
+        P("ink_flow", "flow", "blue", nocut=True, count=14, radius=0.02, speed=0.5,
+          points=[[0, -0.06, 0.3], [0, -0.06, -0.9], [0, -0.03, -1.4]])])
+
+kit("pen_tip", "giant close-up of a ballpoint tip on paper: steel ball held in a brass socket, rolling and picking up "
+    "ink from the reservoir behind it, leaving a line", "ball spins about Y; tip moves along X (cycle); ink = flow", [
+        P("paper", "box", "white", (0, 0, -1.05), size=[5.0, 3.0, 0.05], nocut=True),
+        P("ink_line", "box", "blue", (-0.9, 0, -1.02), size=[2.2, 0.12, 0.01], nocut=True),
+        P("socket", "lathe", "brass", profile=[[0.25, 1.9], [0.72, 1.3], [0.66, 0.1], [0.5, -0.4]], thickness=0.07,
+          sweep=270, start_angle=-45),
+        P("ink", "cylinder", "blue", (0, 0, 1.15), radius=0.45, depth=1.0, nocut=True),
+        P("ball", "sphere", "chrome", (0, 0, -0.45), radius=0.58, segments=48, nocut=True),
+        P("ball_marks", "torus", "dark_steel", (0, 0, -0.45), parent="ball", major=0.585, minor=0.015, axis="x", nocut=True),
+        P("ink_film", "flow", "blue", nocut=True, count=20, radius=0.04, speed=0.6,
+          points=[[0, -0.2, 0.6], [0.5, -0.4, 0.0], [0.45, -0.5, -0.7], [0, -0.3, -1.0], [-0.6, 0, -1.02]])])
+
+kit("hard_drive", "hard disk drive with the lid off: mirror platter on a spindle motor, read/write arm swinging over it "
+    "on an actuator with a voice coil and magnet, all in an aluminium case", "platter spins about Z (very fast); arm "
+    "oscillates about Z around its pivot", [
+        P("case", "box", "steel", (0.25, 0, -0.2), size=[3.2, 2.4, 0.2], bevel=0.05),
+        P("case_wall", "lathe", "steel", (-0.3, 0, -0.1), profile=[[1.15, -0.1], [1.15, 0.15]], thickness=0.05,
+          sweep=220, start_angle=70),
+        P("platter", "cylinder", "chrome", (-0.3, 0, 0.0), radius=1.05, depth=0.04, segments=96, nocut=True),
+        P("platter_ring", "torus", "dark_steel", (0, 0, 0.025), parent="platter", major=0.6, minor=0.008, nocut=True),
+        P("spindle", "cylinder", "dark_steel", (-0.3, 0, 0.05), radius=0.22, depth=0.12),
+        P("arm", "box", "steel", (1.25, 1.0, 0.08), (0, 0, 34), size=[1.6, 0.14, 0.03], pivot=[0.8, 0, 0], nocut=True),
+        P("head", "box", "accent", (-1.6, 0, -0.03), parent="arm", size=[0.12, 0.1, 0.04], nocut=True),
+        P("actuator", "cylinder", "dark_steel", (1.25, 1.0, 0.05), radius=0.14, depth=0.14),
+        P("voice_coil", "box", "brass", (1.55, 1.25, 0.08), (0, 0, 40), size=[0.5, 0.3, 0.06], bevel=0.04),
+        P("magnet", "box", "clay_dark", (1.6, 1.3, 0.0), (0, 0, 40), size=[0.7, 0.45, 0.06], bevel=0.02)])
+
+kit("watch_escapement", "mechanical watch heart: mainspring barrel, gear train, brass escape wheel, pallet fork with two "
+    "ruby jewels, and the balance wheel with its spiral hairspring swinging back and forth",
+    "balance oscillates about Z (~2.5 hz, big amplitude); pallet_fork oscillates a little; escape_wheel ticks", [
+        P("plate", "box", "clay_dark", (0.3, 0.12, -0.08), size=[3.4, 0.04, 3.0], bevel=0.02),
+        P("mech", "empty", rot=(90, 0, 0), nocut=True),
+        P("balance", "empty", pos=(0, 0.8, 0), parent="mech", nocut=True),
+        P("balance_rim", "torus", "brass", parent="balance", major=0.62, minor=0.05, nocut=True),
+        *[P(f"balance_arm_{i}", "box", "brass", (0, 0, 0), (0, 0, 60 * i), parent="balance", size=[1.22, 0.07, 0.04],
+            nocut=True) for i in range(3)],
+        P("hairspring", "spring", "steel", (0, 0.8, 0.06), parent="mech", flat=True, coils=9, radius=0.4, inner_radius=0.06,
+          wire=0.012, nocut=True),
+        P("pallet_fork", "box", "steel", (0, -0.1, 0), parent="mech", size=[0.1, 0.9, 0.04], nocut=True),
+        P("pallet_bar", "box", "steel", (0, -0.35, 0), parent="pallet_fork", size=[0.8, 0.09, 0.04], nocut=True),
+        *[P(f"jewel_{s}", "box", "ruby", (side * 0.38, -0.45, 0.01), parent="pallet_fork", size=[0.08, 0.16, 0.05], nocut=True)
+          for s, side in (("l", -1), ("r", 1))],
+        P("escape_wheel", "gear", "chrome", (0, -1.15, 0), parent="mech", teeth=15, module=0.07, thickness=0.05, arms=4, nocut=True),
+        P("barrel", "gear", "brass", (1.3, -0.4, 0), parent="mech", teeth=60, module=0.03, thickness=0.12, arms=0, nocut=True),
+        P("mainspring", "spring", "steel", (1.3, -0.4, 0.08), parent="mech", flat=True, coils=8, radius=0.75,
+          inner_radius=0.12, wire=0.02, nocut=True)])
+
+kit("wind_turbine", "wind turbine: tall tower, three long blades on a hub, and a nacelle housing the main shaft, gearbox "
+    "and generator", "rotor (hub + blades) spins slowly about X; gearbox and generator inside spin fast; wind = flow", [
+        P("tower", "lathe", "white", profile=[[0.3, -3.6], [0.18, -0.4]], thickness=0.04),
+        P("nacelle", "box", "white", (0.9, 0, 0), size=[2.6, 0.9, 0.85], bevel=0.25),
+        P("rotor", "empty", pos=(-0.6, 0, 0), nocut=True),
+        P("blades", "rotor", "white", parent="rotor", rot=(0, 0, 180), blades=3, r_in=0.3, r_out=4.2, chord=0.45, pitch=12,
+          twist=10, thickness=0.06, hub_length=0.5, axis="x", nose=True, nocut=True),
+        P("main_shaft", "cylinder", "chrome", (0.5, 0, 0), radius=0.1, depth=1.2, axis="x", parent="rotor", nocut=True),
+        P("fast_shaft", "empty", pos=(1.1, 0, 0), nocut=True),
+        P("gearbox", "gear", "brass", (0, 0, 0), (0, 90, 0), parent="fast_shaft", teeth=36, module=0.02, thickness=0.25,
+          arms=5, nocut=True),
+        P("generator", "cylinder", "accent", (0.65, 0, 0), parent="fast_shaft", radius=0.28, depth=0.6, axis="x", nocut=True),
+        P("generator_coil", "spring", "brass", (0.65, 0, 0), (0, 90, 0), parent="fast_shaft", coils=12, radius=0.3,
+          wire=0.025, height=0.5, nocut=True),
+        P("wind", "flow", "air", nocut=True, count=30, radius=0.04, speed=2.0, radial_copies=5, axis="x",
+          points=[[-4.5, 0, 2.5], [-2.0, 0, 2.6], [0.5, 0, 2.9], [3.0, 0, 3.0]])])
 
 # ── Expansion ────────────────────────────────────────────────────────────
 

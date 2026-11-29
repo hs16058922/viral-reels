@@ -47,6 +47,8 @@ A. HOOK = scene 1, max 2 sentences, first sentence max 10 words. Open a curiosit
    danger, an impossible-sounding number, or a "why" question about something the viewer uses daily. Do NOT
    give the answer away: the hook asks, the last scene answers. Never open with "Did you know", "Have you ever",
    "In this video", "Here's how", "Let's", or the topic's name. Pick the most dramatic, moving shot for it.
+   Our best reels opened by contradicting what the viewer believes about an object they own, e.g. "Your watch
+   doesn't tick using gears." / "Gas cars need ten gears. Electric cars need one." Use the LIVE STATS below.
    Think of 3 hooks silently and use the one that makes the viewer most need the answer.
 B. RE-HOOK every middle scene: end it with a short teaser that pulls into the next scene, e.g. "But that
    creates a problem.", "And this part is insane.", "So why doesn't it melt?". Never repeat a teaser.
@@ -59,8 +61,8 @@ F. FRESH & REAL: if a "<object>_real" shot shows the device (or one like it), us
    so viewers see the real thing before the cutaway. Pick a LOOK that suits the topic. Do not reuse the
    RECENTLY USED shots or look unless the topic truly needs them; every reel must look different from the last.
 Rules:
-1. 5-7 scenes, 85-120 narration words total (about 32-42 s). Plain spoken English, no emojis, no hashtags,
-   no "follow us".
+1. 4-6 scenes, 60-85 narration words total (about 22-30 s): our viewers leave after ~10 s, so short reels
+   get watched to the end and replayed. Plain spoken English, no emojis, no hashtags, no "follow us".
 2. The narration of each scene describes exactly what its shot shows; read the shot descriptions carefully.
    Use each shot at most once unless the story returns to it (hook and outro may share one).
 3. Labels: at most 2 in the whole reel, only for a key number or term. 0-2 callouts per scene: highlight the part at the moment the narration names it. `at` and keywords must be
@@ -216,8 +218,8 @@ def _check(src: dict) -> tuple[VideoSpec | None, str]:
         return None, "Schema validation errors:\n" + "\n".join(
             f"- {'.'.join(map(str, er['loc']))}: {er['msg']}" for er in e.errors()[:25])
     words = len(tokens(spec.script))
-    if not 80 <= words <= 165 or not 4 <= len(spec.scenes) <= 8:
-        return None, f"Need 5-7 scenes and 85-120 words; got {len(spec.scenes)} scenes, {words} words."
+    if not 55 <= words <= 100 or not 4 <= len(spec.scenes) <= 7:
+        return None, f"Need 4-6 scenes and 60-85 words; got {len(spec.scenes)} scenes, {words} words."
     hook = _hook_problem(spec.scenes[0].narration)
     if hook:
         return None, f"Weak hook (scene 1): {hook}. Rewrite it following RETENTION rule A."
@@ -244,7 +246,8 @@ def draft_board(topic: dict, call=None, attempts: int = 3) -> dict:
     looks = "\n".join(f"   - {k}: {v}" for k, v in shots.LOOKS.items())
     base = (f"{RULES}\nSHOT LIBRARY:\n{shots.catalog()}\n\nLOOKS:\n{looks}\n\n"
             f"RECENTLY USED (avoid): looks {recent.get('looks') or []}; shots {recent.get('shots') or []}\n\n"
-            f"EXAMPLE (2 of the 5-7 scenes):\n{json.dumps(EXAMPLE)}\n\n"
+            f"{topic.get('insights') or ''}\n"
+            f"EXAMPLE (2 of the 4-6 scenes):\n{json.dumps(EXAMPLE)}\n\n"
             f"TOPIC BRIEF (facts to cover; write your own narration):\n{json.dumps(brief, indent=1)}\n")
     prompt, err = base, ""
     for i in range(attempts):

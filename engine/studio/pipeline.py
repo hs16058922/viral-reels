@@ -266,7 +266,7 @@ def draw_hook(d: ImageDraw.ImageDraw, text: str, W: int, H: int) -> None:
 
 
 def draw_caption(words: list[dict], group: list[int], spoken: int, bg: str, note: Optional[str],
-                 W: int, H: int, hook: Optional[str] = None) -> tuple[Image.Image, bool]:
+                 W: int, H: int, hook: Optional[str] = None, label: Optional[str] = None) -> tuple[Image.Image, bool]:
     img = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     d = ImageDraw.Draw(img)
     if hook:
@@ -302,6 +302,12 @@ def draw_caption(words: list[dict], group: list[int], spoken: int, bg: str, note
                     d.text((x, y), text, font=font, fill=ink + ((255,) if done else (70,)))
                 x += wlen + font.getlength(" ")
             y += fs * 1.3
+    if label:  # key number / term for this scene
+        f = _font(int(H * 0.04))
+        tw = f.getlength(label)
+        x0, y0 = (W - tw) / 2, H * 0.22
+        d.rounded_rectangle([x0 - 22, y0 - 12, x0 + tw + 22, y0 + H * 0.04 + 14], radius=14, fill=(20, 22, 28, 215))
+        d.text((x0, y0), label, font=f, fill=(255, 210, 74, 255))
     if note:
         f = _font(int(H * 0.017))
         tw = f.getlength(note)
@@ -342,7 +348,7 @@ def render_captions(plan: dict, spec: VideoSpec, W: int, H: int, out: Path) -> t
         if state not in cache:
             img, ov = draw_caption(words, groups[g] if g is not None else [], spoken,
                                    plan["scenes"][si]["background"], spec.scenes[si].note, W, H,
-                                   spec.hook_text if si == 0 else None)
+                                   spec.hook_text if si == 0 else None, spec.scenes[si].label)
             name = f"cap_{len(cache):04d}.png"
             img.save(out / name)
             cache[state] = name

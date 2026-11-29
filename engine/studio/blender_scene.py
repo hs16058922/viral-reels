@@ -53,6 +53,7 @@ PALETTE = {
 }
 SAFE = (0.04, 0.96, 0.14, 0.80)  # x0, x1, y0 (bottom UI), y1 (top captions) in camera-view units
 CONTINUOUS = {"spin", "tick", "oscillate", "pulse", "cycle"}
+FILL = {"rush": 0.8}  # share of the safe area the subject fills
 DEFAULT_DUR = {"pop_in": 0.45, "pop_out": 0.35, "highlight": 1.6}
 EASE = {"linear": ("LINEAR", "AUTO"), "smooth": ("BEZIER", "AUTO"), "back": ("BACK", "EASE_OUT"),
         "bounce": ("BOUNCE", "EASE_OUT"), "elastic": ("ELASTIC", "EASE_OUT"), "expo": ("EXPO", "EASE_IN_OUT")}
@@ -474,6 +475,7 @@ def build_flow(name, p, fps, link, mat):
         rot = Matrix.Rotation(2 * math.pi * c / copies, 3, axis.upper())
         path = curve_object(f"{name}_path{c}", [tuple(rot @ q) for q in base], 0.0)
         path.data.use_path = True
+        path["flow"] = True  # framing ignores particle paths: a long airflow made the camera back far off
         path.parent = holder
         link(path)
         for i in range(count):
@@ -789,7 +791,7 @@ class Build:
             for oid in ids:
                 root = self.objs[oid]
                 for o in [root] + list(root.children_recursive):
-                    if o.type in ("MESH", "CURVE", "FONT", "META") and not o.hide_render:
+                    if o.type in ("MESH", "CURVE", "FONT", "META") and not o.hide_render and not o.get("flow"):
                         pts += [o.matrix_world @ Vector(c) for c in o.bound_box]
                 if not pts:
                     pts.append(root.matrix_world.translation.copy())
@@ -828,6 +830,12 @@ class Build:
             else:
                 center = Vector(s["target"])
             radius = max([(q - center).length for q in pts] + [0.3])
+            if s["type"] == "macro":  # a close-up keeps the part's surroundings in view, never a screen of one part
+                roots = [o["id"] for o in self.plan["objects"] if not o["parent"] and o["kind"] not in ("flow", "label", "stage")]
+                allp = self.subject_points(roots, frames[1:2]) or pts
+                lo_ = Vector([min(q[i] for q in allp) for i in range(3)])
+                hi_ = Vector([max(q[i] for q in allp) for i in range(3)])
+                radius = max(radius, 0.35 * (hi_ - lo_).length / 2)
             self.shots.append({**s, "center": center, "radius": radius, "margin": 1.0, "ids": ids})
 
     def pose(self, s, u):
@@ -896,7 +904,7 @@ class Build:
                 ys.append(y)
         return min(xs), max(xs), min(ys), max(ys)
 
-    def frame_camera(self, fill=0.9):
+    def frame_camera(self, fill=0.85):
         """Centre each shot's subject in the 9:16 safe area and scale it to `fill`,
         then repair any remaining overflow by widening the shot."""
         sc = bpy.context.scene
@@ -920,9 +928,9 @@ class Build:
                 dy = (y0 + y1) / 2 - (SAFE[2] + SAFE[3]) / 2
                 s["center"] = s["center"] + mw.col[0].xyz.normalized() * dx * 2 * dist * math.tan(half_h) \
                     + mw.col[1].xyz.normalized() * dy * 2 * dist * math.tan(half_v)
-                if not s["distance"]:
+                if not s["distance"] and s["type"] != "macro":
                     util = max((x1 - x0) / (SAFE[1] - SAFE[0]), (y1 - y0) / (SAFE[3] - SAFE[2]))
-                    s["margin"] *= max(0.3, min(3.0, util / fill))
+                    s["margin"] *= max(0.3, min(3.0, util / FILL.get(s["type"], fill)))
         for _ in range(6):
             self.key_camera()
             bad = [(s, self.framing_overflow(s)) for s in self.shots if s["ids"]]

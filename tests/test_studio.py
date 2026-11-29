@@ -432,6 +432,30 @@ class TestDynamics(unittest.TestCase):
         self.assertEqual(pick_look("neon", ["autoshop"], "x"), "neon")
         self.assertIn(pick_look("bogus", [], "x"), shots.LOOKS)
 
+    def test_every_shot_builds_and_labels_are_2d(self):
+        from engine.studio import shots
+        for n in ("jet_engine_core", "lock_pins", "pen_tip", "hard_drive", "watch_escapement", "wind_turbine_cutaway"):
+            self.assertIn(n, shots.SHOTS)
+        board = {"title": "t", "scenes": [{"id": f"s{i}", "shot": n, "narration": "This part moves right now.",
+                                           **({"label": "7,200 RPM"} if i == 0 else {})}
+                                          for i, n in enumerate(shots.SHOTS)]}
+        spec = VideoSpec.model_validate(shots.build(board))  # every shot in the library is a valid scene
+        self.assertEqual(spec.scenes[0].label, "7,200 RPM")
+        self.assertFalse(any(o.kind == "label" and o.id == "callout_label" for sc in spec.scenes for o in sc.objects))
+
+    def test_channel_insights_from_saved_stats(self):
+        from unittest import mock
+        from automation import reel_analytics as ra
+        rows = [{"hook": f"hook {i}", "views": 100 * i, "saves": 0, "shares": 0, "watch_s": 9.0} for i in range(6)]
+        with tempfile.TemporaryDirectory() as tmp:
+            f = Path(tmp) / "insights.json"
+            f.write_text(json.dumps(rows))
+            with mock.patch.object(ra, "INSIGHTS_FILE", f), mock.patch.object(ra.ReelAnalyticsEngine, "is_configured",
+                                                                                return_value=False):
+                text = ra.channel_insights()
+        self.assertIn('"hook 5"', text.split("WORST")[0])
+        self.assertIn('"hook 0"', text.split("WORST")[1])
+
 
 class TestYouTube(unittest.TestCase):
     def test_posts_once_and_skips_without_secrets(self):

@@ -126,6 +126,7 @@ class Scene(Strict):
                         "aero_lab", "street", "hangar"] = "light"  # the named ones are real photographed places
     keywords: list[str] = []   # caption words to highlight
     note: Optional[str] = None  # e.g. "Illustrative · slowed 8×" — shown on screen
+    label: Optional[str] = Field(None, max_length=24)  # key number/term, shown as an on-screen tag
     use: list[str] = []        # prefab groups merged into objects (scene objects win by id)
     objects: list[Obj] = Field(min_length=1)
     actions: list[Action] = []

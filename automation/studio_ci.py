@@ -76,7 +76,8 @@ def direct_spec(topic: dict, work: Path) -> Optional[Path]:
 
     out = GENERATED / f"{topic['id']}.json"
     try:
-        res = direct({**topic, "recent": recent_usage()}, out, work)
+        from automation.reel_analytics import channel_insights
+        res = direct({**topic, "recent": recent_usage(), "insights": channel_insights()}, out, work)
     except GeminiUnavailable as e:  # Gemini overloaded/down: not the topic's fault, retry next run
         log.warning("director skipped for %s (Gemini unavailable: %s); topic stays pending", topic["id"], e)
         raise

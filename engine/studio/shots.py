@@ -22,10 +22,10 @@ SHOTS: dict[str, dict[str, Any]] = {}
 BACKGROUNDS = ["light", "dark", "blue"]
 
 
-def shot(name, desc, objects, actions=(), camera=(), parts=(), background=None, note=None, label_at=(0.0, -1.0, 1.9)):
+def shot(name, desc, objects, actions=(), camera=(), parts=(), background=None, note=None):
     """Register a shot. `parts` = object ids the AI may call out (highlight) by name."""
     SHOTS[name] = {"desc": desc, "objects": list(objects), "actions": list(actions), "shots": list(camera),
-                   "parts": list(parts), "background": background, "note": note, "label_at": list(label_at)}
+                   "parts": list(parts), "background": background, "note": note}
 
 
 def A(target, do, at=0.0, **params) -> dict:
@@ -80,13 +80,27 @@ MOTION: dict[str, list[dict]] = {
                       A("spring", "cycle", prop="scale", axis="z", hz=0.8, keys=[[0, 1], [0.5, 0.86], [1, 1]])],
     "gear_pair": [A("gear_big", "spin", rate=45, axis="z")],
     "housing_cutaway": [],
+    "jet_engine": [A("low_spool", "spin", rate=240, axis="x"), A("high_spool", "spin", rate=520, axis="x"),
+                   A("combustor", "highlight", 0.3, color=WARM, strength=3, hold=True)],
+    "pin_tumbler_lock": [A("key", "cycle", prop="location", axis="x", hz=0.35, keys=[[0, -1.3], [0.45, 0], [0.7, 0], [1, -1.3]])] +
+                        [A([f"key_pin_{i}", f"driver_pin_{i}"], "cycle", prop="location", axis="z", hz=0.35,
+                           keys=[[0, -0.16], [0.45, 0], [0.7, 0], [1, -0.16]]) for i in range(5)],
+    "ballpoint_pen": [A("plunger", "cycle", prop="location", axis="z", hz=0.6, keys=[[0, 0], [0.15, -0.18], [0.3, 0], [1, 0]]),
+                      A("", "spin", rate=8, axis="z")],
+    "pen_tip": [A("ball", "spin", rate=-120, axis="y")],
+    "hard_drive": [A("platter", "spin", rate=900, axis="z"), A("arm", "oscillate", amplitude=11, hz=1.3, axis="z")],
+    "watch_escapement": [A("balance", "oscillate", amplitude=160, hz=1.25, axis="z"),
+                         A("pallet_fork", "oscillate", amplitude=9, hz=1.25, axis="z"),
+                         A("escape_wheel", "tick", step=-12, rate=2.5, axis="z")],
+    "wind_turbine": [A("rotor", "spin", rate=45, axis="x"), A("fast_shaft", "spin", rate=600, axis="x")],
 }
 # kits whose casing hides the interesting parts: also get a `<kit>_cutaway` shot
 # Every shot must keep its subject moving for the WHOLE scene (QC rejects frozen segments, and camera moves ease to a
 # stop at scene end): one of these actions with no fixed duration, or flow particles.
 CONTINUOUS = {"spin", "oscillate", "cycle", "tick", "pulse"}
 CUTAWAY = {"magnetron", "electric_motor", "abs_modulator", "piston_engine", "centrifugal_pump", "battery_cell",
-           "spring_damper", "electromagnet", "quartz_resonator"}
+           "spring_damper", "electromagnet", "quartz_resonator", "jet_engine", "pin_tumbler_lock", "ballpoint_pen",
+           "wind_turbine"}
 
 
 def motion(kit_name: str, iid: str) -> list[dict]:
@@ -99,8 +113,11 @@ def motion(kit_name: str, iid: str) -> list[dict]:
     return out
 
 
-def _part_ids(kit_name: str, iid: str) -> list[str]:
-    return [f"{iid}_{p['id']}" for p in kit.KIT[kit_name]["parts"] if p["kind"] not in ("empty", "label")]
+def _part_ids(kit_name: str, iid: str, closed: bool = False) -> list[str]:
+    """Parts the AI may call out. `closed` (an uncut kit with a casing): only the outside, since a close-up on a
+    hidden internal part puts the camera inside solid metal."""
+    return [f"{iid}_{p['id']}" for p in kit.KIT[kit_name]["parts"] if p["kind"] not in ("empty", "label")
+            and not (closed and p.get("nocut"))]
 
 
 for _k, _v in kit.KIT.items():
@@ -109,12 +126,39 @@ for _k, _v in kit.KIT.items():
     _first = _v["desc"].split(":")[0]
     shot(_k, f"{_first}: the whole part, slowly orbiting, moving as it does in reality",
          [{"id": _k, "kit": _k}], motion(_k, _k), [cam("orbit", _k, [_k], -32, 20, orbit=24)],
-         parts=_part_ids(_k, _k))
+         parts=_part_ids(_k, _k, closed=_k in CUTAWAY))
     if _k in CUTAWAY:
         shot(f"{_k}_cutaway", f"{_first}: sliced open (front half removed) to show the internal parts working",
              [{"id": _k, "kit": _k, "cut": [0, -1, 0]}], motion(_k, _k), [cam("orbit", _k, [_k], -22, 18, orbit=24)],
              parts=_part_ids(_k, _k))
 
+
+del SHOTS["pin_tumbler_lock"]  # a closed lock is just a brass block: only the cutaway is worth showing
+
+# ── Hand-framed shots of the machines with real insides (override / add to the automatic ones) ──
+shot("jet_engine", "turbofan jet engine from the front: the giant fan spinning, air rushing in, hot jet out the back",
+     [{"id": "jet_engine", "kit": "jet_engine"}], motion("jet_engine", "jet_engine"),
+     [cam("orbit", "jet_engine", ["jet_engine"], -62, 12, orbit=30)],
+     parts=_part_ids("jet_engine", "jet_engine", closed=True) + ["jet_engine_fan"])
+shot("jet_engine_core", "deep inside a sliced-open jet engine: compressor stages squeezing air into the glowing "
+     "combustor, then the turbines it spins", [{"id": "jet", "kit": "jet_engine", "cut": [0, -1, 0]}],
+     motion("jet_engine", "jet"), [cam("push_in", "jet_combustor", ["jet_hp_compressor_0", "jet_lp_turbine_1"], -14, 10)],
+     parts=["jet_combustor", "jet_hp_compressor_0", "jet_hp_turbine", "jet_lp_turbine_0", "jet_fuel_nozzle_0", "jet_hot_jet"])
+shot("hard_drive", "hard disk drive with the lid off, seen from above: the mirror platter spinning at 7,200 RPM while "
+     "the read arm flicks across it", [{"id": "hdd", "kit": "hard_drive"}], motion("hard_drive", "hdd"),
+     [cam("push_in", "hdd_platter", ["hdd_platter", "hdd_actuator"], -18, 48)], parts=_part_ids("hard_drive", "hdd"))
+shot("lock_pins", "close-up of the pin stacks inside a lock: the key's cuts lift each pin pair until the gap lines up "
+     "with the shear line", [{"id": "lock", "kit": "pin_tumbler_lock", "cut": [0, -1, 0]}],
+     motion("pin_tumbler_lock", "lock") + [A("lock_shear_line", "highlight", 0.4, color="#FFD24A", strength=1.5, hold=True)],
+     [cam("push_in", "lock_key_pin_2", ["lock_key_pin_0", "lock_key_pin_4", "lock_spring_2"], -8, 6)],
+     parts=["lock_shear_line", "lock_key_pin_2", "lock_driver_pin_2", "lock_spring_2", "lock_key_blade", "lock_plug"])
+shot("pen_tip", "giant close-up of a ballpoint tip sliced open: the steel ball rolls, picking up ink and laying a line",
+     [{"id": "tip", "kit": "pen_tip"}], motion("pen_tip", "tip"),
+     [cam("push_in", "tip_ball", ["tip_socket", "tip_ball"], -20, 8)], parts=_part_ids("pen_tip", "tip"))
+shot("wind_turbine_cutaway", "inside a wind turbine's nacelle: the slow blades turn a shaft into a gearbox that spins "
+     "the generator fast", [{"id": "wt", "kit": "wind_turbine", "cut": [0, -1, 0]}], motion("wind_turbine", "wt"),
+     [cam("orbit", "wt_nacelle", ["wt_nacelle", "wt_main_shaft"], -24, 14, orbit=24)],
+     parts=["wt_gearbox", "wt_generator", "wt_main_shaft", "wt_generator_coil"])
 
 # ── Topic shots: compositions of several kits ──
 
@@ -124,7 +168,7 @@ HIDE_PANEL = ["oven_door", "oven_control_panel", "oven_shell_right"] + [f"oven_b
 shot("microwave_hero", "a real countertop microwave oven, camera slowly pushing in (hook / outro)",
      [{"id": "oven", "kind": "asset", "params": {"asset_id": "vintage_microwave", "size": 3.0}}],
      [A("oven", "spin", rate=3, axis="z")],
-     [cam("push_in", "oven", ["oven"], -38, 18, lens=50)], label_at=(0, -0.6, 1.4))
+     [cam("push_in", "oven", ["oven"], -38, 18, lens=50)])
 
 # ── Real objects: every CC0 photoscanned model in assets/models gets a hero shot (hook / outro / "this is it") ──
 def _real_object_shots():
@@ -137,8 +181,7 @@ def _real_object_shots():
         shot(f"{aid}_real", f"the REAL object: a photorealistic {m['description']}, turning slowly while the camera "
              f"pushes in (hook, outro or 'this is the device')", [{"id": "obj", "kind": "asset",
                                                                    "params": {"asset_id": aid, "size": 3.0}}],
-             [A("obj", "spin", rate=6, axis="z")], [cam("push_in", "obj", ["obj"], -35, 16, lens=50)],
-             label_at=(0, -0.6, 1.4))
+             [A("obj", "spin", rate=6, axis="z")], [cam("push_in", "obj", ["obj"], -35, 16, lens=50)])
 
 
 _real_object_shots()
@@ -176,7 +219,7 @@ shot("magnetron_electrons", "top view into a cut-open magnetron: electrons spira
                                    A([f"mag_fin_{i}" for i in range(5)] + ["mag_filament_leads"], "hide")],
      [cam("static", "mag_anode", ["mag_anode"], -10, 70, lens=60)],
      parts=["mag_cathode", "mag_anode", "mag_electrons"] + [f"mag_vane_{i}" for i in range(8)],
-     background="dark", note=ILLUS, label_at=(0, 1.2, 0.2))
+     background="dark", note=ILLUS)
 
 _grid = [(x, 0.0, z) for z in (1.3, 0.0, -1.3) for x in (-1.3, 0.0, 1.3)]
 shot("water_molecules_jostle", "a crowd of water molecules twisting back and forth with the flipping field, "
@@ -268,21 +311,16 @@ def build(board: dict) -> dict:
                 continue
             acts.append({"target": c["part"], "do": "highlight", "at": c.get("at", 0.5), "duration": 2.0,
                          "params": {"color": "#FFD24A", "strength": 1.2}, "sfx": "pop"})
-        objs = s["objects"]
-        if sb.get("label") and labels < MAX_LABELS:
+        label = None
+        if sb.get("label") and labels < MAX_LABELS:  # a 2D tag on screen: a 3D label made the camera back off
             labels += 1
-            text = str(sb["label"]).upper()[:LABEL_MAX]
-            objs.append({"id": "callout_label", "kind": "label", "material": "ink", "position": s["label_at"],
-                         "params": {"text": text, "size": 0.32}})
-            acts.append({"target": "callout_label", "do": "pop_in", "at": 0.6, "sfx": "pop"})
-            for c in s["shots"]:  # the camera keeps the label inside the frame
-                c["frame"] = c["frame"] + ["callout_label"]
+            label = str(sb["label"]).upper()[:LABEL_MAX]
         s["shots"] = pace(s["shots"], sb.get("narration", ""), sb.get("callouts") or [], i)
         own = s["background"] or (s["note"] and BACKGROUNDS[i % len(BACKGROUNDS)])  # diagrams keep a clean backdrop
         scenes.append({"id": sid, "narration": sb.get("narration", ""), "objective": s["desc"],
                        "background": own or look or BACKGROUNDS[i % len(BACKGROUNDS)],
                        "keywords": sb.get("keywords") or [], **({"note": s["note"]} if s["note"] else {}),
-                       "objects": objs, "actions": acts, "shots": s["shots"]})
+                       **({"label": label} if label else {}), "objects": s["objects"], "actions": acts, "shots": s["shots"]})
     used = [sb.get("shot") for sb in board.get("scenes") or []]
     errs += [f"shot {n!r} is used {used.count(n)} times; max 2 (repeats look like a frozen reel), pick other shots"
              for n in dict.fromkeys(used) if used.count(n) > 2]

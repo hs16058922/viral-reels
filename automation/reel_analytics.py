@@ -325,6 +325,46 @@ class ReelAnalyticsEngine:
             f.write("\n".join(lines))
 
 
+INSIGHTS_FILE = DATA_DIR / "insights.json"
+
+
+def channel_insights(limit: int = 30) -> str:
+    """Live Instagram stats of every posted reel -> data/insights.json, and a prompt block telling the AI writer
+    which hooks/topics held viewers and which lost them. Falls back to the last saved stats; "" if none."""
+    eng = ReelAnalyticsEngine()
+    rows = []
+    if eng.is_configured():
+        try:
+            base, tok = eng.GRAPH_API_BASE, eng.access_token
+            items = requests.get(f"{base}/{eng.ig_user_id}/media", timeout=20, params={
+                "fields": "id,caption,permalink,timestamp,like_count", "limit": limit, "access_token": tok}).json().get("data", [])
+            for it in items:
+                r = requests.get(f"{base}/{it['id']}/insights", timeout=20, params={
+                    "metric": "views,reach,saved,shares,ig_reels_avg_watch_time", "access_token": tok}).json()
+                m = {d["name"]: d["values"][0]["value"] for d in r.get("data", [])}
+                if "views" not in m:
+                    continue
+                rows.append({"hook": (it.get("caption") or "").split("\n")[0][:140], "permalink": it.get("permalink"),
+                             "posted": it.get("timestamp"), "views": m["views"], "likes": it.get("like_count", 0),
+                             "saves": m.get("saved", 0), "shares": m.get("shares", 0),
+                             "watch_s": round(m.get("ig_reels_avg_watch_time", 0) / 1000, 1)})
+            if rows:
+                INSIGHTS_FILE.write_text(json.dumps(rows, indent=1))
+        except Exception as e:  # noqa: BLE001 — stats are advice; never block a reel on them
+            logger.warning("live insights unavailable: %s", e)
+            rows = []
+    if not rows and INSIGHTS_FILE.exists():
+        rows = json.loads(INSIGHTS_FILE.read_text())
+    if len(rows) < 4:
+        return ""
+    rows.sort(key=lambda r: r["views"] + 40 * (r["saves"] + 2 * r["shares"]), reverse=True)
+    avg_w = sum(r["watch_s"] for r in rows) / len(rows)
+    fmt = lambda r: f'   - {r["views"]} views, {r["watch_s"]}s avg watch, {r["saves"]} saves: "{r["hook"]}"'  # noqa: E731
+    return (f"OUR CHANNEL'S LIVE STATS ({len(rows)} reels): viewers watch {avg_w:.1f}s on average, so the first 10 "
+            f"seconds decide everything.\nBEST hooks (copy the pattern, never the words):\n"
+            + "\n".join(map(fmt, rows[:3])) + "\nWORST hooks (avoid this pattern):\n" + "\n".join(map(fmt, rows[-3:])) + "\n")
+
+
 def main():
     """Run standalone analytics check from command line."""
     engine = ReelAnalyticsEngine()
