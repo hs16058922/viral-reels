@@ -1,0 +1,6 @@
+{
+ "passed": false,
+ "unsupported": "dishwasher_tub_cutaway, dishwasher_spray_arm, water_jet_nozzle, dishwasher_filter",
+ "drafter": "gemini",
+ "history": []
+}

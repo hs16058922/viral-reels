@@ -1,0 +1,6 @@
+{
+ "passed": false,
+ "unsupported": "ball_bearing_cutaway, bearing_stress_distribution, bearing_lubrication_film",
+ "drafter": "gemini",
+ "history": []
+}

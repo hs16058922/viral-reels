@@ -1,0 +1,6 @@
+{
+ "passed": false,
+ "unsupported": "relay_hero, relay_cutaway, relay_armature, relay_contact_pads, galvanic_isolation_visual",
+ "drafter": "gemini",
+ "history": []
+}

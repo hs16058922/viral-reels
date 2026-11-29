@@ -808,7 +808,7 @@
     "cover_hook_2": "HOW DO THEY NOT CRUSH?!",
     "cover_tag": "MECHANICAL PHYSICS",
     "cover_sticker": "FRICTION TECH",
-    "status": "pending",
+    "status": "needs_spec",
     "video_path": null
   },
   {
@@ -833,7 +833,7 @@
     "cover_hook_2": "NO SCRUBBING MOTORS?!",
     "cover_tag": "HOME ENGINEERING",
     "cover_sticker": "3D TEARDOWN",
-    "status": "pending",
+    "status": "needs_spec",
     "video_path": null
   },
   {
@@ -858,7 +858,7 @@
     "cover_hook_2": "NO THERMOMETER INSIDE?!",
     "cover_tag": "APPLIANCE PHYSICS",
     "cover_sticker": "BIMETALLIC SNAP",
-    "status": "pending",
+    "status": "needs_spec",
     "video_path": null
   },
   {
@@ -883,6 +883,181 @@
     "cover_hook_2": "1,500\u00b0F WITHOUT SHORTING?!",
     "cover_tag": "KITCHEN TECH",
     "cover_sticker": "3D CUTAWAY",
+    "status": "needs_spec",
+    "video_path": null
+  },
+  {
+    "id": "how_relays_switch_high_voltage",
+    "title": "How an Electrical Relay Switches Deadly Voltage With Just 5 Volts",
+    "hook": "A tiny five-volt signal can unleash lethal voltage. How does it not melt your dashboard switch?",
+    "script": "A tiny five-volt signal can unleash lethal voltage. How does it not melt your dashboard switch?\n\nIt relies on complete galvanic isolation inside an electromechanical relay. When you toggle a low-power switch, current trickles through an insulated copper coil wrapped around a soft iron core. This transforms the core into a temporary electromagnet, generating concentrated magnetic flux lines.\n\nThis magnetic pull bridges a narrow air gap, yanking a spring-loaded iron armature downward with sudden mechanical force. As the armature pivots, it physically slams two silver-alloy contact pads together, completing the high-current circuit and routing massive power safely.\n\nYour delicate control electronics never physically touch the violent electrical torrent. The moment control current stops, the magnetic field instantly collapses, and a tension spring snaps the contacts apart to extinguish electrical arcs.\n\nTap follow on @CurioMotion for daily 3D mechanical breakdowns. What should we cut open next?",
+    "bullets": [
+      "Electromagnetic Induction: Low-voltage current circulating through coiled copper wire magnetizes a soft iron core.",
+      "Armature Actuation: Generated magnetic flux pulls a pivoting iron lever across an air gap against calibrated spring resistance.",
+      "Galvanic Isolation: The fragile control circuit is physically separated from high-amperage lines, preventing back-surges.",
+      "Arc Extinction: Sudden collapse of the magnetic field lets a return spring pull contacts apart in milliseconds, quenching destructive arcing."
+    ],
+    "niche_tags": [
+      "#electricalengineering",
+      "#mechanicalengineering",
+      "#howitworks",
+      "#relays",
+      "#physicsfacts"
+    ],
+    "cover_hook_1": "ELECTRICAL RELAY",
+    "cover_hook_2": "5V TAMES 400 VOLTS?!",
+    "cover_tag": "PHYSICS & MECHANISMS",
+    "cover_sticker": "GALVANIC ISOLATION",
+    "status": "needs_spec",
+    "video_path": null
+  },
+  {
+    "id": "power-drill-gearbox-torque",
+    "title": "How Power Drills Multiply Torque to Drive Screws",
+    "hook": "A tiny drill motor spins at 20,000 RPM. So why doesn't it stall when driving heavy screws into solid oak?",
+    "script": "A cordless drill motor produces surprisingly low raw torque. If connected directly to the drill chuck, the slightest friction would stop it cold. Inside the gearbox, a multi-stage planetary gear system transforms ultra-fast rotation into immense mechanical force. As the central sun gear on the motor shaft spins, it drives surrounding planet gears nestled inside a stationary outer ring gear. Each gear stage sacrifices high rotational speed to multiply output torque exponentially. Precision ball bearings support the massive axial thrust loads generated when pushing hard into dense metals or wood. Meanwhile, an adjustable spring-loaded clutch mechanism disengages the ring gear when resistance exceeds a set limit, preventing stripped screw heads. This mechanical trade-off turns blistering velocity into raw twisting power. Tap follow on @CurioMotion for daily 3D mechanical breakdowns. What should we cut open next?",
+    "bullets": [
+      "Multi-Stage Planetary Gear Reduction",
+      "High RPM to High Torque Conversion",
+      "Axial Thrust Load Ball Bearings",
+      "Spring-Loaded Mechanical Overload Clutch"
+    ],
+    "niche_tags": [
+      "#engineering",
+      "#powertools",
+      "#mechanics",
+      "#3danimation",
+      "#physics"
+    ],
+    "cover_hook_1": "POWER DRILL GEARBOX",
+    "cover_hook_2": "20,000 RPM TO UNSTOPPABLE TORQUE?!",
+    "cover_tag": "POWER TOOLS",
+    "cover_sticker": "MECHANICAL TORQUE",
+    "status": "needs_spec",
+    "video_path": null
+  },
+  {
+    "id": "quartz_wall_clock_movement",
+    "title": "How Quartz Wall Clocks Turn Electricity into Ticking Seconds",
+    "hook": "That clock on your wall has no motor. Yet its hands step with flawless mechanical precision for years on one single battery.",
+    "script": "Inside every quartz wall clock sits a tiny tuning fork made of synthetic crystal. When the battery sends a voltage, the crystal vibrates exactly 32,768 times per second due to the piezoelectric effect. An integrated circuit counts these vibrations and sends one sharp electrical pulse every single second into a microscopic coil. This coil forms a Lavet stepper motor, creating a brief magnetic field that flips the pole of a tiny rotor magnet. The rotor snaps precisely 180 degrees with each pulse. Attached to this rotor is a high-ratio gear train that steps down the rapid rotation into deliberate, controlled movements. The first gear drives the second hand, while secondary reduction gears turn the minute and hour hands at exact mathematical ratios. That is how a single AA battery converts atomic-level vibration into precise mechanical motion. Tap follow on @CurioMotion for daily 3D mechanical breakdowns. What should we cut open next?",
+    "bullets": [
+      "Quartz crystal flexes at 32,768 Hz via piezoelectricity",
+      "Integrated circuit divides frequency down to 1 pulse per second",
+      "Lavet stepper motor flips magnetic rotor poles instantly",
+      "Reduction gear train steps down high-frequency pulses to clock hands"
+    ],
+    "niche_tags": [
+      "#Engineering",
+      "#PhysicsAnimation",
+      "#MechanicalEngineering",
+      "#HowItWorks",
+      "#3DAnimation"
+    ],
+    "cover_hook_1": "QUARTZ CLOCK",
+    "cover_hook_2": "HOW DOES IT TICK?!",
+    "cover_tag": "TIMEKEEPING",
+    "cover_sticker": "3D TEARDOWN",
+    "status": "pending",
+    "video_path": null
+  },
+  {
+    "id": "tire_pump_mechanism",
+    "title": "How a Simple Tire Pump Crushes Air into 120 PSI",
+    "hook": "A simple bicycle pump reaches 120 PSI. So why doesn't that intense pressure shoot the handle right back up?",
+    "script": "A simple bicycle pump reaches 120 PSI. So why doesn't that intense pressure shoot the handle right back up? Inside the barrel lies a flexible cup seal mounted on a piston rod. As you pull up, atmospheric air bypasses the cup seal, priming the cylinder. But when you push down, air pressure forces the cup outer edge against the cylinder wall, locking in an airtight seal. Below the piston, compressed air forces open a spring-loaded elastomer check valve, driving dense air into the tire casing. The instant your stroke stops, internal tire pressure slams the check valve shut. This traps compressed air while isolating the pump shaft from blowback. Tap follow on @CurioMotion for daily 3D mechanical breakdowns. What should we cut open next?",
+    "bullets": [
+      "Cup seal expands dynamically under compression to eliminate air leakage",
+      "Spring-loaded check valve opens under forward stroke and seals instantly on recoil",
+      "Upstroke creates a vacuum gap to draw ambient air past the relaxed piston cup",
+      "Boyle's Law mechanics rapidly increase pressure as chamber volume decreases"
+    ],
+    "niche_tags": [
+      "#engineering",
+      "#physics",
+      "#pneumatics",
+      "#3danimation",
+      "#mechanicalengineering"
+    ],
+    "cover_hook_1": "BICYCLE PUMP",
+    "cover_hook_2": "120 PSI WITHOUT BLOWBACK?!",
+    "cover_tag": "FLUID MECHANICS",
+    "cover_sticker": "CHECK VALVE",
+    "status": "pending",
+    "video_path": null
+  },
+  {
+    "id": "crt_tv_physics",
+    "title": "The Particle Accelerator in Your Living Room",
+    "hook": "Your old TV was a particle accelerator. Inside this glass box, electrons are screaming toward you at 20,000 miles per second.",
+    "script": "Before flat screens, every home had a high-voltage particle accelerator in the living room. The CRT TV works by firing a beam of electrons from a heated cathode at the back of the tube. But how does a single beam create a full picture? It passes through powerful electromagnets called deflection yokes. These magnets use varying fields to steer the beam across the screen thousands of times per second. When the electrons strike the phosphor coating on the glass, they release energy as visible light. By precisely timing the beam's intensity and position, the 'electron gun' paints an entire image line by line, faster than your brain can process. It\u2019s a masterpiece of vacuum physics and magnetic precision. Tap follow on @CurioMotion for daily 3D mechanical breakdowns. What should we cut open next?",
+    "bullets": [
+      "Thermionic emission: Heating a cathode to release a stream of electrons.",
+      "Magnetic deflection: Using copper yokes to steer the beam with the Lorentz force.",
+      "Phosphor excitation: Converting kinetic electron energy into visible light photons.",
+      "Vacuum physics: Maintaining a near-perfect vacuum to allow unobstructed electron travel."
+    ],
+    "niche_tags": [
+      "#physics",
+      "#engineering",
+      "#crt",
+      "#vintagetech",
+      "#electromagnetism"
+    ],
+    "cover_hook_1": "CRT TELEVISION",
+    "cover_hook_2": "20,000 MILES PER SECOND?!",
+    "cover_tag": "VINTAGE TECH",
+    "cover_sticker": "PARTICLE ACCELERATOR",
+    "status": "pending",
+    "video_path": null
+  },
+  {
+    "id": "propane_tank_safety",
+    "title": "The Propane Tank Safety Valve",
+    "hook": "Your propane tank is a ticking time bomb. Inside that steel shell, the gas is under so much pressure it actually turns into a liquid.",
+    "script": "Your propane tank is a ticking time bomb. Inside that steel shell, the gas is under so much pressure it actually turns into a liquid. But as the sun beats down on your BBQ, that liquid expands, threatening to rupture the tank. This is where the pressure relief valve takes over. It\u2019s a simple but life-saving mechanism: a heavy-duty spring holds a rubber seal tight against the opening. When the internal pressure exceeds the spring\u2019s force, the valve cracks open just enough to vent excess gas and lower the tension. Once the pressure drops, the spring slams the seal shut again. This mechanical 'safety fuse' is the only thing keeping your backyard grill from becoming a rocket. It\u2019s a masterclass in passive engineering. Tap follow on @CurioMotion for daily 3D mechanical breakdowns. What should we cut open next?",
+    "bullets": [
+      "Phase Change: How high pressure forces propane gas into a liquid state for compact storage.",
+      "Pressure Relief Valve (PRV): A spring-loaded safety mechanism designed to vent gas at a specific PSI threshold.",
+      "Thermal Expansion: The increase in internal pressure caused by ambient temperature rises.",
+      "Spring Rate: The calibrated resistance of the valve spring that prevents premature venting."
+    ],
+    "niche_tags": [
+      "#engineering",
+      "#physics",
+      "#propanetank",
+      "#safetyengineering",
+      "#3danimation"
+    ],
+    "cover_hook_1": "PROPANE TANK",
+    "cover_hook_2": "A TICKING TIME BOMB?!",
+    "cover_tag": "GARDEN",
+    "cover_sticker": "200 PSI",
+    "status": "pending",
+    "video_path": null
+  },
+  {
+    "id": "how-camera-autofocus-works",
+    "title": "The Micro-Engineering of Camera Autofocus",
+    "hook": "Your camera is faster than a human eye.",
+    "script": "Your camera is faster than a human eye. To capture a sharp image in milliseconds, a digital camera relies on a tiny, high-precision mechanical system. When you half-press the shutter, a miniature **electric_motor_cutaway** springs to life. This motor drives a precision **gear_pair** that moves the heavy glass lens elements back and forth with sub-millimeter accuracy. The entire mechanism is supported by miniature **ball_bearing** units to ensure the movement is silent and perfectly smooth. This allows the camera to find the perfect focal point faster than you can blink. While the sensor does the digital work, it\u2019s this rigid mechanical dance that actually brings the world into focus. It\u2019s a masterpiece of micro-engineering hidden inside your pocket. Tap follow on @CurioMotion for daily 3D mechanical breakdowns. What should we cut open next?",
+    "bullets": [
+      "Voice coil actuators or micro-steppers driving lens movement",
+      "High-ratio gear trains for sub-millimeter positioning",
+      "Low-friction bearings ensuring silent optical operation",
+      "Real-time mechanical feedback for instant focus locking"
+    ],
+    "niche_tags": [
+      "#autofocus",
+      "#microengineering",
+      "#cameragear",
+      "#opticalengineering",
+      "#precisionmechanics"
+    ],
+    "cover_hook_1": "DIGITAL CAMERA",
+    "cover_hook_2": "FASTER THAN AN EYE?!",
+    "cover_tag": "PHOTOGRAPHY",
+    "cover_sticker": "MICRO-MECHANICS",
     "status": "pending",
     "video_path": null
   }
