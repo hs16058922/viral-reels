@@ -986,8 +986,9 @@
     "cover_hook_2": "120 PSI WITHOUT BLOWBACK?!",
     "cover_tag": "FLUID MECHANICS",
     "cover_sticker": "CHECK VALVE",
-    "status": "pending",
-    "video_path": null
+    "status": "rendering",
+    "video_path": null,
+    "held_at": 1796043289.0786378
   },
   {
     "id": "crt_tv_physics",
@@ -1061,6 +1062,31 @@
     "cover_hook_2": "FASTER THAN AN EYE?!",
     "cover_tag": "PHOTOGRAPHY",
     "cover_sticker": "MICRO-MECHANICS",
+    "status": "pending",
+    "video_path": null
+  },
+  {
+    "id": "car_differential_mechanics",
+    "title": "The Mechanical Calculator Inside Your Axle",
+    "hook": "Your car wheels hate turning together. Why don't they snap during a turn?",
+    "script": "When you take a corner, your outside wheel has to travel a longer path than the inside wheel, meaning it must spin faster. If they were locked together on a solid axle, your tires would skid and your drivetrain would snap. The solution is the Differential. Inside this heavy iron housing, power from the engine enters through a pinion gear, turning a large ring gear. But the real magic lies in the \"spider gears\" nestled inside. These tiny gears allow the left and right axles to rotate at different speeds while still receiving equal torque. When driving straight, the spider gears remain stationary relative to their cage. But the moment you turn, they begin to rotate, \"borrowing\" speed from one side and giving it to the other. It\u2019s a mechanical calculator that balances physics in real-time. Tap follow on @CurioMotion for daily 3D mechanical breakdowns. What should we cut open next?",
+    "bullets": [
+      "Pinion and ring gears provide the final drive gear reduction from the engine.",
+      "Spider gears allow independent axle rotation during cornering to prevent tire scrubbing.",
+      "The mechanism ensures torque is distributed equally even when wheel speeds differ.",
+      "The differential housing acts as a pressurized oil bath to cool gears under high friction."
+    ],
+    "niche_tags": [
+      "#CarMechanics",
+      "#EngineeringExplained",
+      "#Differential",
+      "#Drivetrain",
+      "#3DAnimation"
+    ],
+    "cover_hook_1": "CAR DIFFERENTIAL",
+    "cover_hook_2": "WHY WHEELS FIGHT?!",
+    "cover_tag": "AUTOMOTIVE",
+    "cover_sticker": "GEAR LOGIC",
     "status": "pending",
     "video_path": null
   }
