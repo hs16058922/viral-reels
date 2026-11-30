@@ -103,6 +103,7 @@ def _backoff(seconds: float) -> None:
 
 
 _EXHAUSTED: set[str] = set()  # models that ran out of free quota in this process; skipped until the next run
+_TIMEOUTS: dict[str, int] = {}
 
 
 def _post(url: str, model: str, **kw) -> requests.Response:
@@ -114,8 +115,12 @@ def _post(url: str, model: str, **kw) -> requests.Response:
         try:
             r = requests.post(url, timeout=_timeout(), **kw)
         except requests.Timeout:
-            _EXHAUSTED.add(model)
-            log.warning("%s timed out; skipping it for the rest of this run", model)
+            _TIMEOUTS[model] = _TIMEOUTS.get(model, 0) + 1
+            if _TIMEOUTS[model] >= 2:  # one slow answer (long CAD code) is normal; twice means it's overloaded
+                _EXHAUSTED.add(model)
+                log.warning("%s timed out twice; skipping it for the rest of this run", model)
+            else:
+                log.warning("%s timed out; trying the next model for this call", model)
             raise
         if r.status_code == 429:
             if attempt == 0:
@@ -165,7 +170,9 @@ def _gemini_any(parts: list, temperature: float = 0.6) -> str:
         raise GeminiUnavailable("GEMINI_API_KEY not set")
     for model in MODELS:
         try:
-            return _call_gemini(parts, model, key, temperature)
+            out = _call_gemini(parts, model, key, temperature)
+            log.info("answered by %s", model)
+            return out
         except requests.RequestException as e:
             log.warning("gemini %s failed (%s), trying next", model, e)
     raise GeminiUnavailable("no Gemini model available")
@@ -191,7 +198,10 @@ def _any(parts: list) -> str:
     """First free text model that answers."""
     for name, call in _drafters():
         try:
-            return call(parts)
+            out = call(parts)
+            if name != "gemini":  # gemini logs its own model
+                log.info("answered by OpenRouter %s", name)
+            return out
         except Exception as e:  # noqa: BLE001
             log.warning("%s failed (%s), trying next", name, str(e)[:150])
     raise GeminiUnavailable("no free model available")
@@ -202,10 +212,13 @@ def _vision_any(parts: list) -> str:
     key = os.getenv("GEMINI_API_KEY") or os.getenv("GOOGLE_API_KEY")
     for m in MODELS if key else []:
         try:
-            return _call_gemini(parts, m, key, temperature=0.2)
+            out = _call_gemini(parts, m, key, temperature=0.2)
+            log.info("vision answered by %s", m)
+            return out
         except Exception as e:  # noqa: BLE001
             log.warning("vision %s failed (%s)", m, str(e)[:150])
     if os.getenv("OPENROUTER_API_KEY"):
+        log.info("vision falling back to OpenRouter %s", OPENROUTER_REVIEWER)
         return _call_openrouter(parts, OPENROUTER_REVIEWER, os.environ["OPENROUTER_API_KEY"], temperature=0.2)
     raise GeminiUnavailable("no vision model available")
 
