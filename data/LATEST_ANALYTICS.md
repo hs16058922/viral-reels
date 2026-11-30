@@ -1,6 +1,6 @@
 # 📊 CurioMotion Reel Analytics Intelligence Report
-**Audit Timestamp:** 2026-11-29T14:29:03.959836  
-**Channel:** `@curio__motion` | **Total Published Reels:** 22
+**Audit Timestamp:** 2026-11-30T00:00:08.924859  
+**Channel:** `@curio__motion` | **Total Published Reels:** 23
 
 ---
 ## 📈 Published Reels Performance Matrix
@@ -17,18 +17,19 @@
 | **How Jet Engines Produce 100,000 ** | `C-Tier` | 0 | 0 | 0 | 0 | **0.0/100** | [Watch Reel](https://www.instagram.com/reel/DgFg3yYAN8Y/) |
 | **How the Human Heart Pumps 2,000 ** | `C-Tier` | 0 | 0 | 0 | 0 | **0.0/100** | [Watch Reel](https://www.instagram.com/reel/DgHGHAcAiiS/) |
 | **How Airplane Cabins Breathe at 3** | `C-Tier` | 0 | 0 | 0 | 0 | **0.0/100** | [Watch Reel](https://www.instagram.com/reel/DgHT2L5lyjO/) |
-| **Inside a Mechanical Watch: The 3** | `B-Tier` | 4 | 1 | 0 | 0 | **48.7/100** | [Watch Reel](https://www.instagram.com/reel/DgIJV1nofr3/) |
-| **Inside a Jet Engine: Fan, Fire a** | `B-Tier` | 8 | 0 | 0 | 0 | **45.5/100** | [Watch Reel](https://www.instagram.com/reel/DgILF-tDI4W/) |
+| **Inside a Mechanical Watch: The 3** | `A-Tier` | 5 | 1 | 0 | 0 | **56.2/100** | [Watch Reel](https://www.instagram.com/reel/DgIJV1nofr3/) |
+| **Inside a Jet Engine: Fan, Fire a** | `B-Tier` | 8 | 0 | 0 | 0 | **45.2/100** | [Watch Reel](https://www.instagram.com/reel/DgILF-tDI4W/) |
 | **Why Microwaves Heat Soup But Nev** | `B-Tier` | 2 | 2 | 0 | 0 | **38.1/100** | [Watch Reel](https://www.instagram.com/reel/DgPbb17oAYi/) |
 | **Why Stomping Your Brakes Used to** | `C-Tier` | 3 | 0 | 0 | 0 | **11.8/100** | [Watch Reel](https://www.instagram.com/reel/DgP5rbUyUjD/) |
 | **The Vibrating Crystal Inside Eve** | `C-Tier` | 14 | 0 | 0 | 0 | **16.7/100** | [Watch Reel](https://www.instagram.com/reel/DgQaQfrz4a_/) |
-| **How Maglev Trains Float on Thin ** | `B-Tier` | 5 | 1 | 0 | 0 | **54.0/100** | [Watch Reel](https://www.instagram.com/reel/DgQ3ChmB4Z5/) |
-| **How Car Shock Absorbers Tame Vio** | `C-Tier` | 2 | 0 | 0 | 0 | **13.7/100** | [Watch Reel](https://www.instagram.com/reel/DgSRXJrxJ6p/) |
+| **How Maglev Trains Float on Thin ** | `B-Tier` | 5 | 1 | 0 | 0 | **53.1/100** | [Watch Reel](https://www.instagram.com/reel/DgQ3ChmB4Z5/) |
+| **How Car Shock Absorbers Tame Vio** | `C-Tier` | 2 | 0 | 0 | 0 | **13.6/100** | [Watch Reel](https://www.instagram.com/reel/DgSRXJrxJ6p/) |
 | **How Engines Survive 4,500°F Comb** | `C-Tier` | 1 | 0 | 1 | 0 | **17.2/100** | [Watch Reel](https://www.instagram.com/reel/DgScisShh2G/) |
-| **How Brushless Motors Spin at 20,** | `C-Tier` | 3 | 0 | 0 | 0 | **13.3/100** | [Watch Reel](https://www.instagram.com/reel/DgSz6rAB92_/) |
-| **Why Electric Cars Never Need to ** | `B-Tier` | 14 | 0 | 4 | 0 | **52.9/100** | [Watch Reel](https://www.instagram.com/reel/DgTT9Ias-GL/) |
-| **Why Water Pumps Don't Actually S** | `C-Tier` | 4 | 0 | 0 | 0 | **13.9/100** | [Watch Reel](https://www.instagram.com/reel/DgUnn9Qh_TE/) |
-| **Why Electric Cars Brake Without ** | `C-Tier` | 0 | 0 | 0 | 0 | **0.0/100** | [Watch Reel](https://www.instagram.com/reel/DgVC03bBY3o/) |
+| **How Brushless Motors Spin at 20,** | `C-Tier` | 4 | 0 | 0 | 0 | **16.5/100** | [Watch Reel](https://www.instagram.com/reel/DgSz6rAB92_/) |
+| **Why Electric Cars Never Need to ** | `B-Tier` | 19 | 0 | 4 | 0 | **45.6/100** | [Watch Reel](https://www.instagram.com/reel/DgTT9Ias-GL/) |
+| **Why Water Pumps Don't Actually S** | `C-Tier` | 9 | 0 | 0 | 0 | **16.6/100** | [Watch Reel](https://www.instagram.com/reel/DgUnn9Qh_TE/) |
+| **Why Electric Cars Brake Without ** | `C-Tier` | 15 | 0 | 0 | 0 | **13.3/100** | [Watch Reel](https://www.instagram.com/reel/DgVC03bBY3o/) |
+| **How Quartz Wall Clocks Turn Elec** | `C-Tier` | 0 | 0 | 0 | 0 | **0.0/100** | [Watch Reel](https://www.instagram.com/reel/DgWEOGlpe_A/) |
 
 ---
 ## 💡 Strategic Intelligence & Optimization Recommendations

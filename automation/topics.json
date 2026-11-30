@@ -958,8 +958,11 @@
     "cover_hook_2": "HOW DOES IT TICK?!",
     "cover_tag": "TIMEKEEPING",
     "cover_sticker": "3D TEARDOWN",
-    "status": "pending",
-    "video_path": null
+    "status": "published",
+    "video_path": "export/quartz_wall_clock_movement_reel.mp4",
+    "permalink": "https://www.instagram.com/reel/DgWEOGlpe_A/",
+    "published_at": "2026-11-30T00:00:02.607740",
+    "youtube_url": "https://youtube.com/shorts/-P3zQ1e0gUo"
   },
   {
     "id": "tire_pump_mechanism",
