@@ -1,0 +1,102 @@
+{
+ "passed": true,
+ "drafter": "gemini",
+ "history": [
+  {
+   "drafter": "gemini",
+   "board": {
+    "title": "The Particle Accelerator in Your Living Room",
+    "hook_text": "20,000 MILES PER SECOND",
+    "look": "neon",
+    "scenes": [
+     {
+      "id": "hook",
+      "shot": "Television_01_real",
+      "narration": "This box shoots particles at twenty thousand miles per second. It's a particle accelerator in your living room.",
+      "keywords": [
+       "twenty thousand"
+      ],
+      "label": "20,000 MILES/S"
+     },
+     {
+      "id": "cathode",
+      "shot": "lightbulb_01_real",
+      "narration": "Inside, a filament like this one boils off a cloud of electrons. But they need a guide.",
+      "keywords": [
+       "boils off"
+      ]
+     },
+     {
+      "id": "deflection",
+      "shot": "electromagnet",
+      "narration": "Powerful magnets steer the beam, flipping their fields thousands of times every second. But that's not the wildest part.",
+      "keywords": [
+       "flipping their fields"
+      ],
+      "callouts": [
+       {
+        "part": "electromagnet_core",
+        "at": "Powerful magnets"
+       }
+      ],
+      "label": "15,734 HZ"
+     },
+     {
+      "id": "painting",
+      "shot": "heating_coil",
+      "narration": "The beam paints the image line by line, faster than your brain can blink. So what is it?",
+      "keywords": [
+       "line by line"
+      ],
+      "callouts": [
+       {
+        "part": "heating_coil_coil",
+        "at": "The beam"
+       }
+      ]
+     },
+     {
+      "id": "payoff",
+      "shot": "Television_01_real",
+      "narration": "Your old TV is a vacuum-sealed physics experiment firing right at your face.",
+      "keywords": [
+       "physics experiment"
+      ]
+     }
+    ]
+   },
+   "review": [
+    {
+     "id": "hook",
+     "score": 10,
+     "problems": "none",
+     "fix": "none"
+    },
+    {
+     "id": "cathode",
+     "score": 6,
+     "problems": "The light bulb is dark/opaque, making the filament mentioned in the narration almost invisible.",
+     "fix": "Use a clear glass bulb model so the internal filament is the clear focal point."
+    },
+    {
+     "id": "deflection",
+     "score": 9,
+     "problems": "The solenoid is a good representation of a magnet, though a CRT deflection yoke looks quite different.",
+     "fix": "none"
+    },
+    {
+     "id": "painting",
+     "score": 3,
+     "problems": "A resistive heating element does not visually represent the narration about 'painting the image line by line'.",
+     "fix": "Show a close-up of the TV screen's phosphor grid or an animation of the electron beam scanning."
+    },
+    {
+     "id": "payoff",
+     "score": 10,
+     "problems": "none",
+     "fix": "none"
+    }
+   ]
+  }
+ ]
+}

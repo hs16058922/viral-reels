@@ -1014,8 +1014,10 @@
     "cover_hook_2": "20,000 MILES PER SECOND?!",
     "cover_tag": "VINTAGE TECH",
     "cover_sticker": "PARTICLE ACCELERATOR",
-    "status": "pending",
-    "video_path": null
+    "status": "rendered",
+    "video_path": "export/crt_tv_physics_reel.mp4",
+    "run_id": "46427646642",
+    "rendered_at": 1796058288.119792
   },
   {
     "id": "propane_tank_safety",
@@ -1089,6 +1091,31 @@
     "cover_hook_2": "WHY WHEELS FIGHT?!",
     "cover_tag": "AUTOMOTIVE",
     "cover_sticker": "GEAR LOGIC",
+    "status": "pending",
+    "video_path": null
+  },
+  {
+    "id": "spray_bottle_piston",
+    "title": "The Engineering of a Spray Bottle",
+    "hook": "Your spray bottle is a high-speed piston pump. It moves liquid without any suction at all.",
+    "script": "When you pull the trigger, you're actually driving a reciprocating piston pump hidden in the handle. Most people think the bottle 'sucks' the liquid up, but it\u2019s actually atmospheric pressure doing the heavy lifting. Inside the housing, two tiny check valves\u2014usually small plastic or glass balls\u2014act as one-way gates. When you release the trigger, a compressed spring pushes the piston back, creating a low-pressure zone that draws liquid up the dip tube. Squeezing the trigger then forces that ball down to seal the tube while opening the exit valve toward the nozzle. The nozzle itself contains a swirl chamber to break the liquid stream into millions of tiny droplets. It\u2019s a miniature hydraulic system you use every single day. Tap follow on @CurioMotion for daily 3D mechanical breakdowns. What should we cut open next?",
+    "bullets": [
+      "Reciprocating piston pump assembly",
+      "Dual check-valve logic for one-way flow",
+      "Atmospheric pressure differential mechanics",
+      "Swirl chamber atomization at the nozzle"
+    ],
+    "niche_tags": [
+      "#EngineeringDesign",
+      "#FluidDynamics",
+      "#MechanicalEngineering",
+      "#HowItWorks",
+      "#3DAnimation"
+    ],
+    "cover_hook_1": "SPRAY BOTTLE",
+    "cover_hook_2": "NO SUCTION?!",
+    "cover_tag": "HOUSEHOLD",
+    "cover_sticker": "HYDRAULIC",
     "status": "pending",
     "video_path": null
   }
