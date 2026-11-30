@@ -103,7 +103,7 @@ def finalize(src: Path, dst: Path, topic: dict) -> Path:
                         "-loop", "1", "-t", f"{COVER_SECONDS}", "-i", str(t / "cover.png"),
                         "-loop", "1", "-t", f"{outro:.3f}", "-i", str(t / "card.png"),
                         "-i", str(CTA_AUDIO), "-filter_complex", fc, "-map", "[v]", "-map", "[a]",
-                        "-c:v", "libx264", "-crf", "18", "-preset", "medium", "-profile:v", "high",
+                        "-c:v", "libx264", "-crf", "16", "-preset", "medium", "-profile:v", "high",
                         "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", str(dst)], check=True)
     cover.save(dst.with_name(dst.stem.replace("_reel", "") + "_cover.jpg"), quality=92)
     return dst

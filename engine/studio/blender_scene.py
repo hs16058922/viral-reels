@@ -619,6 +619,18 @@ class Build:
             if o.parent is None:
                 o.parent = root
                 o.matrix_parent_inverse = Matrix.Diagonal((k, k, k, 1)) @ Matrix.Translation(-(lo + hi) / 2)
+        for o in new:  # a real clock keeps running: hands are glTF children pivoting on the face centre; +Y turns clockwise seen from the front
+            name = o.name.lower()
+            if "hand" in name:
+                o.rotation_mode = "XYZ"  # the glTF importer uses quaternions; euler keys would be ignored
+            if "hand" in name and "second" in name:
+                for t in range(self.n // self.fps + 1):  # tick: hold, then snap 6 deg with a little overshoot
+                    key(o, "rotation_euler", t * self.fps, math.radians(6 * t), 1, ease="back")
+                    key(o, "rotation_euler", t * self.fps + 3, math.radians(6 * (t + 1)), 1, ease="linear")
+            elif "hand" in name and ("minute" in name or "hour" in name):
+                deg = (1.0 if "minute" in name else 1 / 12) * self.n / self.fps  # sped up so it visibly creeps
+                key(o, "rotation_euler", 0, 0.0, 1, ease="linear")
+                key(o, "rotation_euler", self.n, math.radians(deg), 1, ease="linear")
         return root
 
     def add_gear_driver(self, obj, d):
@@ -865,6 +877,7 @@ class Build:
         d = s["distance"] or s["radius"] / math.sin(use)
         e = 1 - (1 - u) ** 4 if kind == "rush" else 0.5 - 0.5 * math.cos(math.pi * u)  # rush: fast in, settles
         dist = d * s["margin"] * (d_scale[0] + (d_scale[1] - d_scale[0]) * e)
+        el = max(-5.0, min(80.0, el + s.get("rise", 0.0) * (e - 0.5)))
         az, elr = math.radians(s["azimuth"] + orbit * (e - 0.5)), math.radians(el)
         off = Vector((math.sin(az) * math.cos(elr), -math.cos(az) * math.cos(elr), math.sin(elr)))
         return s["center"] + off * dist, lens
@@ -1103,6 +1116,7 @@ class Build:
             r.engine = "BLENDER_EEVEE"
             sc.eevee.taa_render_samples = 8 if a.quality == "preview" else 32
         r.use_motion_blur = a.quality != "preview"
+        r.motion_blur_shutter = 0.2  # a hint of blur; the default 0.5 smears spinning gears and ticking hands
         if a.frame_end >= 0:  # render a shard of the scene (CI fan-out)
             sc.frame_start, sc.frame_end = a.frame_start, min(a.frame_end, self.n - 1)
         r.image_settings.file_format, r.image_settings.color_mode = "PNG", "RGB"

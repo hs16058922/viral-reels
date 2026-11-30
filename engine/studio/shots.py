@@ -284,6 +284,19 @@ DEFAULT_ORBIT = {"orbit": 40, "top_down": 25, "static": 5}  # the renderer's def
 PACE, BLEND = 2.0, 0.35  # orbits sweep 2x faster; shot changes snap instead of drifting
 
 
+# Each scene moves the camera differently, so a reel is never five left-to-right sweeps in a row.
+MOVES = [
+    lambda c: c.update(orbit=-abs(c["orbit"]), azimuth=-c.get("azimuth", -30)),           # sweep right to left
+    lambda c: c.update(orbit=c["orbit"] * 0.3, rise=40, elevation=max(4, c.get("elevation", 20) - 12)),  # crane up
+    lambda c: c.update(type="pull_out", orbit=c["orbit"] * 0.4, rise=-25),                 # reveal, settling down
+    lambda c: c.update(orbit=abs(c["orbit"]), elevation=min(50, c.get("elevation", 20) + 22), rise=-15),  # high sweep
+]
+
+
+def _vary(c: dict, scene_no: int) -> None:
+    MOVES[(scene_no - 1) % len(MOVES)](c)
+
+
 def pace(cams: list[dict], narration: str, callouts: list[dict], scene_no: int) -> list[dict]:
     """Energetic camera: faster sweeps, a crash zoom on the hook, and a cut to a second angle inside each scene
     (onto the part being named, else at the second sentence) so no scene is one long slow orbit."""
@@ -293,6 +306,8 @@ def pace(cams: list[dict], narration: str, callouts: list[dict], scene_no: int) 
     first = cams[0]
     if scene_no == 0 and first["type"] in ("orbit", "push_in"):
         first["type"] = "rush"
+    elif scene_no and first["type"] in ("orbit", "push_in", "pull_out"):
+        _vary(first, scene_no)
     if len(cams) > 1:  # hand-timed multi-shot scenes keep their own cuts
         return cams
     sentences = [x for x in re.split(r"(?<=[.?!])\s+", narration.strip()) if x]
@@ -303,9 +318,9 @@ def pace(cams: list[dict], narration: str, callouts: list[dict], scene_no: int) 
                      "azimuth": first.get("azimuth", -30) + 18 * side, "elevation": first.get("elevation", 20) + 8,
                      "orbit": 16, "blend": BLEND})
     elif len(sentences) > 1 and len(sentences[1].split()) >= 3:
-        cams.append({**first, "type": "push_in", "at": " ".join(sentences[1].split()[:3]),
+        cams.append({**first, "type": "push_in", "at": " ".join(sentences[1].split()[:3]), "rise": 0.0,
                      "azimuth": first.get("azimuth", -30) + 65 * side,
-                     "elevation": 34 if first.get("elevation", 20) < 25 else 14, "blend": BLEND})
+                     "elevation": 34 if first.get("elevation", 20) < 25 else 22, "blend": BLEND})
     return cams
 
 

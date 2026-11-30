@@ -113,7 +113,8 @@ class Shot(Strict):
     frame: list[str] = []      # objects that must stay in the safe area (default: target)
     azimuth: float = -35.0     # degrees around Z, 0 = camera on -Y looking +Y
     elevation: float = 28.0
-    orbit: Optional[float] = None  # degrees swept over the shot
+    orbit: Optional[float] = None  # degrees swept over the shot (negative = right to left)
+    rise: float = 0.0          # degrees of elevation gained over the shot (crane up; negative = crane down)
     distance: Optional[float] = None  # None → auto-fit `frame` into the safe area
     lens: float = 50.0
     blend: float = 0.7         # seconds to ease from previous shot

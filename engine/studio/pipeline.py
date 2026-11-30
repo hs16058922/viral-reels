@@ -516,8 +516,9 @@ def assemble(spec: VideoSpec, plan: dict, segments: list[dict], quality: str, jo
     final.parent.mkdir(parents=True, exist_ok=True)
     res = _run(["ffmpeg", "-y", "-v", "error", "-i", str(video_only), "-f", "concat", "-safe", "0", "-i", str(captions),
                 "-i", str(master), "-filter_complex",
-                "[0:v][1:v]overlay=0:0:format=auto:eof_action=pass,format=yuv420p[v]",
-                "-map", "[v]", "-map", "2:a", "-c:v", "libx264", "-crf", "18", "-preset", "medium",
+                # the denoiser softens fine detail (gear teeth, clock hands): sharpen the 3D, not the captions
+                "[0:v]unsharp=5:5:0.8:5:5:0[s];[s][1:v]overlay=0:0:format=auto:eof_action=pass,format=yuv420p[v]",
+                "-map", "[v]", "-map", "2:a", "-c:v", "libx264", "-crf", "16", "-preset", "medium",
                 "-profile:v", "high", "-c:a", "copy", "-t", f"{plan['duration']:.3f}", "-movflags", "+faststart",
                 str(final)], job / "logs" / "assemble.log")
     if res.returncode:
