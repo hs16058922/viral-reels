@@ -18,5 +18,20 @@
   "kit": "propane_tank_safety_valve",
   "real": "propane_tank_real",
   "checked": "2026-11-30"
+ },
+ "how-camera-autofocus-works": {
+  "kit": null,
+  "real": "Camera_01_real",
+  "checked": "2026-11-30"
+ },
+ "car_airbag_explosion": {
+  "kit": null,
+  "real": "covered_car_real",
+  "checked": "2026-11-30"
+ },
+ "pressure_washer_swashplate_pump": {
+  "kit": null,
+  "real": null,
+  "checked": "2026-11-30"
  }
 }
