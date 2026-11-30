@@ -1,6 +1,6 @@
 name: Resume a failed reel run
 
-# If any job of a reel run fails (e.g. one render shard hit a runner/network hiccup), re-run ONLY the failed
+# If any job of a reel run fails or is cancelled (e.g. a render shard's runner was shut down), re-run ONLY the failed
 # jobs of that same run. GitHub reuses the run's storyboard, plan and finished shards, renders the missing
 # shard(s), then assembles and publishes. At most 2 automatic resumes per run.
 on:
@@ -13,7 +13,10 @@ permissions:
 
 jobs:
   resume:
-    if: github.event.workflow_run.conclusion == 'failure' && github.event.workflow_run.run_attempt < 3
+    # "cancelled" too: GitHub reports a shard whose runner was shut down mid-render as cancelled, not failed
+    if: >-
+      contains(fromJson('["failure", "cancelled"]'), github.event.workflow_run.conclusion) &&
+      github.event.workflow_run.run_attempt < 3
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
