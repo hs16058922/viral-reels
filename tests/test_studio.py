@@ -266,6 +266,15 @@ class TestStudioCI(unittest.TestCase):
             dig.assert_not_called()
 
 
+class TestRepeats(unittest.TestCase):
+    def test_same_device_under_new_name_is_a_duplicate(self):
+        from automation.topic_generator import ViralTopicGenerator as G
+        ids = {"quartz_clock_crystal", "jet_engine"}
+        self.assertTrue(G.is_duplicate({"id": "quartz_wall_clock_movement", "title": "x"}, ids, set()))
+        self.assertFalse(G.is_duplicate({"id": "toilet_flush_valve", "title": "y"}, ids, set()))
+        self.assertFalse(G.is_duplicate({"id": "how_car_engine_works", "title": "z"}, {"jet_engine"}, set()))
+
+
 class TestBranding(unittest.TestCase):
     def test_finalize_adds_cover_and_follow_outro(self):
         import subprocess

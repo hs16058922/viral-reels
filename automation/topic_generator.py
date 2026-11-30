@@ -239,6 +239,16 @@ Tap follow on @CurioMotion for your daily look inside our modern world. What sho
 ]
 
 
+_GENERIC = set("""how why what the a an of in on to and is are your you it its this that does do work works working
+inside 3d teardown secret hidden real really every everyday tiny giant simple modern old new science physics engineering
+mechanism mechanics system car power electric electrical machine device turn turns into make makes without using""".split())
+
+
+def _words(text: str) -> set[str]:
+    """Distinctive words of a topic id or title ("quartz_wall_clock" -> {"quartz", "wall", "clock"}); plurals folded."""
+    return {w.rstrip("s") for w in re.split(r"[^a-z0-9]+", text.lower()) if len(w) > 2 and w.isalpha() and w not in _GENERIC}
+
+
 class ViralTopicGenerator:
     """Manages queue replenishment and ensures strict non-duplication."""
 
@@ -299,7 +309,8 @@ class ViralTopicGenerator:
         norm_title = re.sub(r'[^a-z0-9]', '', candidate.get("title", "").lower())
         if norm_title in existing_titles:
             return True
-        return False
+        # Same device under another name ("quartz_wall_clock_movement" vs "quartz_clock_crystal"): 2+ shared id words.
+        return any(len(_words(c_id) & _words(o)) >= 2 for o in existing_ids)
 
     @classmethod
     def generate_with_gemini(cls, count: int = 3) -> List[Dict[str, Any]]:
@@ -318,7 +329,7 @@ class ViralTopicGenerator:
 Generate {count} unique, high-retention topics.
 These subjects are ALREADY covered; do not pick them or the same device/mechanism under another name:
 {done}
-{stats}Learn from these stats: pick objects viewers hold or use every day (watch, pen, car, phone, lock) over
+{stats}Learn from these stats: pick objects viewers hold or use every day (pen, car, phone, lock, tap) over
 exotic machines; our worst reels were about things the viewer never touches.
 Requirements:
 1. Subject must be an everyday device whose INSIDE is a rigid mechanism that a 3D cutaway can show clearly:
@@ -328,16 +339,16 @@ Requirements:
    A 3D model of any new device is built automatically, so new devices are welcome; the existing shots are:
 {shot_list}
    VARIETY: each topic must come from a DIFFERENT everyday world than the already-covered list (kitchen, car,
-   home, power tools, timekeeping, bathroom, garden, office, sport, energy) and prefer devices that have a
+   home, power tools, bathroom, garden, office, sport, energy) and prefer devices that have a
    "<object>_real" shot above, so viewers see the real thing.
 2. Hook (max 2 short sentences, first under 10 words) opens a curiosity gap WITHOUT giving the answer: a
    shocking claim, a danger, an impossible number, or a "why" about something people use daily, e.g. "Your car
-   brakes are lying to you." / "This tiny crystal vibrates 32,768 times a second. Why?" Never "Did you know".
+   brakes are lying to you." / "This tiny spring stores enough energy to crush your finger. Why?" Never "Did you know".
 3. Script must be 120-150 words, descriptive with real physics/engineering terms, and end with: "Tap follow on @CurioMotion for daily 3D mechanical breakdowns. What should we cut open next?"
 4. Provide 4 technical bullet points.
 5. Provide 5 niche hashtags.
 6. Provide high-CTR cover hooks (dual-tone title): line 1 names the object, line 2 is the unanswered question
-   or the shocking number (e.g. "QUARTZ WATCH" / "32,768 VIBRATIONS A SECOND?!"). Never the word "SECRET".
+   or the shocking number (e.g. "CAR BRAKES" / "1 TONNE FROM ONE FOOT?!"). Never the word "SECRET".
 
 Return strictly JSON array:
 [

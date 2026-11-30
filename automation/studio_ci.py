@@ -100,6 +100,9 @@ def pick(queue: TopicQueue, topic_id: str = "") -> tuple[Optional[dict], str]:
             t["status"] = "pending"
     if topic_id:
         live = [t for t in live if t["id"] == topic_id]
+    else:  # never post the same device under a new name (quartz_wall_clock_movement after quartz_clock_crystal)
+        from automation.topic_generator import _words
+        live = [t for t in live if not any(len(_words(t["id"]) & _words(p)) >= 2 for p in published)]
     for t in live:
         vp = t.get("video_path")
         if t.get("status") == "ready" and vp and (ROOT / vp).exists():
