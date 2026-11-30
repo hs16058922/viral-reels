@@ -7,6 +7,12 @@ on:
   workflow_run:
     workflows: ["3D Reels Studio — render & publish"]
     types: [completed]
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: Reel run to resume (the number in its URL, e.g. 46395127709)
+        required: true
+        type: string
 
 permissions:
   actions: write
@@ -15,12 +21,14 @@ jobs:
   resume:
     # "cancelled" too: GitHub reports a shard whose runner was shut down mid-render as cancelled, not failed
     if: >-
-      contains(fromJson('["failure", "cancelled"]'), github.event.workflow_run.conclusion) &&
-      github.event.workflow_run.run_attempt < 3
+      github.event_name == 'workflow_dispatch' ||
+      (contains(fromJson('["failure", "cancelled"]'), github.event.workflow_run.conclusion) &&
+       github.event.workflow_run.run_attempt < 3)
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
-      - name: Re-run failed jobs of run ${{ github.event.workflow_run.id }}
+      - name: Re-run failed jobs of run ${{ inputs.run_id || github.event.workflow_run.id }}
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh run rerun ${{ github.event.workflow_run.id }} --failed --repo ${{ github.repository }}
+          RUN_ID: ${{ inputs.run_id || github.event.workflow_run.id }}
+        run: gh run rerun "$RUN_ID" --failed --repo "${{ github.repository }}"
