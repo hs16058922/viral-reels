@@ -226,5 +226,38 @@
   ],
   "source": "https://polyhaven.com/a/covered_car",
   "author": "MP"
+ },
+ "sf_1_32_car_chassis_differential_": {
+  "file": "sf_1_32_car_chassis_differential_/model.glb",
+  "license": "CC-BY-4.0",
+  "description": "automotive differential (mechanical calculator inside axle)",
+  "dimensions_m": [],
+  "title": "1/32 Car Chassis + Differential + MacPherson",
+  "source": "https://sketchfab.com/3d-models/c6bade2e370745988fe5db7aec43c52d",
+  "author": "thehlab"
+ },
+ "all_purpose_cleaner": {
+  "file": "all_purpose_cleaner/all_purpose_cleaner_1k.gltf",
+  "license": "CC0-1.0",
+  "description": "All Purpose Cleaner (trigger spray bottle)",
+  "dimensions_m": [
+   0.157,
+   0.117,
+   0.32
+  ],
+  "source": "https://polyhaven.com/a/all_purpose_cleaner",
+  "author": "Kuutti Siitonen"
+ },
+ "exterior_aircon_unit": {
+  "file": "exterior_aircon_unit/exterior_aircon_unit_1k.gltf",
+  "license": "CC0-1.0",
+  "description": "Exterior Aircon Unit (outdoor condenser unit containing a scroll compressor)",
+  "dimensions_m": [
+   1.8,
+   0.374,
+   0.928
+  ],
+  "source": "https://polyhaven.com/a/exterior_aircon_unit",
+  "author": "Monsta3D"
  }
 }

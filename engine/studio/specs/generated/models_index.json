@@ -33,5 +33,20 @@
   "kit": null,
   "real": null,
   "checked": "2026-11-30"
+ },
+ "car_differential_mechanics": {
+  "kit": null,
+  "real": "sf_1_32_car_chassis_differential__real",
+  "checked": "2026-11-30"
+ },
+ "spray_bottle_piston": {
+  "kit": null,
+  "real": "all_purpose_cleaner_real",
+  "checked": "2026-11-30"
+ },
+ "scroll_compressor_cutaway": {
+  "kit": null,
+  "real": "exterior_aircon_unit_real",
+  "checked": "2026-11-30"
  }
 }
