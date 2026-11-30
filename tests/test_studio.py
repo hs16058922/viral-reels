@@ -275,6 +275,24 @@ class TestRepeats(unittest.TestCase):
         self.assertFalse(G.is_duplicate({"id": "how_car_engine_works", "title": "z"}, {"jet_engine"}, set()))
 
 
+class TestPostSlot(unittest.TestCase):
+    def test_posts_oldest_parked_reel_only_in_a_slot(self):
+        import datetime as dt
+        from automation import post_slot
+        utc = dt.timezone.utc
+        topics = [{"id": "b", "status": "rendered", "run_id": "2", "rendered_at": 2},
+                  {"id": "a", "status": "rendered", "run_id": "1", "rendered_at": 1},
+                  {"id": "c", "status": "pending"}]
+        hist = [{"id": "x", "published_at": "2026-12-01T10:00:00"}]
+        slot = dt.datetime(2026, 12, 1, 13, 40, tzinfo=utc)
+        self.assertEqual(post_slot.pick(slot, topics, hist)["id"], "a")
+        self.assertIsNone(post_slot.pick(dt.datetime(2026, 12, 1, 9, 0, tzinfo=utc), topics, hist))  # off-slot
+        self.assertEqual(post_slot.pick(dt.datetime(2026, 12, 2, 0, 30, tzinfo=utc), topics, hist)["id"], "a")
+        recent = hist + [{"id": "a", "published_at": "2026-12-01T12:00:00"}]
+        self.assertIsNone(post_slot.pick(slot, topics, recent))  # posted < 3 h ago
+        self.assertEqual(post_slot.pick(slot, topics, recent, force=True)["id"], "b")  # "a" already posted
+
+
 class TestBranding(unittest.TestCase):
     def test_finalize_adds_cover_and_follow_outro(self):
         import subprocess

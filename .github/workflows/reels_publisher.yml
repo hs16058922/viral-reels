@@ -1,20 +1,17 @@
 name: 3D Reels Studio — render & publish
 
 # 3x daily: pick the next topic, render a realistic 3D reel (Cycles, CPU) fanned out across
-# parallel runners, QC it, then publish through automation/scheduler.py.
+# parallel runners and QC it. The finished reel is kept as this run's artifact; post_reel.yml posts it at a
+# prime-time slot (GitHub starts these runs hours late, so posting here landed at random hours).
 # Free: public-repo Actions minutes, Blender/FFmpeg/Whisper, EdgeTTS, Gemini free tier (director only).
 on:
   schedule:
-    # Each run renders for ~1-2 h before posting; slots are 1 h earlier than the old 09:35/14:05/19:35 IST.
+    # Start times don't matter any more (GitHub runs them hours late anyway): post_reel.yml picks the posting time.
     - cron: '5 3 * * *'
     - cron: '35 7 * * *'
     - cron: '5 13 * * *'
   workflow_dispatch:
     inputs:
-      publish:
-        description: Post the finished reel to Instagram
-        type: boolean
-        default: true
       topic:
         description: Topic id to build (blank = next in queue)
         type: string
@@ -169,8 +166,6 @@ jobs:
       - name: Hold topic for the automatic resume (a render shard failed)
         if: needs.prepare.outputs.mode == 'render' && needs.render.result != 'success'
         run: python -m automation.studio_ci hold --build build
-      - name: Latest publish history (a resumed run checks out an older commit)
-        run: git fetch -q origin main && git show origin/main:automation/published_history.json > automation/published_history.json || true
       - uses: actions/upload-artifact@v4
         if: always() && needs.prepare.outputs.mode == 'render' && needs.render.result == 'success'
         with:
@@ -183,30 +178,10 @@ jobs:
             build/plan.json
           retention-days: 30
           overwrite: true  # re-runs of failed jobs upload under the same name
-      - name: Publish to Instagram (existing scheduler route)
-        if: >-
-          (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.publish)) &&
-          (needs.prepare.outputs.mode == 'ready' || steps.asm.outputs.ready == 'true')
-        env:
-          INSTAGRAM_ACCOUNT_ID: ${{ secrets.INSTAGRAM_ACCOUNT_ID }}
-          INSTAGRAM_ACCESS_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-        run: python automation/scheduler.py --now --topic "${{ needs.prepare.outputs.topic }}"
-      - name: Cross-post to YouTube Shorts
-        if: >-
-          !cancelled() &&
-          (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.publish)) &&
-          (needs.prepare.outputs.mode == 'ready' || steps.asm.outputs.ready == 'true')
-        continue-on-error: true  # YouTube trouble never blocks Instagram or the queue commit
-        env:
-          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
-          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
-          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
-        run: python -m automation.youtube_publisher --topic "${{ needs.prepare.outputs.topic }}"
-      - name: Commit queue, history, analytics, generated specs
+      - name: Commit queue, analytics, generated specs (history is written only by post_reel.yml)
         if: always()
         run: |
           git config --local user.email "action@github.com"
           git config --local user.name "GitHub Action Bot"
-          for p in automation/topics.json automation/published_history.json data engine/studio/specs/generated assets/models; do if [ -e "$p" ]; then git add "$p"; fi; done
+          for p in automation/topics.json data engine/studio/specs/generated assets/models; do if [ -e "$p" ]; then git add "$p"; fi; done
           git diff --staged --quiet || (git commit -m "chore(automation): sync topics, history, and analytics [skip ci]" && git pull --rebase -X theirs && git push)

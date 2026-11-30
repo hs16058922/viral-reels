@@ -215,7 +215,11 @@ def cmd_assemble(build: Path) -> bool:
         return False
     topic = next(t for t in TopicQueue().load_topics() if t["id"] == tid)
     branding.finalize(build / "raw_reel.mp4", final, topic)
-    set_topic(tid, status="ready", video_path=str(final.relative_to(ROOT)))
+    if os.getenv("GITHUB_RUN_ID"):  # CI: park it as this run's artifact; post_reel.yml posts it at a prime-time slot
+        set_topic(tid, status="rendered", run_id=os.environ["GITHUB_RUN_ID"], rendered_at=time.time(),
+                  video_path=str(final.relative_to(ROOT)))
+    else:
+        set_topic(tid, status="ready", video_path=str(final.relative_to(ROOT)))
     _out(ready="true")
     return True
 
