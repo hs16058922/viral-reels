@@ -24,6 +24,7 @@ permissions:
 
 jobs:
   post:
+    if: false  # EMERGENCY STOP: reposting loop, see fix
     runs-on: ubuntu-24.04
     timeout-minutes: 350  # 5.5 h sleep + posting, under GitHub's 6 h job limit
     steps:
