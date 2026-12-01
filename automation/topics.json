@@ -523,8 +523,10 @@
     "cover_hook_2": "HOW AC SPIRALS WORK",
     "cover_tag": "MECHANICAL PHYSICS",
     "cover_sticker": "3D CUTAWAY",
-    "status": "pending",
-    "video_path": null
+    "status": "rendered",
+    "video_path": "export/scroll_compressor_cutaway_reel.mp4",
+    "run_id": "46570920955",
+    "rendered_at": 1796105893.0320923
   },
   {
     "id": "impact_driver_mechanism",

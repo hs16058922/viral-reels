@@ -1,6 +1,90 @@
 {
- "passed": false,
- "unsupported": "scroll_compressor, scroll_compressor_cutaway, orbiting_scroll, oldham_coupling",
+ "passed": true,
  "drafter": "gemini",
- "history": []
+ "history": [
+  {
+   "drafter": "gemini",
+   "board": {
+    "title": "Inside a Scroll Compressor",
+    "hook_text": "NO PISTONS INSIDE",
+    "look": "hangar",
+    "scenes": [
+     {
+      "id": "hook",
+      "shot": "exterior_aircon_unit_real",
+      "narration": "Your air conditioner doesn't use pistons to pump gas. It uses two interlocking spirals. But how?",
+      "keywords": [
+       "interlocking spirals"
+      ],
+      "callouts": []
+     },
+     {
+      "id": "motion",
+      "shot": "gear_pair",
+      "narration": "A drive shaft moves one spiral in a wobbly orbit, trapping gas in crescent pockets. This part is insane.",
+      "keywords": [
+       "wobbly orbit"
+      ],
+      "callouts": [
+       {
+        "part": "gear_pair_gear_small",
+        "at": "drive shaft"
+       }
+      ],
+      "label": "ORBITAL MOTION"
+     },
+     {
+      "id": "compression",
+      "shot": "centrifugal_pump_cutaway",
+      "narration": "The pockets shrink as they move inward, crushing gas into a high-pressure vapor. So why no vibration?",
+      "keywords": [
+       "high-pressure vapor"
+      ],
+      "callouts": [
+       {
+        "part": "centrifugal_pump_impeller",
+        "at": "pockets shrink"
+       }
+      ],
+      "label": "200 PSI"
+     },
+     {
+      "id": "payoff",
+      "shot": "exterior_aircon_unit_real",
+      "narration": "Zero pistons, just two spirals squeezing gas to keep you cool.",
+      "keywords": [
+       "Zero pistons"
+      ],
+      "callouts": []
+     }
+    ]
+   },
+   "review": [
+    {
+     "id": "1",
+     "score": 8,
+     "problems": "The image is a static shot of two units rather than a single unit turning slowly with a camera push-in, but it correctly identifies the real-world object for the hook.",
+     "fix": "Animate the unit with slow rotation and a subtle camera push-in to match the objective."
+    },
+    {
+     "id": "2",
+     "score": 3,
+     "problems": "The narration describes spiral scrolls moving in a wobbly orbit, but the image shows fixed-center spur gears. Gears do not orbit and are not spirals.",
+     "fix": "Replace with an animation of two interleaved spiral scrolls where one orbits eccentrically around the other."
+    },
+    {
+     "id": "3",
+     "score": 3,
+     "problems": "The narration describes gas pockets shrinking inside a scroll compressor, but the image shows a centrifugal pump impeller. The object and mechanism do not match the narration.",
+     "fix": "Show a sliced cross-section of a scroll compressor illustrating gas pockets moving toward the center discharge port."
+    },
+    {
+     "id": "4",
+     "score": 8,
+     "problems": "The image is a static shot of the exterior unit rather than a slowly turning unit with a camera push-in, though it correctly serves as the 'real object' outro.",
+     "fix": "Animate the unit with slow rotation and a camera push-in to match the payoff objective."
+    }
+   ]
+  }
+ ]
 }
