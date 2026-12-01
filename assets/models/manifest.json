@@ -259,5 +259,14 @@
   ],
   "source": "https://polyhaven.com/a/exterior_aircon_unit",
   "author": "Monsta3D"
+ },
+ "sf_night_vision_goggles": {
+  "file": "sf_night_vision_goggles/model.glb",
+  "license": "CC-BY-4.0",
+  "description": "night vision goggles (image intensifier tube device with green phosphor display)",
+  "dimensions_m": [],
+  "title": "Night vision Goggles",
+  "source": "https://sketchfab.com/3d-models/5800b532c1fe444f92f9d53172b72c28",
+  "author": "Daniel Ryan"
  }
 }
