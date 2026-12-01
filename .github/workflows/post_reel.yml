@@ -24,7 +24,6 @@ permissions:
 
 jobs:
   post:
-    if: false  # EMERGENCY STOP: reposting loop, see fix
     runs-on: ubuntu-24.04
     timeout-minutes: 350  # 5.5 h sleep + posting, under GitHub's 6 h job limit
     steps:
@@ -67,16 +66,20 @@ jobs:
           YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
           YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
           YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
-        run: python -m automation.youtube_publisher --topic "${{ steps.slot.outputs.topic }}"
+        run: |  # only when this run made a fresh Instagram post (never re-upload a reel that was already live)
+          if [ -f export/.posted ]; then python -m automation.youtube_publisher --topic "${{ steps.slot.outputs.topic }}"; else echo "not a fresh post: no YouTube upload"; fi
       - name: Commit publish history
         if: always() && steps.slot.outputs.topic
         run: |
           git config --local user.email "action@github.com"
           git config --local user.name "GitHub Action Bot"
           git add automation/published_history.json  # topics.json belongs to the reel runs; history marks it posted
-          git diff --staged --quiet || (git commit -m "chore(automation): reel posted [skip ci]" && git pull --rebase -X theirs && git push)
+          git diff --staged --quiet || git commit -m "chore(automation): reel posted [skip ci]"
+          git checkout -- . && git clean -fdq -e export -e build  # posting also touches files this job doesn't own
+          for i in 1 2 3 4 5; do git pull -q --rebase origin main && git push -q origin HEAD:main && exit 0; sleep 10; done
+          exit 1
       - name: Start the next run of the loop
-        if: ${{ !cancelled() }}  # cancel a run to stop the loop; the 6-hourly cron restarts it
+        if: success()  # any failure (above all an unsaved history) stops the loop; the 6-hourly cron restarts it
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh workflow run post_reel.yml -R "${{ github.repository }}" --ref main

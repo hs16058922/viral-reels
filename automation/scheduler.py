@@ -40,6 +40,21 @@ logging.basicConfig(
 logger = logging.getLogger("viral_reels.scheduler")
 
 
+def already_on_instagram(publisher, hook: str) -> str:
+    """Permalink of a recent post whose caption starts with this hook ('' if none). Raises if Instagram can't be
+    checked: better to skip a slot than to post the same reel twice."""
+    import requests
+    r = requests.get(f"{publisher.GRAPH_API_BASE}/{publisher.ig_user_id}/media",
+                     params={"fields": "caption,permalink", "limit": 30, "access_token": publisher.access_token},
+                     timeout=30)
+    r.raise_for_status()
+    key = " ".join(hook.split())[:80]
+    for m in r.json().get("data", []):
+        if key and " ".join((m.get("caption") or "").split()).startswith(key):
+            return m.get("permalink") or "(permalink unavailable)"
+    return ""
+
+
 def post_next_reel(dry_run: bool = False, topic_id: str = "") -> bool:
     """Select the next topic (or `topic_id`), construct the viral caption, and post to Instagram."""
     queue = TopicQueue()
@@ -111,6 +126,12 @@ def post_next_reel(dry_run: bool = False, topic_id: str = "") -> bool:
     # 1. Official Meta Graph API (Permanent, ban-safe) - First Priority
     publisher = InstagramPublisher()
     if publisher.is_configured():
+        live = already_on_instagram(publisher, topic["hook"])
+        if live:  # the account itself is the truth: a lost history commit must never cause a repost
+            logger.critical("🛑 DUPLICATE BLOCKED: '%s' is already live at %s. Recording it, not posting.",
+                            topic["id"], live)
+            queue.mark_published(topic["id"], live, video_path=video_path)
+            return True  # nothing left to do for this reel; the CI step must not fail and stop the post loop
         logger.info("🚀 Publishing Reel to Instagram via Official Meta Graph API (Account ID: %s)...", publisher.ig_user_id)
         try:
             result = publisher.publish_reel(
@@ -121,6 +142,7 @@ def post_next_reel(dry_run: bool = False, topic_id: str = "") -> bool:
             logger.info("🎉 Reel successfully published!")
             logger.info("🔗 Link: %s", result["permalink"])
             queue.mark_published(topic["id"], result["permalink"], video_path=video_path)
+            (PROJECT_ROOT / "export" / ".posted").write_text(topic["id"])  # CI: only a fresh post goes to YouTube
             AutonomousReelBuilder.cleanup_export_directory(keep_topic_id=topic["id"])
             try:
                 logger.info("📊 Running automated post-publish Reels Analytics Audit...")
@@ -149,6 +171,7 @@ def post_next_reel(dry_run: bool = False, topic_id: str = "") -> bool:
             logger.info("🎉 Reel successfully published!")
             logger.info("🔗 Link: %s", result["permalink"])
             queue.mark_published(topic["id"], result["permalink"], video_path=video_path)
+            (PROJECT_ROOT / "export" / ".posted").write_text(topic["id"])  # CI: only a fresh post goes to YouTube
             AutonomousReelBuilder.cleanup_export_directory(keep_topic_id=topic["id"])
             try:
                 logger.info("📊 Running automated post-publish Reels Analytics Audit...")
