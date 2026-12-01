@@ -98,5 +98,10 @@
   "kit": null,
   "real": "vintage_microwave_real",
   "checked": "2026-12-01"
+ },
+ "power-drill-gearbox-torque": {
+  "kit": null,
+  "real": "Drill_01_real",
+  "checked": "2026-12-01"
  }
 }
