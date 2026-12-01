@@ -550,8 +550,10 @@
     "cover_hook_2": "ACTUALLY SPIN?!",
     "cover_tag": "TOOL PHYSICS",
     "cover_sticker": "1000x TORQUE",
-    "status": "pending",
-    "video_path": null
+    "status": "rendered",
+    "video_path": "export/impact_driver_mechanism_reel.mp4",
+    "run_id": "46742246997",
+    "rendered_at": 1796166651.6684198
   },
   {
     "id": "night_vision_optics",

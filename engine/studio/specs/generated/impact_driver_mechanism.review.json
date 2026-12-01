@@ -1,6 +1,88 @@
 {
- "passed": false,
- "unsupported": "impact driver cutaway showing the rotating hammer, compression spring, helical cam groove, and output anvil mechanism",
+ "passed": true,
  "drafter": "gemini",
- "history": []
+ "history": [
+  {
+   "drafter": "gemini",
+   "board": {
+    "title": "The Secret Hammer Inside Your Drill",
+    "hook_text": "IT'S HITTING ITSELF",
+    "look": "garage",
+    "scenes": [
+     {
+      "id": "hook",
+      "shot": "Drill_01_real",
+      "narration": "Your drill isn't just spinning. It's actually hitting itself three thousand times every minute.",
+      "keywords": [
+       "hitting itself"
+      ],
+      "label": "3,000 BPM"
+     },
+     {
+      "id": "motor",
+      "shot": "electric_motor_cutaway",
+      "narration": "Inside, a motor spins a heavy weight. When the bolt gets stuck, the motor keeps going.",
+      "keywords": [
+       "motor spins"
+      ],
+      "callouts": [
+       {
+        "part": "electric_motor_rotor",
+        "at": "motor spins"
+       }
+      ]
+     },
+     {
+      "id": "spring",
+      "shot": "spring_damper_cutaway",
+      "narration": "A massive spring like this one pulls the weight back to build speed. Then it slams it forward. This is the secret.",
+      "keywords": [
+       "slams it forward"
+      ],
+      "callouts": [
+       {
+        "part": "spring_damper_spring",
+        "at": "massive spring"
+       }
+      ]
+     },
+     {
+      "id": "payoff",
+      "shot": "Drill_01_real",
+      "narration": "This creates a violent burst of torque, or a twisting punch. Your drill is literally hammering the bolt into place.",
+      "keywords": [
+       "twisting punch"
+      ],
+      "label": "TORQUE"
+     }
+    ]
+   },
+   "review": [
+    {
+     "id": "hook",
+     "score": 10,
+     "problems": "none",
+     "fix": "none"
+    },
+    {
+     "id": "motor",
+     "score": 7,
+     "problems": "The motor model is overly simplified and stylized, lacking the realistic detail (like copper windings) expected for a photorealistic educational video.",
+     "fix": "Replace the generic motor model with a high-fidelity brushless motor asset showing realistic internal components."
+    },
+    {
+     "id": "spring",
+     "score": 6,
+     "problems": "The image shows a basic spring rather than a cutaway of a car suspension coil-over showing internal parts as requested in the objective.",
+     "fix": "Use a cutaway model of a shock absorber assembly to show the internal piston and valves inside the spring."
+    },
+    {
+     "id": "payoff",
+     "score": 10,
+     "problems": "none",
+     "fix": "none"
+    }
+   ]
+  }
+ ]
 }
