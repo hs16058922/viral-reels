@@ -32,6 +32,20 @@ def in_slot(now: dt.datetime, slots: str = SLOTS) -> bool:
     return False
 
 
+def seconds_to_next_slot(now: dt.datetime, slots: str = SLOTS) -> float:
+    """0 inside a slot window, else seconds until the next slot opens."""
+    if in_slot(now, slots):
+        return 0.0
+    starts = []
+    for s in slots.split(","):
+        h, m = map(int, s.strip().split(":"))
+        for day in (0, 1):
+            t = (now + dt.timedelta(days=day)).replace(hour=h, minute=m, second=0, microsecond=0) - EARLY
+            if t > now:
+                starts.append(t)
+    return (min(starts) - now).total_seconds()
+
+
 def last_post(history: list[dict]) -> dt.datetime | None:
     times = [dt.datetime.fromisoformat(h["published_at"][:19]).replace(tzinfo=dt.timezone.utc)
              for h in history if h.get("published_at")]  # CI runners write UTC
@@ -54,12 +68,29 @@ def pick(now: dt.datetime, topics: list[dict], history: list[dict], force: bool 
     return next_reel(topics, history)
 
 
+def wait_seconds(now: dt.datetime, topics: list[dict], history: list[dict]) -> float:
+    """0 if a reel can go out now; else until the next slot opens, skipping the current window when it has
+    nothing left to post (just posted, or nothing parked) so the loop never spins."""
+    if pick(now, topics, history):
+        return 0.0
+    base = now + EARLY + LATE if in_slot(now) else now
+    return (base - now).total_seconds() + seconds_to_next_slot(base)
+
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--force", action="store_true", help="post now, outside the slots")
+    ap.add_argument("--sleep", type=float, default=0, metavar="MAX_HOURS",
+                    help="first sleep until the next slot opens (at most MAX_HOURS), then exit")
     a = ap.parse_args()
     topics = json.loads((ROOT / "automation" / "topics.json").read_text())
     history = json.loads((ROOT / "automation" / "published_history.json").read_text())
+    if a.sleep:
+        wait = min(wait_seconds(dt.datetime.now(dt.timezone.utc), topics, history), a.sleep * 3600)
+        print(f"sleeping {wait / 3600:.2f} h until the next posting slot", flush=True)
+        import time
+        time.sleep(wait)
+        sys.exit(0)
     now = dt.datetime.now(dt.timezone.utc)
     t = pick(now, topics, history, a.force)
     print(f"{now:%H:%M} UTC: " + (f"posting {t['id']} (run {t['run_id']})" if t else "not a posting slot / nothing parked"))

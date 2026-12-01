@@ -291,6 +291,9 @@ class TestPostSlot(unittest.TestCase):
         recent = hist + [{"id": "a", "published_at": "2026-12-01T12:00:00"}]
         self.assertIsNone(post_slot.pick(slot, topics, recent))  # posted < 3 h ago
         self.assertEqual(post_slot.pick(slot, topics, recent, force=True)["id"], "b")  # "a" already posted
+        self.assertEqual(post_slot.wait_seconds(slot, topics, hist), 0)
+        after = post_slot.wait_seconds(dt.datetime(2026, 12, 1, 13, 20, tzinfo=utc), topics, recent)
+        self.assertEqual(after, 5 * 3600)  # used window: sleep to 18:20, never spin in the same slot
 
 
 class TestBranding(unittest.TestCase):
