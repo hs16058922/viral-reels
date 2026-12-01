@@ -344,8 +344,9 @@ Requirements:
 2. Hook (max 2 short sentences, first under 10 words) opens a curiosity gap WITHOUT giving the answer: a
    shocking claim, a danger, an impossible number, or a "why" about something people use daily, e.g. "Your car
    brakes are lying to you." / "This tiny spring stores enough energy to crush your finger. Why?" Never "Did you know".
-3. Script must be 120-150 words, descriptive with real physics/engineering terms, and end with: "Tap follow on @CurioMotion for daily 3D mechanical breakdowns. What should we cut open next?"
-4. Provide 4 technical bullet points.
+3. Script must be 120-150 words in plain everyday English for viewers with no physics or maths: explain with
+   everyday comparisons, at most one technical term (explained on the spot), no formulas, and end with: "Tap follow on @CurioMotion for daily 3D mechanical breakdowns. What should we cut open next?"
+4. Provide 4 bullet points, each a simple surprising fact in plain words (no jargon).
 5. Provide 5 niche hashtags.
 6. Provide high-CTR cover hooks (dual-tone title): line 1 names the object, line 2 is the unanswered question
    or the shocking number (e.g. "CAR BRAKES" / "1 TONNE FROM ONE FOOT?!"). Never the word "SECRET".

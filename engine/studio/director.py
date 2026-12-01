@@ -57,6 +57,12 @@ C. ESCALATE: every scene must be more surprising than the last; save the most mi
 D. PAYOFF: the last scene answers the hook's question in one punchy line that echoes the hook's words, so the
    loop closes and replaying feels natural. No summary, no "and that's how".
 E. Talk to "you", short sentences (max 14 words), concrete numbers, vivid verbs. No textbook tone.
+G. SIMPLE: write for a curious 12-year-old with no physics or maths. Explain HOW it works with everyday
+   comparisons ("like a bike pump", "like stretching a rubber band"), never with jargon or formulas. At most
+   ONE technical term in the whole reel, and explain it in plain words the moment you say it ("a magnetron,
+   basically a tiny radio transmitter"). No equations, units most people don't know (Pa, joules, tesla,
+   newtons), or chains of numbers: one striking number per reel is enough, in units people feel (seconds,
+   degrees, km/h, "the weight of a car"). If a sentence needs a physics class to understand, rewrite it.
 F. FRESH & REAL: if a "<object>_real" shot shows the device (or one like it), use it for the hook or the payoff
    so viewers see the real thing before the cutaway. Pick a LOOK that suits the topic. Do not reuse the
    RECENTLY USED shots or look unless the topic truly needs them; every reel must look different from the last.
@@ -67,7 +73,8 @@ Rules:
    Use each shot at most once unless the story returns to it (hook and outro may share one).
 3. Labels: at most 2 in the whole reel, only for a key number or term. 0-2 callouts per scene: highlight the part at the moment the narration names it. `at` and keywords must be
    copied word for word from that scene's narration.
-4. Physically correct facts only; the shots are already marked "Illustrative" where they are slowed down.
+4. Physically correct facts only, said simply (simple must never mean wrong); the shots are already marked
+   "Illustrative" where they are slowed down.
 5. If no shot shows the exact device, still tell the story with the closest shots: a similar mechanism, a
    real object, a principle diagram (narrate what they show, e.g. "inside, a coil like this one..."). Only if
    fewer than 3 scenes could match anything at all, return {"unsupported": "<which shots would be needed>"}.
