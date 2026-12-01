@@ -63,5 +63,40 @@
   "kit": "spring_damper",
   "real": "covered_car_real",
   "checked": "2026-12-01"
+ },
+ "cylindrical_lithium_battery_jellyroll": {
+  "kit": "battery_cell",
+  "real": null,
+  "checked": "2026-12-01"
+ },
+ "how-starter-motors-crank-engines": {
+  "kit": null,
+  "real": "covered_car_real",
+  "checked": "2026-12-01"
+ },
+ "how_ball_bearings_work": {
+  "kit": "ball_bearing",
+  "real": "sf_ball_bearing_real",
+  "checked": "2026-12-01"
+ },
+ "dishwasher_mechanics": {
+  "kit": null,
+  "real": "sf_compact_dishwasher_18_width_sa_real",
+  "checked": "2026-12-01"
+ },
+ "electric_kettle_auto_shutoff": {
+  "kit": null,
+  "real": "vintage_electric_kettle_real",
+  "checked": "2026-12-01"
+ },
+ "electric_stove_coil": {
+  "kit": "calrod_heating_element",
+  "real": "electric_stove_real",
+  "checked": "2026-12-01"
+ },
+ "how_relays_switch_high_voltage": {
+  "kit": null,
+  "real": "vintage_microwave_real",
+  "checked": "2026-12-01"
  }
 }

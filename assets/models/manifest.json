@@ -268,5 +268,23 @@
   "title": "Night vision Goggles",
   "source": "https://sketchfab.com/3d-models/5800b532c1fe444f92f9d53172b72c28",
   "author": "Daniel Ryan"
+ },
+ "sf_ball_bearing": {
+  "file": "sf_ball_bearing/model.glb",
+  "license": "CC-BY-4.0",
+  "description": "ball bearing",
+  "dimensions_m": [],
+  "title": "BALL BEARING",
+  "source": "https://sketchfab.com/3d-models/ffff7fb59b13444e9c92d19e4f22c0f9",
+  "author": "VR DESIGNER"
+ },
+ "sf_compact_dishwasher_18_width_sa": {
+  "file": "sf_compact_dishwasher_18_width_sa/model.glb",
+  "license": "CC-BY-4.0",
+  "description": "dishwasher",
+  "dimensions_m": [],
+  "title": "Compact Dishwasher 18\" Width (Samsung Inspired)",
+  "source": "https://sketchfab.com/3d-models/8d47d7a007f34965a93111b22274f489",
+  "author": "MUSHROOM_BUILDS"
  }
 }
