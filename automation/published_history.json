@@ -223,5 +223,14 @@
     "video_path": "",
     "video_hash": "",
     "account": "curio__motion"
+  },
+  {
+    "id": "car_airbag_explosion",
+    "title": "Why Car Airbags Don't Use Compressed Air",
+    "permalink": "https://www.instagram.com/reel/DgaMNaIAwum/",
+    "published_at": "2026-12-01T14:27:11.415039",
+    "video_path": "/home/runner/work/viral-reels/viral-reels/export/car_airbag_explosion_reel.mp4",
+    "video_hash": "370aae32f2aee82ed9fc6a4a5ec80a4d",
+    "account": "curio__motion"
   }
 ]
