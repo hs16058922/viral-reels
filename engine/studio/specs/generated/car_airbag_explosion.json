@@ -1,0 +1,366 @@
+{
+ "title": "Why Car Airbags Don't Use Compressed Air",
+ "hook_text": "STEERING WHEEL ROCKET",
+ "scenes": [
+  {
+   "id": "hook",
+   "narration": "You are sitting inches away from a literal rocket engine. But it's not for speed.",
+   "objective": "the REAL object: a photorealistic car tyre, turning slowly while the camera pushes in (hook, outro or 'this is the device')",
+   "background": "aero_lab",
+   "keywords": [
+    "rocket engine"
+   ],
+   "objects": [
+    {
+     "id": "obj",
+     "kind": "asset",
+     "params": {
+      "asset_id": "old_tyre",
+      "size": 3.0
+     }
+    }
+   ],
+   "actions": [
+    {
+     "target": "obj",
+     "do": "spin",
+     "at": 0.0,
+     "params": {
+      "rate": 6,
+      "axis": "z"
+     }
+    }
+   ],
+   "shots": [
+    {
+     "type": "rush",
+     "target": "obj",
+     "frame": [
+      "obj"
+     ],
+     "azimuth": -35,
+     "elevation": 16,
+     "lens": 50,
+     "orbit": 24.0,
+     "blend": 0.35
+    },
+    {
+     "type": "push_in",
+     "target": "obj",
+     "frame": [
+      "obj"
+     ],
+     "azimuth": 30,
+     "elevation": 34,
+     "lens": 50,
+     "orbit": 24.0,
+     "blend": 0.35,
+     "at": "But it's not",
+     "rise": 0.0
+    }
+   ]
+  },
+  {
+   "id": "sensor",
+   "narration": "Compressed air is too slow. A sensor detects the crash in fifty milliseconds. Then, it gets crazy.",
+   "objective": "ABS wheel-speed sensor: the whole thing, orbiting, moving as it does in reality",
+   "background": "aero_lab",
+   "keywords": [
+    "fifty milliseconds"
+   ],
+   "label": "50 MS",
+   "objects": [
+    {
+     "id": "wheel_speed_sensor",
+     "kit": "wheel_speed_sensor"
+    }
+   ],
+   "actions": [
+    {
+     "target": "wheel_speed_sensor_tone_ring",
+     "do": "spin",
+     "at": 0.0,
+     "params": {
+      "rate": 60,
+      "axis": "z"
+     }
+    },
+    {
+     "target": "wheel_speed_sensor_sensor_tip",
+     "do": "highlight",
+     "at": 0.3,
+     "params": {
+      "color": "#3DA5FF",
+      "strength": 2,
+      "hold": true
+     }
+    },
+    {
+     "target": "wheel_speed_sensor_sensor",
+     "do": "highlight",
+     "at": "sensor",
+     "duration": 2.0,
+     "params": {
+      "color": "#FFD24A",
+      "strength": 1.2
+     },
+     "sfx": "pop"
+    }
+   ],
+   "shots": [
+    {
+     "type": "orbit",
+     "target": "wheel_speed_sensor",
+     "frame": [
+      "wheel_speed_sensor"
+     ],
+     "azimuth": 32,
+     "elevation": 20,
+     "orbit": -48.0,
+     "blend": 0.35
+    },
+    {
+     "type": "macro",
+     "target": "wheel_speed_sensor_sensor",
+     "frame": [
+      "wheel_speed_sensor_sensor"
+     ],
+     "at": "sensor",
+     "azimuth": 14,
+     "elevation": 28,
+     "orbit": 16,
+     "blend": 0.35
+    }
+   ]
+  },
+  {
+   "id": "ignite",
+   "narration": "It triggers a spark, igniting solid chemicals like a missile. This part is violent.",
+   "objective": "turbofan jet engine lying along X (intake at -X): sliced open (front half removed) to show the internal parts working",
+   "background": "aero_lab",
+   "keywords": [
+    "igniting solid chemicals"
+   ],
+   "objects": [
+    {
+     "id": "jet_engine",
+     "kit": "jet_engine",
+     "cut": [
+      0,
+      -1,
+      0
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "target": "jet_engine_low_spool",
+     "do": "spin",
+     "at": 0.0,
+     "params": {
+      "rate": 240,
+      "axis": "x"
+     }
+    },
+    {
+     "target": "jet_engine_high_spool",
+     "do": "spin",
+     "at": 0.0,
+     "params": {
+      "rate": 520,
+      "axis": "x"
+     }
+    },
+    {
+     "target": "jet_engine_combustor",
+     "do": "highlight",
+     "at": 0.3,
+     "params": {
+      "color": "#FF7A1A",
+      "strength": 3,
+      "hold": true
+     }
+    },
+    {
+     "target": "jet_engine_combustor",
+     "do": "highlight",
+     "at": "igniting solid chemicals",
+     "duration": 2.0,
+     "params": {
+      "color": "#FFD24A",
+      "strength": 1.2
+     },
+     "sfx": "pop"
+    }
+   ],
+   "shots": [
+    {
+     "type": "orbit",
+     "target": "jet_engine",
+     "frame": [
+      "jet_engine"
+     ],
+     "azimuth": -22,
+     "elevation": 6,
+     "orbit": 14.399999999999999,
+     "blend": 0.35,
+     "rise": 40
+    },
+    {
+     "type": "macro",
+     "target": "jet_engine_combustor",
+     "frame": [
+      "jet_engine_combustor"
+     ],
+     "at": "igniting solid chemicals",
+     "azimuth": -4,
+     "elevation": 14,
+     "orbit": 16,
+     "blend": 0.35
+    }
+   ]
+  },
+  {
+   "id": "expansion",
+   "narration": "This creates a massive gas cloud. It expands at two hundred miles per hour. It's over in a blink.",
+   "objective": "deep inside a sliced-open jet engine: compressor stages squeezing air into the glowing combustor, then the turbines it spins",
+   "background": "aero_lab",
+   "keywords": [
+    "two hundred miles per hour"
+   ],
+   "label": "200 MPH",
+   "objects": [
+    {
+     "id": "jet",
+     "kit": "jet_engine",
+     "cut": [
+      0,
+      -1,
+      0
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "target": "jet_low_spool",
+     "do": "spin",
+     "at": 0.0,
+     "params": {
+      "rate": 240,
+      "axis": "x"
+     }
+    },
+    {
+     "target": "jet_high_spool",
+     "do": "spin",
+     "at": 0.0,
+     "params": {
+      "rate": 520,
+      "axis": "x"
+     }
+    },
+    {
+     "target": "jet_combustor",
+     "do": "highlight",
+     "at": 0.3,
+     "params": {
+      "color": "#FF7A1A",
+      "strength": 3,
+      "hold": true
+     }
+    },
+    {
+     "target": "jet_hot_jet",
+     "do": "highlight",
+     "at": "gas cloud",
+     "duration": 2.0,
+     "params": {
+      "color": "#FFD24A",
+      "strength": 1.2
+     },
+     "sfx": "pop"
+    }
+   ],
+   "shots": [
+    {
+     "type": "pull_out",
+     "target": "jet_combustor",
+     "frame": [
+      "jet_hp_compressor_0",
+      "jet_lp_turbine_1"
+     ],
+     "azimuth": -14,
+     "elevation": 10,
+     "orbit": 9.600000000000001,
+     "blend": 0.35,
+     "rise": -25
+    },
+    {
+     "type": "macro",
+     "target": "jet_hot_jet",
+     "frame": [
+      "jet_hot_jet"
+     ],
+     "at": "gas cloud",
+     "azimuth": 4,
+     "elevation": 18,
+     "orbit": 16,
+     "blend": 0.35
+    }
+   ]
+  },
+  {
+   "id": "payoff",
+   "narration": "It cushions your head before the impact. Your life is saved by a rocket, not air.",
+   "objective": "car wheel: the whole thing, orbiting, moving as it does in reality",
+   "background": "aero_lab",
+   "keywords": [
+    "rocket, not air"
+   ],
+   "objects": [
+    {
+     "id": "car_wheel",
+     "kit": "car_wheel"
+    }
+   ],
+   "actions": [
+    {
+     "target": "car_wheel",
+     "do": "spin",
+     "at": 0.0,
+     "params": {
+      "rate": 90,
+      "axis": "y"
+     }
+    }
+   ],
+   "shots": [
+    {
+     "type": "orbit",
+     "target": "car_wheel",
+     "frame": [
+      "car_wheel"
+     ],
+     "azimuth": -32,
+     "elevation": 42,
+     "orbit": 48.0,
+     "blend": 0.35,
+     "rise": -15
+    },
+    {
+     "type": "push_in",
+     "target": "car_wheel",
+     "frame": [
+      "car_wheel"
+     ],
+     "azimuth": 33,
+     "elevation": 22,
+     "orbit": 48.0,
+     "blend": 0.35,
+     "rise": 0.0,
+     "at": "Your life is"
+    }
+   ]
+  }
+ ]
+}

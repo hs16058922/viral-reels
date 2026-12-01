@@ -274,8 +274,10 @@
     "cover_hook_2": "IT'S A ROCKET EXPLOSION?!",
     "cover_tag": "AUTOMOTIVE PHYSICS",
     "cover_sticker": "30-MILLISECOND BLAST",
-    "status": "pending",
-    "video_path": null
+    "status": "rendered",
+    "video_path": "export/car_airbag_explosion_reel.mp4",
+    "run_id": "46506399504",
+    "rendered_at": 1796083406.0546381
   },
   {
     "id": "microwave_magnetron",

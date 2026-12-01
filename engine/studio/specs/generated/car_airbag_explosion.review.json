@@ -1,0 +1,108 @@
+{
+ "passed": true,
+ "drafter": "gemini",
+ "history": [
+  {
+   "drafter": "gemini",
+   "board": {
+    "title": "Why Car Airbags Don't Use Compressed Air",
+    "hook_text": "STEERING WHEEL ROCKET",
+    "look": "aero_lab",
+    "scenes": [
+     {
+      "id": "hook",
+      "shot": "old_tyre_real",
+      "narration": "You are sitting inches away from a literal rocket engine. But it's not for speed.",
+      "keywords": [
+       "rocket engine"
+      ]
+     },
+     {
+      "id": "sensor",
+      "shot": "wheel_speed_sensor",
+      "narration": "Compressed air is too slow. A sensor detects the crash in fifty milliseconds. Then, it gets crazy.",
+      "keywords": [
+       "fifty milliseconds"
+      ],
+      "callouts": [
+       {
+        "part": "wheel_speed_sensor_sensor",
+        "at": "sensor"
+       }
+      ],
+      "label": "50 MS"
+     },
+     {
+      "id": "ignite",
+      "shot": "jet_engine_cutaway",
+      "narration": "It triggers a spark, igniting solid chemicals like a missile. This part is violent.",
+      "keywords": [
+       "igniting solid chemicals"
+      ],
+      "callouts": [
+       {
+        "part": "jet_engine_combustor",
+        "at": "igniting solid chemicals"
+       }
+      ]
+     },
+     {
+      "id": "expansion",
+      "shot": "jet_engine_core",
+      "narration": "This creates a massive gas cloud. It expands at two hundred miles per hour. It's over in a blink.",
+      "keywords": [
+       "two hundred miles per hour"
+      ],
+      "callouts": [
+       {
+        "part": "jet_hot_jet",
+        "at": "gas cloud"
+       }
+      ],
+      "label": "200 MPH"
+     },
+     {
+      "id": "payoff",
+      "shot": "car_wheel",
+      "narration": "It cushions your head before the impact. Your life is saved by a rocket, not air.",
+      "keywords": [
+       "rocket, not air"
+      ]
+     }
+    ]
+   },
+   "review": [
+    {
+     "id": "1",
+     "score": 10,
+     "problems": "None.",
+     "fix": "None."
+    },
+    {
+     "id": "2",
+     "score": 9,
+     "problems": "The sensor is stylized rather than photorealistic, but clearly depicts the ABS sensor and tone ring.",
+     "fix": "None."
+    },
+    {
+     "id": "3",
+     "score": 9,
+     "problems": "The internal components are schematic/stylized rather than photorealistic metal, but the layout matches the sliced engine objective.",
+     "fix": "None."
+    },
+    {
+     "id": "4",
+     "score": 10,
+     "problems": "None.",
+     "fix": "None."
+    },
+    {
+     "id": "5",
+     "score": 10,
+     "problems": "None.",
+     "fix": "None."
+    }
+   ]
+  }
+ ]
+}
