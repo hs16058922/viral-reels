@@ -578,8 +578,10 @@
     "cover_hook_2": "WHY IS IT ALWAYS GREEN?!",
     "cover_tag": "OPTICAL PHYSICS",
     "cover_sticker": "50,000x ELECTRON POP",
-    "status": "pending",
-    "video_path": null
+    "status": "rendered",
+    "video_path": "export/night_vision_optics_reel.mp4",
+    "run_id": "46813195712",
+    "rendered_at": 1796199146.7607157
   },
   {
     "id": "car_shock_absorber_valving",

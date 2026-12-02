@@ -1,6 +1,108 @@
 {
- "passed": false,
- "unsupported": "night_vision_goggles, photocathode_cutaway, microchannel_plate, and phosphor_screen",
+ "passed": true,
  "drafter": "gemini",
- "history": []
+ "history": [
+  {
+   "drafter": "gemini",
+   "board": {
+    "title": "How Night Vision Works",
+    "hook_text": "ONE MILLION TIMES BRIGHTER",
+    "look": "neon",
+    "scenes": [
+     {
+      "id": "hook",
+      "shot": "sf_night_vision_goggles_real",
+      "narration": "These goggles turn one grain of light into a million. They don't shine light; they multiply it.",
+      "keywords": [
+       "one grain of light"
+      ]
+     },
+     {
+      "id": "cathode",
+      "shot": "battery_cell_cutaway",
+      "narration": "Starlight hits a disc, releasing a shower of electrons\u2014tiny particles of electricity. But that's just the start.",
+      "keywords": [
+       "shower of electrons"
+      ],
+      "callouts": [
+       {
+        "part": "battery_cell_cap",
+        "at": "hits a disc"
+       }
+      ]
+     },
+     {
+      "id": "multiplication",
+      "shot": "magnetron_electrons",
+      "narration": "They bounce through millions of tiny tunnels, knocking thousands more loose. This part is insane.",
+      "keywords": [
+       "tiny tunnels"
+      ],
+      "callouts": [
+       {
+        "part": "mag_vane_0",
+        "at": "tiny tunnels"
+       }
+      ]
+     },
+     {
+      "id": "amplification",
+      "shot": "jet_engine_core",
+      "narration": "One grain of light becomes fifty thousand electrons. This power slams into a screen. Why is it green?",
+      "keywords": [
+       "fifty thousand"
+      ],
+      "callouts": [
+       {
+        "part": "jet_hot_jet",
+        "at": "slams into a screen"
+       }
+      ],
+      "label": "50,000X"
+     },
+     {
+      "id": "payoff",
+      "shot": "sf_night_vision_goggles_real",
+      "narration": "Your eyes see most shades in green. That's how you turn one grain of light into a million.",
+      "keywords": [
+       "shades in green"
+      ],
+      "label": "HUMAN VISION"
+     }
+    ]
+   },
+   "review": [
+    {
+     "id": "1",
+     "score": 9,
+     "problems": "None significant; the image shows the correct photorealistic night vision goggles matching the hook narration.",
+     "fix": "None"
+    },
+    {
+     "id": "2",
+     "score": 2,
+     "problems": "The image shows a cylindrical lithium-ion battery cutaway, but the narration describes a photocathode disc hit by starlight releasing electrons. The object is completely wrong for the context.",
+     "fix": "Replace with a cutaway of an image intensifier tube showing the photocathode surface."
+    },
+    {
+     "id": "3",
+     "score": 8,
+     "problems": "The image shows a top-down view of a channel plate or magnetron structure with visible tunnels/holes, which matches the 'multiplying electrons' narration well, though the objective text labeled it a magnetron.",
+     "fix": "None"
+    },
+    {
+     "id": "4",
+     "score": 2,
+     "problems": "The image shows a sliced-open jet engine, but the narration describes electron power slamming into a screen. The object is unrelated to the night vision tube amplification stage.",
+     "fix": "Replace with an animation of electrons impacting a phosphor screen."
+    },
+    {
+     "id": "5",
+     "score": 9,
+     "problems": "None significant; the image shows the correct night vision goggles matching the payoff narration about green vision.",
+     "fix": "None"
+    }
+   ]
+  }
+ ]
 }
