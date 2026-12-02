@@ -711,8 +711,10 @@
     "cover_hook_2": "HOW IS IT NOT EXPLODING?!",
     "cover_tag": "ENERGY DYNAMICS",
     "cover_sticker": "INTERNAL SAFETY DISC",
-    "status": "pending",
-    "video_path": null
+    "status": "rendered",
+    "video_path": "export/cylindrical_lithium_battery_jellyroll_reel.mp4",
+    "run_id": "46874142903",
+    "rendered_at": 1796222324.8153741
   },
   {
     "id": "centrifugal_pump_physics",

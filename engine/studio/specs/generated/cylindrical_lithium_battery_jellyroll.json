@@ -1,0 +1,345 @@
+{
+ "title": "Inside a Lithium Battery's Microscopic Swiss Roll",
+ "hook_text": "BLOWTORCH IN POCKET",
+ "scenes": [
+  {
+   "id": "hook",
+   "narration": "A single puncture turns your battery into a blowtorch. What holds that fire safely inside?",
+   "objective": "cylindrical lithium-ion cell in cutaway: the whole thing, orbiting, moving as it does in reality",
+   "background": "autoshop",
+   "keywords": [
+    "blowtorch"
+   ],
+   "objects": [
+    {
+     "id": "battery_cell",
+     "kit": "battery_cell"
+    }
+   ],
+   "actions": [
+    {
+     "target": "battery_cell_cap",
+     "do": "highlight",
+     "at": 0.3,
+     "params": {
+      "color": "#3DA5FF",
+      "strength": 1.5,
+      "hold": true
+     }
+    },
+    {
+     "target": "battery_cell_can",
+     "do": "highlight",
+     "at": "your battery",
+     "duration": 2.0,
+     "params": {
+      "color": "#FFD24A",
+      "strength": 1.2
+     },
+     "sfx": "pop"
+    }
+   ],
+   "shots": [
+    {
+     "type": "rush",
+     "target": "battery_cell",
+     "frame": [
+      "battery_cell"
+     ],
+     "azimuth": -32,
+     "elevation": 20,
+     "orbit": 48.0,
+     "blend": 0.35
+    },
+    {
+     "type": "macro",
+     "target": "battery_cell_can",
+     "frame": [
+      "battery_cell_can"
+     ],
+     "at": "your battery",
+     "azimuth": -14,
+     "elevation": 28,
+     "orbit": 16,
+     "blend": 0.35
+    }
+   ]
+  },
+  {
+   "id": "jelly_roll",
+   "narration": "Inside, three feet of foil are squeezed into a jelly roll, basically a tight spiral. But one touch is a disaster.",
+   "objective": "cylindrical lithium-ion cell in cutaway: sliced open (front half removed) to show the internal parts working",
+   "background": "autoshop",
+   "keywords": [
+    "jelly roll"
+   ],
+   "label": "JELLY ROLL",
+   "objects": [
+    {
+     "id": "battery_cell",
+     "kit": "battery_cell",
+     "cut": [
+      0,
+      -1,
+      0
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "target": "battery_cell_cap",
+     "do": "highlight",
+     "at": 0.3,
+     "params": {
+      "color": "#3DA5FF",
+      "strength": 1.5,
+      "hold": true
+     }
+    },
+    {
+     "target": "battery_cell_jelly_roll",
+     "do": "highlight",
+     "at": "jelly roll",
+     "duration": 2.0,
+     "params": {
+      "color": "#FFD24A",
+      "strength": 1.2
+     },
+     "sfx": "pop"
+    }
+   ],
+   "shots": [
+    {
+     "type": "orbit",
+     "target": "battery_cell",
+     "frame": [
+      "battery_cell"
+     ],
+     "azimuth": 22,
+     "elevation": 18,
+     "orbit": -48.0,
+     "blend": 0.35
+    },
+    {
+     "type": "macro",
+     "target": "battery_cell_jelly_roll",
+     "frame": [
+      "battery_cell_jelly_roll"
+     ],
+     "at": "jelly roll",
+     "azimuth": 4,
+     "elevation": 26,
+     "orbit": 16,
+     "blend": 0.35
+    }
+   ]
+  },
+  {
+   "id": "separator",
+   "narration": "A plastic film thinner than a hair keeps the layers apart. But heat still builds up.",
+   "objective": "cylindrical lithium-ion cell in cutaway: sliced open (front half removed) to show the internal parts working",
+   "background": "autoshop",
+   "keywords": [
+    "thinner than a hair"
+   ],
+   "label": "15 MICRONS",
+   "objects": [
+    {
+     "id": "battery_cell",
+     "kit": "battery_cell",
+     "cut": [
+      0,
+      -1,
+      0
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "target": "battery_cell_cap",
+     "do": "highlight",
+     "at": 0.3,
+     "params": {
+      "color": "#3DA5FF",
+      "strength": 1.5,
+      "hold": true
+     }
+    },
+    {
+     "target": "battery_cell_layer_1",
+     "do": "highlight",
+     "at": "plastic film",
+     "duration": 2.0,
+     "params": {
+      "color": "#FFD24A",
+      "strength": 1.2
+     },
+     "sfx": "pop"
+    }
+   ],
+   "shots": [
+    {
+     "type": "orbit",
+     "target": "battery_cell",
+     "frame": [
+      "battery_cell"
+     ],
+     "azimuth": -22,
+     "elevation": 6,
+     "orbit": 14.399999999999999,
+     "blend": 0.35,
+     "rise": 40
+    },
+    {
+     "type": "macro",
+     "target": "battery_cell_layer_1",
+     "frame": [
+      "battery_cell_layer_1"
+     ],
+     "at": "plastic film",
+     "azimuth": -4,
+     "elevation": 14,
+     "orbit": 16,
+     "blend": 0.35
+    }
+   ]
+  },
+  {
+   "id": "heat_danger",
+   "narration": "If they touch, the battery becomes a heater that won't turn off. How does it stop itself?",
+   "objective": "glowing resistive heating element (nichrome coil in a ceramic holder): the whole thing, orbiting, moving as it does in reality",
+   "background": "autoshop",
+   "keywords": [
+    "heater"
+   ],
+   "objects": [
+    {
+     "id": "heating_coil",
+     "kit": "heating_coil"
+    }
+   ],
+   "actions": [
+    {
+     "target": "heating_coil_coil",
+     "do": "highlight",
+     "at": 0.3,
+     "params": {
+      "color": "#FF7A1A",
+      "strength": 2,
+      "hold": true
+     }
+    },
+    {
+     "target": "heating_coil",
+     "do": "spin",
+     "at": 0.0,
+     "params": {
+      "rate": 12,
+      "axis": "z"
+     }
+    },
+    {
+     "target": "heating_coil_coil",
+     "do": "highlight",
+     "at": "heater",
+     "duration": 2.0,
+     "params": {
+      "color": "#FFD24A",
+      "strength": 1.2
+     },
+     "sfx": "pop"
+    }
+   ],
+   "shots": [
+    {
+     "type": "pull_out",
+     "target": "heating_coil",
+     "frame": [
+      "heating_coil"
+     ],
+     "azimuth": -32,
+     "elevation": 20,
+     "orbit": 19.200000000000003,
+     "blend": 0.35,
+     "rise": -25
+    },
+    {
+     "type": "macro",
+     "target": "heating_coil_coil",
+     "frame": [
+      "heating_coil_coil"
+     ],
+     "at": "heater",
+     "azimuth": -14,
+     "elevation": 28,
+     "orbit": 16,
+     "blend": 0.35
+    }
+   ]
+  },
+  {
+   "id": "payoff",
+   "narration": "Gas pressure snaps this cap up to break the electrical path and trap the blowtorch inside.",
+   "objective": "cylindrical lithium-ion cell in cutaway: the whole thing, orbiting, moving as it does in reality",
+   "background": "autoshop",
+   "keywords": [
+    "trap the blowtorch"
+   ],
+   "objects": [
+    {
+     "id": "battery_cell",
+     "kit": "battery_cell"
+    }
+   ],
+   "actions": [
+    {
+     "target": "battery_cell_cap",
+     "do": "highlight",
+     "at": 0.3,
+     "params": {
+      "color": "#3DA5FF",
+      "strength": 1.5,
+      "hold": true
+     }
+    },
+    {
+     "target": "battery_cell_cap",
+     "do": "highlight",
+     "at": "this cap",
+     "duration": 2.0,
+     "params": {
+      "color": "#FFD24A",
+      "strength": 1.2
+     },
+     "sfx": "pop"
+    }
+   ],
+   "shots": [
+    {
+     "type": "orbit",
+     "target": "battery_cell",
+     "frame": [
+      "battery_cell"
+     ],
+     "azimuth": -32,
+     "elevation": 42,
+     "orbit": 48.0,
+     "blend": 0.35,
+     "rise": -15
+    },
+    {
+     "type": "macro",
+     "target": "battery_cell_cap",
+     "frame": [
+      "battery_cell_cap"
+     ],
+     "at": "this cap",
+     "azimuth": -14,
+     "elevation": 50,
+     "orbit": 16,
+     "blend": 0.35
+    }
+   ]
+  }
+ ]
+}
