@@ -1,6 +1,112 @@
 {
- "passed": false,
- "unsupported": "ball_bearing_cutaway, bearing_stress_distribution, bearing_lubrication_film",
+ "passed": true,
  "drafter": "gemini",
- "history": []
+ "history": [
+  {
+   "drafter": "gemini",
+   "board": {
+    "title": "Why Steel Balls Don't Crush Under a 4,000-Pound Car",
+    "hook_text": "NEVER FLATTENS",
+    "look": "machine_shop",
+    "scenes": [
+     {
+      "id": "hook",
+      "shot": "sf_ball_bearing_real",
+      "narration": "Your two-ton car rests on tiny steel points. Why don't these rolling balls flatten?",
+      "keywords": [
+       "tiny steel points"
+      ]
+     },
+     {
+      "id": "mechanism",
+      "shot": "ball_bearing",
+      "narration": "Instead of sliding, hardened spheres roll inside curved grooves. A cage keeps them from colliding.",
+      "keywords": [
+       "hardened spheres"
+      ],
+      "callouts": [
+       {
+        "part": "ball_bearing_ball_0",
+        "at": "hardened spheres"
+       },
+       {
+        "part": "ball_bearing_cage",
+        "at": "cage"
+       }
+      ]
+     },
+     {
+      "id": "load",
+      "shot": "ball_bearing",
+      "narration": "Heavy steel rings spread that immense weight across several balls at once. But this part is insane.",
+      "keywords": [
+       "immense weight"
+      ],
+      "callouts": [
+       {
+        "part": "ball_bearing_outer_race",
+        "at": "steel rings"
+       }
+      ],
+      "label": "LOAD SPREAD"
+     },
+     {
+      "id": "lubrication",
+      "shot": "disc_brake",
+      "narration": "Inside the wheel hub, a microscopic oil film separates the parts. It stops metal touching metal.",
+      "keywords": [
+       "microscopic oil film"
+      ],
+      "callouts": [
+       {
+        "part": "disc_brake_hub",
+        "at": "wheel hub"
+       }
+      ],
+      "label": "0.001 MM FILM"
+     },
+     {
+      "id": "payoff",
+      "shot": "car_wheel",
+      "narration": "That tiny cushion is why the balls never flatten under your car.",
+      "keywords": [
+       "never flatten"
+      ]
+     }
+    ]
+   },
+   "review": [
+    {
+     "id": "hook",
+     "score": 2,
+     "problems": "The image is a white, untextured 'clay' model, failing the 'photorealistic' objective and the 'real object' hook.",
+     "fix": "Apply realistic steel textures, reflections, and lighting to the bearing model."
+    },
+    {
+     "id": "mechanism",
+     "score": 8,
+     "problems": "The model is now textured, but the 'cage' mentioned in the narration is not clearly distinguished from the balls.",
+     "fix": "Use a different metal finish (like brass or darker steel) for the cage to make it visually distinct."
+    },
+    {
+     "id": "load",
+     "score": 6,
+     "problems": "The framing is too similar to the previous scene and doesn't visually demonstrate 'weight' or 'spreading' across balls.",
+     "fix": "Add a glowing heat-map or pressure-map overlay on the balls to show the load distribution."
+    },
+    {
+     "id": "lubrication",
+     "score": 9,
+     "problems": "The disc brake model is accurate, but the 'microscopic oil film' is not represented visually.",
+     "fix": "Add a small callout or a cross-section zoom showing a glowing blue layer between the bearing surfaces."
+    },
+    {
+     "id": "payoff",
+     "score": 8,
+     "problems": "The wheel model is a bit low-detail and stylized compared to the industrial background.",
+     "fix": "Increase the poly-count and add realistic rubber and chrome textures to the wheel."
+    }
+   ]
+  }
+ ]
 }

@@ -820,8 +820,10 @@
     "cover_hook_2": "HOW DO THEY NOT CRUSH?!",
     "cover_tag": "MECHANICAL PHYSICS",
     "cover_sticker": "FRICTION TECH",
-    "status": "pending",
-    "video_path": null
+    "status": "rendered",
+    "video_path": "export/how_ball_bearings_work_reel.mp4",
+    "run_id": "47075159790",
+    "rendered_at": 1796298467.8240767
   },
   {
     "id": "dishwasher_mechanics",
