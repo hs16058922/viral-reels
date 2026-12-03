@@ -847,9 +847,10 @@
     "cover_hook_2": "NO SCRUBBING MOTORS?!",
     "cover_tag": "HOME ENGINEERING",
     "cover_sticker": "3D TEARDOWN",
-    "status": "rendering",
-    "video_path": null,
-    "held_at": 1796321431.750773
+    "status": "rendered",
+    "video_path": "export/dishwasher_mechanics_reel.mp4",
+    "run_id": "47142964080",
+    "rendered_at": 1796329403.3781717
   },
   {
     "id": "electric_kettle_auto_shutoff",
