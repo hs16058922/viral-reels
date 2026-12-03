@@ -847,8 +847,9 @@
     "cover_hook_2": "NO SCRUBBING MOTORS?!",
     "cover_tag": "HOME ENGINEERING",
     "cover_sticker": "3D TEARDOWN",
-    "status": "pending",
-    "video_path": null
+    "status": "rendering",
+    "video_path": null,
+    "held_at": 1796321431.750773
   },
   {
     "id": "electric_kettle_auto_shutoff",

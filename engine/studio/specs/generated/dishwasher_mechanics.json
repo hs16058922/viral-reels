@@ -1,0 +1,314 @@
+{
+ "title": "How a Dishwasher Blasts Away Grease Without Brushes",
+ "hook_text": "NO SCRUBBING. NO BRUSHES.",
+ "scenes": [
+  {
+   "id": "hook",
+   "narration": "Your dishwasher doesn't actually scrub anything. So how does it strip burnt cheese in minutes?",
+   "objective": "the REAL object: a photorealistic dishwasher, turning slowly while the camera pushes in (hook, outro or 'this is the device')",
+   "background": "garage",
+   "keywords": [
+    "burnt cheese"
+   ],
+   "objects": [
+    {
+     "id": "obj",
+     "kind": "asset",
+     "params": {
+      "asset_id": "sf_compact_dishwasher_18_width_sa",
+      "size": 3.0
+     }
+    }
+   ],
+   "actions": [
+    {
+     "target": "obj",
+     "do": "spin",
+     "at": 0.0,
+     "params": {
+      "rate": 6,
+      "axis": "z"
+     }
+    }
+   ],
+   "shots": [
+    {
+     "type": "rush",
+     "target": "obj",
+     "frame": [
+      "obj"
+     ],
+     "azimuth": -35,
+     "elevation": 16,
+     "lens": 50,
+     "orbit": 24.0,
+     "blend": 0.35
+    },
+    {
+     "type": "push_in",
+     "target": "obj",
+     "frame": [
+      "obj"
+     ],
+     "azimuth": 30,
+     "elevation": 34,
+     "lens": 50,
+     "orbit": 24.0,
+     "blend": 0.35,
+     "at": "So how does",
+     "rise": 0.0
+    }
+   ]
+  },
+  {
+   "id": "heat",
+   "narration": "A glowing coil heats the water to a scalding 150 degrees to melt grease. But heat alone isn't enough.",
+   "objective": "glowing resistive heating element (nichrome coil in a ceramic holder): the whole thing, orbiting, moving as it does in reality",
+   "background": "garage",
+   "keywords": [
+    "150 degrees"
+   ],
+   "label": "150 DEGREES",
+   "objects": [
+    {
+     "id": "heating_coil",
+     "kit": "heating_coil"
+    }
+   ],
+   "actions": [
+    {
+     "target": "heating_coil_coil",
+     "do": "highlight",
+     "at": 0.3,
+     "params": {
+      "color": "#FF7A1A",
+      "strength": 2,
+      "hold": true
+     }
+    },
+    {
+     "target": "heating_coil",
+     "do": "spin",
+     "at": 0.0,
+     "params": {
+      "rate": 12,
+      "axis": "z"
+     }
+    },
+    {
+     "target": "heating_coil_coil",
+     "do": "highlight",
+     "at": "glowing coil",
+     "duration": 2.0,
+     "params": {
+      "color": "#FFD24A",
+      "strength": 1.2
+     },
+     "sfx": "pop"
+    }
+   ],
+   "shots": [
+    {
+     "type": "orbit",
+     "target": "heating_coil",
+     "frame": [
+      "heating_coil"
+     ],
+     "azimuth": 32,
+     "elevation": 20,
+     "orbit": -48.0,
+     "blend": 0.35
+    },
+    {
+     "type": "macro",
+     "target": "heating_coil_coil",
+     "frame": [
+      "heating_coil_coil"
+     ],
+     "at": "glowing coil",
+     "azimuth": 14,
+     "elevation": 28,
+     "orbit": 16,
+     "blend": 0.35
+    }
+   ]
+  },
+  {
+   "id": "pump",
+   "narration": "A motor spins an impeller, basically a water slingshot, to build pressure. This next part is clever.",
+   "objective": "centrifugal pump: sliced open (front half removed) to show the internal parts working",
+   "background": "garage",
+   "keywords": [
+    "water slingshot"
+   ],
+   "label": "IMPELLER",
+   "objects": [
+    {
+     "id": "centrifugal_pump",
+     "kit": "centrifugal_pump",
+     "cut": [
+      0,
+      -1,
+      0
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "target": "centrifugal_pump_impeller",
+     "do": "spin",
+     "at": 0.0,
+     "params": {
+      "rate": 150,
+      "axis": "y"
+     }
+    },
+    {
+     "target": "centrifugal_pump_impeller",
+     "do": "highlight",
+     "at": "impeller",
+     "duration": 2.0,
+     "params": {
+      "color": "#FFD24A",
+      "strength": 1.2
+     },
+     "sfx": "pop"
+    }
+   ],
+   "shots": [
+    {
+     "type": "orbit",
+     "target": "centrifugal_pump",
+     "frame": [
+      "centrifugal_pump"
+     ],
+     "azimuth": -22,
+     "elevation": 6,
+     "orbit": 14.399999999999999,
+     "blend": 0.35,
+     "rise": 40
+    },
+    {
+     "type": "macro",
+     "target": "centrifugal_pump_impeller",
+     "frame": [
+      "centrifugal_pump_impeller"
+     ],
+     "at": "impeller",
+     "azimuth": -4,
+     "elevation": 14,
+     "orbit": 16,
+     "blend": 0.35
+    }
+   ]
+  },
+  {
+   "id": "thrust",
+   "narration": "This pressure shoots water through angled holes, spinning the arms like a lawn sprinkler. It's a hidden engine.",
+   "objective": "centrifugal pump: the whole thing, orbiting, moving as it does in reality",
+   "background": "garage",
+   "keywords": [
+    "lawn sprinkler"
+   ],
+   "objects": [
+    {
+     "id": "centrifugal_pump",
+     "kit": "centrifugal_pump"
+    }
+   ],
+   "actions": [
+    {
+     "target": "centrifugal_pump_impeller",
+     "do": "spin",
+     "at": 0.0,
+     "params": {
+      "rate": 150,
+      "axis": "y"
+     }
+    },
+    {
+     "target": "centrifugal_pump_outlet",
+     "do": "highlight",
+     "at": "shoots water",
+     "duration": 2.0,
+     "params": {
+      "color": "#FFD24A",
+      "strength": 1.2
+     },
+     "sfx": "pop"
+    }
+   ],
+   "shots": [
+    {
+     "type": "pull_out",
+     "target": "centrifugal_pump",
+     "frame": [
+      "centrifugal_pump"
+     ],
+     "azimuth": -32,
+     "elevation": 20,
+     "orbit": 19.200000000000003,
+     "blend": 0.35,
+     "rise": -25
+    },
+    {
+     "type": "macro",
+     "target": "centrifugal_pump_outlet",
+     "frame": [
+      "centrifugal_pump_outlet"
+     ],
+     "at": "shoots water",
+     "azimuth": -14,
+     "elevation": 28,
+     "orbit": 16,
+     "blend": 0.35
+    }
+   ]
+  },
+  {
+   "id": "payoff",
+   "narration": "It doesn't wash your plates; it blasts them clean with a high-heat storm.",
+   "objective": "the REAL object: a photorealistic dishwasher, turning slowly while the camera pushes in (hook, outro or 'this is the device')",
+   "background": "garage",
+   "keywords": [
+    "high-heat storm"
+   ],
+   "objects": [
+    {
+     "id": "obj",
+     "kind": "asset",
+     "params": {
+      "asset_id": "sf_compact_dishwasher_18_width_sa",
+      "size": 3.0
+     }
+    }
+   ],
+   "actions": [
+    {
+     "target": "obj",
+     "do": "spin",
+     "at": 0.0,
+     "params": {
+      "rate": 6,
+      "axis": "z"
+     }
+    }
+   ],
+   "shots": [
+    {
+     "type": "push_in",
+     "target": "obj",
+     "frame": [
+      "obj"
+     ],
+     "azimuth": -35,
+     "elevation": 38,
+     "lens": 50,
+     "orbit": 24.0,
+     "blend": 0.35,
+     "rise": -15
+    }
+   ]
+  }
+ ]
+}
