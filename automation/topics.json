@@ -765,8 +765,10 @@
     "cover_hook_2": "CRANKING 400 LBS OF STEEL?!",
     "cover_tag": "AUTOMOTIVE",
     "cover_sticker": "15:1 TORQUE MULTIPLIER",
-    "status": "pending",
-    "video_path": null
+    "status": "rendered",
+    "video_path": "export/how-starter-motors-crank-engines_reel.mp4",
+    "run_id": "47016088492",
+    "rendered_at": 1796271465.122417
   },
   {
     "id": "how_regenerative_braking_works",

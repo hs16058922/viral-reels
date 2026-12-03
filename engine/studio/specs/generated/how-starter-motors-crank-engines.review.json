@@ -1,6 +1,119 @@
 {
- "passed": false,
- "unsupported": "starter_motor, starter_motor_cutaway, starter_solenoid, overrunning_clutch, flywheel_ring_gear",
+ "passed": true,
  "drafter": "gemini",
- "history": []
+ "history": [
+  {
+   "drafter": "gemini",
+   "board": {
+    "title": "Starter Motor Secrets",
+    "hook_text": "STRONGER THAN ENGINE",
+    "look": "machine_shop",
+    "scenes": [
+     {
+      "id": "hook",
+      "shot": "electric_motor",
+      "narration": "A soda can is stronger than your engine. This tiny motor forces four hundred pounds of metal to life. But how?",
+      "keywords": [
+       "four hundred pounds"
+      ],
+      "callouts": [
+       {
+        "part": "electric_motor_housing",
+        "at": "tiny motor"
+       }
+      ]
+     },
+     {
+      "id": "magnetic_force",
+      "shot": "electromagnet_cutaway",
+      "narration": "Electricity creates a magnetic force like a giant invisible hand. And this part is insane.",
+      "keywords": [
+       "invisible hand"
+      ],
+      "callouts": [
+       {
+        "part": "electromagnet_coil",
+        "at": "magnetic force"
+       }
+      ]
+     },
+     {
+      "id": "gear_reduction",
+      "shot": "gear_pair",
+      "narration": "A tiny gear multiplies that force fifteen times, like the low gear on a bike. But there is a danger.",
+      "keywords": [
+       "fifteen times"
+      ],
+      "callouts": [
+       {
+        "part": "gear_pair_gear_small",
+        "at": "tiny gear"
+       }
+      ],
+      "label": "15:1 RATIO"
+     },
+     {
+      "id": "clutch_safety",
+      "shot": "ball_bearing",
+      "narration": "The engine would spin the motor to destruction if it didn't let go in a split second.",
+      "keywords": [
+       "split second"
+      ],
+      "callouts": [
+       {
+        "part": "ball_bearing_inner_race",
+        "at": "let go"
+       }
+      ]
+     },
+     {
+      "id": "payoff",
+      "shot": "piston_engine",
+      "narration": "That\u2019s how a soda can wakes up your massive engine.",
+      "keywords": [
+       "massive engine"
+      ],
+      "callouts": [
+       {
+        "part": "piston_engine_cylinder",
+        "at": "massive engine"
+       }
+      ]
+     }
+    ]
+   },
+   "review": [
+    {
+     "id": "hook",
+     "score": 10,
+     "problems": "None. The cutaway brushless electric motor is well framed and visually accurate to the scene objective.",
+     "fix": "None."
+    },
+    {
+     "id": "magnetic_force",
+     "score": 10,
+     "problems": "None. The electromagnet cutaway cleanly shows the internal core and outer coil.",
+     "fix": "None."
+    },
+    {
+     "id": "gear_reduction",
+     "score": 6,
+     "problems": "The left gear is cut off by the edge of the frame.",
+     "fix": "Zoom out or reframe so both gears are fully visible in the shot."
+    },
+    {
+     "id": "clutch_safety",
+     "score": 6,
+     "problems": "The low, edge-on camera angle obscures the internal details and ball bearings of the component.",
+     "fix": "Tilt the camera to a high 3/4 perspective to clearly reveal the internal bearing construction."
+    },
+    {
+     "id": "payoff",
+     "score": 9,
+     "problems": "None. Clear cutaway display of the single cylinder 4-stroke engine components.",
+     "fix": "None."
+    }
+   ]
+  }
+ ]
 }
