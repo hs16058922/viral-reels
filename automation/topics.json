@@ -928,8 +928,10 @@
     "cover_hook_2": "5V TAMES 400 VOLTS?!",
     "cover_tag": "PHYSICS & MECHANISMS",
     "cover_sticker": "GALVANIC ISOLATION",
-    "status": "pending",
-    "video_path": null
+    "status": "rendered",
+    "video_path": "export/how_relays_switch_high_voltage_reel.mp4",
+    "run_id": "47428725408",
+    "rendered_at": 1796427924.722584
   },
   {
     "id": "power-drill-gearbox-torque",

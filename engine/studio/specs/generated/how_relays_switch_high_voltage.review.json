@@ -1,6 +1,100 @@
 {
- "passed": false,
- "unsupported": "relay_hero, relay_cutaway, relay_armature, relay_contact_pads, galvanic_isolation_visual",
+ "passed": true,
  "drafter": "gemini",
- "history": []
+ "history": [
+  {
+   "drafter": "gemini",
+   "board": {
+    "title": "How a Relay Switches Deadly Voltage",
+    "hook_text": "5 VOLTS. DEADLY POWER.",
+    "look": "neon",
+    "scenes": [
+     {
+      "id": "hook",
+      "shot": "electromagnet",
+      "narration": "Five tiny volts can trigger a deadly high-voltage surge. So why doesn't that power fry your switch?",
+      "keywords": [
+       "Five tiny volts"
+      ],
+      "callouts": [
+       {
+        "part": "electromagnet_lead_a",
+        "at": "Five tiny volts"
+       }
+      ],
+      "label": "5 VOLTS"
+     },
+     {
+      "id": "magnetize",
+      "shot": "electromagnet_cutaway",
+      "narration": "Your safe signal flows through a coiled wire. This turns an iron core magnetic. But here is the trick.",
+      "keywords": [
+       "coiled wire"
+      ],
+      "callouts": [
+       {
+        "part": "electromagnet_coil",
+        "at": "coiled wire"
+       }
+      ]
+     },
+     {
+      "id": "gap",
+      "shot": "bar_magnet",
+      "narration": "The magnetic pull leaps across an air gap, snapping separate heavy contacts together. But how does it disconnect?",
+      "keywords": [
+       "air gap"
+      ],
+      "callouts": [
+       {
+        "part": "bar_magnet_north",
+        "at": "magnetic pull"
+       }
+      ],
+      "label": "AIR GAP"
+     },
+     {
+      "id": "payoff",
+      "shot": "electromagnet",
+      "narration": "Because the wires never touch, five volts safely flip deadly power without frying your switch.",
+      "keywords": [
+       "five volts"
+      ],
+      "callouts": [
+       {
+        "part": "electromagnet_lead_b",
+        "at": "five volts"
+       }
+      ]
+     }
+    ]
+   },
+   "review": [
+    {
+     "id": "hook",
+     "score": 4,
+     "problems": "The electromagnet is poorly framed and positioned at the bottom of the screen with its lower half cut off, failing to show 'the whole thing'.",
+     "fix": "Pull the camera back and center the electromagnet in the frame so the full assembly is visible."
+    },
+    {
+     "id": "magnetize",
+     "score": 6,
+     "problems": "While the core has a sliced face, the outer coil remains completely intact, concealing the cross-section of the windings and internal structure.",
+     "fix": "Slice through the front half of the coil windings along with the core so the internal relationship between coil and core is clearly revealed."
+    },
+    {
+     "id": "gap",
+     "score": 3,
+     "problems": "The bar magnet is cut off at the top and bottom due to tight framing, and showing just a bar magnet does not communicate the air gap or relay contacts mentioned in the narration.",
+     "fix": "Zoom out to frame the entire object, and include the movable contact/armature across the air gap to match the narration."
+    },
+    {
+     "id": "payoff",
+     "score": 3,
+     "problems": "The camera is cropped in far too close, cutting off the top, bottom, and left side of the electromagnet instead of showing the complete object.",
+     "fix": "Zoom out and re-center the electromagnet to present the full object within the vertical frame."
+    }
+   ]
+  }
+ ]
 }
