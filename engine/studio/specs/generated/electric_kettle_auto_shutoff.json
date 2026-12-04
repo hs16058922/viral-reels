@@ -1,0 +1,257 @@
+{
+ "title": "How Electric Kettles Know When to Turn Off",
+ "hook_text": "ZERO THERMOMETERS",
+ "scenes": [
+  {
+   "id": "hook",
+   "narration": "Your electric kettle has zero thermometers inside. So how does it know when to shut off?",
+   "objective": "the REAL object: a photorealistic electric kettle, turning slowly while the camera pushes in (hook, outro or 'this is the device')",
+   "background": "aero_lab",
+   "keywords": [
+    "zero thermometers"
+   ],
+   "objects": [
+    {
+     "id": "obj",
+     "kind": "asset",
+     "params": {
+      "asset_id": "vintage_electric_kettle",
+      "size": 3.0
+     }
+    }
+   ],
+   "actions": [
+    {
+     "target": "obj",
+     "do": "spin",
+     "at": 0.0,
+     "params": {
+      "rate": 6,
+      "axis": "z"
+     }
+    }
+   ],
+   "shots": [
+    {
+     "type": "rush",
+     "target": "obj",
+     "frame": [
+      "obj"
+     ],
+     "azimuth": -35,
+     "elevation": 16,
+     "lens": 50,
+     "orbit": 24.0,
+     "blend": 0.35
+    },
+    {
+     "type": "push_in",
+     "target": "obj",
+     "frame": [
+      "obj"
+     ],
+     "azimuth": 30,
+     "elevation": 34,
+     "lens": 50,
+     "orbit": 24.0,
+     "blend": 0.35,
+     "at": "So how does",
+     "rise": 0.0
+    }
+   ]
+  },
+  {
+   "id": "element",
+   "narration": "Inside the base, an electric coil pumps out fierce heat. But boiling water never triggers the switch.",
+   "objective": "A sheathed electric heating element (Calrod) featuring a nichrome resistance coil, magnesium oxide insulation, and a stainless steel outer sheath.: sliced open (front half removed) to show the internal parts working",
+   "background": "aero_lab",
+   "keywords": [
+    "electric coil"
+   ],
+   "label": "HEATING COIL",
+   "objects": [
+    {
+     "id": "calrod_heating_element",
+     "kit": "calrod_heating_element",
+     "cut": [
+      0,
+      -1,
+      0
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "target": "calrod_heating_element_coil",
+     "do": "pulse",
+     "at": 0.0,
+     "params": {
+      "amount": 0.1,
+      "hz": 0.8
+     }
+    },
+    {
+     "target": "calrod_heating_element_coil",
+     "do": "highlight",
+     "at": "electric coil",
+     "duration": 2.0,
+     "params": {
+      "color": "#FFD24A",
+      "strength": 1.2
+     },
+     "sfx": "pop"
+    }
+   ],
+   "shots": [
+    {
+     "type": "orbit",
+     "target": "calrod_heating_element",
+     "frame": [
+      "calrod_heating_element"
+     ],
+     "azimuth": 22,
+     "elevation": 18,
+     "orbit": -48.0,
+     "blend": 0.35
+    },
+    {
+     "type": "macro",
+     "target": "calrod_heating_element_coil",
+     "frame": [
+      "calrod_heating_element_coil"
+     ],
+     "at": "electric coil",
+     "azimuth": 4,
+     "elevation": 26,
+     "orbit": 16,
+     "blend": 0.35
+    }
+   ]
+  },
+  {
+   "id": "steam_channel",
+   "narration": "A metal sheath protects the coil while transferring heat. Rising steam rushes down a secret handle tube. And this next part is wild.",
+   "objective": "A sheathed electric heating element (Calrod) featuring a nichrome resistance coil, magnesium oxide insulation, and a stainless steel outer sheath.: the whole thing, orbiting, moving as it does in reality",
+   "background": "aero_lab",
+   "keywords": [
+    "metal sheath",
+    "Rising steam"
+   ],
+   "objects": [
+    {
+     "id": "calrod_heating_element",
+     "kit": "calrod_heating_element"
+    }
+   ],
+   "actions": [
+    {
+     "target": "calrod_heating_element_coil",
+     "do": "pulse",
+     "at": 0.0,
+     "params": {
+      "amount": 0.1,
+      "hz": 0.8
+     }
+    },
+    {
+     "target": "calrod_heating_element_sheath",
+     "do": "highlight",
+     "at": "metal sheath",
+     "duration": 2.0,
+     "params": {
+      "color": "#FFD24A",
+      "strength": 1.2
+     },
+     "sfx": "pop"
+    }
+   ],
+   "shots": [
+    {
+     "type": "orbit",
+     "target": "calrod_heating_element",
+     "frame": [
+      "calrod_heating_element"
+     ],
+     "azimuth": -32,
+     "elevation": 8,
+     "orbit": 14.399999999999999,
+     "blend": 0.35,
+     "rise": 40
+    },
+    {
+     "type": "macro",
+     "target": "calrod_heating_element_sheath",
+     "frame": [
+      "calrod_heating_element_sheath"
+     ],
+     "at": "metal sheath",
+     "azimuth": -14,
+     "elevation": 16,
+     "orbit": 16,
+     "blend": 0.35
+    }
+   ]
+  },
+  {
+   "id": "snap_switch",
+   "narration": "Hot steam hits a curved disc, snapping it inside-out in one millisecond. That snap breaks the circuit, shutting it off with zero thermometers.",
+   "objective": "the REAL object: a photorealistic electric kettle, turning slowly while the camera pushes in (hook, outro or 'this is the device')",
+   "background": "aero_lab",
+   "keywords": [
+    "one millisecond",
+    "zero thermometers"
+   ],
+   "label": "< 1 MILLISECOND",
+   "objects": [
+    {
+     "id": "obj",
+     "kind": "asset",
+     "params": {
+      "asset_id": "vintage_electric_kettle",
+      "size": 3.0
+     }
+    }
+   ],
+   "actions": [
+    {
+     "target": "obj",
+     "do": "spin",
+     "at": 0.0,
+     "params": {
+      "rate": 6,
+      "axis": "z"
+     }
+    }
+   ],
+   "shots": [
+    {
+     "type": "pull_out",
+     "target": "obj",
+     "frame": [
+      "obj"
+     ],
+     "azimuth": -35,
+     "elevation": 16,
+     "lens": 50,
+     "orbit": 9.600000000000001,
+     "blend": 0.35,
+     "rise": -25
+    },
+    {
+     "type": "push_in",
+     "target": "obj",
+     "frame": [
+      "obj"
+     ],
+     "azimuth": 30,
+     "elevation": 34,
+     "lens": 50,
+     "orbit": 9.600000000000001,
+     "blend": 0.35,
+     "rise": 0.0,
+     "at": "That snap breaks"
+    }
+   ]
+  }
+ ]
+}

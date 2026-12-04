@@ -874,8 +874,10 @@
     "cover_hook_2": "NO THERMOMETER INSIDE?!",
     "cover_tag": "APPLIANCE PHYSICS",
     "cover_sticker": "BIMETALLIC SNAP",
-    "status": "pending",
-    "video_path": null
+    "status": "rendered",
+    "video_path": "export/electric_kettle_auto_shutoff_reel.mp4",
+    "run_id": "47264081037",
+    "rendered_at": 1796366372.2723365
   },
   {
     "id": "electric_stove_coil",

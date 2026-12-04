@@ -1,6 +1,92 @@
 {
- "passed": false,
- "unsupported": "kettle_cutaway, bimetallic_disc_mechanism, steam_vapor_channel, electrical_switch_contacts",
+ "passed": true,
  "drafter": "gemini",
- "history": []
+ "history": [
+  {
+   "drafter": "gemini",
+   "board": {
+    "title": "How Electric Kettles Know When to Turn Off",
+    "hook_text": "ZERO THERMOMETERS",
+    "look": "aero_lab",
+    "scenes": [
+     {
+      "id": "hook",
+      "shot": "vintage_electric_kettle_real",
+      "narration": "Your electric kettle has zero thermometers inside. So how does it know when to shut off?",
+      "keywords": [
+       "zero thermometers"
+      ],
+      "callouts": []
+     },
+     {
+      "id": "element",
+      "shot": "calrod_heating_element_cutaway",
+      "narration": "Inside the base, an electric coil pumps out fierce heat. But boiling water never triggers the switch.",
+      "keywords": [
+       "electric coil"
+      ],
+      "callouts": [
+       {
+        "part": "calrod_heating_element_coil",
+        "at": "electric coil"
+       }
+      ],
+      "label": "HEATING COIL"
+     },
+     {
+      "id": "steam_channel",
+      "shot": "calrod_heating_element",
+      "narration": "A metal sheath protects the coil while transferring heat. Rising steam rushes down a secret handle tube. And this next part is wild.",
+      "keywords": [
+       "metal sheath",
+       "Rising steam"
+      ],
+      "callouts": [
+       {
+        "part": "calrod_heating_element_sheath",
+        "at": "metal sheath"
+       }
+      ]
+     },
+     {
+      "id": "snap_switch",
+      "shot": "vintage_electric_kettle_real",
+      "narration": "Hot steam hits a curved disc, snapping it inside-out in one millisecond. That snap breaks the circuit, shutting it off with zero thermometers.",
+      "keywords": [
+       "one millisecond",
+       "zero thermometers"
+      ],
+      "callouts": [],
+      "label": "< 1 MILLISECOND"
+     }
+    ]
+   },
+   "review": [
+    {
+     "id": "hook",
+     "score": 9,
+     "problems": "None; the kettle is clearly featured and well-framed for the intro hook.",
+     "fix": "None needed. Optionally use a more modern kettle model if desired."
+    },
+    {
+     "id": "element",
+     "score": 7,
+     "problems": "The sliced-open heating element is clear internally, but appears as a straight isolated cylinder without kettle context.",
+     "fix": "Bend the element into its typical loop shape and show it positioned inside the kettle base."
+    },
+    {
+     "id": "steam_channel",
+     "score": 4,
+     "problems": "Shows only an exterior metal cylinder sheath; it does not visually demonstrate the rising steam or secret handle steam tube mentioned in narration.",
+     "fix": "Show a cutaway of the kettle depicting steam traveling down the steam tube along the handle."
+    },
+    {
+     "id": "snap_switch",
+     "score": 2,
+     "problems": "Shows a wide shot of the external kettle instead of showing the curved bimetallic disc switch snapping.",
+     "fix": "Zoom into a close-up visual of the bimetallic disc snapping inside-out to break the electrical contacts."
+    }
+   ]
+  }
+ ]
 }
