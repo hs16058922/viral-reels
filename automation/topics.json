@@ -901,8 +901,10 @@
     "cover_hook_2": "1,500\u00b0F WITHOUT SHORTING?!",
     "cover_tag": "KITCHEN TECH",
     "cover_sticker": "3D CUTAWAY",
-    "status": "pending",
-    "video_path": null
+    "status": "rendered",
+    "video_path": "export/electric_stove_coil_reel.mp4",
+    "run_id": "47374609174",
+    "rendered_at": 1796409866.341283
   },
   {
     "id": "how_relays_switch_high_voltage",
