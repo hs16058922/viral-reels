@@ -17,7 +17,7 @@ GEMINI_MODELS = [m.strip() for m in os.getenv(
 OPENROUTER_MODELS = [m.strip() for m in os.getenv(
     "OPENROUTER_MODELS", "nvidia/nemotron-3-ultra-550b-a55b:free,google/gemma-4-31b-it:free,nvidia/nemotron-3.5-super-vl:free",
 ).split(",") if m.strip()]
-TIMEOUT = 180
+TIMEOUT = 300  # the strong reasoning models think for minutes
 
 
 class Unavailable(RuntimeError):
@@ -77,11 +77,13 @@ def _openrouter(prompt: str, model: str, key: str, temperature: float) -> str:
     return data["choices"][0]["message"].get("content") or ""
 
 
-def ask(prompt: str, temperature: float = 0.9, json_out: bool = True) -> str:
-    """Text from the first free model that answers (logged, so the Actions log shows who wrote what)."""
+def ask(prompt: str, temperature: float = 0.9, json_out: bool = True, prefer: tuple[str, ...] = ()) -> str:
+    """Text from the first free model that answers (logged, so the Actions log shows who wrote what).
+    `prefer`: stronger (slower) Gemini models to try first, e.g. for the creative steps."""
     calls = []
     if key := os.getenv("GEMINI_API_KEY") or os.getenv("GOOGLE_API_KEY"):
-        calls += [(m, lambda m=m: _gemini(prompt, m, key, temperature, json_out)) for m in GEMINI_MODELS]
+        models = list(dict.fromkeys([*prefer, *GEMINI_MODELS]))
+        calls += [(m, lambda m=m: _gemini(prompt, m, key, temperature, json_out)) for m in models]
     if key2 := os.getenv("OPENROUTER_API_KEY"):
         calls += [(m, lambda m=m: _openrouter(prompt, m, key2, temperature)) for m in OPENROUTER_MODELS]
     for name, call in calls:

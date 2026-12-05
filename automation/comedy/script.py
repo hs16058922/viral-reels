@@ -33,34 +33,28 @@ LOOK = {
 SKINS = ["#f1c27d", "#e0ac69", "#c68642", "#8d5524", "#ffdbac", "#d4a373"]
 
 
-def prompt(recent: list[dict], voices: dict[str, str]) -> str:
+def prompt(recent: list[dict], voices: dict[str, str], joke: dict) -> str:
     rec = "\n".join(f"- {r.get('title')} | place {r.get('place')} | names {', '.join(r.get('names', []))} | "
                     f"voices {', '.join(r.get('voices', []))} | theme {r.get('theme')}" for r in recent[-12:]) or "- (none yet)"
     vlist = "\n".join(f"  {k}: {v}" for k, v in voices.items())
     look = "\n".join(f"  {k}: {' | '.join(v)}" for k, v in LOOK.items())
-    return f"""You are the head writer of a viral Hindi cartoon comedy channel (Instagram Reels + YouTube Shorts),
-known for savage, slightly dark desi humour that makes people laugh out loud and send it to friends.
-Write a fresh 15-30 second sketch. Return ONLY JSON.
+    core = joke.get("dialogue", "")
+    punch = joke.get("sharper_punchline") or joke.get("punchline", "")
+    return f"""You stage dark Hindi cartoon jokes as 15-30 second Reels. The joke is already chosen by our judges:
+THE JOKE: {core}
+FINAL PUNCHLINE (keep it word for word or make it even shorter; it must be the LAST line): {punch}
 
-WHAT MAKES PEOPLE LAUGH AND SHARE
-1. HOOK (first 2 seconds): the first spoken line drops the viewer into a situation that already feels wrong or
-   loaded ("डॉक्टर साहब, ऑपरेशन के बाद मैं गिटार बजा पाऊँगा?"). hook_text: on-screen teaser, max 7 words,
-   promises a twist without giving it away ("आख़िरी लाइन पर दिमाग़ हिल जाएगा").
-2. MISDIRECTION: the setup makes the viewer expect one thing; the punchline flips it. The funniest punchlines
-   reveal something the viewer did not see coming, recast everything before it, and are SHORT (the last 3-8 words
-   carry the hit). Never explain the joke. Never end on a moral.
-3. DARK EDGE (we like it a little dark): death and Yamraj, ghosts, hospital bills, doctors who don't care, savage
-   relatives, marriage as a prison, bosses as tyrants, exam results, kids with zero filter, inheritance and wills,
-   insurance, "log kya kahenge", unemployment, dating disasters, gold-digging relatives. Deadpan cruelty, brutal
-   honesty, irony, gallows humour.
-   Hard limits (the account must stay up): no suicide or self-harm, no sexual content, no slurs, no religion, caste,
-   politics, region or body-shaming, no real people, no violence played as admirable, nothing about real tragedies.
-4. ESCALATION: each line makes it worse or weirder (rule of three works: two normal beats, third one breaks).
-5. Simple spoken Hindi in Devanagari, the way people actually talk (Hinglish words in Devanagari are fine: "बॉस",
-   "मोबाइल"). Each line max 14 words. Total 30-70 words. No emojis. Use "!", "?", "..." so the actors can perform it.
-6. Every reel must feel NEW: different situation, place, character types, names, voices and joke engine
-   (misdirection, savage reply, dark twist, deadpan, kid logic, irony, absurd escalation, callback) from these:
+Turn it into ONE sketch. Return ONLY JSON.
+1. HOOK: the first line must make the viewer need the ending within 2 seconds. hook_text: on-screen teaser, max
+   7 words, promises a twist without giving it away (never spoil the punchline).
+2. Keep the joke's misdirection: the setup lines must make the viewer expect love, grief or duty. Do not add
+   lines that hint at the twist. Do not add anything after the punchline. Do not soften the darkness.
+3. 3-6 lines, each max 14 words, 25-70 words total, simple spoken Hindi in Devanagari, no emojis. Use "!", "?",
+   "..." so the actors can perform it.
+4. Pick the place, time, characters and voices that make it funniest, and different from these recent reels:
 {rec}
+5. Hard limits: no suicide or self-harm, sexual content, slurs, religion, caste, politics, region or body-shaming,
+   real people or real tragedies.
 
 CHARACTERS: 2 or 3, visually and vocally distinct (contrast body, hair, outfit colour). Give each:
   "id": short english slug, "name": Hindi name or role (e.g. "पप्पू", "शर्मा जी", "यमराज", "भूत"),
@@ -80,9 +74,7 @@ last line. sfx: at most 2 lines with a sound, only where it lands a beat. The pu
 "end_sound": the sting after the punchline, one of {END_SOUNDS} (evil_crowd_laugh suits dark endings,
 sad_trombone suits a loser ending). A crowd laugh always plays after it.
 
-Write THREE different sketches (different situations and joke engines).
-JSON: {{"candidates": [sketch, sketch, sketch]}}
-where each sketch is:
+JSON:
 {{"id": "english_snake_case_slug", "title": "Hindi title", "theme": "2-4 english words", "joke_style": str,
   "hook_text": str, "place": one of {PLACES}, "time": "day"|"evening"|"night",
   "sign_text": "optional 1-3 Hindi words for a sign/board in the scene, or empty",
@@ -142,49 +134,19 @@ def clean(s: dict, voices: dict[str, str]) -> dict:
     return s
 
 
-EDITOR = """You are a ruthless Indian comedy editor (think the sharpest writers of desi stand-up and sketch shows).
-Below are 3 draft Hindi cartoon sketches as JSON. For each, score 1-10 how hard a 20-30 year old Indian would laugh
-and want to share it (be harsh: predictable = 4, groan = 5, real laugh = 8+).
-Take the best one and PUNCH IT UP: sharper misdirection, a shorter and more savage or darker punchline (the hit in
-the last 3-8 words), cut any line that doesn't build, keep it 30-70 words, keep the same JSON fields, character ids,
-looks and voices. Keep the hard limits (no suicide/self-harm, sexual content, slurs, religion, caste, politics,
-body-shaming, real people). Make each "delivery" a vivid acting note.
-Return ONLY JSON: {{"scores": [n, n, n], "best": index, "why": "one line", "sketch": <the punched-up sketch>}}
-
-DRAFTS:
-{drafts}
-"""
-
-
-def edit(cands: list[dict], voices: dict[str, str]) -> dict:
-    """Second opinion: score the drafts, keep the funniest, sharpen it. Falls back to the first draft."""
-    try:
-        text = llm.ask(EDITOR.format(drafts=json.dumps(cands, ensure_ascii=False)), temperature=0.7)
-        data = json.loads(text[text.index("{"):text.rindex("}") + 1])
-        log.info("editor scores %s, best %s: %s", data.get("scores"), data.get("best"), str(data.get("why"))[:120])
-        return clean(data["sketch"], voices)
-    except Exception as e:  # noqa: BLE001 — the drafts are still good enough to use
-        log.warning("editor pass failed (%s); using the first draft", str(e)[:150])
-        return cands[0]
-
-
 def write(recent: list[dict], voices: dict[str, str], attempts: int = 3) -> dict:
-    """Three drafts from the writer, then the editor picks and punches up the funniest."""
+    """Pick the funniest dark joke first (brainstorm + judge), then stage it as a sketch."""
+    from automation.comedy import jokes
+    joke = jokes.pick([r.get("punchline", "") for r in recent if r.get("punchline")])
+    log.info("joke (%s, score %s): %s", joke.get("engine"), joke.get("score"), joke.get("dialogue", "")[:200])
     err = ""
     for _ in range(attempts):
-        text = llm.ask(prompt(recent, voices) + (f"\nYour last answer was rejected: {err}. Fix that." if err else ""))
+        text = llm.ask(prompt(recent, voices, joke) + (f"\nYour last answer was rejected: {err}. Fix that." if err else ""))
         try:
             data = json.loads(text[text.index("{"):text.rindex("}") + 1])
-            raw = data.get("candidates") or [data]
-            cands = []
-            for c in raw:
-                try:
-                    cands.append(clean(c, voices))
-                except (ValueError, StopIteration, TypeError, AttributeError) as e:
-                    err = str(e)[:200]
-            if cands:
-                return edit(cands, voices) if len(cands) > 1 else cands[0]
-            raise ValueError(err)
-        except (ValueError, json.JSONDecodeError, StopIteration) as e:
+            s = clean(data.get("sketch", data) if isinstance(data, dict) else data, voices)
+            s["joke"] = joke
+            return s
+        except (ValueError, json.JSONDecodeError, StopIteration, TypeError, AttributeError) as e:
             err = str(e)[:200]
     raise ValueError(f"no usable script after {attempts} tries: {err}")

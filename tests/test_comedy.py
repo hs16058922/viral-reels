@@ -40,11 +40,20 @@ class TestScript(unittest.TestCase):
         with self.assertRaises(ValueError):
             script.clean(sketch(characters=sketch()["characters"][:1]), voice.DESCRIPTIONS)
 
-    def test_best_of_three_falls_back_to_a_usable_candidate(self):
-        bad = sketch(characters=[])
-        reply = '{"candidates": [%s, %s], "best": 0}' % (__import__("json").dumps(bad), __import__("json").dumps(sketch()))
-        with mock.patch.object(script.llm, "ask", return_value=reply):
-            self.assertEqual(script.write([], voice.DESCRIPTIONS)["id"], "pappupaise")
+    def test_write_stages_the_judged_joke(self):
+        joke = {"dialogue": "A / B", "punchline": "P", "engine": "x", "score": 8}
+        with mock.patch("automation.comedy.jokes.pick", return_value=joke), \
+                mock.patch.object(script.llm, "ask", return_value=__import__("json").dumps(sketch())):
+            s = script.write([], voice.DESCRIPTIONS)
+        self.assertEqual((s["id"], s["joke"]["punchline"]), ("pappupaise", "P"))
+
+    def test_judge_picks_the_winner(self):
+        from automation.comedy import jokes
+        pitches = '{"jokes": [{"dialogue": "a / b", "punchline": "b"}, {"dialogue": "c / d", "punchline": "d"}]}'
+        verdict = '{"scores": [4, 8], "best": 1, "sharper_punchline": "D!", "why": "x"}'
+        with mock.patch.object(jokes.llm, "ask", side_effect=[pitches, verdict]):
+            win = jokes.pick(["old"])
+        self.assertEqual((win["punchline"], win["score"], win["sharper_punchline"]), ("d", 8, "D!"))
 
 
 class TestVoices(unittest.TestCase):

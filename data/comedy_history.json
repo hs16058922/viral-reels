@@ -68,5 +68,23 @@
   "punchline": "नहीं, तुम्हारी जगह कल बीस हज़ार का फ्रेशर बैठेगा!",
   "tts": "gemini",
   "date": "2026-12-06"
+ },
+ {
+  "id": "dadaji_face_lock_otp_12060058",
+  "title": "दादाजी का फेस लॉक",
+  "place": "rooftop",
+  "theme": "grandpa inheritance face lock twist",
+  "joke_style": "dark comedy",
+  "names": [
+   "दादाजी",
+   "पोता"
+  ],
+  "voices": [
+   "dadaji",
+   "naughty_boy"
+  ],
+  "punchline": "नहीं, बस आपका फेस-लॉक खोलकर बैंक का ओटीपी देखना है।",
+  "tts": "gemini",
+  "date": "2026-12-06"
  }
 ]
