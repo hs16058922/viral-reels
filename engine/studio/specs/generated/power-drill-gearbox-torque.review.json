@@ -1,6 +1,95 @@
 {
- "passed": false,
- "unsupported": "planetary gear system (sun, planet, and ring gears), adjustable spring-loaded clutch mechanism, and a power drill internal cutaway",
+ "passed": true,
  "drafter": "gemini",
- "history": []
+ "history": [
+  {
+   "drafter": "gemini",
+   "board": {
+    "title": "How Power Drills Multiply Torque",
+    "hook_text": "WEAK MOTOR. HUGE POWER.",
+    "look": "machine_shop",
+    "scenes": [
+     {
+      "id": "hook",
+      "shot": "Drill_01_real",
+      "narration": "Your drill's motor is surprisingly weak. You could stop it with two fingers.",
+      "keywords": [
+       "surprisingly weak"
+      ],
+      "callouts": []
+     },
+     {
+      "id": "motor",
+      "shot": "electric_motor_cutaway",
+      "narration": "The rotor spins twenty thousand times a minute, yet has almost zero turning muscle. So how does it chew through solid oak?",
+      "keywords": [
+       "turning muscle"
+      ],
+      "callouts": [
+       {
+        "part": "electric_motor_rotor",
+        "at": "The rotor spins"
+       }
+      ],
+      "label": "20,000 RPM"
+     },
+     {
+      "id": "gears",
+      "shot": "gear_pair",
+      "narration": "Gears sacrifice that blistering speed, trading RPM for massive twisting force. But all that pressure needs somewhere to go.",
+      "keywords": [
+       "twisting force"
+      ],
+      "callouts": [
+       {
+        "part": "gear_pair_gear_small",
+        "at": "Gears sacrifice"
+       }
+      ],
+      "label": "TORQUE MULTIPLIER"
+     },
+     {
+      "id": "bearing_payoff",
+      "shot": "ball_bearing",
+      "narration": "Heavy steel balls absorb the crushing push, letting that tiny, weak motor drive giant screws effortlessly.",
+      "keywords": [
+       "crushing push"
+      ],
+      "callouts": [
+       {
+        "part": "ball_bearing_ball_0",
+        "at": "Heavy steel balls"
+       }
+      ]
+     }
+    ]
+   },
+   "review": [
+    {
+     "id": "hook",
+     "score": 7,
+     "problems": "Drill appears floating with slightly detached environmental lighting.",
+     "fix": "Enhance contact shadows and environmental integration."
+    },
+    {
+     "id": "motor",
+     "score": 6,
+     "problems": "Internal components look stylized rather than photorealistic.",
+     "fix": "Add detailed coil windings and realistic metal textures."
+    },
+    {
+     "id": "gears",
+     "score": 5,
+     "problems": "Left gear is cropped out of frame and shafts are barely visible.",
+     "fix": "Widen framing to show both complete gears and shafts."
+    },
+    {
+     "id": "bearing_payoff",
+     "score": 7,
+     "problems": "Colored seal ring looks somewhat synthetic and flat.",
+     "fix": "Refine seal material texture and increase metal reflection detail."
+    }
+   ]
+  }
+ ]
 }

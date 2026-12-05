@@ -955,8 +955,10 @@
     "cover_hook_2": "20,000 RPM TO UNSTOPPABLE TORQUE?!",
     "cover_tag": "POWER TOOLS",
     "cover_sticker": "MECHANICAL TORQUE",
-    "status": "pending",
-    "video_path": null
+    "status": "rendered",
+    "video_path": "export/power-drill-gearbox-torque_reel.mp4",
+    "run_id": "47516018073",
+    "rendered_at": 1796480493.7619655
   },
   {
     "id": "quartz_wall_clock_movement",
