@@ -5,10 +5,6 @@ name: 3D Model Builder — new machines & real models
 # them (engine/studio/specs/generated/kits, assets/models, models_index.json). Parked topics that are now showable
 # go back in the queue.
 on:
-  schedule:
-    - cron: '35 1 * * *'
-    - cron: '5 6 * * *'
-    - cron: '35 11 * * *'
   workflow_dispatch:
     inputs:
       limit:
@@ -29,6 +25,7 @@ env:
 
 jobs:
   build-models:
+    if: false  # old 3D pipeline retired 2026-12-05 (Hindi 2D comedy pivot)
     runs-on: ubuntu-24.04
     timeout-minutes: 85
     steps:

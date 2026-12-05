@@ -59,6 +59,8 @@ def next_reel(topics: list[dict], history: list[dict]) -> dict | None:
 
 
 def pick(now: dt.datetime, topics: list[dict], history: list[dict], force: bool = False) -> dict | None:
+    if (ROOT / "automation" / "PAUSED").exists():  # channel pivot: nothing posts until this file is removed
+        return None
     if not force:
         if not in_slot(now):
             return None

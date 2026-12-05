@@ -29,11 +29,11 @@
     "id": "bladeless_fan",
     "title": "How Does a Bladeless Fan Actually Work?",
     "hook": "You can stick your entire arm straight through a bladeless fan. So where is the hurricane actually coming from?",
-    "script": "You can stick your entire arm through a bladeless fan. So where is the hurricane actually coming from?\nThe blades aren't missing. They're hidden inside the base, spinning a high-pressure impeller that sucks in thirty-three liters of air every single second.\nThe motor forces this air up into the hollow aerodynamic ring, firing it out through a razor-thin 1.3-millimeter slit around the inner rim.\nAs this high-speed jet shoots out, it hugs the 16-degree curved aerofoil ramp\u2014a fluid dynamics principle called the Coand\u0103 effect.\nThis rapid jet drops the air pressure inside the loop, creating a massive vacuum that pulls in fifteen times more surrounding air from behind and around the ring.\nOne liter of push becomes fifteen liters of smooth, buffeting-free wind.\nEngineering magic, hidden in plain sight. Tap follow on @CurioMotion for daily 3D breakdowns. What should we cut open next?",
+    "script": "You can stick your entire arm through a bladeless fan. So where is the hurricane actually coming from?\nThe blades aren't missing. They're hidden inside the base, spinning a high-pressure impeller that sucks in thirty-three liters of air every single second.\nThe motor forces this air up into the hollow aerodynamic ring, firing it out through a razor-thin 1.3-millimeter slit around the inner rim.\nAs this high-speed jet shoots out, it hugs the 16-degree curved aerofoil ramp—a fluid dynamics principle called the Coandă effect.\nThis rapid jet drops the air pressure inside the loop, creating a massive vacuum that pulls in fifteen times more surrounding air from behind and around the ring.\nOne liter of push becomes fifteen liters of smooth, buffeting-free wind.\nEngineering magic, hidden in plain sight. Tap follow on @CurioMotion for daily 3D breakdowns. What should we cut open next?",
     "bullets": [
       "Hidden base impeller forces 33L of air per second",
       "1.3mm precision slit shoots high-velocity air jet",
-      "The Coand\u0103 Effect bends airflow along a 16-degree aerofoil ramp",
+      "The Coandă Effect bends airflow along a 16-degree aerofoil ramp",
       "Low pressure vacuum multiplies surrounding airflow by 15x",
       "Zero choppy blades for completely silent laminar wind"
     ],
@@ -144,7 +144,7 @@
     "id": "ballpoint_pen",
     "title": "The Microscopic Engineering Inside a Ballpoint Pen",
     "hook": "Why does a ballpoint pen never leak a single drop in your pocket, but flows instantly the second you write?",
-    "script": "Why does a ballpoint pen never leak in your pocket, but rolls out ink instantly the moment you write?\nAt the tip sits a microscopic sphere made of tungsten carbide\u2014a material almost as hard as diamond\u2014polished to a tolerance of less than one micron.\nIt sits inside a brass socket crimped so precisely that surface tension alone forms a hermetic seal, preventing ink from leaking out.\nEven more fascinating: the ink inside is not a liquid. It is a thixotropic gel.\nAt rest, it behaves like a solid plug. But when the ball rolls across paper, the mechanical shear force instantly drops the ink's viscosity, rolling a paper-thin microscopic line onto the fibers.\nThe second you lift the pen, the ink instantly reverts to a solid seal.\nHit follow on @CurioMotion for daily precision engineering breakdowns. What everyday object should we inspect next?",
+    "script": "Why does a ballpoint pen never leak in your pocket, but rolls out ink instantly the moment you write?\nAt the tip sits a microscopic sphere made of tungsten carbide—a material almost as hard as diamond—polished to a tolerance of less than one micron.\nIt sits inside a brass socket crimped so precisely that surface tension alone forms a hermetic seal, preventing ink from leaking out.\nEven more fascinating: the ink inside is not a liquid. It is a thixotropic gel.\nAt rest, it behaves like a solid plug. But when the ball rolls across paper, the mechanical shear force instantly drops the ink's viscosity, rolling a paper-thin microscopic line onto the fibers.\nThe second you lift the pen, the ink instantly reverts to a solid seal.\nHit follow on @CurioMotion for daily precision engineering breakdowns. What everyday object should we inspect next?",
     "bullets": [
       "Tungsten carbide micro-sphere polished to 1-micron tolerance",
       "Precision crimped socket creates capillary surface tension seal",
@@ -229,8 +229,8 @@
     "hook": "At cruising altitude, the air outside your plane is -60 degrees and has almost zero oxygen. So where does the air you breathe come from?",
     "script": "At thirty-five thousand feet, the air outside your airplane is negative sixty degrees and thin enough to make you pass out in seconds. So where does your cabin air actually come from?\nIt comes straight out of the roaring jet engines.\nHigh-pressure compressor stages squeeze freezing outside air, compressing it until it reaches over four hundred degrees Fahrenheit.\nThis scorching bleed air is completely sterilized. Air conditioning packs then cool it through heat exchangers down to comfortable room temperature.\nAn outflow valve at the back of the fuselage constantly cracks open and closed by millimeters, balancing cabin pressure so you breathe like you're standing on an eight-thousand-foot mountain.\nYou aren't trapped in a sealed can. You are breathing engine-pressurized air that refreshes completely every three minutes.\nTap follow on @CurioMotion for your daily dose of hidden engineering. What aircraft mystery should we tackle next?",
     "bullets": [
-      "Engine compressor stages compress freezing -60\u00b0F thin atmospheric air",
-      "Compression generates 400\u00b0F heat that sterilizes ambient air",
+      "Engine compressor stages compress freezing -60°F thin atmospheric air",
+      "Compression generates 400°F heat that sterilizes ambient air",
       "Air cycle machines cool bleed air to room temperature",
       "Fuselage outflow valve meters cabin pressure to an equivalent 8,000ft altitude",
       "Full cabin air volume refreshes every 2 to 3 minutes"
@@ -255,7 +255,7 @@
     "id": "car_airbag_explosion",
     "title": "Why Car Airbags Don't Use Compressed Air",
     "hook": "Your car's airbag doesn't inflate with compressed gas. It inflates using a literal rocket explosion.",
-    "script": "Your car's airbag doesn't inflate using compressed air. It inflates with a controlled rocket chemical explosion.\nCompressed air tanks are far too slow to save your life. In a forty-mile-per-hour crash, your skull will strike the steering wheel in under fifty milliseconds.\nWhen crash sensors detect sudden deceleration, an electrical squib ignites a solid chemical propellant called sodium azide or guanidine nitrate.\nIn less than thirty milliseconds, the solid pellets burn violently, producing a massive cloud of harmless nitrogen gas.\nThis expands the nylon bag at over two hundred miles per hour\u2014faster than the blink of a human eye\u2014catching your head right before the impact.\nVents behind the bag immediately release the gas so your chest doesn't bounce back.\nA literal rocket engine, built into your steering wheel to save your life in a fraction of a second.\nHit follow on @CurioMotion for daily 3D mechanical breakdowns. What automotive secret should we unpack next?",
+    "script": "Your car's airbag doesn't inflate using compressed air. It inflates with a controlled rocket chemical explosion.\nCompressed air tanks are far too slow to save your life. In a forty-mile-per-hour crash, your skull will strike the steering wheel in under fifty milliseconds.\nWhen crash sensors detect sudden deceleration, an electrical squib ignites a solid chemical propellant called sodium azide or guanidine nitrate.\nIn less than thirty milliseconds, the solid pellets burn violently, producing a massive cloud of harmless nitrogen gas.\nThis expands the nylon bag at over two hundred miles per hour—faster than the blink of a human eye—catching your head right before the impact.\nVents behind the bag immediately release the gas so your chest doesn't bounce back.\nA literal rocket engine, built into your steering wheel to save your life in a fraction of a second.\nHit follow on @CurioMotion for daily 3D mechanical breakdowns. What automotive secret should we unpack next?",
     "bullets": [
       "Compressed air is too slow; crash impact requires sub-30ms inflation",
       "MEMS accelerometers trigger an electrical igniter upon deceleration",
@@ -274,7 +274,7 @@
     "cover_hook_2": "IT'S A ROCKET EXPLOSION?!",
     "cover_tag": "AUTOMOTIVE PHYSICS",
     "cover_sticker": "30-MILLISECOND BLAST",
-    "status": "rendered",
+    "status": "retired",
     "video_path": "export/car_airbag_explosion_reel.mp4",
     "run_id": "46506399504",
     "rendered_at": 1796083406.0546381
@@ -283,7 +283,7 @@
     "id": "microwave_magnetron",
     "title": "Why Microwaves Heat Soup But Never the Bowl",
     "hook": "A microwave oven doesn't heat food from the outside in. It heats it from the molecular inside out.",
-    "script": "A microwave oven doesn't heat food from the outside in. It targets water molecules directly using electromagnetic resonance.\nInside the wall sits a vacuum tube called a magnetron, firing waves at 2.45 gigahertz\u2014two point four five billion cycles per second.\nWater molecules are electric dipoles: positively charged on the hydrogen side, negatively charged on the oxygen side.\nAs the microwave's electric field flips back and forth billions of times a second, water molecules desperately try to align with the field, twisting and rotating at astronomical speed.\nThis violent molecular friction turns kinetic movement directly into boiling heat.\nGlass and ceramic bowls have no free dipoles, so the radiation passes straight through without warming them.\nThe oven doesn't cook your food. It forces the water inside your food to boil itself.\nHit follow on @CurioMotion for daily physics explained simply. What household device should we cut open next?",
+    "script": "A microwave oven doesn't heat food from the outside in. It targets water molecules directly using electromagnetic resonance.\nInside the wall sits a vacuum tube called a magnetron, firing waves at 2.45 gigahertz—two point four five billion cycles per second.\nWater molecules are electric dipoles: positively charged on the hydrogen side, negatively charged on the oxygen side.\nAs the microwave's electric field flips back and forth billions of times a second, water molecules desperately try to align with the field, twisting and rotating at astronomical speed.\nThis violent molecular friction turns kinetic movement directly into boiling heat.\nGlass and ceramic bowls have no free dipoles, so the radiation passes straight through without warming them.\nThe oven doesn't cook your food. It forces the water inside your food to boil itself.\nHit follow on @CurioMotion for daily physics explained simply. What household device should we cut open next?",
     "bullets": [
       "Magnetron vacuum tube produces 2.45 GHz electromagnetic radiation",
       "Water molecules act as microscopic electrical dipoles",
@@ -311,7 +311,7 @@
     "id": "abs_braking_system",
     "title": "Why Stomping Your Brakes Used to Cause Crashes",
     "hook": "Why does stomping on your brakes at full force make a car skidding harder, until ABS intervenes?",
-    "script": "When you slam your brakes in an emergency, your tires don't stop you faster by locking up. They completely lose control.\nPhysics dictates that static friction\u2014where tire rubber grips the pavement\u2014is up to thirty percent stronger than kinetic friction, which occurs when a locked tire skids like a hockey puck.\nOnce your wheels lock, you lose one hundred percent of your steering.\nThis is where ABS takes over. Magnetic wheel speed sensors detect a tire locking up in milliseconds.\nThe ABS hydraulic modulator pulses the brake fluid pressure up to twenty times per second\u2014rapidly releasing and reapplying the brake pad.\nThis keeps the tire right on the threshold of maximum static friction, letting you steer around obstacles while stopping in the shortest physical distance possible.\nThe rapid shutter in your pedal isn't a malfunction; it's physics saving your life.\nFollow @CurioMotion for daily engineering breakdowns. What should we explore next?",
+    "script": "When you slam your brakes in an emergency, your tires don't stop you faster by locking up. They completely lose control.\nPhysics dictates that static friction—where tire rubber grips the pavement—is up to thirty percent stronger than kinetic friction, which occurs when a locked tire skids like a hockey puck.\nOnce your wheels lock, you lose one hundred percent of your steering.\nThis is where ABS takes over. Magnetic wheel speed sensors detect a tire locking up in milliseconds.\nThe ABS hydraulic modulator pulses the brake fluid pressure up to twenty times per second—rapidly releasing and reapplying the brake pad.\nThis keeps the tire right on the threshold of maximum static friction, letting you steer around obstacles while stopping in the shortest physical distance possible.\nThe rapid shutter in your pedal isn't a malfunction; it's physics saving your life.\nFollow @CurioMotion for daily engineering breakdowns. What should we explore next?",
     "bullets": [
       "Static friction between rubber and road is ~30% stronger than kinetic sliding friction",
       "Locked wheels lose directional steering control completely",
@@ -453,7 +453,7 @@
     "hook": "A bullet train weighing over five hundred tons can float two inches above the tracks with zero wheels. Here's the electromagnetic magic.",
     "script": "A bullet train weighing five hundred tons can float two inches in the air with zero wheels touching the track. How does it defeat gravity?\nIt doesn't use ordinary magnets. It uses liquid helium-cooled superconducting electromagnets.\nWhen cooled to negative four hundred and fifty degrees Fahrenheit, electrical resistance vanishes completely, allowing massive currents to generate magnetic fields tens of thousands of times stronger than Earth's.\nAs the train glides forward, these superconducting magnets pass over aluminum coils embedded in the concrete track walls.\nThis induces a mirror magnetic field in the tracks. By physics, like poles repel and opposite poles attract.\nThe track coils repel the bottom of the train upward, levitating five hundred tons on a cushion of pure magnetic flux.\nWith zero rolling friction and zero rail wear, the train hits three hundred and seventy miles per hour in whisper-quiet flight.\nFollow @CurioMotion for your daily dose of futuristic engineering. What transportation wonder should we break down next?",
     "bullets": [
-      "Superconducting electromagnets cooled by liquid helium to -450\u00b0F",
+      "Superconducting electromagnets cooled by liquid helium to -450°F",
       "Zero electrical resistance creates massive persistent magnetic fields",
       "Electrodynamic suspension (EDS) induces repulsive magnetic forces in guideway",
       "Levitates 500-ton train chassis 100mm above tracks with zero physical contact",
@@ -479,7 +479,7 @@
   {
     "id": "pressure_washer_swashplate_pump",
     "title": "How a Pressure Washer Creates 3,000 PSI",
-    "hook": "Your pressure washer doesn't blast water using a high-speed fan\u2014it actually uses a tilted spinning disc that violently drives reciprocating pistons back and forth.",
+    "hook": "Your pressure washer doesn't blast water using a high-speed fan—it actually uses a tilted spinning disc that violently drives reciprocating pistons back and forth.",
     "script": "Your pressure washer doesn't blast water using a high-speed fan or impeller. Inside, an electric motor spins a tilted disc called an axial cam or swashplate. As this slanted plate rotates, it pushes three spring-loaded ceramic pistons forward one by one in rapid succession. When a piston retracts, lower atmospheric pressure pulls water into the pump chamber through a one-way inlet check valve. As the rotating swashplate forces the piston back forward, the inlet valve snaps shut, compressing the water inside a tight steel manifold. This massive pressure forces open the spring-loaded outlet check valve, pushing water out through a tiny nozzle orifice to multiply its velocity. By converting rotational torque into linear piston movement, it turns normal tap pressure into a destructive 3,000 PSI jet. Tap follow on @CurioMotion for daily 3D mechanical breakdowns. What should we cut open next?",
     "bullets": [
       "Tilted axial swashplate converts rotational motor shaft movement into high-frequency linear piston thrust.",
@@ -498,14 +498,14 @@
     "cover_hook_2": "USE FANS?!",
     "cover_tag": "FLUID DYNAMICS",
     "cover_sticker": "3,000 PSI MECHANISM",
-    "status": "needs_spec",
+    "status": "retired",
     "video_path": null
   },
   {
     "id": "scroll_compressor_cutaway",
     "title": "Inside a Scroll Compressor",
-    "hook": "Your air conditioner's compressor doesn\u2019t pump refrigerant using reciprocating pistons\u2014it actually traps gas inside crescent pockets using two interlocking geometric spirals.",
-    "script": "Your air conditioner's compressor doesn\u2019t pump refrigerant using reciprocating pistons\u2014it actually traps gas inside crescent pockets using two interlocking geometric spirals.\n\nInside, a stationary scroll pairs with an orbiting scroll driven by an eccentric crankshaft. As the drive shaft rotates, an Oldham coupling prevents the orbiting scroll from spinning, forcing it into a precise circular orbit instead. This orbital motion creates sealed, crescent-shaped chambers between the spiral walls. As refrigerant vapor enters the outer perimeter, these chambers progressively shrink in volume while shifting toward the center. This continuous volumetric reduction compresses the low-pressure gas into a high-pressure, high-temperature vapor before discharging it through the central port. Dual dynamic seals prevent gas backflow, ensuring continuous flow without the vibration of traditional pistons.\n\nTap follow on @CurioMotion for daily 3D mechanical breakdowns. What should we cut open next?",
+    "hook": "Your air conditioner's compressor doesn’t pump refrigerant using reciprocating pistons—it actually traps gas inside crescent pockets using two interlocking geometric spirals.",
+    "script": "Your air conditioner's compressor doesn’t pump refrigerant using reciprocating pistons—it actually traps gas inside crescent pockets using two interlocking geometric spirals.\n\nInside, a stationary scroll pairs with an orbiting scroll driven by an eccentric crankshaft. As the drive shaft rotates, an Oldham coupling prevents the orbiting scroll from spinning, forcing it into a precise circular orbit instead. This orbital motion creates sealed, crescent-shaped chambers between the spiral walls. As refrigerant vapor enters the outer perimeter, these chambers progressively shrink in volume while shifting toward the center. This continuous volumetric reduction compresses the low-pressure gas into a high-pressure, high-temperature vapor before discharging it through the central port. Dual dynamic seals prevent gas backflow, ensuring continuous flow without the vibration of traditional pistons.\n\nTap follow on @CurioMotion for daily 3D mechanical breakdowns. What should we cut open next?",
     "bullets": [
       "Oldham coupling constrains motion to pure orbital rotation without spinning",
       "Crescent-shaped compression pockets shrink in volume toward the center discharge port",
@@ -523,7 +523,7 @@
     "cover_hook_2": "HOW AC SPIRALS WORK",
     "cover_tag": "MECHANICAL PHYSICS",
     "cover_sticker": "3D CUTAWAY",
-    "status": "rendered",
+    "status": "retired",
     "video_path": "export/scroll_compressor_cutaway_reel.mp4",
     "run_id": "46570920955",
     "rendered_at": 1796105893.0320923
@@ -532,7 +532,7 @@
     "id": "impact_driver_mechanism",
     "title": "The Secret Hammer Inside Your Drill",
     "hook": "Your impact driver doesn't just spin faster to tighten a bolt; it actually stops and hits itself thousands of times per minute.",
-    "script": "Inside this impact driver, the motor isn't directly connected to the bit. Instead, it drives a heavy cylindrical weight called the hammer. As resistance builds, a massive compression spring pushes the hammer forward, engaging two metal lugs against the output anvil. But here is the secret: when the torque threshold is met, the hammer slides back up a V-shaped helical groove, disengaging for a split second. This allows the motor to build up rotational kinetic energy before the spring slams the hammer forward again. This 'impact' delivers a massive burst of torque that a standard drill simply cannot match. It is a cycle of energy storage and violent release, all happening inside this steel housing. The sound you hear isn't the motor straining\u2014it is the hammer striking the anvil at high velocity. Tap follow on @CurioMotion for daily 3D mechanical breakdowns. What should we cut open next?",
+    "script": "Inside this impact driver, the motor isn't directly connected to the bit. Instead, it drives a heavy cylindrical weight called the hammer. As resistance builds, a massive compression spring pushes the hammer forward, engaging two metal lugs against the output anvil. But here is the secret: when the torque threshold is met, the hammer slides back up a V-shaped helical groove, disengaging for a split second. This allows the motor to build up rotational kinetic energy before the spring slams the hammer forward again. This 'impact' delivers a massive burst of torque that a standard drill simply cannot match. It is a cycle of energy storage and violent release, all happening inside this steel housing. The sound you hear isn't the motor straining—it is the hammer striking the anvil at high velocity. Tap follow on @CurioMotion for daily 3D mechanical breakdowns. What should we cut open next?",
     "bullets": [
       "Helical Cam Grooves: These allow the hammer to retract and reset after every strike.",
       "Rotational Kinetic Energy: The hammer accelerates during the flight phase to maximize impact force.",
@@ -550,7 +550,7 @@
     "cover_hook_2": "ACTUALLY SPIN?!",
     "cover_tag": "TOOL PHYSICS",
     "cover_sticker": "1000x TORQUE",
-    "status": "rendered",
+    "status": "retired",
     "video_path": "export/impact_driver_mechanism_reel.mp4",
     "run_id": "46742246997",
     "rendered_at": 1796166651.6684198
@@ -559,7 +559,7 @@
     "id": "night_vision_optics",
     "title": "How Night Vision Turns Total Darkness Into Bright Green",
     "hook": "Night vision goggles don't shine invisible light into the dark. They multiply single photons of starlight into millions of electrons.",
-    "script": "Night vision goggles don't shine light into the dark. They turn single, invisible particles of starlight into millions of bright green pixels.\nIn deep night, microscopic ambient photons enter the front lens and strike a photocathode disc made of gallium arsenide.\nThis releases a shower of electrons through the photoelectric effect.\nThose electrons fly into a microchannel plate\u2014a glass disc thinner than a coin, honeycombed with millions of microscopic angled tunnels.\nAs each electron ricochets through a tunnel, it knocks free thousands more secondary electrons.\nA single starlight photon becomes an avalanche of over fifty thousand electrons.\nThis amplified electron beam slams into a phosphor screen, converting electrical energy back into visible green light.\nWhy green? Because the human eye is biologically tuned to differentiate more shades of green than any other color on Earth.\nHit follow on @CurioMotion for daily technical mysteries. What military technology should we dissect next?",
+    "script": "Night vision goggles don't shine light into the dark. They turn single, invisible particles of starlight into millions of bright green pixels.\nIn deep night, microscopic ambient photons enter the front lens and strike a photocathode disc made of gallium arsenide.\nThis releases a shower of electrons through the photoelectric effect.\nThose electrons fly into a microchannel plate—a glass disc thinner than a coin, honeycombed with millions of microscopic angled tunnels.\nAs each electron ricochets through a tunnel, it knocks free thousands more secondary electrons.\nA single starlight photon becomes an avalanche of over fifty thousand electrons.\nThis amplified electron beam slams into a phosphor screen, converting electrical energy back into visible green light.\nWhy green? Because the human eye is biologically tuned to differentiate more shades of green than any other color on Earth.\nHit follow on @CurioMotion for daily technical mysteries. What military technology should we dissect next?",
     "bullets": [
       "Gallium arsenide photocathode converts photons into photoelectrons",
       "Microchannel plate with millions of microscopic dynode capillaries",
@@ -578,7 +578,7 @@
     "cover_hook_2": "WHY IS IT ALWAYS GREEN?!",
     "cover_tag": "OPTICAL PHYSICS",
     "cover_sticker": "50,000x ELECTRON POP",
-    "status": "rendered",
+    "status": "retired",
     "video_path": "export/night_vision_optics_reel.mp4",
     "run_id": "46813195712",
     "rendered_at": 1796199146.7607157
@@ -605,12 +605,12 @@
     "cover_hook_2": "WHY SPRINGS WOULD FLIP YOU?!",
     "cover_tag": "AUTOMOTIVE PHYSICS",
     "cover_sticker": "HYDRAULIC VALVING",
-    "status": "pending",
+    "status": "retired",
     "video_path": null
   },
   {
     "id": "centrifugal_water_pump_cooling",
-    "title": "How Engines Survive 4,500\u00b0F Combustion",
+    "title": "How Engines Survive 4,500°F Combustion",
     "hook": "Combustion temperatures inside your engine peak at 4,500 degrees. Why doesn't the aluminum cylinder block liquefy?",
     "script": "Every second, thousands of controlled explosions blast your engine pistons with heat hot enough to melt cast iron. The only reason your engine block survives is this continuous fluid vortex: the centrifugal water pump. Driven directly by the serpentine belt, a high-speed impeller rotates inside a spiral volute casing. Coolant enters the low-pressure center eye of the spinning impeller. Curved radial vanes fling the pressurized fluid outward using centrifugal force, accelerating the liquid through tight cast jackets wrapping directly around each combustion cylinder. As the fluid races past the cylinder walls, forced thermal convection strips away critical heat before rushing to the front radiator. Precision ceramic mechanical face seals prevent boiling 250-degree pressurized fluid from leaking into the lubricated ball bearings, preserving continuous hydrodynamic circulation under extreme thermal stress. Tap follow on @CurioMotion for daily 3D mechanical breakdowns. What should we cut open next?",
     "bullets": [
@@ -627,7 +627,7 @@
       "#Thermodynamics"
     ],
     "cover_hook_1": "ENGINE WATER PUMP",
-    "cover_hook_2": "SURVIVING 4,500\u00b0F HEAT?!",
+    "cover_hook_2": "SURVIVING 4,500°F HEAT?!",
     "cover_tag": "THERMAL ENGINEERING",
     "cover_sticker": "VORTEX IMPELLER",
     "status": "published",
@@ -693,7 +693,7 @@
     "id": "cylindrical_lithium_battery_jellyroll",
     "title": "Inside a Lithium Battery's Microscopic Swiss Roll",
     "hook": "A single puncture turns this battery into a runaway blowtorch. What holds that volatile energy safely inside?",
-    "script": "Inside an electric vehicle's cylindrical 21700 cell is an ultra-dense, tightly wound spiral known as the jelly roll. Over three feet of microscopic aluminum foil coated with cathode lithium metal oxide is interleaved against copper foil coated with graphite anode material. Preventing them from touching is a porous polyethylene separator membrane just fifteen microns thick\u2014one fifth the diameter of human hair. When charging, lithium ions deintercalate from the cathode, migrating through the liquid electrolyte pores to nest inside the graphite structure. If overpressure builds from overheating, a clever mechanical current interrupt device snaps upward under pressure, physically breaking the electrical circuit before thermal runaway occurs. An integrated positive temperature coefficient switch chokes current during short circuits, keeping high-energy chemical volatility safely confined within nickel-plated steel. Tap follow on @CurioMotion for daily 3D mechanical breakdowns. What should we cut open next?",
+    "script": "Inside an electric vehicle's cylindrical 21700 cell is an ultra-dense, tightly wound spiral known as the jelly roll. Over three feet of microscopic aluminum foil coated with cathode lithium metal oxide is interleaved against copper foil coated with graphite anode material. Preventing them from touching is a porous polyethylene separator membrane just fifteen microns thick—one fifth the diameter of human hair. When charging, lithium ions deintercalate from the cathode, migrating through the liquid electrolyte pores to nest inside the graphite structure. If overpressure builds from overheating, a clever mechanical current interrupt device snaps upward under pressure, physically breaking the electrical circuit before thermal runaway occurs. An integrated positive temperature coefficient switch chokes current during short circuits, keeping high-energy chemical volatility safely confined within nickel-plated steel. Tap follow on @CurioMotion for daily 3D mechanical breakdowns. What should we cut open next?",
     "bullets": [
       "Jelly-roll winding packs multi-foot electrode foils into a rigid cylinder",
       "Porous 15-micron polymer separator prevents internal electrical shorting",
@@ -711,7 +711,7 @@
     "cover_hook_2": "HOW IS IT NOT EXPLODING?!",
     "cover_tag": "ENERGY DYNAMICS",
     "cover_sticker": "INTERNAL SAFETY DISC",
-    "status": "rendered",
+    "status": "retired",
     "video_path": "export/cylindrical_lithium_battery_jellyroll_reel.mp4",
     "run_id": "46874142903",
     "rendered_at": 1796222324.8153741
@@ -720,7 +720,7 @@
     "id": "centrifugal_pump_physics",
     "title": "Why Water Pumps Don't Actually Suck Liquid",
     "hook": "Your water pump doesn't actually suck anything. In fact, physics makes that physically impossible.",
-    "script": "Your water pump doesn't actually suck anything. In fact, physics makes that physically impossible.\n\nInside a centrifugal pump, an electric motor spins a curved impeller at over 3,000 RPM on precision ball bearings. Water enters axially right at the center, known as the impeller eye. Instead of pulling fluid through, the backward-curved vanes fling the water outward at blistering speed using centrifugal acceleration.\n\nAs this high-velocity liquid shoots into the outer casing, it hits the volute\u2014a spiral chamber with a continuously expanding cross-sectional area. According to Bernoulli\u2019s principle, as the flow area widens, the liquid decelerates, directly converting kinetic velocity into massive static head pressure. This sudden evacuation at the core creates a localized low-pressure vacuum, allowing external atmospheric pressure to shove new liquid into the inlet continuously.\n\nTap follow on @CurioMotion for daily 3D mechanical breakdowns. What should we cut open next?",
+    "script": "Your water pump doesn't actually suck anything. In fact, physics makes that physically impossible.\n\nInside a centrifugal pump, an electric motor spins a curved impeller at over 3,000 RPM on precision ball bearings. Water enters axially right at the center, known as the impeller eye. Instead of pulling fluid through, the backward-curved vanes fling the water outward at blistering speed using centrifugal acceleration.\n\nAs this high-velocity liquid shoots into the outer casing, it hits the volute—a spiral chamber with a continuously expanding cross-sectional area. According to Bernoulli’s principle, as the flow area widens, the liquid decelerates, directly converting kinetic velocity into massive static head pressure. This sudden evacuation at the core creates a localized low-pressure vacuum, allowing external atmospheric pressure to shove new liquid into the inlet continuously.\n\nTap follow on @CurioMotion for daily 3D mechanical breakdowns. What should we cut open next?",
     "bullets": [
       "Impeller Eye: Liquid enters axially into a low-pressure zone before rapid radial redirection",
       "Centrifugal Acceleration: Backward-curved blades rapidly transfer kinetic energy to the fluid",
@@ -765,7 +765,7 @@
     "cover_hook_2": "CRANKING 400 LBS OF STEEL?!",
     "cover_tag": "AUTOMOTIVE",
     "cover_sticker": "15:1 TORQUE MULTIPLIER",
-    "status": "rendered",
+    "status": "retired",
     "video_path": "export/how-starter-motors-crank-engines_reel.mp4",
     "run_id": "47016088492",
     "rendered_at": 1796271465.122417
@@ -802,7 +802,7 @@
     "id": "how_ball_bearings_work",
     "title": "Why Steel Balls Don't Crush Under a 4,000-Pound Car",
     "hook": "A four-thousand-pound car rests on tiny points of contact. How do these steel spheres spin smoothly without flattening?",
-    "script": "A four-thousand-pound car rests on tiny points of contact. How do these steel spheres spin smoothly without flattening?\n\nInside every rotating wheel, electric motor, and turbine lies a ball bearing. Instead of two flat metal surfaces sliding against each other\u2014which causes extreme friction and rapid heat buildup\u2014hardened chrome steel balls roll between an inner and outer race.\n\nBecause a sphere touches a circular race at a tiny point, sliding friction transforms into rolling resistance, dropping friction dramatically. Under immense load, deep-groove raceways distribute forces across multiple rolling elements simultaneously. Microscopic clearances allow a micro-thin film of grease to prevent direct metal-to-metal contact, while a lightweight retainer cage keeps the precision balls perfectly spaced so they never collide.\n\nWithout this mechanical engineering miracle, rotating machinery would weld itself shut in seconds.\n\nTap follow on @CurioMotion for daily 3D mechanical breakdowns. What should we cut open next?",
+    "script": "A four-thousand-pound car rests on tiny points of contact. How do these steel spheres spin smoothly without flattening?\n\nInside every rotating wheel, electric motor, and turbine lies a ball bearing. Instead of two flat metal surfaces sliding against each other—which causes extreme friction and rapid heat buildup—hardened chrome steel balls roll between an inner and outer race.\n\nBecause a sphere touches a circular race at a tiny point, sliding friction transforms into rolling resistance, dropping friction dramatically. Under immense load, deep-groove raceways distribute forces across multiple rolling elements simultaneously. Microscopic clearances allow a micro-thin film of grease to prevent direct metal-to-metal contact, while a lightweight retainer cage keeps the precision balls perfectly spaced so they never collide.\n\nWithout this mechanical engineering miracle, rotating machinery would weld itself shut in seconds.\n\nTap follow on @CurioMotion for daily 3D mechanical breakdowns. What should we cut open next?",
     "bullets": [
       "Point contact converts high sliding friction into minimal rolling resistance",
       "Hardened steel races distribute immense radial and axial loads across balls",
@@ -820,7 +820,7 @@
     "cover_hook_2": "HOW DO THEY NOT CRUSH?!",
     "cover_tag": "MECHANICAL PHYSICS",
     "cover_sticker": "FRICTION TECH",
-    "status": "rendered",
+    "status": "retired",
     "video_path": "export/how_ball_bearings_work_reel.mp4",
     "run_id": "47075159790",
     "rendered_at": 1796298467.8240767
@@ -829,7 +829,7 @@
     "id": "dishwasher_mechanics",
     "title": "How a Dishwasher Blasts Away Grease Without Brushes",
     "hook": "Your dishwasher doesn't actually scrub anything. So how does it strip burnt cheese in minutes?",
-    "script": "Inside your dishwasher, a compact electric motor drives a high-speed centrifugal pump. As water enters the bottom basin, a submerged resistive heating coil rapidly raises the water temperature up to 150 degrees Fahrenheit. This thermal energy melts stubborn lipids and animal fats on contact. The motorized pump then forces this scalding water into hollow rotating spray arms. Because the spray nozzles are angled, the reactive thrust of the escaping water spins the arms on ball bearings without any extra drive gears. High-velocity hydro-impact kinetic energy blasts food particles off dirty dishes, while recirculated water passes through a mesh filter before cycling through the impeller again. It\u2019s a closed-loop thermal-hydraulic engine hiding under your kitchen counter. Tap follow on @CurioMotion for daily 3D mechanical breakdowns. What should we cut open next?",
+    "script": "Inside your dishwasher, a compact electric motor drives a high-speed centrifugal pump. As water enters the bottom basin, a submerged resistive heating coil rapidly raises the water temperature up to 150 degrees Fahrenheit. This thermal energy melts stubborn lipids and animal fats on contact. The motorized pump then forces this scalding water into hollow rotating spray arms. Because the spray nozzles are angled, the reactive thrust of the escaping water spins the arms on ball bearings without any extra drive gears. High-velocity hydro-impact kinetic energy blasts food particles off dirty dishes, while recirculated water passes through a mesh filter before cycling through the impeller again. It’s a closed-loop thermal-hydraulic engine hiding under your kitchen counter. Tap follow on @CurioMotion for daily 3D mechanical breakdowns. What should we cut open next?",
     "bullets": [
       "Centrifugal Impeller: Slings water radially outward to build hydrodynamic pressure",
       "Nichrome Heating Element: Transfers thermal energy to melt baked-on grease",
@@ -847,7 +847,7 @@
     "cover_hook_2": "NO SCRUBBING MOTORS?!",
     "cover_tag": "HOME ENGINEERING",
     "cover_sticker": "3D TEARDOWN",
-    "status": "rendered",
+    "status": "retired",
     "video_path": "export/dishwasher_mechanics_reel.mp4",
     "run_id": "47142964080",
     "rendered_at": 1796329403.3781717
@@ -856,10 +856,10 @@
     "id": "electric_kettle_auto_shutoff",
     "title": "How Electric Kettles Know Exactly When to Turn Off",
     "hook": "Your electric kettle has no thermometer inside. So how does it know the exact second to snap off?",
-    "script": "Your electric kettle has no thermometer inside. So how does it know the exact second to snap off?\n\nAt the base sits a high-resistance heating element converting electrical current directly into intense thermal energy. But the real mechanical genius is the auto-shutoff switch. It doesn't use microchips\u2014it relies on a snap-action bimetallic disc made of two bonded metals.\n\nWhen water reaches 100\u00b0C, steam rushes down a hidden internal vapor channel to reach the disc. Because the two bonded metals expand at different rates under heat, thermal stress builds up until the disc violently snaps inside-out in under a millisecond. This physical popping motion instantly forces the electrical contacts apart, cutting the main circuit.\n\nTap follow on @CurioMotion for daily 3D mechanical breakdowns. What should we cut open next?",
+    "script": "Your electric kettle has no thermometer inside. So how does it know the exact second to snap off?\n\nAt the base sits a high-resistance heating element converting electrical current directly into intense thermal energy. But the real mechanical genius is the auto-shutoff switch. It doesn't use microchips—it relies on a snap-action bimetallic disc made of two bonded metals.\n\nWhen water reaches 100°C, steam rushes down a hidden internal vapor channel to reach the disc. Because the two bonded metals expand at different rates under heat, thermal stress builds up until the disc violently snaps inside-out in under a millisecond. This physical popping motion instantly forces the electrical contacts apart, cutting the main circuit.\n\nTap follow on @CurioMotion for daily 3D mechanical breakdowns. What should we cut open next?",
     "bullets": [
       "Joule heating in high-resistance alloys converts electricity directly into heat.",
-      "Internal vapor conduit routes pressurized 100\u00b0C steam to the thermal sensor.",
+      "Internal vapor conduit routes pressurized 100°C steam to the thermal sensor.",
       "Differential expansion rates in bonded metals generate rapid structural tension.",
       "Bistable snap-action mechanism physically interrupts the primary power circuit."
     ],
@@ -874,7 +874,7 @@
     "cover_hook_2": "NO THERMOMETER INSIDE?!",
     "cover_tag": "APPLIANCE PHYSICS",
     "cover_sticker": "BIMETALLIC SNAP",
-    "status": "rendered",
+    "status": "retired",
     "video_path": "export/electric_kettle_auto_shutoff_reel.mp4",
     "run_id": "47264081037",
     "rendered_at": 1796366372.2723365
@@ -883,7 +883,7 @@
     "id": "electric_stove_coil",
     "title": "How Electric Stove Coils Heat Without Shorting",
     "hook": "This glowing stove coil reaches 1,500 degrees. Why doesn't it short-circuit or melt itself?",
-    "script": "This glowing stove coil reaches 1,500 degrees. Why doesn't it short-circuit or melt itself?\n\nInside every electric stove heating element lies a hidden sandwich of materials. At the center is a coiled wire made of nichrome\u2014an alloy of nickel and chromium. Nichrome possesses high electrical resistance. As electric current pushes through, moving electrons collide violently with metal atoms, converting raw electricity into intense thermal energy.\n\nTo prevent this live 240-volt wire from shocking you, it is suspended inside a rigid stainless steel outer tube. The secret is the white powder packing the space in between: magnesium oxide. Magnesium oxide is an electrical insulator, preventing short circuits, while simultaneously acting as a rapid thermal conductor that transfers heat directly to your pan.\n\nTap follow on @CurioMotion for daily 3D mechanical breakdowns. What should we cut open next?",
+    "script": "This glowing stove coil reaches 1,500 degrees. Why doesn't it short-circuit or melt itself?\n\nInside every electric stove heating element lies a hidden sandwich of materials. At the center is a coiled wire made of nichrome—an alloy of nickel and chromium. Nichrome possesses high electrical resistance. As electric current pushes through, moving electrons collide violently with metal atoms, converting raw electricity into intense thermal energy.\n\nTo prevent this live 240-volt wire from shocking you, it is suspended inside a rigid stainless steel outer tube. The secret is the white powder packing the space in between: magnesium oxide. Magnesium oxide is an electrical insulator, preventing short circuits, while simultaneously acting as a rapid thermal conductor that transfers heat directly to your pan.\n\nTap follow on @CurioMotion for daily 3D mechanical breakdowns. What should we cut open next?",
     "bullets": [
       "Nichrome central core creates resistive atomic friction",
       "Magnesium oxide powder provides high thermal conductivity",
@@ -898,10 +898,10 @@
       "#thermodynamics"
     ],
     "cover_hook_1": "ELECTRIC STOVE COIL",
-    "cover_hook_2": "1,500\u00b0F WITHOUT SHORTING?!",
+    "cover_hook_2": "1,500°F WITHOUT SHORTING?!",
     "cover_tag": "KITCHEN TECH",
     "cover_sticker": "3D CUTAWAY",
-    "status": "rendered",
+    "status": "retired",
     "video_path": "export/electric_stove_coil_reel.mp4",
     "run_id": "47374609174",
     "rendered_at": 1796409866.341283
@@ -928,7 +928,7 @@
     "cover_hook_2": "5V TAMES 400 VOLTS?!",
     "cover_tag": "PHYSICS & MECHANISMS",
     "cover_sticker": "GALVANIC ISOLATION",
-    "status": "rendered",
+    "status": "retired",
     "video_path": "export/how_relays_switch_high_voltage_reel.mp4",
     "run_id": "47428725408",
     "rendered_at": 1796427924.722584
@@ -955,7 +955,7 @@
     "cover_hook_2": "20,000 RPM TO UNSTOPPABLE TORQUE?!",
     "cover_tag": "POWER TOOLS",
     "cover_sticker": "MECHANICAL TORQUE",
-    "status": "rendered",
+    "status": "retired",
     "video_path": "export/power-drill-gearbox-torque_reel.mp4",
     "run_id": "47516018073",
     "rendered_at": 1796480493.7619655
@@ -1020,7 +1020,7 @@
     "id": "crt_tv_physics",
     "title": "The Particle Accelerator in Your Living Room",
     "hook": "Your old TV was a particle accelerator. Inside this glass box, electrons are screaming toward you at 20,000 miles per second.",
-    "script": "Before flat screens, every home had a high-voltage particle accelerator in the living room. The CRT TV works by firing a beam of electrons from a heated cathode at the back of the tube. But how does a single beam create a full picture? It passes through powerful electromagnets called deflection yokes. These magnets use varying fields to steer the beam across the screen thousands of times per second. When the electrons strike the phosphor coating on the glass, they release energy as visible light. By precisely timing the beam's intensity and position, the 'electron gun' paints an entire image line by line, faster than your brain can process. It\u2019s a masterpiece of vacuum physics and magnetic precision. Tap follow on @CurioMotion for daily 3D mechanical breakdowns. What should we cut open next?",
+    "script": "Before flat screens, every home had a high-voltage particle accelerator in the living room. The CRT TV works by firing a beam of electrons from a heated cathode at the back of the tube. But how does a single beam create a full picture? It passes through powerful electromagnets called deflection yokes. These magnets use varying fields to steer the beam across the screen thousands of times per second. When the electrons strike the phosphor coating on the glass, they release energy as visible light. By precisely timing the beam's intensity and position, the 'electron gun' paints an entire image line by line, faster than your brain can process. It’s a masterpiece of vacuum physics and magnetic precision. Tap follow on @CurioMotion for daily 3D mechanical breakdowns. What should we cut open next?",
     "bullets": [
       "Thermionic emission: Heating a cathode to release a stream of electrons.",
       "Magnetic deflection: Using copper yokes to steer the beam with the Lorentz force.",
@@ -1038,7 +1038,7 @@
     "cover_hook_2": "20,000 MILES PER SECOND?!",
     "cover_tag": "VINTAGE TECH",
     "cover_sticker": "PARTICLE ACCELERATOR",
-    "status": "rendered",
+    "status": "retired",
     "video_path": "export/crt_tv_physics_reel.mp4",
     "run_id": "46427646642",
     "rendered_at": 1796058288.119792
@@ -1047,7 +1047,7 @@
     "id": "propane_tank_safety",
     "title": "The Propane Tank Safety Valve",
     "hook": "Your propane tank is a ticking time bomb. Inside that steel shell, the gas is under so much pressure it actually turns into a liquid.",
-    "script": "Your propane tank is a ticking time bomb. Inside that steel shell, the gas is under so much pressure it actually turns into a liquid. But as the sun beats down on your BBQ, that liquid expands, threatening to rupture the tank. This is where the pressure relief valve takes over. It\u2019s a simple but life-saving mechanism: a heavy-duty spring holds a rubber seal tight against the opening. When the internal pressure exceeds the spring\u2019s force, the valve cracks open just enough to vent excess gas and lower the tension. Once the pressure drops, the spring slams the seal shut again. This mechanical 'safety fuse' is the only thing keeping your backyard grill from becoming a rocket. It\u2019s a masterclass in passive engineering. Tap follow on @CurioMotion for daily 3D mechanical breakdowns. What should we cut open next?",
+    "script": "Your propane tank is a ticking time bomb. Inside that steel shell, the gas is under so much pressure it actually turns into a liquid. But as the sun beats down on your BBQ, that liquid expands, threatening to rupture the tank. This is where the pressure relief valve takes over. It’s a simple but life-saving mechanism: a heavy-duty spring holds a rubber seal tight against the opening. When the internal pressure exceeds the spring’s force, the valve cracks open just enough to vent excess gas and lower the tension. Once the pressure drops, the spring slams the seal shut again. This mechanical 'safety fuse' is the only thing keeping your backyard grill from becoming a rocket. It’s a masterclass in passive engineering. Tap follow on @CurioMotion for daily 3D mechanical breakdowns. What should we cut open next?",
     "bullets": [
       "Phase Change: How high pressure forces propane gas into a liquid state for compact storage.",
       "Pressure Relief Valve (PRV): A spring-loaded safety mechanism designed to vent gas at a specific PSI threshold.",
@@ -1065,14 +1065,14 @@
     "cover_hook_2": "A TICKING TIME BOMB?!",
     "cover_tag": "GARDEN",
     "cover_sticker": "200 PSI",
-    "status": "pending",
+    "status": "retired",
     "video_path": null
   },
   {
     "id": "how-camera-autofocus-works",
     "title": "The Micro-Engineering of Camera Autofocus",
     "hook": "Your camera is faster than a human eye.",
-    "script": "Your camera is faster than a human eye. To capture a sharp image in milliseconds, a digital camera relies on a tiny, high-precision mechanical system. When you half-press the shutter, a miniature **electric_motor_cutaway** springs to life. This motor drives a precision **gear_pair** that moves the heavy glass lens elements back and forth with sub-millimeter accuracy. The entire mechanism is supported by miniature **ball_bearing** units to ensure the movement is silent and perfectly smooth. This allows the camera to find the perfect focal point faster than you can blink. While the sensor does the digital work, it\u2019s this rigid mechanical dance that actually brings the world into focus. It\u2019s a masterpiece of micro-engineering hidden inside your pocket. Tap follow on @CurioMotion for daily 3D mechanical breakdowns. What should we cut open next?",
+    "script": "Your camera is faster than a human eye. To capture a sharp image in milliseconds, a digital camera relies on a tiny, high-precision mechanical system. When you half-press the shutter, a miniature **electric_motor_cutaway** springs to life. This motor drives a precision **gear_pair** that moves the heavy glass lens elements back and forth with sub-millimeter accuracy. The entire mechanism is supported by miniature **ball_bearing** units to ensure the movement is silent and perfectly smooth. This allows the camera to find the perfect focal point faster than you can blink. While the sensor does the digital work, it’s this rigid mechanical dance that actually brings the world into focus. It’s a masterpiece of micro-engineering hidden inside your pocket. Tap follow on @CurioMotion for daily 3D mechanical breakdowns. What should we cut open next?",
     "bullets": [
       "Voice coil actuators or micro-steppers driving lens movement",
       "High-ratio gear trains for sub-millimeter positioning",
@@ -1090,14 +1090,14 @@
     "cover_hook_2": "FASTER THAN AN EYE?!",
     "cover_tag": "PHOTOGRAPHY",
     "cover_sticker": "MICRO-MECHANICS",
-    "status": "pending",
+    "status": "retired",
     "video_path": null
   },
   {
     "id": "car_differential_mechanics",
     "title": "The Mechanical Calculator Inside Your Axle",
     "hook": "Your car wheels hate turning together. Why don't they snap during a turn?",
-    "script": "When you take a corner, your outside wheel has to travel a longer path than the inside wheel, meaning it must spin faster. If they were locked together on a solid axle, your tires would skid and your drivetrain would snap. The solution is the Differential. Inside this heavy iron housing, power from the engine enters through a pinion gear, turning a large ring gear. But the real magic lies in the \"spider gears\" nestled inside. These tiny gears allow the left and right axles to rotate at different speeds while still receiving equal torque. When driving straight, the spider gears remain stationary relative to their cage. But the moment you turn, they begin to rotate, \"borrowing\" speed from one side and giving it to the other. It\u2019s a mechanical calculator that balances physics in real-time. Tap follow on @CurioMotion for daily 3D mechanical breakdowns. What should we cut open next?",
+    "script": "When you take a corner, your outside wheel has to travel a longer path than the inside wheel, meaning it must spin faster. If they were locked together on a solid axle, your tires would skid and your drivetrain would snap. The solution is the Differential. Inside this heavy iron housing, power from the engine enters through a pinion gear, turning a large ring gear. But the real magic lies in the \"spider gears\" nestled inside. These tiny gears allow the left and right axles to rotate at different speeds while still receiving equal torque. When driving straight, the spider gears remain stationary relative to their cage. But the moment you turn, they begin to rotate, \"borrowing\" speed from one side and giving it to the other. It’s a mechanical calculator that balances physics in real-time. Tap follow on @CurioMotion for daily 3D mechanical breakdowns. What should we cut open next?",
     "bullets": [
       "Pinion and ring gears provide the final drive gear reduction from the engine.",
       "Spider gears allow independent axle rotation during cornering to prevent tire scrubbing.",
@@ -1115,14 +1115,14 @@
     "cover_hook_2": "WHY WHEELS FIGHT?!",
     "cover_tag": "AUTOMOTIVE",
     "cover_sticker": "GEAR LOGIC",
-    "status": "pending",
+    "status": "retired",
     "video_path": null
   },
   {
     "id": "spray_bottle_piston",
     "title": "The Engineering of a Spray Bottle",
     "hook": "Your spray bottle is a high-speed piston pump. It moves liquid without any suction at all.",
-    "script": "When you pull the trigger, you're actually driving a reciprocating piston pump hidden in the handle. Most people think the bottle 'sucks' the liquid up, but it\u2019s actually atmospheric pressure doing the heavy lifting. Inside the housing, two tiny check valves\u2014usually small plastic or glass balls\u2014act as one-way gates. When you release the trigger, a compressed spring pushes the piston back, creating a low-pressure zone that draws liquid up the dip tube. Squeezing the trigger then forces that ball down to seal the tube while opening the exit valve toward the nozzle. The nozzle itself contains a swirl chamber to break the liquid stream into millions of tiny droplets. It\u2019s a miniature hydraulic system you use every single day. Tap follow on @CurioMotion for daily 3D mechanical breakdowns. What should we cut open next?",
+    "script": "When you pull the trigger, you're actually driving a reciprocating piston pump hidden in the handle. Most people think the bottle 'sucks' the liquid up, but it’s actually atmospheric pressure doing the heavy lifting. Inside the housing, two tiny check valves—usually small plastic or glass balls—act as one-way gates. When you release the trigger, a compressed spring pushes the piston back, creating a low-pressure zone that draws liquid up the dip tube. Squeezing the trigger then forces that ball down to seal the tube while opening the exit valve toward the nozzle. The nozzle itself contains a swirl chamber to break the liquid stream into millions of tiny droplets. It’s a miniature hydraulic system you use every single day. Tap follow on @CurioMotion for daily 3D mechanical breakdowns. What should we cut open next?",
     "bullets": [
       "Reciprocating piston pump assembly",
       "Dual check-valve logic for one-way flow",
@@ -1140,7 +1140,7 @@
     "cover_hook_2": "NO SUCTION?!",
     "cover_tag": "HOUSEHOLD",
     "cover_sticker": "HYDRAULIC",
-    "status": "pending",
+    "status": "retired",
     "video_path": null
   }
 ]
