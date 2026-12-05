@@ -9,7 +9,7 @@ export const FLOOR_Y = 1480;
 
 export const PLACES = [
   "living_room", "kitchen", "classroom", "office", "chai_stall", "park", "hospital", "kirana_shop", "wedding",
-  "bus_stop", "police_station", "gym", "doctor_clinic", "train_coach", "rooftop",
+  "bus_stop", "police_station", "gym", "doctor_clinic", "train_coach", "rooftop", "heaven_gate", "haunted_house",
 ] as const;
 
 const Window: React.FC<{ x: number; y: number; w: number; h: number; time: Setting["time"]; curtain: string }> = ({ x, y, w, h, time, curtain }) => (
@@ -143,7 +143,7 @@ export const Background: React.FC<{ s: Setting; font: string }> = ({ s, font }) 
           <rect x={860} y={1060} width={120} height={400} rx={20} fill="#cfe8ff" stroke="#8aa1b8" strokeWidth={6} />
           <circle cx={120} cy={640} r={50} fill="#2e8b57" />
           <rect x={95} y={680} width={50} height={60} fill="#8b5a2b" />
-          <Sign x={600} y={120} w={420} text={s.sign_text} bg="#fff" fg="#223" font={font} />
+          <Sign x={330} y={150} w={420} text={s.sign_text} bg="#fff" fg="#223" font={font} />
           <Floor color="#9aa5b1" tiles />
         </g>
       );
@@ -329,6 +329,58 @@ export const Background: React.FC<{ s: Setting; font: string }> = ({ s, font }) 
           <rect x={0} y={1060} width={W} height={60} fill="#1e5a8a" />
           <rect x={0} y={760} width={W} height={30} fill="#1e5a8a" />
           <Floor color="#7f8c8d" />
+        </g>
+      );
+    case "heaven_gate":
+      return (
+        <g>
+          <defs>
+            <linearGradient id="heaven" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stopColor="#ffe8a3" />
+              <stop offset="1" stopColor="#bfe3ff" />
+            </linearGradient>
+          </defs>
+          <rect width={W} height={FLOOR_Y} fill="url(#heaven)" />
+          {[...Array(10)].map((_, i) => (
+            <path key={i} d={`M 540 520 L ${i * 120 - 60} 0`} stroke="#fff6cc" strokeWidth={40} opacity={0.35} />
+          ))}
+          <rect x={250} y={420} width={60} height={900} fill="#f2c230" stroke="#a87b00" strokeWidth={6} />
+          <rect x={770} y={420} width={60} height={900} fill="#f2c230" stroke="#a87b00" strokeWidth={6} />
+          <path d="M 250 430 Q 540 180 830 430" stroke="#f2c230" strokeWidth={40} fill="none" />
+          {[...Array(8)].map((_, i) => (
+            <rect key={i} x={330 + i * 55} y={560} width={12} height={760} fill="#e6b422" />
+          ))}
+          <rect x={660} y={1120} width={300} height={40} rx={8} fill="#8b5a2b" />
+          <rect x={700} y={1070} width={150} height={56} rx={6} fill="#c0392b" />
+          <rect x={680} y={1160} width={20} height={300} fill="#5a3a1e" />
+          <rect x={920} y={1160} width={20} height={300} fill="#5a3a1e" />
+          <Sign x={290} y={270} w={500} text={s.sign_text ?? "स्वर्ग द्वार"} bg="#fff6cc" fg="#a87b00" font={font} />
+          <rect y={FLOOR_Y - 20} width={W} height={H - FLOOR_Y + 20} fill="#ffffff" />
+          {[...Array(9)].map((_, i) => (
+            <circle key={i} cx={i * 135} cy={FLOOR_Y - 10 + (i % 2) * 20} r={90} fill="#ffffff" />
+          ))}
+        </g>
+      );
+    case "haunted_house":
+      return (
+        <g>
+          <rect width={W} height={FLOOR_Y} fill={s.wall ?? "#2b1d3a"} />
+          {[...Array(12)].map((_, i) => (
+            <rect key={i} x={i * 95} y={0} width={4} height={FLOOR_Y} fill="#000" opacity={0.15} />
+          ))}
+          <rect x={160} y={300} width={340} height={440} fill="#0d1640" stroke="#3b2a1a" strokeWidth={16} />
+          <circle cx={380} cy={420} r={60} fill="#e8f0c0" />
+          <path d="M 170 320 L 300 470 L 260 560 L 380 720" stroke="#3b2a1a" strokeWidth={6} fill="none" />
+          <rect x={660} y={320} width={240} height={300} fill="#5a3a1e" stroke="#a87b00" strokeWidth={14} />
+          <circle cx={780} cy={440} r={60} fill="#c9a27e" />
+          <rect x={740} y={500} width={80} height={110} fill="#3b2a1a" />
+          <path d="M 0 0 L 220 0 Q 120 60 0 200 Z M 0 0 L 160 120 M 0 0 L 70 180 M 30 60 Q 100 70 120 30" stroke="#cfcfcf" strokeWidth={3} fill="none" opacity={0.6} />
+          <path d={`M ${W} 0 L ${W - 220} 0 Q ${W - 120} 60 ${W} 200 Z M ${W} 0 L ${W - 160} 120`} stroke="#cfcfcf" strokeWidth={3} fill="none" opacity={0.6} />
+          <rect x={600} y={1200} width={360} height={40} fill="#3b2a1a" />
+          <rect x={770} y={1110} width={22} height={90} fill="#f5f0e0" />
+          <path d="M 781 1110 q -14 -30 0 -50 q 14 20 0 50" fill="#ffb300" />
+          <circle cx={781} cy={1080} r={70} fill="#ffb300" opacity={0.15} />
+          <Floor color="#3a2a22" />
         </g>
       );
   }

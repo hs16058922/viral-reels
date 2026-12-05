@@ -169,6 +169,15 @@ const Hair: React.FC<{ l: Look; r: number; cy: number; layer: "back" | "front" }
           ))}
         </g>
       );
+    case "crown":
+      return (
+        <g>
+          <path d={`M ${-r * 0.75} ${top + 18} L ${-r * 0.8} ${top - 50} L ${-r * 0.4} ${top - 20} L 0 ${top - 62} L ${r * 0.4} ${top - 20} L ${r * 0.8} ${top - 50} L ${r * 0.75} ${top + 18} Z`} fill="#f2c230" stroke="#a87b00" strokeWidth={5} />
+          {[-0.45, 0, 0.45].map((k) => (
+            <circle key={k} cx={k * r} cy={top - 2} r={9} fill={k ? "#d6142a" : "#1e88e5"} />
+          ))}
+        </g>
+      );
     case "receding":
       return (
         <g fill={c}>
@@ -283,7 +292,7 @@ const Torso: React.FC<{ l: Look; w: number; t: number; belly: number; hipY: numb
   const dark = shade(c, -0.2);
   const hw = w / 2;
   const bulge = belly * 40;
-  const long = l.outfit === "kurta" || l.outfit === "lab_coat" ? legLen * 0.55 : l.outfit === "saree" ? legLen - 10 : 0;
+  const long = l.outfit === "kurta" || l.outfit === "lab_coat" ? legLen * 0.55 : l.outfit === "saree" || l.outfit === "robe" ? legLen - 10 : 0;
   const bottom = hipY + long;
   const body = `M ${-hw + 12} ${shY} Q ${-hw - bulge} ${(shY + hipY) / 2 + 20} ${-hw + 4 - (long ? 14 : 0)} ${bottom} L ${hw - 4 + (long ? 14 : 0)} ${bottom} Q ${hw + bulge} ${(shY + hipY) / 2 + 20} ${hw - 12} ${shY} Q 0 ${shY - 18} ${-hw + 12} ${shY} Z`;
   const main = l.outfit === "vest" ? "#f4f1ea" : l.outfit === "lab_coat" ? "#f7f7f7" : c;
@@ -325,6 +334,13 @@ const Torso: React.FC<{ l: Look; w: number; t: number; belly: number; hipY: numb
           <rect x={-hw + 4} y={hipY - 34} width={w - 8} height={18} fill="#3b2a1a" />
           <rect x={-12} y={hipY - 36} width={24} height={22} fill="#d9b44a" />
           <path d={`M ${hw - 60} ${shY + 40} l 12 -8 l 12 8 l -4 14 h -16 Z`} fill="#d9b44a" />
+        </g>
+      )}
+      {l.outfit === "robe" && (
+        <g>
+          <path d={`M 0 ${shY + 4} L 0 ${bottom}`} stroke="#f2c230" strokeWidth={14} />
+          <path d={`M ${-hw + 4} ${bottom - 16} L ${hw - 4} ${bottom - 16}`} stroke="#f2c230" strokeWidth={14} />
+          <path d={`M -60 ${shY - 2} Q 0 ${shY + 60} 60 ${shY - 2}`} stroke="#f2c230" strokeWidth={12} fill="none" />
         </g>
       )}
       {l.outfit === "lab_coat" && <path d={`M 0 ${shY + 10} L 0 ${bottom}`} stroke="#c8c8c8" strokeWidth={4} />}
@@ -382,11 +398,36 @@ export const Puppet: React.FC<{
   const blinkPeriod = 95 + Math.round(seed * 60);
   const blink = (frame + Math.round(seed * 300)) % blinkPeriod < 4;
   const walk = action === "walk_in" && actionT < 24 ? Math.sin(actionT / 2.5) * 22 : 0;
-  const longCoat = l.outfit === "saree";
+  const longCoat = l.outfit === "saree" || l.outfit === "robe";
   const legW = b.w * 0.3;
   const bare = l.outfit === "vest";
   const sleeve = l.outfit === "lab_coat" ? "#f7f7f7" : l.outfit_color;
   const armLen = b.t * 0.82 + (l.body === "tall" ? 20 : 0);
+  if (l.outfit === "ghost_sheet") {
+    const bob = -40 - 18 * Math.sin(frame / 14 + seed * 6);
+    const top = shY - 2 * r;
+    const hem = Array.from({ length: 6 }, (_, i) => `q ${(b.w + 60) / 12} ${i % 2 ? -26 : 26} ${(b.w + 60) / 6} 0`).join(" ");
+    const eyeY = headCY - 6;
+    return (
+      <g transform={`scale(${b.s * facing * p.flip} ${b.s}) translate(${p.dx} ${p.dy + bob}) rotate(${p.rot})`}>
+        <ellipse cx={0} cy={40 - bob} rx={b.w * 0.6} ry={12} fill="#000" opacity={0.12} />
+        <path d={`M ${-(b.w + 60) / 2} ${-30} C ${-(b.w + 60) / 2} ${top + 120} ${-r * 1.2} ${top} 0 ${top} C ${r * 1.2} ${top} ${(b.w + 60) / 2} ${top + 120} ${(b.w + 60) / 2} ${-30} ${hem.replace(/q (\S+) (\S+) (\S+) 0/g, (_m, a, c, d) => `q ${-a} ${c} ${-d} 0`)} Z`} fill="#f4f6ff" stroke="#b8bfdc" strokeWidth={5} opacity={0.93} />
+        <g transform={`rotate(${-p.aL * 0.4} ${-(b.w + 40) / 2} ${shY + 40})`}>
+          <ellipse cx={-(b.w + 70) / 2} cy={shY + 70} rx={26} ry={44} fill="#f4f6ff" stroke="#b8bfdc" strokeWidth={4} />
+        </g>
+        <g transform={`rotate(${p.aR * 0.4} ${(b.w + 40) / 2} ${shY + 40})`}>
+          <ellipse cx={(b.w + 70) / 2} cy={shY + 70} rx={26} ry={44} fill="#f4f6ff" stroke="#b8bfdc" strokeWidth={4} />
+        </g>
+        {[-1, 1].map((sd) => (
+          <ellipse key={sd} cx={sd * r * 0.38 + look * 5} cy={eyeY} rx={18} ry={blink ? 3 : emotion === "shocked" || emotion === "scared" ? 30 : 24} fill="#1d1b1f" />
+        ))}
+        <ellipse cx={6} cy={headCY + r * 0.5} rx={22 + 10 * mouth} ry={8 + 34 * mouth + (emotion === "laughing" ? 14 : 0)} fill="#1d1b1f" />
+        {(emotion === "angry" || emotion === "smug") && [-1, 1].map((sd) => (
+          <path key={sd} d={`M ${sd * r * 0.38 - 22} ${eyeY - 34 + sd * 6} L ${sd * r * 0.38 + 22} ${eyeY - 34 - sd * 6}`} stroke="#1d1b1f" strokeWidth={7} strokeLinecap="round" />
+        ))}
+      </g>
+    );
+  }
   return (
     <g transform={`scale(${b.s * facing * p.flip} ${b.s * (1 + p.squash)}) translate(${p.dx} ${p.dy}) rotate(${p.rot})`}>
       <ellipse cx={0} cy={4} rx={b.w * 0.75} ry={14} fill="#000" opacity={0.18} transform={`translate(${-p.dx} ${-p.dy})`} />

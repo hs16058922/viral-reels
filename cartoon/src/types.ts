@@ -9,12 +9,12 @@ export type Look = {
   body: "thin" | "round" | "tall" | "short" | "kid" | "muscular";
   head: "round" | "oval" | "square" | "long";
   skin: string;
-  hair: "bald" | "spiky" | "side_part" | "long" | "bun" | "curly" | "ponytail" | "cap" | "turban" | "receding" | "puff" | "braid";
+  hair: "bald" | "spiky" | "side_part" | "long" | "bun" | "curly" | "ponytail" | "cap" | "turban" | "receding" | "puff" | "braid" | "crown";
   hair_color: string;
   mustache: "none" | "thin" | "thick" | "handlebar";
   beard: "none" | "stubble" | "full" | "goatee";
   glasses: "none" | "round" | "square" | "sunglasses";
-  outfit: "kurta" | "shirt" | "tshirt" | "saree" | "suit" | "uniform" | "vest" | "hoodie" | "lab_coat" | "school";
+  outfit: "kurta" | "shirt" | "tshirt" | "saree" | "suit" | "uniform" | "vest" | "hoodie" | "lab_coat" | "school" | "robe" | "ghost_sheet";
   outfit_color: string;
   pants_color: string;
   accessory: "none" | "tie" | "chain" | "scarf" | "bindi" | "earrings" | "tilak" | "watch" | "gamcha";

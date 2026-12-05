@@ -74,6 +74,9 @@ const Subtitle: React.FC<{ p: ReelProps; f: number }> = ({ p, f }) => {
           WebkitTextStroke: "3px #1a1a1a",
           paintOrder: "stroke fill",
           textShadow: "0 6px 0 #1a1a1a",
+          background: "rgba(20,16,30,0.45)",
+          borderRadius: 28,
+          padding: "10px 26px",
         }}
       >
         {l.text}

@@ -1,72 +1,251 @@
-"""Hindi voices for every character: free Edge neural voices + pitch/speed + FFmpeg effects, so each character
-sounds different (kid, dadaji, ghost, robot, foreign boss...). Also the per-frame mouth opening for lip-sync."""
+"""Hindi voices for every character, acted like a real performer.
+
+Primary: Gemini's free TTS, directed per line ("shouting in disbelief", "sarcastic and slow, then a short
+laugh"), so lines have exclamations, highs and lows. Fallback: free Edge neural voices whose pitch and speed
+follow each line's emotion. A reel is voiced entirely by one engine, so no character changes voice mid-sketch.
+Each profile can add an FFmpeg effect (kid, old-age tremble, ghost echo, robot, phone). Also the per-frame mouth
+opening for lip-sync."""
 from __future__ import annotations
 
 import asyncio
+import base64
 import logging
+import os
 import subprocess
+import time
 from pathlib import Path
 
 import numpy as np
+import requests
 
 log = logging.getLogger("viral_reels.comedy.voice")
 SR = 24000
 MADHUR, SWARA = "hi-IN-MadhurNeural", "hi-IN-SwaraNeural"
+TTS_MODELS = [m.strip() for m in os.getenv("GEMINI_TTS_MODELS", "gemini-3.8-flash-tts,gemini-3.1-flash-tts-preview,"
+    "gemini-2.5-flash-preview-tts,gemini-3.8-flash-lite-tts,gemini-2.5-pro-preview-tts").split(",") if m.strip()]
 
-# name -> (edge voice, pitch, rate, ffmpeg filter or "", what it sounds like: shown to the script writer)
-PROFILES: dict[str, tuple[str, str, str, str, str]] = {
-    "desi_papa": (MADHUR, "-12Hz", "-4%", "", "middle-aged Indian father, firm"),
-    "young_man": (MADHUR, "+8Hz", "+8%", "", "young guy, 20s, energetic"),
-    "naughty_boy": (MADHUR, "+55Hz", "+12%", "", "cheeky teenage boy"),
-    "chotu_kid": (SWARA, "+40Hz", "+10%", f"asetrate={SR}*1.12,aresample={SR},atempo=0.93", "small child, squeaky"),
-    "dadaji": (MADHUR, "-25Hz", "-18%", "vibrato=f=5:d=0.35", "old grandfather, shaky slow voice"),
-    "mummy": (SWARA, "-5Hz", "+6%", "", "Indian mother, quick and sharp"),
-    "young_girl": (SWARA, "+25Hz", "+10%", "", "young girl, bubbly"),
-    "dadi": (SWARA, "-22Hz", "-15%", "vibrato=f=5:d=0.3", "old grandmother, shaky"),
-    "strict_teacher": (SWARA, "-15Hz", "-2%", "", "strict school teacher (female)"),
-    "fast_dukaandar": (MADHUR, "-5Hz", "+18%", "", "fast-talking shopkeeper"),
-    "pehelwan": (MADHUR, "-30Hz", "-6%", f"asetrate={SR}*0.86,aresample={SR},atempo=1.12", "huge wrestler, deep booming"),
-    "bhoot": (MADHUR, "-20Hz", "-20%", "aecho=0.8:0.7:140:0.4", "ghost with echo"),
-    "robot": ("en-US-AndrewMultilingualNeural", "+0Hz", "-5%", "aecho=0.8:0.88:6:0.6,flanger=delay=3:depth=3", "robot / AI assistant"),
-    "angrez_boss": ("en-US-BrianMultilingualNeural", "-8Hz", "+0%", "", "boss with a foreign accent speaking Hindi"),
-    "foreign_tourist": ("en-AU-WilliamMultilingualNeural", "+0Hz", "+0%", "", "foreign tourist trying Hindi"),
-    "videsi_madam": ("en-US-EmmaMultilingualNeural", "+0Hz", "+0%", "", "foreign lady speaking Hindi, cheerful"),
-    "news_anchor": ("en-US-AvaMultilingualNeural", "+0Hz", "+10%", "", "dramatic TV news anchor (female)"),
-    "tota": (SWARA, "+60Hz", "+15%", f"asetrate={SR}*1.25,aresample={SR},atempo=0.85", "talking parrot / tiny cartoon creature"),
-    "phone_call": (SWARA, "+0Hz", "+4%", "highpass=f=450,lowpass=f=3200", "lady on a crackly phone call"),
-    "cool_dude": ("en-US-AndrewMultilingualNeural", "+6Hz", "+6%", "", "cool college dude, Hinglish accent"),
+# name -> (gemini voice, persona for the actor, edge voice, edge pitch, edge rate, ffmpeg effect, short description)
+PROFILES: dict[str, tuple[str, str, str, str, str, str, str]] = {
+    "desi_papa": ("Orus", "a middle-aged Indian father, stern and dramatic", MADHUR, "-12Hz", "-4%", "", "middle-aged Indian father"),
+    "young_man": ("Puck", "an energetic Indian guy in his twenties", MADHUR, "+8Hz", "+8%", "", "young guy, 20s, energetic"),
+    "naughty_boy": ("Fenrir", "a cheeky Indian teenage boy, mischievous", MADHUR, "+55Hz", "+12%", "", "cheeky teenage boy"),
+    "chotu_kid": ("Leda", "a small Indian child, squeaky and innocent", SWARA, "+40Hz", "+10%",
+                  f"asetrate={SR}*1.12,aresample={SR},atempo=0.93", "small child, squeaky"),
+    "dadaji": ("Algenib", "an old Indian grandfather, slow, raspy, grumbling", MADHUR, "-25Hz", "-18%",
+               "vibrato=f=5:d=0.25", "old grandfather, shaky"),
+    "mummy": ("Kore", "an Indian mother, sharp-tongued and dramatic", SWARA, "-5Hz", "+6%", "", "Indian mother, quick and sharp"),
+    "young_girl": ("Laomedeia", "a bubbly Indian college girl", SWARA, "+25Hz", "+10%", "", "young girl, bubbly"),
+    "dadi": ("Gacrux", "an old Indian grandmother, savage and wise", SWARA, "-22Hz", "-15%", "vibrato=f=5:d=0.2", "old grandmother"),
+    "strict_teacher": ("Erinome", "a strict Indian school teacher", SWARA, "-15Hz", "-2%", "", "strict school teacher (female)"),
+    "fast_dukaandar": ("Sadachbia", "a fast-talking street-smart Indian shopkeeper", MADHUR, "-5Hz", "+18%", "", "fast-talking shopkeeper"),
+    "pehelwan": ("Alnilam", "a huge Indian wrestler with a booming chest voice", MADHUR, "-30Hz", "-6%",
+                 f"asetrate={SR}*0.88,aresample={SR},atempo=1.1", "huge wrestler, deep booming"),
+    "bhoot": ("Enceladus", "a creepy ghost, breathy and slow, enjoying the fear", MADHUR, "-20Hz", "-20%",
+              "aecho=0.8:0.7:140:0.4", "ghost with echo"),
+    "yamraj": ("Charon", "Yamraj, the god of death: bored, deep, deadpan bureaucrat", MADHUR, "-28Hz", "-10%",
+               "aecho=0.8:0.6:60:0.25", "Yamraj, god of death, deadpan"),
+    "robot": ("Charon", "a flat monotone robot assistant", "en-US-AndrewMultilingualNeural", "+0Hz", "-5%",
+              "aecho=0.8:0.88:6:0.6,flanger=delay=3:depth=3", "robot / AI assistant"),
+    "angrez_boss": ("Iapetus", "a British boss speaking broken Hindi with a posh accent", "en-US-BrianMultilingualNeural",
+                    "-8Hz", "+0%", "", "boss with a foreign accent speaking Hindi"),
+    "foreign_tourist": ("Achird", "an American tourist speaking Hindi with a strong accent", "en-AU-WilliamMultilingualNeural",
+                        "+0Hz", "+0%", "", "foreign tourist trying Hindi"),
+    "news_anchor": ("Pulcherrima", "an over-dramatic Indian TV news anchor, breaking-news energy", "en-US-AvaMultilingualNeural",
+                    "+0Hz", "+10%", "", "dramatic TV news anchor (female)"),
+    "tota": ("Leda", "a talking parrot, fast and squawky", SWARA, "+60Hz", "+15%",
+             f"asetrate={SR}*1.25,aresample={SR},atempo=0.85", "talking parrot / tiny creature"),
+    "phone_call": ("Callirrhoe", "a lady on a crackly phone line", SWARA, "+0Hz", "+4%",
+                   "highpass=f=450,lowpass=f=3200", "lady on a phone call"),
+    "cool_dude": ("Zubenelgenubi", "a chill college dude, casual Hinglish", "en-US-AndrewMultilingualNeural", "+6Hz", "+6%",
+                  "", "cool college dude"),
 }
-DESCRIPTIONS = {k: v[4] for k, v in PROFILES.items()}
+DESCRIPTIONS = {k: v[6] for k, v in PROFILES.items()}
+
+# How each emotion is acted (Gemini) and how Edge approximates it with pitch/speed.
+ACTING = {
+    "neutral": ("casually, natural conversational rhythm", 0, 0),
+    "happy": ("excited and bright, rising with joy", 10, 6),
+    "angry": ("shouting angrily, punching the key words", 10, 12),
+    "shocked": ("gasping in shock, voice jumping high in disbelief", 25, 8),
+    "sad": ("sad and whiny, voice cracking", -15, -15),
+    "smug": ("smug and sarcastic, drawing out the words", -5, -10),
+    "confused": ("confused and hesitant, questioning", -5, -8),
+    "laughing": ("laughing while talking, can barely get the words out", 15, 5),
+    "scared": ("terrified, trembling, panicked", 15, 15),
+    "shy": ("shy and soft, embarrassed", -8, -8),
+}
+
+# Gemini gets tone words only: "sobbing", "gasping", "trembling" make it add seconds of non-speech sounds.
+TONE = {"neutral": "in a natural conversational tone", "happy": "in an excited, cheerful tone",
+        "angry": "angrily, in a raised voice", "shocked": "in a shocked, high-pitched tone",
+        "sad": "in a sad tone", "smug": "sarcastically, in a smug tone", "confused": "in a confused tone",
+        "laughing": "in an amused, laughing tone", "scared": "in a scared, nervous tone", "shy": "shyly, softly"}
+
+_TTS_DEAD: set[str] = set()
 
 
-async def _edge(text: str, voice: str, pitch: str, rate: str, out: Path) -> None:
-    import edge_tts
-    await edge_tts.Communicate(text, voice, rate=rate, pitch=pitch).save(str(out))
-
-
-def synth(text: str, profile: str, out_wav: Path) -> Path:
-    """Speak `text` with a profile -> mono 24 kHz WAV. Edge voices drop requests now and then: retry, then fall
-    back to the plain Hindi voice of the same gender."""
-    voice, pitch, rate, fx, _ = PROFILES[profile]
-    raw = out_wav.with_suffix(".mp3")
-    tries = [(voice, pitch, rate)] * 4 + [(SWARA if voice == SWARA else MADHUR, pitch, rate)] * 2
-    for i, (v, p, r) in enumerate(tries):
-        try:
-            asyncio.run(_edge(text, v, p, r, raw))
-            if raw.exists() and raw.stat().st_size > 1000:
+def _gemini_tts(text: str, voice: str, direction: str, out: Path) -> bool:
+    key = os.getenv("GEMINI_API_KEY") or os.getenv("GOOGLE_API_KEY")
+    if not key:
+        return False
+    for model in TTS_MODELS:
+        if model in _TTS_DEAD:
+            continue
+        for attempt in range(3):
+            try:
+                r = requests.post(
+                    f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
+                    headers={"x-goog-api-key": key}, timeout=120,
+                    json={"contents": [{"parts": [{"text": f"{direction}:\n{text}"}]}],
+                          "generationConfig": {"responseModalities": ["AUDIO"], "speechConfig": {
+                              "voiceConfig": {"prebuiltVoiceConfig": {"voiceName": voice}}}}})
+            except requests.RequestException as e:
+                log.warning("tts %s: %s", model, str(e)[:100])
+                continue
+            if r.status_code == 429 and attempt < 2:  # free TTS allows only a few requests a minute
+                time.sleep(25)
+                continue
+            if r.status_code != 200:
+                log.warning("tts %s -> %s %s", model, r.status_code, r.text[:160])
+                _TTS_DEAD.add(model)
                 break
-        except Exception as e:  # noqa: BLE001 — flaky free service
-            log.warning("voice %s attempt %d failed: %s", v, i + 1, str(e)[:120])
-        import time
+            part = r.json()["candidates"][0]["content"]["parts"][0]["inlineData"]
+            data = base64.b64decode(part["data"])
+            if data[:4] == b"RIFF":
+                out.write_bytes(data)
+            else:  # raw 16-bit PCM
+                subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "s16le", "-ar", "24000", "-ac", "1", "-i", "-",
+                                str(out)], input=data, check=True)
+            return True
+    return False
+
+
+async def _edge_save(text: str, voice: str, pitch: str, rate: str, volume: str, out: Path) -> None:
+    import edge_tts
+    await edge_tts.Communicate(text, voice, rate=rate, pitch=pitch, volume=volume).save(str(out))
+
+
+def _edge_once(text: str, voice: str, pitch: int, rate: int, volume: int, out: Path) -> None:
+    tries = [voice] * 4 + [SWARA if voice == SWARA else MADHUR] * 2
+    for i, v in enumerate(tries):
+        try:
+            asyncio.run(_edge_save(text, v, f"{pitch:+d}Hz", f"{rate:+d}%", f"{volume:+d}%", out))
+            if out.exists() and out.stat().st_size > 1000:
+                return
+        except Exception as e:  # noqa: BLE001 — the free service drops requests now and then
+            log.warning("edge %s attempt %d: %s", v, i + 1, str(e)[:100])
         time.sleep(2 + 2 * i)
-    else:
-        raise RuntimeError(f"no voice for: {text[:40]}")
-    af = ",".join(x for x in (fx, "silenceremove=start_periods=1:start_threshold=-45dB",
-                              "areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse",
-                              "loudnorm=I=-16:TP=-1.5") if x)
+    raise RuntimeError(f"no voice for: {text[:40]}")
+
+
+def phrases(text: str) -> list[tuple[str, str]]:
+    """Split a line at ! ? ... into (phrase, ending) so each phrase gets its own intonation."""
+    import re
+    out = []
+    for m in re.finditer(r"([^!?…।.]+)((?:\.\.\.|…|[!?।.])+)?", text):
+        words, end = m.group(1).strip(" ,"), (m.group(2) or "")
+        if words:
+            out.append((words + end, "..." if ("..." in end or "…" in end) else ("!" if "!" in end else
+                                                                                   "?" if "?" in end else ".")))
+    return out or [(text, ".")]
+
+
+def _edge_tts(text: str, profile: str, emotion: str, out: Path) -> None:
+    """Edge voices are flat; give every phrase its own pitch/speed/loudness (questions rise, exclamations punch,
+    "..." becomes a real pause) on top of the line's emotion, then join the phrases."""
+    _, _, voice, pitch, rate, _, _ = PROFILES[profile]
+    _, dp, dr = ACTING.get(emotion, ACTING["neutral"])
+    base_p, base_r = int(pitch[:-2]) + dp, int(rate[:-1]) + dr
+    parts = phrases(text)
+    files, filt = [], []
+    for k, (ph, end) in enumerate(parts):
+        bump = {"!": (18, 8, 20), "?": (12, 0, 5), "...": (-6, -12, -5), ".": (0, 0, 0)}[end]
+        f = out.with_name(f"{out.stem}.p{k}.mp3")
+        _edge_once(ph, voice, base_p + bump[0], base_r + bump[1], bump[2], f)
+        files.append(f)
+        filt.append(f"[{k}]aresample={SR},apad=pad_dur={0.45 if end == '...' else 0.08}[p{k}]")
+    if len(files) == 1:
+        files[0].replace(out)
+        return
+    graph = ";".join(filt) + ";" + "".join(f"[p{k}]" for k in range(len(files))) + f"concat=n={len(files)}:v=0:a=1[o]"
+    subprocess.run(["ffmpeg", "-v", "error", "-y", *sum((["-i", str(f)] for f in files), []), "-filter_complex", graph,
+                    "-map", "[o]", str(out)], check=True)
+
+
+def _finish(raw: Path, fx: str, out_wav: Path) -> Path:
+    trim = "silenceremove=start_periods=1:start_threshold=-45dB"
+    af = ",".join(x for x in (fx, trim, f"areverse,{trim},areverse", "loudnorm=I=-16:TP=-1.5") if x)
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(raw), "-af", af, "-ac", "1", "-ar", str(SR), str(out_wav)],
                    check=True)
     return out_wav
+
+
+def verify(clips: list[Path], texts: list[str]) -> list[bool]:
+    """Gemini listens to the voiced clips (one cheap text-model call): does each say exactly its line, in Hindi,
+    without instructions read aloud or long non-speech sounds? If nobody can check, trust the length check."""
+    from automation import llm
+    key = os.getenv("GEMINI_API_KEY") or os.getenv("GOOGLE_API_KEY")
+    parts = [{"text": "You check voice-over clips for a Hindi cartoon. For each clip below: true only if it speaks "
+                      "the expected Hindi line (small pronunciation or punctuation differences are fine) and nothing "
+                      "else: no English instructions, no other language, no extra sentences, no long sobbing, "
+                      "breathing or laughing before or after. Return ONLY a JSON list of booleans, one per clip."}]
+    for i, (c, t) in enumerate(zip(clips, texts)):
+        parts += [{"text": f"Clip {i} expected line: {t}"},
+                  {"inline_data": {"mime_type": "audio/wav", "data": base64.b64encode(c.read_bytes()).decode()}}]
+    for model in llm.GEMINI_MODELS if key else []:
+        try:
+            r = requests.post(f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
+                              headers={"x-goog-api-key": key}, timeout=180,
+                              json={"contents": [{"role": "user", "parts": parts}],
+                                    "generationConfig": {"response_mime_type": "application/json", "temperature": 0}})
+            r.raise_for_status()
+            text = "".join(p.get("text", "") for p in r.json()["candidates"][0]["content"]["parts"])
+            import json
+            ok = json.loads(text[text.index("["):text.rindex("]") + 1])
+            if len(ok) == len(clips):
+                return [bool(x) for x in ok]
+        except Exception as e:  # noqa: BLE001
+            log.warning("verify with %s failed: %s", model, str(e)[:120])
+    return [True] * len(clips)
+
+
+def _gemini_line(ln: dict, profile: str, raw: Path) -> bool:
+    gv, persona, *_ = PROFILES[profile]
+    # Tone words only: long acting notes get read aloud or turned into sobbing/breathing noise.
+    direction = f"Speak as {persona}, {TONE.get(ln['emotion'], TONE['neutral'])}"
+    for _ in range(2):
+        if not _gemini_tts(ln["text"], gv, direction, raw):
+            return False
+        d, limit = duration(raw), 0.55 * len(ln["text"].split()) + 1.8
+        if d <= limit:
+            return True
+        log.warning("%.1f s of audio for %d words, retrying: %s", d, len(ln["text"].split()), ln["text"][:30])
+    return False
+
+
+def voice_lines(lines: list[dict], cast: dict[str, str], work: Path) -> tuple[list[Path], str]:
+    """Voice every line of a sketch; returns the WAVs and which engine voiced it ("gemini" or "edge").
+    One engine per reel, so no character changes voice mid-sketch."""
+    if os.getenv("COMEDY_TTS", "gemini") == "gemini":
+        raws = [work / f"line{i:02d}.gemini.wav" for i in range(len(lines))]
+        good = all(_gemini_line(ln, cast[ln["who"]], r) for ln, r in zip(lines, raws))
+        if good:
+            ok = verify(raws, [ln["text"] for ln in lines])
+            for i in [i for i, x in enumerate(ok) if not x]:
+                log.warning("line %d failed the listening check, re-voicing", i)
+                good = _gemini_line(lines[i], cast[lines[i]["who"]], raws[i]) and verify([raws[i]], [lines[i]["text"]])[0]
+                if not good:
+                    break
+        if good:
+            return [_finish(r, PROFILES[cast[ln["who"]]][5], work / f"line{i:02d}.wav")
+                    for i, (r, ln) in enumerate(zip(raws, lines))], "gemini"
+        log.warning("Gemini voices unusable for this reel: using the Edge voices for every line")
+    out = []
+    for i, ln in enumerate(lines):
+        raw = work / f"line{i:02d}.edge.mp3"
+        _edge_tts(ln["text"], cast[ln["who"]], ln["emotion"], raw)
+        out.append(_finish(raw, PROFILES[cast[ln["who"]]][5], work / f"line{i:02d}.wav"))
+    return out, "edge"
 
 
 def duration(wav: Path) -> float:

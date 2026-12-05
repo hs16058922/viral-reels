@@ -49,10 +49,15 @@ class TestScript(unittest.TestCase):
 
 class TestVoices(unittest.TestCase):
     def test_profiles_are_complete(self):
-        for name, (v, pitch, rate, fx, desc) in voice.PROFILES.items():
+        for name, (gv, persona, v, pitch, rate, fx, desc) in voice.PROFILES.items():
             self.assertRegex(pitch, r"^[+-]\d+Hz$", name)
             self.assertRegex(rate, r"^[+-]\d+%$", name)
-            self.assertTrue(v.endswith("Neural") and desc, name)
+            self.assertTrue(v.endswith("Neural") and desc and gv and persona, name)
+        self.assertEqual(set(voice.TONE), set(script.EMOTIONS))
+
+    def test_phrases_split_for_intonation(self):
+        self.assertEqual(voice.phrases("एक घंटा?! चार बजे तक खींचो!"), [("एक घंटा?!", "!"), ("चार बजे तक खींचो!", "!")])
+        self.assertEqual([e for _, e in voice.phrases("सच बताइए... कितना टाइम है?")], ["...", "?"])
 
 
 class TestProps(unittest.TestCase):

@@ -32,5 +32,41 @@
   ],
   "punchline": "बोले कि इस लड़के की शक्ल देख लो, कोई इसे पेंसिल मत देना!",
   "date": "2026-12-05"
+ },
+ {
+  "id": "icu_registry_deadline_12060017",
+  "title": "पापा का टाइम आ गया",
+  "place": "doctor_clinic",
+  "theme": "inheritance hospital dark twist",
+  "joke_style": "misdirection",
+  "names": [
+   "रोहित",
+   "डॉ. बत्रा"
+  ],
+  "voices": [
+   "young_man",
+   "desi_papa"
+  ],
+  "punchline": "अरे नहीं, रजिस्ट्री ऑफ़िस में अँगूठा लगवाना है!",
+  "tts": "gemini",
+  "date": "2026-12-06"
+ },
+ {
+  "id": "boss_ka_hundred_percent_bonus_12060034",
+  "title": "बॉस का 100% बोनस",
+  "place": "office",
+  "theme": "office appraisal dark twist",
+  "joke_style": "savage reply",
+  "names": [
+   "राकेश",
+   "बॉस स्मिथ"
+  ],
+  "voices": [
+   "young_man",
+   "angrez_boss"
+  ],
+  "punchline": "नहीं, तुम्हारी जगह कल बीस हज़ार का फ्रेशर बैठेगा!",
+  "tts": "gemini",
+  "date": "2026-12-06"
  }
 ]
