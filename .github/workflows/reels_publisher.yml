@@ -5,11 +5,6 @@ name: 3D Reels Studio — render & publish
 # prime-time slot (GitHub starts these runs hours late, so posting here landed at random hours).
 # Free: public-repo Actions minutes, Blender/FFmpeg/Whisper, EdgeTTS, Gemini free tier (director only).
 on:
-  schedule:
-    # Start times don't matter any more (GitHub runs them hours late anyway): post_reel.yml picks the posting time.
-    - cron: '5 3 * * *'
-    - cron: '35 7 * * *'
-    - cron: '5 13 * * *'
   workflow_dispatch:
     inputs:
       topic:
