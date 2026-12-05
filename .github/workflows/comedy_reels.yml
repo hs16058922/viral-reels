@@ -1,0 +1,88 @@
+name: Hindi comedy reel at prime time
+
+# Each run sleeps until the next posting slot (1:00 PM, 7:30 PM, 9:30 PM IST; automation/comedy/post.py),
+# writes + voices + renders a fresh Hindi cartoon sketch (Remotion, ~3 min) and posts it to Instagram and
+# YouTube Shorts, then starts the next run itself (GitHub's own cron barely fires on this repo; the 6-hourly
+# cron below only restarts the loop if it stops). Pause everything by committing automation/PAUSED.
+on:
+  schedule:
+    - cron: '0 */6 * * *'
+  workflow_dispatch:
+    inputs:
+      force:
+        description: Build and post a reel now, outside the slots
+        type: boolean
+        default: false
+
+concurrency:
+  group: reels-post  # one loop at a time; only it writes the publish history
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  actions: write  # start the next run of the loop
+
+jobs:
+  reel:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350  # up to 5.5 h asleep + ~10 min of work, under GitHub's 6 h limit
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.10'
+      - name: Python packages
+        run: pip install -q requests pydantic pydantic-settings python-dotenv edge-tts numpy
+      - name: Sleep until the next posting slot
+        if: ${{ !inputs.force }}
+        run: python -m automation.comedy.post --sleep 5.5
+      - name: Latest history (hours may have passed)
+        run: git pull -q --ff-only origin main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: cartoon/package-lock.json
+      - name: FFmpeg and Chrome libraries
+        run: |
+          for i in 1 2 3; do sudo apt-get update -q && sudo apt-get install -y -q ffmpeg libnss3 libgbm1 libxkbcommon0 \
+            libatk-bridge2.0-0 libcups2 libxcomposite1 libxdamage1 libxrandr2 libasound2t64 >/dev/null && break; sleep 15; done
+      - name: Remotion
+        working-directory: cartoon
+        run: npm ci --no-audit --no-fund && npx remotion browser ensure
+      - name: Build and post the reel
+        env:
+          CI: 'true'
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}  # free ":free" models only
+          INSTAGRAM_ACCOUNT_ID: ${{ secrets.INSTAGRAM_ACCOUNT_ID }}
+          INSTAGRAM_ACCESS_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+        run: python -m automation.comedy.post ${{ inputs.force && '--force' || '' }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: comedy-reel-${{ github.run_id }}
+          path: |
+            export/*_reel.mp4
+            export/*_cover.jpg
+          retention-days: 14
+          if-no-files-found: ignore
+      - name: Save the publish history
+        if: always()
+        run: |
+          git config --local user.email "action@github.com"
+          git config --local user.name "GitHub Action Bot"
+          git add automation/published_history.json data/comedy_history.json 2>/dev/null || true
+          git diff --staged --quiet && exit 0
+          git commit -q -m "chore(comedy): reel posted [skip ci]"
+          git checkout -- . && git clean -fdq -e export -e cartoon/node_modules
+          for i in 1 2 3 4 5; do git pull -q --rebase origin main && git push -q origin HEAD:main && exit 0; sleep 10; done
+          exit 1
+      - name: Start the next run of the loop
+        if: success()  # any failure stops the loop (nothing can repost); the 6-hourly cron restarts it
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run comedy_reels.yml -R "${{ github.repository }}" --ref main

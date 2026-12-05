@@ -1,0 +1,36 @@
+[
+ {
+  "id": "gupta_ji_ka_khata_12052348",
+  "title": "उधार का नया जुगाड़",
+  "place": "kirana_shop",
+  "theme": "kirana shop debt logic",
+  "joke_style": "savage reply",
+  "names": [
+   "बंटी",
+   "गुप्ता जी"
+  ],
+  "voices": [
+   "naughty_boy",
+   "fast_dukaandar"
+  ],
+  "punchline": "तो पापा ने कहा नया मत खरीदना, हम कल से दुकान बदल रहे हैं!",
+  "date": "2026-12-05"
+ },
+ {
+  "id": "school_assembly_fame_12052352",
+  "title": "चिंटू की असेंबली में तारीफ़",
+  "place": "living_room",
+  "theme": "school morning assembly announcement",
+  "joke_style": "savage kid logic",
+  "names": [
+   "चिंटू",
+   "मम्मी"
+  ],
+  "voices": [
+   "chotu_kid",
+   "mummy"
+  ],
+  "punchline": "बोले कि इस लड़के की शक्ल देख लो, कोई इसे पेंसिल मत देना!",
+  "date": "2026-12-05"
+ }
+]

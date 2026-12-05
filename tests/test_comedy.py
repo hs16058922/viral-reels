@@ -1,0 +1,85 @@
+"""Hindi cartoon comedy pipeline: script repair, voices, timeline props, posting slots."""
+import datetime as dt
+import unittest
+from unittest import mock
+
+from automation.comedy import build, post, script, voice
+
+UTC = dt.timezone.utc
+
+
+def sketch(**kw):
+    s = {"id": "Pappu Paise!", "title": "t", "hook_text": "देखो 😂 क्या हुआ", "place": "moon", "time": "noon",
+         "characters": [{"id": "Papa", "name": "पापा", "voice": "desi_papa", "look": {"body": "round", "skin": "red"}},
+                        {"id": "pappu", "name": "पप्पू", "voice": "desi_papa", "look": {"hair": "mohawk"}}],
+         "lines": [{"who": "pappu", "text": "पापा, मुझे पाँच सौ रुपये चाहिए अभी के अभी 😂", "emotion": "happy", "action": "jump"},
+                   {"who": "papa", "text": "पैसे क्या पेड़ पर उगते हैं बेटा, बता मुझे?", "emotion": "furious", "action": "point"},
+                   {"who": "ghost", "text": "मैं कौन हूँ", "emotion": "happy", "action": "none"},
+                   {"who": "pappu", "text": "तो फिर अपना बगीचा बेच दो ना पापा जी!", "emotion": "smug", "action": "moonwalk",
+                    "reactions": {"papa": "shocked", "nobody": "happy"}}]}
+    s.update(kw)
+    return s
+
+
+class TestScript(unittest.TestCase):
+    def test_clean_repairs_what_the_model_gets_wrong(self):
+        s = script.clean(sketch(), voice.DESCRIPTIONS)
+        self.assertEqual(s["id"], "pappupaise")
+        self.assertEqual((s["place"], s["time"]), ("living_room", "day"))
+        self.assertNotIn("😂", s["hook_text"])
+        self.assertEqual([ln["who"] for ln in s["lines"]], ["pappu", "papa", "pappu"])  # unknown speaker dropped
+        self.assertEqual(s["lines"][1]["emotion"], "neutral")
+        self.assertEqual(s["lines"][2]["action"], "none")
+        self.assertEqual(s["lines"][2]["reactions"], {"papa": "shocked"})
+        a, b = s["characters"]
+        self.assertNotEqual(a["voice"], b["voice"])  # two characters never share a voice
+        self.assertEqual(a["look"]["skin"], "#e0ac69")
+        self.assertEqual(b["look"]["hair"], script.LOOK["hair"][0])
+
+    def test_rejects_unusable_sketches(self):
+        with self.assertRaises(ValueError):
+            script.clean(sketch(characters=sketch()["characters"][:1]), voice.DESCRIPTIONS)
+
+    def test_best_of_three_falls_back_to_a_usable_candidate(self):
+        bad = sketch(characters=[])
+        reply = '{"candidates": [%s, %s], "best": 0}' % (__import__("json").dumps(bad), __import__("json").dumps(sketch()))
+        with mock.patch.object(script.llm, "ask", return_value=reply):
+            self.assertEqual(script.write([], voice.DESCRIPTIONS)["id"], "pappupaise")
+
+
+class TestVoices(unittest.TestCase):
+    def test_profiles_are_complete(self):
+        for name, (v, pitch, rate, fx, desc) in voice.PROFILES.items():
+            self.assertRegex(pitch, r"^[+-]\d+Hz$", name)
+            self.assertRegex(rate, r"^[+-]\d+%$", name)
+            self.assertTrue(v.endswith("Neural") and desc, name)
+
+
+class TestProps(unittest.TestCase):
+    def test_props_place_characters_and_punchline(self):
+        s = script.clean(sketch(), voice.DESCRIPTIONS)
+        lines = [{**ln, "start": i * 60, "end": i * 60 + 50, "mouth": [0.5] * 50} for i, ln in enumerate(s["lines"])]
+        p = build.props(s, lines, 9.0, "run/x/mix.wav")
+        self.assertEqual(p["durationInFrames"], 270)
+        self.assertEqual([c["side"] for c in p["characters"]], ["left", "right"])
+        self.assertEqual(p["punch"], lines[-1]["start"])
+
+
+class TestSlots(unittest.TestCase):
+    def test_posts_once_per_slot_and_sleeps_otherwise(self):
+        with mock.patch.object(post, "SLOTS", "07:30,14:00,16:00"), mock.patch.object(post, "PAUSED") as paused:
+            paused.exists.return_value = False
+            old = [{"published_at": "2026-12-06T02:00:00"}]
+            slot = dt.datetime(2026, 12, 6, 14, 5, tzinfo=UTC)
+            self.assertTrue(post.due(slot, old))
+            self.assertEqual(post.wait_seconds(slot, old), 0)
+            just = old + [{"published_at": "2026-12-06T14:02:00"}]
+            self.assertFalse(post.due(slot, just))
+            self.assertEqual(post.wait_seconds(slot, just), (dt.datetime(2026, 12, 6, 15, 50, tzinfo=UTC) - slot).total_seconds())
+            self.assertFalse(post.due(dt.datetime(2026, 12, 6, 10, 0, tzinfo=UTC), old))
+            paused.exists.return_value = True
+            self.assertFalse(post.due(slot, old))
+
+
+if __name__ == "__main__":
+    unittest.main()
