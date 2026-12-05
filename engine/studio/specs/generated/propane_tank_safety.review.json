@@ -1,0 +1,93 @@
+{
+ "passed": true,
+ "drafter": "gemini",
+ "history": [
+  {
+   "drafter": "gemini",
+   "board": {
+    "title": "Why Propane Tanks Don't Explode",
+    "hook_text": "LIQUID EXPLOSIVE AT HOME",
+    "look": "garage",
+    "scenes": [
+     {
+      "id": "hook",
+      "shot": "propane_tank_real",
+      "narration": "Your grill is sitting on liquid explosive. So why doesn't hot sunlight blow it sky high?",
+      "keywords": [
+       "liquid explosive"
+      ],
+      "callouts": []
+     },
+     {
+      "id": "expansion",
+      "shot": "propane_tank_safety_valve",
+      "narration": "Inside, squeezed gas expands like a warm balloon under the sun. But a hidden valve stops it.",
+      "keywords": [
+       "squeezed gas"
+      ],
+      "callouts": [
+       {
+        "part": "propane_tank_safety_valve_valve_body",
+        "at": "hidden valve"
+       }
+      ]
+     },
+     {
+      "id": "mechanism",
+      "shot": "propane_tank_safety_valve_cutaway",
+      "narration": "A heavy spring clamps a rubber seal shut against forty atmospheres of force. But when heat pushes too hard, it cracks open to bleed gas off.",
+      "keywords": [
+       "heavy spring"
+      ],
+      "callouts": [
+       {
+        "part": "propane_tank_safety_valve_spring",
+        "at": "heavy spring"
+       },
+       {
+        "part": "propane_tank_safety_valve_poppet",
+        "at": "rubber seal"
+       }
+      ],
+      "label": "40 ATMOSPHERES"
+     },
+     {
+      "id": "payoff",
+      "shot": "propane_tank_real",
+      "narration": "That tiny valve bleeds off the extra pressure. Hot sunlight never blows it sky high.",
+      "keywords": [
+       "tiny valve"
+      ],
+      "callouts": []
+     }
+    ]
+   },
+   "review": [
+    {
+     "id": "hook",
+     "score": 7,
+     "problems": "Framing is somewhat distant with plain background.",
+     "fix": "Push camera in closer toward the top valve collar."
+    },
+    {
+     "id": "expansion",
+     "score": 5,
+     "problems": "Valve appears isolated and abstract with basic texturing.",
+     "fix": "Place valve on tank collar and improve material realism."
+    },
+    {
+     "id": "mechanism",
+     "score": 7,
+     "problems": "Internal parts are clear but lacks indication of pressure or gas release.",
+     "fix": "Add gas flow visual effects or slight spring compression motion."
+    },
+    {
+     "id": "payoff",
+     "score": 5,
+     "problems": "Wide shot hides the tiny relief valve referenced in narration.",
+     "fix": "Frame closer to the valve assembly as it vents."
+    }
+   ]
+  }
+ ]
+}

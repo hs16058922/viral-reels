@@ -1065,8 +1065,10 @@
     "cover_hook_2": "A TICKING TIME BOMB?!",
     "cover_tag": "GARDEN",
     "cover_sticker": "200 PSI",
-    "status": "retired",
-    "video_path": null
+    "status": "rendered",
+    "video_path": "export/propane_tank_safety_reel.mp4",
+    "run_id": "47542382939",
+    "rendered_at": 1796497767.3372936
   },
   {
     "id": "how-camera-autofocus-works",
