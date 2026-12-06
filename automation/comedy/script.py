@@ -66,7 +66,8 @@ Turn it into ONE sketch. Return ONLY JSON.
 5. Hard limits: no suicide or self-harm, sexual content, slurs, religion, caste, politics, region or body-shaming,
    real people or real tragedies.
 
-CHARACTERS: 2 or 3, visually and vocally distinct (contrast body, hair, outfit colour). Give each:
+CHARACTERS: 2 (a third only if the joke can't work without one: 2 voices are performed as one natural
+conversation), visually and vocally distinct (contrast body, hair, outfit colour). Give each:
   "id": short english slug, "name": Hindi name or role (e.g. "पप्पू", "शर्मा जी", "यमराज", "भूत"),
   "look": pick one value for each key (Yamraj/kings: hair "crown" + outfit "robe"; ghosts: outfit "ghost_sheet"):
 {look}
