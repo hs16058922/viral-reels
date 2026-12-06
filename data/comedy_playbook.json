@@ -1,39 +1,39 @@
 {
  "confidence": "low",
- "evidence": "Zero internal reels published so far. Niche metrics show shock-twist dark humor driving peak engagement (623k likes) alongside medical/crime absurdity like organ theft (28k likes), while generic sentimental dialogue memes severely underperform.",
+ "evidence": "Our debut reel achieved 10.5s average watch time on 796 views within 4 hours, showing strong early retention but zero shares. Niche data confirms that shock-reversal dark humor (623k likes) and cold transactional/medical absurdity (28k likes) drive the highest engagement and comment debates.",
  "lean_into": [
-  "Abrupt 180-degree punchlines where wholesome premises flip into cold-blooded reality",
-  "Clinical indifference setups (casual doctors or undertakers delivering grim updates)",
-  "Transactional betrayal between supposedly close friends or partners",
-  "Hyper-compressed 12-16s scripts to game the algorithm's replay-rate metric",
-  "Visual visual irony: animated characters smiling warmly while delivering chilling lines",
-  "Audio design with a sharp sudden cut to laugh track right on the punchline"
+  "Tight 12-14 second runtimes to maximize IG replay loops and achieve 85%+ watch-through",
+  "Cold utilitarian calculations where family/friends are treated as financial liabilities",
+  "Instant 1.5s visual hook introducing high stakes before the dialogue starts",
+  "Visual contrast of cheerful cartoon expressions delivering ruthless lines",
+  "Hard audio cut directly on the dark punchline with immediate laugh track cue",
+  "Share-triggering scenarios where one character ruthlessly exploits a social contract"
  ],
  "avoid": [
-  "Generic relationship or friendship quote formats with no dark twist",
-  "Setups longer than 4 seconds before establishing the stakes",
-  "Softening the ending into a lighthearted tease or apology",
-  "Overused WhatsApp forward tropes without fresh visual gags",
-  "Preachy or moralizing resolutions"
+  "Setups dragging past 3 seconds without a clear conflict",
+  "Softening the dark twist with an apologetic or explanatory reaction",
+  "Generic husband-wife bickering without a high-stakes morbid spin",
+  "Slow voice delivery that drags total duration beyond 16 seconds",
+  "Ending on silence instead of an abrupt punchline hit"
  ],
  "engines_ranked": [
-  "Abrupt Moral Inversion / Dark Twist",
-  "Clinical / Professional Indifference",
-  "Selfish Survivalism at Friend's Expense",
-  "Transactional Betrayal",
-  "Deadpan Escalation"
+  "Extreme Utilitarian Calculation (valuing minor savings over life)",
+  "Clinical & Bureaucratic Indifference (hospitals, insurance, bills)",
+  "Transactional Betrayal (sacrificing friends for personal gain)",
+  "Casual Morbid Confession (revealing dark deeds nonchalantly)",
+  "Abrupt Disproportionate Escalation"
  ],
  "trending_angles": [
-  "Hospital billing and casual organ theft during routine checkups",
-  "Job interview requiring suspiciously dark or illegal job duties",
-  "Insurance claim investigator exposing absurd survival priorities",
-  "Hostage negotiator who agrees with the kidnapper's demands",
-  "Will reading where the deceased leaves behind pure chaos"
+  "Hospital accountant suggesting organ trade-offs to settle minor pending bills",
+  "Wedding caterer scheming extreme ways to reduce guest count when food runs low",
+  "Desi parents buying term insurance on a child right before exam results",
+  "Friend eagerly collecting insurance money before the accident even happens",
+  "Will reading where the inheritance is conditioned on bizarre self-destruction"
  ],
- "hook_advice": "State an innocent, high-stakes premise in under 2 seconds with bold text (e.g., 'Operation successful raha, lekin...') to prevent swipe-away.",
- "cover_advice": "Show the cartoon character's deadpan shock face with an ominous text teaser like 'Aisi sachai nahi sunni thi 💀'.",
- "ideal_seconds": 15,
- "caption_advice": "Keep it to one deadpan Hindi sentence ending in 💀 plus an unhinged tag prompt ('Tag someone who would sell you out').",
- "updated": "2026-12-06T07:52+00:00",
- "reels_analysed": 0
+ "hook_advice": "Display bold high-stakes dilemma text (e.g., 'Bill kam karne ka naya scheme 💀') in the first 1.5 seconds to stop the scroll.",
+ "cover_advice": "Use a wide-eyed shock cartoon face with high-contrast text: 'Aisa halwai kisi ko na mile 💀'.",
+ "ideal_seconds": 13,
+ "caption_advice": "Keep it to one deadpan line with a share/tag prompt like 'Tag that friend who loves money more than life 💀'.",
+ "updated": "2026-12-06T11:25+00:00",
+ "reels_analysed": 1
 }
