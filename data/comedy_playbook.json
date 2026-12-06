@@ -1,39 +1,39 @@
 {
  "confidence": "low",
- "evidence": "With only 2 early reels (<6h old), avg watch time stabilizes around 9.5s–10.5s; extending runtime to 16.8s depressed watch-through to 56%. Top niche posts show massive traction on hospital/organ billing absurdity (28k likes) and blunt bearers of catastrophic news (72k likes) over domestic banter.",
+ "evidence": "With only 3 early reels, average watch duration caps around 8.2s–10.3s. Keeping runtime near 12s yielded a 67% watch-through vs 57% at 16.8s. Niche data confirms hospital/medical billing absurdity (28k likes) and cold transactional twists drive strong viral engagement.",
  "lean_into": [
-  "Strict 12-second runtimes to leverage our ~10s retention into >85% watch-through and replays",
-  "Clinical and medical billing absurdity where health care is treated like aggressive street bargaining",
-  "Blunt, bureaucratic authority figures delivering catastrophic news with total emotional detachment",
-  "Instant high-stakes visual hook and onscreen dilemma text within the first 1.5 seconds",
-  "Extreme financial calculations where relatives are evaluated purely as expense line items",
-  "Hard cut immediately on the punchline syllable paired with the laugh cue to trigger instant replays"
+  "Strict 11–12 second runtimes to keep watch-through percentage above 70%",
+  "Hospital and medical billing absurdity where human life is treated as street bargaining",
+  "Extreme utilitarian calculations trading relatives for petty financial savings",
+  "Blunt authority figures (doctors, shopkeepers) delivering horrific decisions deadpan",
+  "Immediate high-contrast text hooks within the first 1.5 seconds",
+  "Hard cut immediately on the punchline's final word to trigger instant replays"
  ],
  "avoid": [
-  "Runtimes exceeding 13 seconds that drag watch-through percentage down",
-  "Domestic husband-wife kitchen banter without institutional or financial stakes",
-  "Explanatory lead-in dialogue delaying the conflict past second 3",
-  "Softening or apologizing for the punchline with reaction groans",
-  "Slow voice delivery that extends dialogue pacing"
+  "Runtimes exceeding 13 seconds that drag watch-through completion rates down",
+  "Slow dialogue setups that delay the core conflict past second 3",
+  "Domestic husband-wife kitchen banter lacking high institutional or financial stakes",
+  "Apologetic groans or soft reaction audio that dilutes dark punchlines",
+  "Drawn-out speech delivery that needlessly inflates video duration"
  ],
  "engines_ranked": [
-  "Clinical & Bureaucratic Indifference (hospitals, bills, organ barter)",
-  "Extreme Utilitarian Calculation (trading human lives for petty savings)",
-  "Blunt Bearer of Bad News (dropping horrific verdicts without empathy)",
-  "Casual Morbid Confession (unfazed admission of terrible deeds)",
-  "Transactional Betrayal (sacrificing someone for small personal gain)"
+  "Clinical & Bureaucratic Indifference (hospitals, doctors, organ trade)",
+  "Extreme Utilitarian Calculation (sacrificing relatives for discounts)",
+  "Blunt Bearer of Bad News (delivering catastrophic verdicts with zero remorse)",
+  "Transactional Betrayal (trading human safety for petty convenience)",
+  "Casual Morbid Confession (unfazed admission of terrible deeds)"
  ],
  "trending_angles": [
-  "Hospital reception offering a 50% ICU discount if the family brings their own generator",
+  "Doctor offering a 50% ICU bill discount if the family vacates the bed before dinner",
+  "Pathology lab offering a free blood test report only if you trade an extra kidney",
   "Winter wedding host switching off the heater to freeze out distant uninvited relatives",
-  "Doctor demanding an upfront consultation fee just to tell the family if the patient made it",
-  "Greedy son calculating the cost of grandpa's oxygen cylinder per minute against the inheritance",
-  "Pathology lab running a clearance sale offering organ buybacks on outstanding medicine bills"
+  "Caterer charging per head proposing to remove sick relatives before the starter course",
+  "Shopkeeper running a BOGO clearance sale on funeral garlands to push immediate buys"
  ],
- "hook_advice": "Show an urgent, absurd life-or-money ultimatum in the first 1.5 seconds with text like 'ICU bill zero karne ka tareeka 💀'.",
- "cover_advice": "Use a wide-eyed deadpan doctor or clerk with high-contrast text: 'Doctor ne ye kya maang liya? 💀'.",
+ "hook_advice": "Display a high-stakes life-or-money dilemma in the first 1.5 seconds with text like 'ICU bill zero karne ka jugaad 💀'.",
+ "cover_advice": "Use a deadpan doctor or clerk face paired with high-contrast text: 'Doctor ka khaufnak discount 💀'.",
  "ideal_seconds": 12,
- "caption_advice": "One deadpan line pushing shareability: 'Tag that kanjoos friend jo ICU bill pe bhi discount maangega 💀'.",
- "updated": "2026-12-06T12:35+00:00",
- "reels_analysed": 2
+ "caption_advice": "Use a single share-provoking deadpan line: 'Tag that kanjoos dost jo ICU bill pe bhi discount maangega 💀'.",
+ "updated": "2026-12-06T14:00+00:00",
+ "reels_analysed": 3
 }

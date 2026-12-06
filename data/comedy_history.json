@@ -152,5 +152,29 @@
   "end_sound": "evil_crowd_laugh",
   "seconds": 12.3,
   "date": "2026-12-06"
+ },
+ {
+  "id": "icu_bill_discount_12061411",
+  "title": "ICU का बंपर डिस्काउंट",
+  "place": "hospital",
+  "theme": "hospital discount dark twist",
+  "joke_style": "dark comedy",
+  "names": [
+   "डॉ. ग्रोवर",
+   "विक्की"
+  ],
+  "voices": [
+   "desi_papa",
+   "cool_dude"
+  ],
+  "punchline": "6 क्यों, अभी 4 बजे ही कर दीजिए!",
+  "tts": "gemini",
+  "engine": "Extreme Utilitarian Calculation",
+  "score": 9,
+  "hook_text": "ICU बिल पर 50% डिस्काउंट?",
+  "cover_text": "Doctor ka khaufnak discount",
+  "end_sound": "evil_crowd_laugh",
+  "seconds": 14.3,
+  "date": "2026-12-06"
  }
 ]
