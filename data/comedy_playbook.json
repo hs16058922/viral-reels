@@ -1,0 +1,39 @@
+{
+ "confidence": "low",
+ "evidence": "Zero internal reels published so far. Niche metrics show shock-twist dark humor driving peak engagement (623k likes) alongside medical/crime absurdity like organ theft (28k likes), while generic sentimental dialogue memes severely underperform.",
+ "lean_into": [
+  "Abrupt 180-degree punchlines where wholesome premises flip into cold-blooded reality",
+  "Clinical indifference setups (casual doctors or undertakers delivering grim updates)",
+  "Transactional betrayal between supposedly close friends or partners",
+  "Hyper-compressed 12-16s scripts to game the algorithm's replay-rate metric",
+  "Visual visual irony: animated characters smiling warmly while delivering chilling lines",
+  "Audio design with a sharp sudden cut to laugh track right on the punchline"
+ ],
+ "avoid": [
+  "Generic relationship or friendship quote formats with no dark twist",
+  "Setups longer than 4 seconds before establishing the stakes",
+  "Softening the ending into a lighthearted tease or apology",
+  "Overused WhatsApp forward tropes without fresh visual gags",
+  "Preachy or moralizing resolutions"
+ ],
+ "engines_ranked": [
+  "Abrupt Moral Inversion / Dark Twist",
+  "Clinical / Professional Indifference",
+  "Selfish Survivalism at Friend's Expense",
+  "Transactional Betrayal",
+  "Deadpan Escalation"
+ ],
+ "trending_angles": [
+  "Hospital billing and casual organ theft during routine checkups",
+  "Job interview requiring suspiciously dark or illegal job duties",
+  "Insurance claim investigator exposing absurd survival priorities",
+  "Hostage negotiator who agrees with the kidnapper's demands",
+  "Will reading where the deceased leaves behind pure chaos"
+ ],
+ "hook_advice": "State an innocent, high-stakes premise in under 2 seconds with bold text (e.g., 'Operation successful raha, lekin...') to prevent swipe-away.",
+ "cover_advice": "Show the cartoon character's deadpan shock face with an ominous text teaser like 'Aisi sachai nahi sunni thi 💀'.",
+ "ideal_seconds": 15,
+ "caption_advice": "Keep it to one deadpan Hindi sentence ending in 💀 plus an unhinged tag prompt ('Tag someone who would sell you out').",
+ "updated": "2026-12-06T07:52+00:00",
+ "reels_analysed": 0
+}

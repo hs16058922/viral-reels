@@ -45,7 +45,7 @@ cartoon Reel (2-3 characters, 3-6 short lines). People must laugh even if they d
 EVERY joke must be properly DARK: it must involve death, dying, the afterlife, funerals, wills, hospitals, ghosts,
 or someone's shocking cruelty/greed toward a loved one. A merely silly, cute or wholesome joke is a failed pitch.
 Go as dark as the hard limits allow: the audience should gasp, feel guilty, and laugh anyway.
-{style}
+{playbook}{style}
 Use different engines across your pitches: hidden selfish motive, savage reply, kid with zero filter, afterlife
 bureaucracy (Yamraj, Chitragupta, heaven queue), deadpan about death, horror twist, marriage misery, corporate
 cruelty, doctor/hospital greed, relatives at funerals or weddings, ghosts with mundane problems, literal
@@ -65,7 +65,7 @@ shocking cruelty) scores 4 at most, however clever. Reward surprise, darkness, r
 jokes that are old, explained, preachy, unclear without context, or that break these limits: suicide/self-harm,
 sexual content, slurs, religion, caste, politics, body-shaming, real people.
 For reference, this one is a 8: {ref}
-JOKES:
+{playbook}JOKES:
 {jokes}
 Return ONLY JSON: {{"scores": [one number per joke, in order], "best": index of the funniest,
 "sharper_punchline": "the best joke's punchline made even shorter and harder-hitting (or unchanged)",
@@ -75,15 +75,17 @@ Return ONLY JSON: {{"scores": [one number per joke, in order], "best": index of 
 
 def pick(recent_punchlines: list[str], n: int = 12) -> dict:
     """Brainstorm n jokes, judge them, return the winner {setup, dialogue, punchline, engine, score}."""
+    from automation.comedy.learn import playbook_prompt
+    pb = playbook_prompt()
     recent = "\n".join(f"- {p}" for p in recent_punchlines[-25:]) or "- (none yet)"
-    text = llm.ask(BRAINSTORM.format(n=n, style=STYLE, recent=recent), temperature=1.0)
+    text = llm.ask(BRAINSTORM.format(n=n, style=STYLE, recent=recent, playbook=pb), temperature=1.0)
     jokes = json.loads(text[text.index("{"):text.rindex("}") + 1])["jokes"]
     jokes = [j for j in jokes if isinstance(j, dict) and j.get("punchline") and j.get("dialogue")]
     if not jokes:
         raise ValueError("brainstorm returned no jokes")
     listing = "\n".join(f"{i}. {j['dialogue']}" for i, j in enumerate(jokes))
     try:
-        text = llm.ask(JUDGE.format(ref=REF, jokes=listing), temperature=0.2, prefer=JUDGE_MODELS)
+        text = llm.ask(JUDGE.format(ref=REF, jokes=listing, playbook=pb), temperature=0.2, prefer=JUDGE_MODELS)
         verdict = json.loads(text[text.index("{"):text.rindex("}") + 1])
         best = verdict.get("best", 0)
         best = best if isinstance(best, int) and 0 <= best < len(jokes) else 0

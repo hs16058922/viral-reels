@@ -69,7 +69,8 @@ def _load_history() -> list[dict]:
 
 def caption(r: dict) -> str:
     tags = " ".join(dict.fromkeys(["#hindicomedy", "#comedy", "#funny", "#cartoon", *r.get("hashtags", [])][:10]))
-    return f"{r['title']}\n\n{r['caption']}\n\nरोज़ नए डार्क जोक्स के लिए फॉलो करो {HANDLE}\n\n{tags}"
+    return (f"{r['title']}\n\n{r['caption']}\n\nजिस दोस्त का ये हाल होगा, उसे भेजो 📤\n"
+            f"रोज़ नए डार्क जोक्स के लिए फॉलो करो {HANDLE}\n\n{tags}")
 
 
 def already_on_instagram(pub, first_line: str) -> str:
@@ -86,6 +87,31 @@ def already_on_instagram(pub, first_line: str) -> str:
     return ""
 
 
+def host_cover(path: str) -> str:
+    """Public URL for the cover image (Instagram fetches covers by URL): the public repo's `covers` branch, which
+    only ever holds the latest cover (force-pushed, so the repo doesn't grow). '' when not possible."""
+    import subprocess
+    import requests
+    repo = os.getenv("GITHUB_REPOSITORY")
+    if not (repo and Path(path).exists()):
+        return ""
+    name = Path(path).name
+    try:
+        git = lambda *a, **k: subprocess.run(["git", *a], cwd=ROOT, check=True, capture_output=True, text=True, **k).stdout.strip()  # noqa: E731
+        blob = git("hash-object", "-w", path)
+        tree = git("mktree", input=f"100644 blob {blob}\t{name}\n")
+        commit = git("commit-tree", tree, "-m", "reel cover")
+        git("push", "-f", "origin", f"{commit}:refs/heads/covers")
+        url = f"https://raw.githubusercontent.com/{repo}/covers/{name}"
+        for _ in range(6):
+            if requests.head(url, timeout=15).status_code == 200:
+                return url
+            time.sleep(5)
+    except Exception as e:  # noqa: BLE001 — no designed cover: Instagram uses a video frame
+        log.warning("cover upload failed: %s", e)
+    return ""
+
+
 def post_instagram(r: dict) -> str:
     from automation.instagram_publisher import InstagramPublisher
     pub = InstagramPublisher()
@@ -95,7 +121,8 @@ def post_instagram(r: dict) -> str:
     if live := already_on_instagram(pub, text.split("\n")[0]):  # never twice, even if the history was lost
         log.critical("already live at %s: not posting again", live)
         return live
-    return pub.publish_reel(video_path_or_url=r["video"], caption=text, share_to_feed=True)["permalink"]
+    return pub.publish_reel(video_path_or_url=r["video"], caption=text, share_to_feed=True,
+                            cover_url=host_cover(r.get("cover", "")))["permalink"]
 
 
 def post_youtube(r: dict) -> str:
