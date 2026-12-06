@@ -27,7 +27,8 @@ EXPORT = ROOT / "export"
 HISTORY = ROOT / "data" / "comedy_history.json"
 SFX = ROOT / "assets" / "sfx"
 FPS = 30
-GAP, PUNCH_PAUSE, HOLD = 0.25, 0.6, 3.6  # seconds: between lines, the beat before the punchline, laughs at the end
+GAP, PUNCH_PAUSE, HOLD = 0.25, 0.6, 4.0  # seconds: between lines, the beat before the punchline, laughs at the end
+HANDLE = os.getenv("CHANNEL_HANDLE", "@kaala.mazaak")  # shown on the end card and in captions
 COLORS = ["#e63946", "#1d70b8", "#2a9d8f", "#8e44ad", "#f77f00", "#d62f7a"]
 MAC_CHROME = Path("/Applications/Google Chrome.app/Contents/MacOS/Google Chrome")
 
@@ -109,7 +110,7 @@ def props(s: dict, lines: list[dict], total: float, audio_rel: str) -> dict:
             "characters": chars,
             "lines": [{k: ln[k] for k in ("who", "text", "emotion", "action", "start", "end", "mouth", "reactions")}
                       for ln in lines],
-            "punch": lines[-1]["start"]}
+            "punch": lines[-1]["start"], "follow": HANDLE}
 
 
 def remotion(args: list[str]) -> None:

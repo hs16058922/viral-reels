@@ -42,6 +42,9 @@ REF = ('एजेंट: "ये पॉलिसी लीजिए, आपक�
 
 BRAINSTORM = """You are India's darkest, sharpest sketch-comedy writer. Pitch {n} ORIGINAL dark Hindi jokes for a
 cartoon Reel (2-3 characters, 3-6 short lines). People must laugh even if they don't want to.
+EVERY joke must be properly DARK: it must involve death, dying, the afterlife, funerals, wills, hospitals, ghosts,
+or someone's shocking cruelty/greed toward a loved one. A merely silly, cute or wholesome joke is a failed pitch.
+Go as dark as the hard limits allow: the audience should gasp, feel guilty, and laugh anyway.
 {style}
 Use different engines across your pitches: hidden selfish motive, savage reply, kid with zero filter, afterlife
 bureaucracy (Yamraj, Chitragupta, heaven queue), deadpan about death, horror twist, marriage misery, corporate
@@ -57,7 +60,8 @@ by ' / ' with speaker names", "punchline": "the last line", "engine": "which eng
 
 JUDGE = """You are a brutal judge for a Hindi dark-comedy Reels channel. Score each joke 1-10 for how hard a
 20-35 year old Indian would laugh and want to send it to a friend (predictable or old = 3-4, mild smile = 5-6,
-real laugh = 7-8, can't stop laughing = 9-10). Reward surprise, darkness, recognisable truth and brevity; punish
+real laugh = 7-8, can't stop laughing = 9-10). A joke that is NOT dark (no death, afterlife, illness, ghosts or
+shocking cruelty) scores 4 at most, however clever. Reward surprise, darkness, recognisable truth and brevity; punish
 jokes that are old, explained, preachy, unclear without context, or that break these limits: suicide/self-harm,
 sexual content, slurs, religion, caste, politics, body-shaming, real people.
 For reference, this one is a 8: {ref}

@@ -51,4 +51,5 @@ export type ReelProps = {
   characters: Character[];
   lines: Line[];
   punch: number; // frame where the punchline starts
+  follow?: string; // channel handle shown on the end card
 };

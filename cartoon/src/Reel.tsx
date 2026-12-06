@@ -118,6 +118,20 @@ const Laughs: React.FC<{ f: number; punch: number; end: number }> = ({ f, punch,
   );
 };
 
+// "Follow @handle" card once the last line is said.
+const Follow: React.FC<{ f: number; from: number; handle?: string }> = ({ f, from, handle }) => {
+  if (!handle || f < from) return null;
+  const s = spring({ frame: f - from, fps: 30, config: { damping: 10 } });
+  return (
+    <div style={{ position: "absolute", top: 120, left: 0, right: 0, display: "flex", justifyContent: "center", transform: `translateY(${(1 - s) * -260}px)` }}>
+      <div style={{ background: "#ffd23f", border: "6px solid #1a1a1a", borderRadius: 36, padding: "14px 44px", textAlign: "center", fontFamily, fontWeight: 800, color: "#1a1a1a", boxShadow: "0 10px 0 #1a1a1a" }}>
+        <div style={{ fontSize: 44 }}>और डार्क जोक्स के लिए फॉलो करो</div>
+        <div style={{ fontSize: 68, color: "#c0172b" }}>{handle}</div>
+      </div>
+    </div>
+  );
+};
+
 export const Reel: React.FC<ReelProps> = (p) => {
   const f = useCurrentFrame();
   const { fps } = useVideoConfig();
@@ -168,6 +182,7 @@ export const Reel: React.FC<ReelProps> = (p) => {
       <Hook text={p.hook_text} f={f} fps={fps} until={hookUntil} />
       <Subtitle p={p} f={f} />
       <Laughs f={f} punch={p.punch} end={p.durationInFrames} />
+      <Follow f={f} from={(p.lines[p.lines.length - 1]?.end ?? p.punch) + 12} handle={p.follow} />
     </AbsoluteFill>
   );
 };

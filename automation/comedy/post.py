@@ -17,6 +17,8 @@ import sys
 import time
 from pathlib import Path
 
+from automation.comedy.build import HANDLE
+
 ROOT = Path(__file__).resolve().parents[2]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
@@ -67,7 +69,7 @@ def _load_history() -> list[dict]:
 
 def caption(r: dict) -> str:
     tags = " ".join(dict.fromkeys(["#hindicomedy", "#comedy", "#funny", "#cartoon", *r.get("hashtags", [])][:10]))
-    return f"{r['title']}\n\n{r['caption']}\n\nरोज़ हँसने के लिए फॉलो करो!\n\n{tags}"
+    return f"{r['title']}\n\n{r['caption']}\n\nरोज़ नए डार्क जोक्स के लिए फॉलो करो {HANDLE}\n\n{tags}"
 
 
 def already_on_instagram(pub, first_line: str) -> str:
