@@ -1,0 +1,43 @@
+name: Daily content learning
+
+# Reads our reels' Instagram stats + what's winning in the Hindi comedy niche, and writes
+# data/comedy_playbook.json, which the joke writer, judge and stager read before every reel.
+# Runs daily; the posting loop also starts it whenever the playbook is older than 20 h (cron is unreliable here).
+on:
+  schedule:
+    - cron: '30 1 * * *'  # 7:00 AM IST, before the day's first post
+  workflow_dispatch:
+
+concurrency:
+  group: comedy-learn
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  learn:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.10'
+      - run: pip install -q requests python-dotenv
+      - name: Analyse and write the playbook
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          INSTAGRAM_ACCOUNT_ID: ${{ secrets.INSTAGRAM_ACCOUNT_ID }}
+          INSTAGRAM_ACCESS_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
+        run: python -m automation.comedy.learn
+      - name: Save it
+        run: |
+          git config --local user.email "action@github.com"
+          git config --local user.name "GitHub Action Bot"
+          git add data/comedy_playbook.json data/comedy_stats.json
+          git diff --staged --quiet && exit 0
+          git commit -q -m "chore(comedy): daily playbook [skip ci]"
+          for i in 1 2 3 4 5; do git pull -q --rebase origin main && git push -q origin HEAD:main && exit 0; sleep 10; done
+          exit 1

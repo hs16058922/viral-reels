@@ -52,4 +52,6 @@ export type ReelProps = {
   lines: Line[];
   punch: number; // frame where the punchline starts
   follow?: string; // channel handle shown on the end card
+  cta_at?: number; // frame where the spoken follow CTA starts
+  cover_text?: string; // set only when rendering the cover image
 };

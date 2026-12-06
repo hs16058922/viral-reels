@@ -40,17 +40,27 @@ def prompt(recent: list[dict], voices: dict[str, str], joke: dict) -> str:
     look = "\n".join(f"  {k}: {' | '.join(v)}" for k, v in LOOK.items())
     core = joke.get("dialogue", "")
     punch = joke.get("sharper_punchline") or joke.get("punchline", "")
+    from automation.comedy.learn import advice
+    hook_tip = advice("hook_advice", "open mid-situation with stakes, never a greeting")
+    secs = advice("ideal_seconds", "20")
+    cap_tip = advice("caption_advice", "one punchy line that makes people tag a friend")
+    cover_tip = advice("cover_advice", "a shocking half-statement that makes people tap to see the rest")
     return f"""You stage dark Hindi cartoon jokes as 15-30 second Reels. The joke is already chosen by our judges:
 THE JOKE: {core}
 FINAL PUNCHLINE (keep it word for word or make it even shorter; it must be the LAST line): {punch}
 
 Turn it into ONE sketch. Return ONLY JSON.
-1. HOOK: the first line must make the viewer need the ending within 2 seconds. hook_text: on-screen teaser, max
-   7 words, promises a twist without giving it away (never spoil the punchline).
+1. HOOK (decides whether anyone watches): the first spoken line starts IN the situation (no "नमस्ते", no
+   introductions) with something at stake: death, money, a secret, a shocking request. Max 10 words.
+   hook_text: on-screen teaser shown for the first 2 seconds, max 6 words, creates a curiosity gap that only the
+   ending closes, e.g. "दादी के आख़िरी शब्द सुनो...", "हलवाई ने जो कहा, रूह काँप गई", "बेटे की असली प्लानिंग देखो".
+   Never spoil the punchline. Our analysis says: {hook_tip}
+   cover_text: 2-4 BIG words for the reel's cover image that make people tap ({cover_tip}). Never the punchline.
 2. Keep the joke's misdirection: the setup lines must make the viewer expect love, grief or duty. Do not add
    lines that hint at the twist. Do not add anything after the punchline. Do not soften the darkness.
 3. 3-6 lines, each max 14 words, 25-70 words total, simple spoken Hindi in Devanagari, no emojis. Use "!", "?",
-   "..." so the actors can perform it.
+   "..." so the actors can perform it. Our audience data says the dialogue should run about {secs} seconds
+   (~2.5 spoken words per second): cut every word that doesn't serve the punchline.
 4. Pick the place, time, characters and voices that make it funniest, and different from these recent reels:
 {rec}
 5. Hard limits: no suicide or self-harm, sexual content, slurs, religion, caste, politics, region or body-shaming,
@@ -61,7 +71,8 @@ CHARACTERS: 2 or 3, visually and vocally distinct (contrast body, hair, outfit c
   "look": pick one value for each key (Yamraj/kings: hair "crown" + outfit "robe"; ghosts: outfit "ghost_sheet"):
 {look}
      plus "skin" (one of {SKINS}), "hair_color", "outfit_color", "pants_color" (hex colours, pick lively ones),
-  "voice": one of these voice profiles (no two characters share one; match age and gender):
+  "voice": one of these voice profiles (no two characters share one; match age and gender exactly; make
+           the two voices contrast: male vs female, old vs young, deep vs squeaky, so listeners never confuse them):
 {vlist}
 
 LINES: [{{"who": id, "text": Hindi line, "emotion": one of {EMOTIONS},
@@ -76,11 +87,11 @@ sad_trombone suits a loser ending). A crowd laugh always plays after it.
 
 JSON:
 {{"id": "english_snake_case_slug", "title": "Hindi title", "theme": "2-4 english words", "joke_style": str,
-  "hook_text": str, "place": one of {PLACES}, "time": "day"|"evening"|"night",
+  "hook_text": str, "cover_text": str, "place": one of {PLACES}, "time": "day"|"evening"|"night",
   "sign_text": "optional 1-3 Hindi words for a sign/board in the scene, or empty",
   "wall": "hex colour of the walls (pick a fresh one)", "accent": "hex colour of curtains/sofa/awning",
   "characters": [...], "lines": [...], "end_sound": str,
-  "caption": "Hindi Instagram caption, 1-2 lines, ends with a question to the viewer",
+  "caption": "Hindi Instagram caption, 1-2 lines, ends with a question to the viewer ({cap_tip})",
   "hashtags": ["#hindicomedy", ...8 total]}}
 """
 
@@ -130,6 +141,7 @@ def clean(s: dict, voices: dict[str, str]) -> dict:
             s.pop(k, None)
     s["time"] = _pick(s.get("time"), ["day", "evening", "night"], "day")
     s["id"] = re.sub(r"[^a-z0-9_]", "", str(s.get("id", "")).lower())[:50] or "joke"
+    s["cover_text"] = re.sub(r"[\U0001F000-\U0001FAFF☀-➿]", "", str(s.get("cover_text") or s.get("title", ""))).strip()[:40]
     s["hook_text"] = re.sub(r"[\U0001F000-\U0001FAFF☀-➿]", "", str(s.get("hook_text", ""))).strip()[:60]
     return s
 

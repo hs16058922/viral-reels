@@ -27,7 +27,9 @@ EXPORT = ROOT / "export"
 HISTORY = ROOT / "data" / "comedy_history.json"
 SFX = ROOT / "assets" / "sfx"
 FPS = 30
-GAP, PUNCH_PAUSE, HOLD = 0.25, 0.6, 4.0  # seconds: between lines, the beat before the punchline, laughs at the end
+GAP, PUNCH_PAUSE = 0.2, 0.8  # seconds: between lines, the beat before the punchline
+LAUGH, TAIL = 1.4, 0.7  # laughs before the spoken follow CTA starts, and after it ends
+CTA = sorted((ROOT / "assets" / "cta").glob("cta*.wav"))  # "दोस्त को भेजो, और फॉलो करो उल्टी हँसी!" etc.
 HANDLE = os.getenv("CHANNEL_HANDLE", "@ulti__hasi")  # shown on the end card and in captions
 COLORS = ["#e63946", "#1d70b8", "#2a9d8f", "#8e44ad", "#f77f00", "#d62f7a"]
 MAC_CHROME = Path("/Applications/Google Chrome.app/Contents/MacOS/Google Chrome")
@@ -49,6 +51,10 @@ def badum() -> Path:
     return out
 
 
+def cta_for(s: dict) -> Path | None:
+    return CTA[sum(map(ord, s["id"])) % len(CTA)] if CTA else None
+
+
 def timeline(s: dict, work: Path) -> tuple[list[dict], float]:
     """Voice every line (one engine for the whole reel) and place it in time; returns props lines and seconds."""
     cast = {c["id"]: c["voice"] for c in s["characters"]}
@@ -63,14 +69,16 @@ def timeline(s: dict, work: Path) -> tuple[list[dict], float]:
         out.append({**ln, "start": start, "end": max(end, start + 10), "mouth": voice.mouth(wav, FPS), "wav": str(wav),
                     "t": t, "d": d})
         t += d + GAP
-    return out, t - GAP + HOLD
+    cta = cta_for(s)
+    return out, t - GAP + LAUGH + (voice.duration(cta) if cta else 2.0) + TAIL
 
 
 ACTION_SFX = {"jump": "boing", "fall": "punch", "slap_table": "punch", "spin": "boing", "shake": "ui_pop"}
 
 
-def mix(lines: list[dict], total: float, out: Path, end_sound: str = "badum") -> Path:
-    """All lines + sound effects into one track: per-line stings, the end sting, then an audience laugh."""
+def mix(lines: list[dict], total: float, out: Path, end_sound: str = "badum", cta: Path | None = None) -> Path:
+    """All lines + sound effects into one track: per-line stings, the end sting, an audience laugh, then the
+    spoken follow CTA over the fading laugh."""
     inputs, filters = [], []
     for ln in lines:
         inputs += ["-i", ln["wav"]]
@@ -84,9 +92,11 @@ def mix(lines: list[dict], total: float, out: Path, end_sound: str = "badum") ->
     if end_sound == "badum":
         badum()
     sfx += [(end_sound, punch_end + 0.15, 0.8),
-            ("crowd_laugh", punch_end + (0.9 if end_sound in ("badum", "sad_trombone") else 0.5), 0.75)]
+            ("crowd_laugh", punch_end + (0.9 if end_sound in ("badum", "sad_trombone") else 0.5), 0.55 if cta else 0.75)]
+    if cta:
+        sfx.append((cta, punch_end + LAUGH, 1.0))
     for name, at, vol in sfx:
-        f = SFX / f"{name}.wav"
+        f = name if isinstance(name, Path) else SFX / f"{name}.wav"
         if f.exists():
             inputs += ["-i", str(f)]
             filters.append(f"[{len(filters)}]volume={vol},adelay={int(at * 1000)}:all=1[a{len(filters)}]")
@@ -110,7 +120,8 @@ def props(s: dict, lines: list[dict], total: float, audio_rel: str) -> dict:
             "characters": chars,
             "lines": [{k: ln[k] for k in ("who", "text", "emotion", "action", "start", "end", "mouth", "reactions")}
                       for ln in lines],
-            "punch": lines[-1]["start"], "follow": HANDLE}
+            "punch": lines[-1]["start"], "follow": HANDLE,
+            "cta_at": round((lines[-1]["t"] + lines[-1]["d"] + LAUGH) * FPS)}
 
 
 def remotion(args: list[str]) -> None:
@@ -133,19 +144,24 @@ def build(s: dict | None = None) -> dict:
     lines, total = timeline(s, work)
     pub = CARTOON / "public" / "run" / s["id"]
     pub.mkdir(parents=True, exist_ok=True)
-    mix(lines, total, pub / "mix.wav", s.get("end_sound", "badum"))
+    mix(lines, total, pub / "mix.wav", s.get("end_sound", "badum"), cta_for(s))
     p = props(s, lines, total, f"run/{s['id']}/mix.wav")
     (work / "props.json").write_text(json.dumps(p, ensure_ascii=False))
     EXPORT.mkdir(exist_ok=True)
     video, cover = EXPORT / f"{s['id']}_reel.mp4", EXPORT / f"{s['id']}_cover.jpg"
     remotion(["render", "src/index.ts", "Reel", str(video), f"--props={work / 'props.json'}", "--crf=18"])
-    remotion(["still", "src/index.ts", "Reel", str(cover), f"--props={work / 'props.json'}",
-              f"--frame={min(45, p['durationInFrames'] - 1)}", "--image-format=jpeg"])
+    # Cover: the punchline moment (big reactions) with big tap-bait text instead of subtitles.
+    (work / "cover.json").write_text(json.dumps({**p, "cover_text": s.get("cover_text") or s.get("title", "")},
+                                                ensure_ascii=False))
+    remotion(["still", "src/index.ts", "Reel", str(cover), f"--props={work / 'cover.json'}",
+              f"--frame={min(p['punch'] + 20, p['durationInFrames'] - 1)}", "--image-format=jpeg", "--jpeg-quality=92"])
     shutil.rmtree(pub, ignore_errors=True)
     history.append({"id": s["id"], "title": s.get("title"), "place": s["place"], "theme": s.get("theme"),
                     "joke_style": s.get("joke_style"), "names": [c.get("name") for c in s["characters"]],
                     "voices": [c["voice"] for c in s["characters"]], "punchline": s["lines"][-1]["text"], "tts": s.get("tts"),
-                    "date": time.strftime("%Y-%m-%d")})
+                    "engine": (s.get("joke") or {}).get("engine"), "score": (s.get("joke") or {}).get("score"),
+                    "hook_text": s["hook_text"], "cover_text": s.get("cover_text"), "end_sound": s.get("end_sound"),
+                    "seconds": round(total, 1), "date": time.strftime("%Y-%m-%d")})
     HISTORY.parent.mkdir(exist_ok=True)
     HISTORY.write_text(json.dumps(history[-200:], ensure_ascii=False, indent=1))
     log.info("reel ready: %s (%.1f s)", video, total)

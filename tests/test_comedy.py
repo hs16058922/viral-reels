@@ -72,11 +72,32 @@ class TestVoices(unittest.TestCase):
 class TestProps(unittest.TestCase):
     def test_props_place_characters_and_punchline(self):
         s = script.clean(sketch(), voice.DESCRIPTIONS)
-        lines = [{**ln, "start": i * 60, "end": i * 60 + 50, "mouth": [0.5] * 50} for i, ln in enumerate(s["lines"])]
+        lines = [{**ln, "start": i * 60, "end": i * 60 + 50, "mouth": [0.5] * 50, "t": i * 2.0, "d": 1.6}
+                 for i, ln in enumerate(s["lines"])]
         p = build.props(s, lines, 9.0, "run/x/mix.wav")
         self.assertEqual(p["durationInFrames"], 270)
         self.assertEqual([c["side"] for c in p["characters"]], ["left", "right"])
         self.assertEqual(p["punch"], lines[-1]["start"])
+        self.assertEqual(p["cta_at"], round((4.0 + 1.6 + build.LAUGH) * 30))
+
+
+class TestLearn(unittest.TestCase):
+    def test_playbook_reaches_the_writer(self):
+        import json
+        import tempfile
+        from pathlib import Path
+        from automation.comedy import learn
+        with tempfile.TemporaryDirectory() as d:
+            f = Path(d) / "pb.json"
+            with mock.patch.object(learn, "PLAYBOOK", f):
+                self.assertEqual(learn.playbook_prompt(), "")
+                self.assertEqual(learn.advice("hook_advice", "x"), "x")
+                f.write_text(json.dumps({"confidence": "low", "lean_into": ["afterlife jokes"], "avoid": ["puns"],
+                                         "hook_advice": "stakes first"}))
+                block = learn.playbook_prompt()
+                self.assertIn("afterlife jokes", block)
+                self.assertIn("Avoid: puns", block)
+                self.assertEqual(learn.advice("hook_advice"), "stakes first")
 
 
 class TestSlots(unittest.TestCase):

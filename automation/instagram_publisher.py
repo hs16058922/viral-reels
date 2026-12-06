@@ -160,6 +160,7 @@ class InstagramPublisher:
         file_size: int,
         caption: str,
         share_to_feed: bool = True,
+        cover_url: str = "",
     ) -> Tuple[str, str]:
         """Step 1: Initialize a direct resumable upload session on Meta."""
         if not self.is_configured():
@@ -174,6 +175,9 @@ class InstagramPublisher:
             "thumb_offset": "100",  # Flashy cover frame at 100ms
             "access_token": self.access_token,
         }
+        if cover_url:  # a designed cover image (public URL) instead of a video frame
+            payload["cover_url"] = cover_url
+            payload.pop("thumb_offset")
 
         resp = requests.post(url, data=payload, timeout=30)
         data = resp.json()
@@ -397,6 +401,7 @@ class InstagramPublisher:
         video_path_or_url: str,
         caption: str,
         share_to_feed: bool = True,
+        cover_url: str = "",
     ) -> Dict[str, Any]:
         """Publish a reel using Meta Graph API official direct resumable upload with session renewal."""
         local_path = Path(video_path_or_url)
@@ -416,6 +421,7 @@ class InstagramPublisher:
                     file_size=file_size,
                     caption=caption,
                     share_to_feed=share_to_feed,
+                    cover_url=cover_url,
                 )
                 container_id = c_id
 

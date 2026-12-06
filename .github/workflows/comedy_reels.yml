@@ -86,6 +86,16 @@ jobs:
           git checkout -- . && git clean -fdq -e export -e cartoon/node_modules
           for i in 1 2 3 4 5; do git pull -q --rebase origin main && git push -q origin HEAD:main && exit 0; sleep 10; done
           exit 1
+      - name: Refresh the daily playbook if it's stale
+        if: success()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          stale=$(python -c "import json,datetime as d
+          try: u=d.datetime.fromisoformat(json.load(open('data/comedy_playbook.json'))['updated'])
+          except Exception: print(1); raise SystemExit
+          print(int((d.datetime.now(d.timezone.utc)-u).total_seconds()>72000))")
+          if [ "$stale" = 1 ]; then gh workflow run comedy_learn.yml -R "${{ github.repository }}" --ref main; fi
       - name: Start the next run of the loop
         if: success() && !inputs.post_now  # manual posts never start a second loop; any failure stops the loop (nothing can repost); the 6-hourly cron restarts it
         env:

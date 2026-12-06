@@ -81,6 +81,12 @@ TONE = {"neutral": "in a natural conversational tone", "happy": "in an excited, 
         "sad": "in a sad tone", "smug": "sarcastically, in a smug tone", "confused": "in a confused tone",
         "laughing": "in an amused, laughing tone", "scared": "in a scared, nervous tone", "shy": "shyly, softly"}
 
+# Comic timing: every voice a bit faster (pitch unchanged) and no dead air inside a line.
+SPEED = float(os.getenv("COMEDY_VOICE_SPEED", "1.1"))
+MAX_PAUSE = 0.3  # seconds of silence kept inside a line ("..." still gets a beat, not a gap)
+# Dark punchlines land deadpan: said as if it's the most normal thing in the world.
+PUNCH_TONE = "deadpan and casual, as if it is completely normal, landing the last words clearly"
+
 _TTS_DEAD: set[str] = set()
 
 
@@ -172,12 +178,23 @@ def _edge_tts(text: str, profile: str, emotion: str, out: Path) -> None:
                     "-map", "[o]", str(out)], check=True)
 
 
-def _finish(raw: Path, fx: str, out_wav: Path) -> Path:
-    trim = "silenceremove=start_periods=1:start_threshold=-45dB"
-    af = ",".join(x for x in (fx, trim, f"areverse,{trim},areverse", "loudnorm=I=-16:TP=-1.5") if x)
-    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(raw), "-af", af, "-ac", "1", "-ar", str(SR), str(out_wav)],
+def _ff(src: Path, af: str, dst: Path) -> Path:
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(src), "-af", af, "-ac", "1", "-ar", str(SR), str(dst)],
                    check=True)
-    return out_wav
+    return dst
+
+
+def _finish(raw: Path, fx: str, out_wav: Path, words: int = 0) -> Path:
+    """Effect, trim the ends, squeeze long pauses, then speed up: SPEED, or more if the actor dragged the line
+    (target ~0.45 s per word + 1 s, at most 1.5x so it never sounds sped up)."""
+    trim = "silenceremove=start_periods=1:start_threshold=-45dB"
+    squeeze = f"silenceremove=stop_periods=-1:stop_duration={MAX_PAUSE}:stop_threshold=-42dB:stop_silence={MAX_PAUSE}"
+    tight = _ff(raw, ",".join(x for x in (fx, trim, squeeze, f"areverse,{trim},areverse") if x),
+                out_wav.with_suffix(".tight.wav"))
+    tempo = SPEED
+    if words:
+        tempo = min(1.5, max(SPEED, duration(tight) / (0.45 * words + 1.0)))
+    return _ff(tight, f"atempo={tempo:.3f},loudnorm=I=-16:TP=-1.5", out_wav)
 
 
 def verify(clips: list[Path], texts: list[str]) -> list[bool]:
@@ -209,14 +226,18 @@ def verify(clips: list[Path], texts: list[str]) -> list[bool]:
     return [True] * len(clips)
 
 
-def _gemini_line(ln: dict, profile: str, raw: Path) -> bool:
+def _gemini_line(ln: dict, profile: str, raw: Path, punch: bool = False) -> bool:
     gv, persona, *_ = PROFILES[profile]
     # Tone words only: long acting notes get read aloud or turned into sobbing/breathing noise.
-    direction = f"Speak as {persona}, {TONE.get(ln['emotion'], TONE['neutral'])}"
+    tone = PUNCH_TONE if punch and ln["emotion"] in ("neutral", "smug", "happy", "laughing", "confused") \
+        else TONE.get(ln["emotion"], TONE["neutral"])
+    direction = f"Speak as {persona}, at a brisk comic pace, {tone}"
     for _ in range(2):
         if not _gemini_tts(ln["text"], gv, direction, raw):
             return False
-        d, limit = duration(raw), 0.55 * len(ln["text"].split()) + 1.8
+        # A slow read is fixed later (pauses squeezed, tempo raised); only a clip far too long is junk
+        # (instructions read aloud, sobbing). The listening check catches the rest.
+        d, limit = duration(raw), 1.0 * len(ln["text"].split()) + 3.0
         if d <= limit:
             return True
         log.warning("%.1f s of audio for %d words, retrying: %s", d, len(ln["text"].split()), ln["text"][:30])
@@ -228,16 +249,17 @@ def voice_lines(lines: list[dict], cast: dict[str, str], work: Path) -> tuple[li
     One engine per reel, so no character changes voice mid-sketch."""
     if os.getenv("COMEDY_TTS", "gemini") == "gemini":
         raws = [work / f"line{i:02d}.gemini.wav" for i in range(len(lines))]
-        good = all(_gemini_line(ln, cast[ln["who"]], r) for ln, r in zip(lines, raws))
+        last = len(lines) - 1
+        good = all(_gemini_line(ln, cast[ln["who"]], r, i == last) for i, (ln, r) in enumerate(zip(lines, raws)))
         if good:
             ok = verify(raws, [ln["text"] for ln in lines])
             for i in [i for i, x in enumerate(ok) if not x]:
                 log.warning("line %d failed the listening check, re-voicing", i)
-                good = _gemini_line(lines[i], cast[lines[i]["who"]], raws[i]) and verify([raws[i]], [lines[i]["text"]])[0]
+                good = _gemini_line(lines[i], cast[lines[i]["who"]], raws[i], i == last) and verify([raws[i]], [lines[i]["text"]])[0]
                 if not good:
                     break
         if good:
-            return [_finish(r, PROFILES[cast[ln["who"]]][5], work / f"line{i:02d}.wav")
+            return [_finish(r, PROFILES[cast[ln["who"]]][5], work / f"line{i:02d}.wav", len(ln["text"].split()))
                     for i, (r, ln) in enumerate(zip(raws, lines))], "gemini"
         log.warning("Gemini voices unusable for this reel: using the Edge voices for every line")
     out = []
