@@ -86,5 +86,23 @@
   "punchline": "नहीं, बस आपका फेस-लॉक खोलकर बैंक का ओटीपी देखना है।",
   "tts": "gemini",
   "date": "2026-12-06"
+ },
+ {
+  "id": "halwai_terahvi_jugaad_12060738",
+  "title": "हलवाई का महा जुगाड़",
+  "place": "kitchen",
+  "theme": "catering dark twist",
+  "joke_style": "dark comedy",
+  "names": [
+   "राजू हलवाई",
+   "वर्मा जी"
+  ],
+  "voices": [
+   "fast_dukaandar",
+   "desi_papa"
+  ],
+  "punchline": "तो दादी का ऑक्सीजन हटा दें, कल का खाना वेस्ट नहीं होगा।",
+  "tts": "edge",
+  "date": "2026-12-06"
  }
 ]
