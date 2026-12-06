@@ -176,5 +176,29 @@
   "end_sound": "evil_crowd_laugh",
   "seconds": 14.3,
   "date": "2026-12-06"
+ },
+ {
+  "id": "icu_kidney_bill_12061553",
+  "title": "किडनी बचा ली!",
+  "place": "hospital",
+  "theme": "hospital kidney bill dark twist",
+  "joke_style": "dark humor",
+  "names": [
+   "डॉ. शर्मा",
+   "सुनीता"
+  ],
+  "voices": [
+   "fast_dukaandar",
+   "mummy"
+  ],
+  "punchline": "मैडम, बिकेगी तभी तो ICU का बिल भरेगा!",
+  "tts": "gemini",
+  "engine": "Clinical & Bureaucratic Indifference",
+  "score": 9,
+  "hook_text": "ICU bill pe 50% discount?",
+  "cover_text": "Doctor ka khaufnak scheme",
+  "end_sound": "evil_crowd_laugh",
+  "seconds": 13.5,
+  "date": "2026-12-06"
  }
 ]
