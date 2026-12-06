@@ -156,6 +156,20 @@ def advice(key: str, default: str = "") -> str:
     return str(json.loads(PLAYBOOK.read_text()).get(key) or default) if PLAYBOOK.exists() else default
 
 
+def refresh(max_age_hours: float = 1) -> None:
+    """Called by every posting run before it writes: re-learn from the latest stats unless the playbook is fresh.
+    Never blocks a post: on any failure the last playbook is used."""
+    try:
+        if PLAYBOOK.exists():
+            age = dt.datetime.now(dt.timezone.utc) - dt.datetime.fromisoformat(json.loads(PLAYBOOK.read_text())["updated"])
+            if age < dt.timedelta(hours=max_age_hours):
+                log.info("playbook is %.1f h old: using it", age.total_seconds() / 3600)
+                return
+        main()
+    except Exception as e:  # noqa: BLE001
+        log.warning("analytics refresh failed (%s): using the last playbook", str(e)[:160])
+
+
 def main() -> int:
     ours = our_reels()
     log.info("our reels with stats: %d", len(ours))

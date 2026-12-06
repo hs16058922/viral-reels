@@ -146,6 +146,8 @@ def run(force: bool = False) -> int:
     if not force and not due(now, history):
         log.info("%s UTC: not a posting slot", f"{now:%H:%M}")
         return 0
+    from automation.comedy import learn
+    learn.refresh()  # apply the latest analytics (our reels + the niche) to this reel
     from automation.comedy.build import build
     r = build()
     permalink = post_instagram(r)
