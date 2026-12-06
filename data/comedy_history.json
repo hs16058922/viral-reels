@@ -128,5 +128,29 @@
   "end_sound": "evil_crowd_laugh",
   "seconds": 16.8,
   "date": "2026-12-06"
+ },
+ {
+  "id": "ventilator_double_rent_12061242",
+  "title": "वेंटिलेटर की बोली",
+  "place": "hospital",
+  "theme": "hospital dark business",
+  "joke_style": "dark comedy",
+  "names": [
+   "डॉ. माथुर",
+   "अमित"
+  ],
+  "voices": [
+   "fast_dukaandar",
+   "young_man"
+  ],
+  "punchline": "नहीं, बाहर एक अमीर मरीज़ डबल किराया दे रहा है।",
+  "tts": "gemini",
+  "engine": "Blunt Bearer of Bad News",
+  "score": 9,
+  "hook_text": "वेंटिलेटर हटाने का असली कारण",
+  "cover_text": "Doctor ka naya order",
+  "end_sound": "evil_crowd_laugh",
+  "seconds": 12.3,
+  "date": "2026-12-06"
  }
 ]
