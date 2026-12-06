@@ -69,6 +69,13 @@ class TestVoices(unittest.TestCase):
         self.assertEqual([e for _, e in voice.phrases("सच बताइए... कितना टाइम है?")], ["...", "?"])
 
 
+    def test_dialogue_cuts_follow_the_lines_not_the_longest_pause(self):
+        # line 1 has 10 words and a long dramatic "..." pause inside it (at 30%); the real turn changes are short
+        gaps = [(80, 300), (20, 640), (15, 780)]  # (length, middle) in 10 ms frames, audio 1000 frames long
+        self.assertEqual(voice._best_cuts(gaps, [10, 4, 3], 1000), [640, 780])
+        self.assertIsNone(voice._best_cuts(gaps[:1], [10, 4, 3], 1000))
+
+
 class TestProps(unittest.TestCase):
     def test_props_place_characters_and_punchline(self):
         s = script.clean(sketch(), voice.DESCRIPTIONS)

@@ -90,8 +90,13 @@ PUNCH_TONE = "deadpan and casual, as if it is completely normal, landing the las
 _TTS_DEAD: set[str] = set()
 
 
-def _gemini_tts(text: str, voice: str, direction: str, out: Path) -> bool:
+def _gemini_tts(text: str, voice: str, direction: str, out: Path, speakers: dict[str, str] | None = None) -> bool:
+    """One Gemini TTS call. `speakers` {name: voice} switches to multi-speaker mode: the text is a dialogue
+    ("name: line" per line) performed in one go."""
     key = os.getenv("GEMINI_API_KEY") or os.getenv("GOOGLE_API_KEY")
+    speech = ({"multiSpeakerVoiceConfig": {"speakerVoiceConfigs": [
+        {"speaker": n, "voiceConfig": {"prebuiltVoiceConfig": {"voiceName": v}}} for n, v in speakers.items()]}}
+        if speakers else {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": voice}}})
     if not key:
         return False
     for model in TTS_MODELS:
@@ -103,8 +108,7 @@ def _gemini_tts(text: str, voice: str, direction: str, out: Path) -> bool:
                     f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
                     headers={"x-goog-api-key": key}, timeout=120,
                     json={"contents": [{"parts": [{"text": f"{direction}:\n{text}"}]}],
-                          "generationConfig": {"responseModalities": ["AUDIO"], "speechConfig": {
-                              "voiceConfig": {"prebuiltVoiceConfig": {"voiceName": voice}}}}})
+                          "generationConfig": {"responseModalities": ["AUDIO"], "speechConfig": speech}})
             except requests.RequestException as e:
                 log.warning("tts %s: %s", model, str(e)[:100])
                 continue
@@ -113,7 +117,8 @@ def _gemini_tts(text: str, voice: str, direction: str, out: Path) -> bool:
                 continue
             if r.status_code != 200:
                 log.warning("tts %s -> %s %s", model, r.status_code, r.text[:160])
-                _TTS_DEAD.add(model)
+                if not (speakers and r.status_code == 400):  # some models only lack the dialogue mode
+                    _TTS_DEAD.add(model)
                 break
             part = r.json()["candidates"][0]["content"]["parts"][0]["inlineData"]
             data = base64.b64decode(part["data"])
@@ -253,15 +258,90 @@ def _gemini_line(ln: dict, profile: str, raw: Path, punch: bool = False) -> bool
     return True
 
 
+def _best_cuts(gaps: list[tuple[int, int]], words: list[int], total: int) -> list[int] | None:
+    """Pick len(words)-1 pauses (in time order) so each piece's share of the audio matches its line's share of
+    the words, preferring longer pauses: a dramatic "..." inside a line loses to a turn change in the right
+    place. Dynamic programming over the candidate pauses."""
+    n, g = len(words), sorted(gaps, key=lambda x: x[1])
+    if len(g) < n - 1:
+        return None
+    share = np.cumsum(words) / sum(words)
+    cost = lambda k, j: (g[j][1] / total - share[k]) ** 2 * 40 - min(g[j][0], 60) / 60  # noqa: E731
+    best = {(0, j): (cost(0, j), [j]) for j in range(len(g))}
+    for k in range(1, n - 1):
+        best = {(k, j): min(((c + cost(k, j), path + [j]) for (kk, i), (c, path) in best.items() if kk == k - 1 and i < j),
+                            default=(float("inf"), []))
+                for j in range(len(g))}
+    c, path = min(best.values(), key=lambda v: v[0], default=(float("inf"), []))
+    return [g[j][1] for j in path] if path and c < float("inf") else None
+
+
+def split_turns(wav: Path, words: list[int], out: list[Path]) -> bool:
+    """Cut a performed dialogue into its lines at the len(words)-1 longest pauses. False if the pieces don't
+    match the lines (a piece far too short/long for its words)."""
+    x = _samples(wav)
+    hop = SR // 100  # 10 ms
+    rms = np.array([np.sqrt(np.mean(x[i:i + hop] ** 2) + 1e-12) for i in range(0, len(x) - hop, hop)])
+    quiet = rms < max(np.percentile(rms, 95) * 0.06, 1e-4)
+    gaps, start = [], None  # (length, middle) of every pause >= 120 ms
+    for i, q in enumerate(np.append(quiet, False)):
+        if q and start is None:
+            start = i
+        elif not q and start is not None:
+            if i - start >= 12 and start > 0 and i < len(quiet):
+                gaps.append((i - start, (start + i) // 2))
+            start = None
+    cuts = _best_cuts(gaps, words, len(quiet))
+    if cuts is None:
+        return False
+    bounds = [0, *[c * hop for c in cuts], len(x)]
+    pieces = [x[a:b] for a, b in zip(bounds, bounds[1:])]
+    for piece, w in zip(pieces, words):
+        if not 0.15 * w <= len(piece) / SR <= 1.2 * w + 2.0:
+            return False
+    for piece, f in zip(pieces, out):
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "s16le", "-ar", str(SR), "-ac", "1", "-i", "-", str(f)],
+                       input=(np.clip(piece, -1, 1) * 32767).astype(np.int16).tobytes(), check=True)
+    return True
+
+
+def _gemini_dialogue(lines: list[dict], cast: dict[str, str], raws: list[Path]) -> bool:
+    """Two characters: the whole sketch performed in ONE multi-speaker call, so it sounds like a real
+    conversation (timing, reactions, a beat before the punchline) and costs one request instead of one per line."""
+    ids = list(dict.fromkeys(ln["who"] for ln in lines))
+    if len(ids) != 2 or PROFILES[cast[ids[0]]][0] == PROFILES[cast[ids[1]]][0]:
+        return False
+    a, b = (PROFILES[cast[i]] for i in ids)
+    direction = (f"Perform this Hindi comedy sketch as a natural, fast-paced conversation between real people. "
+                 f"{ids[0]} is {a[1]}. {ids[1]} is {b[1]}. A clear half-second pause whenever the speaker changes; a short beat before the last "
+                 f"line, which is said {PUNCH_TONE}")
+    script = "\n".join(f"{ln['who']}: {ln['text']}" for ln in lines)
+    full = raws[0].with_name("dialogue.gemini.wav")
+    for take in range(2):
+        if not _gemini_tts(script, "", direction, full, speakers={ids[0]: a[0], ids[1]: b[0]}):
+            return False
+        if split_turns(full, [len(ln["text"].split()) for ln in lines], raws):
+            log.info("dialogue voiced in one take (%.1f s)", duration(full))
+            return True
+        log.warning("dialogue take %d didn't split into %d lines, retrying", take + 1, len(lines))
+    return False
+
+
 def voice_lines(lines: list[dict], cast: dict[str, str], work: Path) -> tuple[list[Path], str]:
     """Voice every line of a sketch; returns the WAVs and which engine voiced it ("gemini" or "edge").
     One engine per reel, so no character changes voice mid-sketch."""
     if os.getenv("COMEDY_TTS", "gemini") == "gemini":
         raws = [work / f"line{i:02d}.gemini.wav" for i in range(len(lines))]
         last = len(lines) - 1
-        good = all(_gemini_line(ln, cast[ln["who"]], r, i == last) for i, (ln, r) in enumerate(zip(lines, raws)))
+        texts = [ln["text"] for ln in lines]
+        ok = verify(raws, texts) if _gemini_dialogue(lines, cast, raws) else []
+        if ok and not all(ok):
+            log.warning("dialogue take failed the listening check %s: voicing line by line", ok)
+        good = bool(ok) and all(ok)
+        if not good:  # 3 characters, or the dialogue take failed: one call per line
+            good = all(_gemini_line(ln, cast[ln["who"]], r, i == last) for i, (ln, r) in enumerate(zip(lines, raws)))
+            ok = verify(raws, texts) if good else []
         if good:
-            ok = verify(raws, [ln["text"] for ln in lines])
             for i in [i for i, x in enumerate(ok) if not x]:
                 log.warning("line %d failed the listening check, re-voicing", i)
                 good = _gemini_line(lines[i], cast[lines[i]["who"]], raws[i], i == last) and verify([raws[i]], [lines[i]["text"]])[0]
