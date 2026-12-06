@@ -104,5 +104,29 @@
   "punchline": "तो दादी का ऑक्सीजन हटा दें, कल का खाना वेस्ट नहीं होगा।",
   "tts": "edge",
   "date": "2026-12-06"
+ },
+ {
+  "id": "zeher_wali_chai_12061137",
+  "title": "ज़हर वाली चाय",
+  "place": "living_room",
+  "theme": "poison tea frugal twist",
+  "joke_style": "dark domestic comedy",
+  "names": [
+   "मुकेश",
+   "सुनीता"
+  ],
+  "voices": [
+   "desi_papa",
+   "mummy"
+  ],
+  "punchline": "चिल्लाओ मत, पड़ोसन आ गई तो एक कप और बनानी पड़ेगी!",
+  "tts": "edge",
+  "engine": "Casual Morbid Confession",
+  "score": 9,
+  "hook_text": "चाय में क्या मिला दिया?",
+  "cover_text": "कातिल चाय",
+  "end_sound": "evil_crowd_laugh",
+  "seconds": 16.8,
+  "date": "2026-12-06"
  }
 ]
