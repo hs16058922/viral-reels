@@ -97,7 +97,10 @@ def host_cover(path: str) -> str:
         return ""
     name = Path(path).name
     try:
-        git = lambda *a, **k: subprocess.run(["git", *a], cwd=ROOT, check=True, capture_output=True, text=True, **k).stdout.strip()  # noqa: E731
+        who = {"GIT_AUTHOR_NAME": "GitHub Action Bot", "GIT_AUTHOR_EMAIL": "action@github.com",
+               "GIT_COMMITTER_NAME": "GitHub Action Bot", "GIT_COMMITTER_EMAIL": "action@github.com"}
+        git = lambda *a, **k: subprocess.run(["git", *a], cwd=ROOT, check=True, capture_output=True, text=True,  # noqa: E731
+                                             env={**os.environ, **who}, **k).stdout.strip()
         blob = git("hash-object", "-w", path)
         tree = git("mktree", input=f"100644 blob {blob}\t{name}\n")
         commit = git("commit-tree", tree, "-m", "reel cover")

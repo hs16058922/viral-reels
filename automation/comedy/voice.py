@@ -232,16 +232,25 @@ def _gemini_line(ln: dict, profile: str, raw: Path, punch: bool = False) -> bool
     tone = PUNCH_TONE if punch and ln["emotion"] in ("neutral", "smug", "happy", "laughing", "confused") \
         else TONE.get(ln["emotion"], TONE["neutral"])
     direction = f"Speak as {persona}, at a brisk comic pace, {tone}"
-    for _ in range(2):
-        if not _gemini_tts(ln["text"], gv, direction, raw):
-            return False
-        # A slow read is fixed later (pauses squeezed, tempo raised); only a clip far too long is junk
-        # (instructions read aloud, sobbing). The listening check catches the rest.
-        d, limit = duration(raw), 1.0 * len(ln["text"].split()) + 3.0
-        if d <= limit:
-            return True
-        log.warning("%.1f s of audio for %d words, retrying: %s", d, len(ln["text"].split()), ln["text"][:30])
-    return False
+    # A slow read or a gasp is fixed later (ends trimmed, pauses squeezed, tempo raised) and the listening check
+    # rejects real junk, so length only decides between takes: keep the tighter one. Only a clip far too long
+    # for its words (instructions read aloud) is refused outright.
+    words = len(ln["text"].split())
+    best = None
+    for take in range(2):
+        alt = raw.with_suffix(f".take{take}.wav")
+        if not _gemini_tts(ln["text"], gv, direction, alt):
+            break
+        d = duration(alt)
+        if best is None or d < best[0]:
+            best = (d, alt)
+        if d <= 0.6 * words + 2.5:
+            break
+        log.warning("%.1f s of audio for %d words, trying another take: %s", d, words, ln["text"][:30])
+    if best is None or best[0] > 1.5 * words + 6:
+        return False
+    best[1].replace(raw)
+    return True
 
 
 def voice_lines(lines: list[dict], cast: dict[str, str], work: Path) -> tuple[list[Path], str]:
