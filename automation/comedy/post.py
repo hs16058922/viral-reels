@@ -29,7 +29,7 @@ PAUSED = ROOT / "automation" / "PAUSED"
 # UTC. Hindi audience = India: 1:00 PM lunch scroll, 7:30 PM and 9:30 PM evening peak (IST).
 SLOTS = os.getenv("POST_SLOTS_UTC", "07:30,14:00,16:00")
 EARLY, LATE = dt.timedelta(minutes=10), dt.timedelta(minutes=80)
-MIN_GAP = dt.timedelta(minutes=90)
+MIN_GAP = dt.timedelta(minutes=60)  # slots are >= 2 h apart; an extra post_now reel must not cost the next slot
 
 
 def _slot_times(now: dt.datetime):
