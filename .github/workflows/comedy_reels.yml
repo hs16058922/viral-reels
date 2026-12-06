@@ -4,18 +4,23 @@ name: Hindi comedy reel at prime time
 # writes + voices + renders a fresh Hindi cartoon sketch (Remotion, ~3 min) and posts it to Instagram and
 # YouTube Shorts, then starts the next run itself (GitHub's own cron barely fires on this repo; the 6-hourly
 # cron below only restarts the loop if it stops). Pause everything by committing automation/PAUSED.
+#
+# Two paths:
+#   scheduled  cron / the loop itself / Run workflow with "post_now" off -> 3 prime-time posts a day
+#   manual     Run workflow with "post_now" on -> one extra reel right now; never touches the loop
 on:
   schedule:
     - cron: '0 */6 * * *'
   workflow_dispatch:
     inputs:
-      force:
-        description: Build and post a reel now, outside the slots
+      post_now:
+        description: Post one reel RIGHT NOW (extra; the 3 prime-time posts carry on as usual)
         type: boolean
         default: false
 
 concurrency:
-  group: reels-post  # one loop at a time; only it writes the publish history
+  # the loop runs one at a time; a manual post_now has its own queue so a sleeping loop never blocks it
+  group: ${{ inputs.post_now && 'reels-post-now' || 'reels-post' }}
   cancel-in-progress: false
 
 permissions:
@@ -34,7 +39,7 @@ jobs:
       - name: Python packages
         run: pip install -q requests pydantic pydantic-settings python-dotenv edge-tts numpy
       - name: Sleep until the next posting slot
-        if: ${{ !inputs.force }}
+        if: ${{ !inputs.post_now }}
         run: python -m automation.comedy.post --sleep 5.5
       - name: Latest history (hours may have passed)
         run: git pull -q --ff-only origin main
@@ -60,7 +65,7 @@ jobs:
           YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
           YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
           YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
-        run: python -m automation.comedy.post ${{ inputs.force && '--force' || '' }}
+        run: python -m automation.comedy.post ${{ inputs.post_now && '--force' || '' }}
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -82,7 +87,7 @@ jobs:
           for i in 1 2 3 4 5; do git pull -q --rebase origin main && git push -q origin HEAD:main && exit 0; sleep 10; done
           exit 1
       - name: Start the next run of the loop
-        if: success()  # any failure stops the loop (nothing can repost); the 6-hourly cron restarts it
+        if: success() && !inputs.post_now  # manual posts never start a second loop; any failure stops the loop (nothing can repost); the 6-hourly cron restarts it
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh workflow run comedy_reels.yml -R "${{ github.repository }}" --ref main
