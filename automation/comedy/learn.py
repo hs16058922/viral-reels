@@ -108,7 +108,8 @@ TOP POSTS IN THE HINDI COMEDY NICHE RIGHT NOW (likes/comments only; Instagram hi
 PREVIOUS PLAYBOOK (keep what still holds, change what the numbers contradict):
 {old}
 
-Write tomorrow's playbook. Be concrete and evidence-based; with fewer than 5 reels of ours, lean on the niche
+Write tomorrow's playbook. Keep the channel varied: recommend several different worlds and joke engines,
+never one setting for every reel (a feed of only hospital jokes loses followers even if one did well). Be concrete and evidence-based; with fewer than 5 reels of ours, lean on the niche
 and comedy craft and say confidence is low. Never suggest softening the dark tone or breaking the hard limits
 (no suicide/self-harm, sexual content, slurs, religion, caste, politics, body-shaming, real people).
 Return ONLY JSON:

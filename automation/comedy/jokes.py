@@ -54,13 +54,17 @@ Hard limits: no suicide or self-harm, no sexual content, no slurs, no religion, 
 body-shaming, no real people or real tragedies.
 Do NOT repeat these recent punchlines or their ideas:
 {recent}
+VARIETY (viewers unfollow a channel that repeats itself): our last reels were set in / about: {themes}.
+At most 2 of your pitches may use those settings or subjects; spread the rest across different worlds
+(home, school, office, wedding, afterlife, ghosts, shop, travel, friends, neighbours...).
 Return ONLY JSON: {{"jokes": [{{"setup": "the situation in one line", "dialogue": "the full joke, lines separated
 by ' / ' with speaker names", "punchline": "the last line", "engine": "which engine"}}]}}
 """
 
 JUDGE = """You are a brutal judge for a Hindi dark-comedy Reels channel. Score each joke 1-10 for how hard a
 20-35 year old Indian would laugh and want to send it to a friend (predictable or old = 3-4, mild smile = 5-6,
-real laugh = 7-8, can't stop laughing = 9-10). A joke that is NOT dark (no death, afterlife, illness, ghosts or
+real laugh = 7-8, can't stop laughing = 9-10). Subtract 2 from a joke set in the same world as our last reels
+({themes}): the feed must feel fresh. A joke that is NOT dark (no death, afterlife, illness, ghosts or
 shocking cruelty) scores 4 at most, however clever. Reward surprise, darkness, recognisable truth and brevity; punish
 jokes that are old, explained, preachy, unclear without context, or that break these limits: suicide/self-harm,
 sexual content, slurs, religion, caste, politics, body-shaming, real people.
@@ -73,19 +77,19 @@ Return ONLY JSON: {{"scores": [one number per joke, in order], "best": index of 
 """
 
 
-def pick(recent_punchlines: list[str], n: int = 12) -> dict:
+def pick(recent_punchlines: list[str], n: int = 12, recent_themes: list[str] = ()) -> dict:
     """Brainstorm n jokes, judge them, return the winner {setup, dialogue, punchline, engine, score}."""
     from automation.comedy.learn import playbook_prompt
     pb = playbook_prompt()
     recent = "\n".join(f"- {p}" for p in recent_punchlines[-25:]) or "- (none yet)"
-    text = llm.ask(BRAINSTORM.format(n=n, style=STYLE, recent=recent, playbook=pb), temperature=1.0)
+    text = llm.ask(BRAINSTORM.format(n=n, style=STYLE, recent=recent, playbook=pb, themes="; ".join(recent_themes[-5:]) or "(none yet)"), temperature=1.0)
     jokes = json.loads(text[text.index("{"):text.rindex("}") + 1])["jokes"]
     jokes = [j for j in jokes if isinstance(j, dict) and j.get("punchline") and j.get("dialogue")]
     if not jokes:
         raise ValueError("brainstorm returned no jokes")
     listing = "\n".join(f"{i}. {j['dialogue']}" for i, j in enumerate(jokes))
     try:
-        text = llm.ask(JUDGE.format(ref=REF, jokes=listing, playbook=pb), temperature=0.2, prefer=JUDGE_MODELS)
+        text = llm.ask(JUDGE.format(ref=REF, jokes=listing, playbook=pb, themes="; ".join(recent_themes[-3:]) or "(none yet)"), temperature=0.2, prefer=JUDGE_MODELS)
         verdict = json.loads(text[text.index("{"):text.rindex("}") + 1])
         best = verdict.get("best", 0)
         best = best if isinstance(best, int) and 0 <= best < len(jokes) else 0

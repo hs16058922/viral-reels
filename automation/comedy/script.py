@@ -150,7 +150,8 @@ def clean(s: dict, voices: dict[str, str]) -> dict:
 def write(recent: list[dict], voices: dict[str, str], attempts: int = 3) -> dict:
     """Pick the funniest dark joke first (brainstorm + judge), then stage it as a sketch."""
     from automation.comedy import jokes
-    joke = jokes.pick([r.get("punchline", "") for r in recent if r.get("punchline")])
+    joke = jokes.pick([r.get("punchline", "") for r in recent if r.get("punchline")],
+                      recent_themes=[f"{r.get('place')}, {r.get('theme')}" for r in recent if r.get("theme")])
     log.info("joke (%s, score %s): %s", joke.get("engine"), joke.get("score"), joke.get("dialogue", "")[:200])
     err = ""
     for _ in range(attempts):
