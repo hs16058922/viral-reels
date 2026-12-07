@@ -45,10 +45,21 @@ cartoon Reel (2-3 characters, 3-6 short lines). People must laugh even if they d
 EVERY joke must be properly DARK: it must involve death, dying, the afterlife, funerals, wills, hospitals, ghosts,
 or someone's shocking cruelty/greed toward a loved one. A merely silly, cute or wholesome joke is a failed pitch.
 Go as dark as the hard limits allow: the audience should gasp, feel guilty, and laugh anyway.
+
+RELATABLE FIRST (this decides whether people share it): every joke starts from an ordinary situation that a
+20-35 year old Indian has personally lived or seen in their own family, e.g. mummy-papa at the dinner table,
+a rishtedaar asking "शादी कब?", board results, salary day and EMIs, the WiFi or Netflix password, a group
+trip that never happens, the boss on leave days, the neighbour aunty, wedding food, property and the
+family will, saving money on everything, dadi's old remedies. The darkness comes from a selfish, greedy, lazy
+or brutally honest truth that people recognise in THEIR relatives ("ye toh mere chacha hain"), revealed in
+the last few words.
+NOT relatable (never pitch these): organ selling or kidney trades, murder, poisoning, kidnapping, bombs,
+crime plots, surgery gore, absurd hospital scams, anything a normal family would never actually say.
+Mentioning death, a funeral, an old age, a will or Yamraj is fine; violence and crime are not.
 {playbook}{style}
 Use different engines across your pitches: hidden selfish motive, savage reply, kid with zero filter, afterlife
-bureaucracy (Yamraj, Chitragupta, heaven queue), deadpan about death, horror twist, marriage misery, corporate
-cruelty, doctor/hospital greed, relatives at funerals or weddings, ghosts with mundane problems, literal
+bureaucracy (Yamraj, Chitragupta, heaven queue), deadpan about death, marriage misery, office/boss cruelty,
+relatives at funerals or weddings, inheritance greed, stingy parents, ghosts with mundane problems, literal
 misunderstanding, the victim turns out to be worse.
 Hard limits: no suicide or self-harm, no sexual content, no slurs, no religion, caste, politics, region or
 body-shaming, no real people or real tragedies.
@@ -62,7 +73,9 @@ by ' / ' with speaker names", "punchline": "the last line", "engine": "which eng
 """
 
 JUDGE = """You are a brutal judge for a Hindi dark-comedy Reels channel. Score each joke 1-10 for how hard a
-20-35 year old Indian would laugh and want to send it to a friend (predictable or old = 3-4, mild smile = 5-6,
+20-35 year old Indian would laugh AND send it to a specific friend or the family group saying "ye toh apne ghar
+ki baat hai". Relatability is half the score: the situation must be one they have lived. Score 4 at most any
+joke built on crime, violence, organ trades, poisoning or absurd scams, however dark (predictable or old = 3-4, mild smile = 5-6,
 real laugh = 7-8, can't stop laughing = 9-10). Subtract 2 from a joke set in the same world as our last reels
 ({themes}): the feed must feel fresh. A joke that is NOT dark (no death, afterlife, illness, ghosts or
 shocking cruelty) scores 4 at most, however clever. Reward surprise, darkness, recognisable truth and brevity; punish
