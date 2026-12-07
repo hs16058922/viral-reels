@@ -1,39 +1,39 @@
 {
  "confidence": "low",
- "evidence": "With 4 early reels, our 12.3s clip achieved our highest watch-through rate (67%), while catering/hospital themes around extreme financial utilitarianism gained the fastest view velocity (981 views in 8h). Niche data confirms high engagement on hospital absurdity, organ theft, and dark transactional twists.",
+ "evidence": "With all 5 reels under 24 hours old, early signals indicate that our shortest clip (12.3s) achieved the highest watch-through (62%) and views (1473). Niche trends confirm high engagement on relatable Indian middle-class dilemmas with sharp, dark comedic turns.",
  "lean_into": [
-  "Strict 11–12.5 second runtimes to maintain watch-through rates above 65%",
-  "Hospital, insurance, and medical billing tropes where human life is priced like groceries",
-  "Extreme transactional frugality (e.g., sacrificing relatives to save on food or bills)",
-  "Blunt authority figures (doctors, shopkeepers, undertakers) delivering terrible news deadpan",
-  "Immediate high-contrast text hooks within the first 1 second",
-  "Hard cut immediately on the punchline's final syllable to trigger instant replays"
+  "Strict 11–12.5 second runtimes to maintain watch-through rates above 60%",
+  "Diversifying settings across office appraisals, wedding functions, landlord negotiations, and family dinners",
+  "Relatable middle-class Indian frugality escalated to extreme, cold-hearted logical limits",
+  "Blunt authority figures (bosses, landlords, elders) delivering bad news completely unfazed",
+  "High-contrast on-screen hook text delivered within the first 1 second",
+  "Hard cut on the final syllable of the punchline to trigger instant loop replays"
  ],
  "avoid": [
-  "Runtimes exceeding 13.5 seconds that drag watch-through completion rates down",
-  "Domestic living room banter lacking high institutional or financial stakes",
-  "Slow dialogue setups delaying the central conflict past second 2.5",
-  "Soft reaction audio or polite groans that soften dark punchlines",
-  "Overly wordy dialogue that inflates clip duration"
+  "Over-indexing on hospital settings back-to-back, which can fatigue the feed",
+  "Runtimes exceeding 14 seconds that drag watch-through completion rates down",
+  "Slow multi-turn dialogue setups delaying the central conflict past second 2",
+  "Absurd or extreme tropes (organ trade, violent crimes) that lose everyday relatability",
+  "Soft or delayed laugh tracks that mute the dark punchline's shock value"
  ],
  "engines_ranked": [
-  "Clinical & Bureaucratic Indifference (hospitals, doctors, organ trade)",
-  "Extreme Utilitarian Calculation (trading human life for financial savings)",
-  "Blunt Bearer of Bad News (unfazed authority figures delivering catastrophic verdicts)",
-  "Transactional Betrayal (selling out family for petty convenience)",
-  "Casual Morbid Confession (deadpan admission of horrific deeds)"
+  "Extreme Utilitarian Calculation",
+  "Blunt Bearer of Bad News",
+  "Transactional Betrayal",
+  "Clinical & Bureaucratic Indifference",
+  "Casual Morbid Confession"
  ],
  "trending_angles": [
-  "Doctor offering a discount on surgery if the family agrees to use second-hand stitches",
-  "Insurance agent encouraging a client to stay in the hospital one more day to hit a bonus tier",
-  "Wedding caterer proposing to drop sick elderly relatives from the guest list to reduce per-plate costs",
-  "Pathology lab offering a free health checkup only if you bring a neighbor who looks sick",
-  "Electrician offering to fix the ICU generator only after negotiating a festival bonus"
+  "Boss offering an employee a bonus only if they convince their teammate to resign without severance",
+  "Middle-class dad shutting off the main power switch at 9 PM to save electricity during family dinner",
+  "Wedding host uninviting the groom's childhood friends to stay within the per-plate budget",
+  "Landlord offering a rent discount if the tenant agrees to turn off the water heater completely in winter",
+  "Best friends dividing a restaurant bill to the exact rupee after one person had an extra fry"
  ],
- "hook_advice": "Present a clear life-vs-money dilemma on screen in the first second with high-contrast text like 'ICU bill pe 50% discount? 💀'",
- "cover_advice": "Feature a deadpan doctor or clerk character alongside bold text like 'Doctor ka khaufnak scheme 💀'",
+ "hook_advice": "Present an everyday middle-class dilemma in the first second with clear text like 'Appraisal mein 50% cut? 💀'",
+ "cover_advice": "Combine a deadpan character facial expression with bold Hindi hook text to drive initial taps",
  "ideal_seconds": 12,
- "caption_advice": "Write a single share-prompting deadpan line: 'Tag that kanjoos dost jo ICU bill pe bhi bargain karega 💀'",
- "updated": "2026-12-06T15:52+00:00",
- "reels_analysed": 4
+ "caption_advice": "Use a share-prompting deadpan line: 'Tag that kanjoos dost jo shaadi ke card pe bhi guest kam karwaye 💀'",
+ "updated": "2026-12-07T07:22+00:00",
+ "reels_analysed": 5
 }

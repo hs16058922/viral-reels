@@ -200,5 +200,29 @@
   "end_sound": "evil_crowd_laugh",
   "seconds": 13.5,
   "date": "2026-12-06"
+ },
+ {
+  "id": "terahveen_wifi_leave_12070724",
+  "title": "तेरहवीं पर वाई-फ़ाई",
+  "place": "office",
+  "theme": "corporate dark humor",
+  "joke_style": "dark corporate misdirection",
+  "names": [
+   "राहुल",
+   "मलोत्रा सर"
+  ],
+  "voices": [
+   "young_man",
+   "desi_papa"
+  ],
+  "punchline": "वैसे राहुल, तेरहवीं पर वाई-फ़ाई होगा ना?",
+  "tts": "gemini",
+  "engine": "Clinical & Bureaucratic Indifference",
+  "score": 9,
+  "hook_text": "दादाजी शांत हो गए!",
+  "cover_text": "छुट्टी की शर्त",
+  "end_sound": "evil_crowd_laugh",
+  "seconds": 18.3,
+  "date": "2026-12-07"
  }
 ]
