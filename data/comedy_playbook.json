@@ -1,39 +1,39 @@
 {
  "confidence": "low",
- "evidence": "Short clips (12.3s) are hitting 1.5k views quickly, but our longest clip (18.3s) maintained a superior 69% watch-through, suggesting that high-relatability Indian family settings (funerals/ceremonies) can sustain longer attention than generic hospital tropes.",
+ "evidence": "The funeral-ceremony reel (18.3s, 68% watch-through) outperformed hospital reels (12-14s, 52-71%) despite being 6h old, proving high-relatability family rituals sustain longer attention. All reels show near-zero shares/saves/comments, indicating premises aren't yet 'tag-worthy' enough for viral loops.",
  "lean_into": [
-  "Middle-class ceremonies (weddings, funerals, mundans) treated as logistical or financial burdens",
-  "The 'Desi Papa' voice delivering cold, budget-focused logic over emotional sentiment",
-  "Strict 12-14 second duration to maximize the chance of a 70%+ watch-through rate",
-  "Hard-cut endings immediately after the punchline to force a replay loop",
-  "Visual hooks featuring immediate conflict like 'Shaadi cancel?' or 'Bill kaun bharega?'",
-  "Transactional Betrayal between best friends over trivial amounts of money or food"
+  "Middle-class ceremony logistics (wedding seating charts, mundan catering, griha-pravesh gift ledgers) framed as cold budget meetings",
+  "Desi Papa voice delivering spreadsheet logic over sacred sentiment",
+  "14-16 second sweet spot: long enough for a 3-beat setup, short enough to loop",
+  "Hard-cut to evil laugh + 'Follow @ulti__hasi' text within 0.3s of punchline",
+  "Visual hook text in first 0.5s: 'Shaadi ka bill ₹5L?! 💀' or 'Terahvi ka WiFi password?'",
+  "Transactional betrayal between friends/relatives over ₹50-500 (petrol split, chai bill, gift recoil)"
  ],
  "avoid": [
-  "Hospital and ICU settings for the next 3 posts to prevent audience fatigue",
-  "Organ-theft jokes (kidneys/livers) which are currently oversaturated in the Hindi meme niche",
-  "Dialogue setups that take longer than 3 seconds to establish the premise",
-  "Soft or fading laugh tracks; use sharp, jarring 'evil' laughs for the dark punctuation",
-  "Abstract scenarios; stick to situations the average Indian 18-35 year old has faced"
+  "Pure domestic poisoning/spousal murder jokes (Zehar wali chai: 52% watch-through, 236 views)",
+  "Organ-theft punchlines (kidney/liver) — niche saturated, low differentiation",
+  "Soft laugh tracks or fade-outs; the evil_crowd_laugh is the brand signature",
+  "Abstract 'rich vs poor' setups without a specific Indian bureaucratic form or ritual",
+  "Reusing hospital ward background more than 1 in 4 reels — visual fatigue risk"
  ],
  "engines_ranked": [
+  "Clinical & Bureaucratic Indifference",
   "Extreme Utilitarian Calculation",
   "Transactional Betrayal",
-  "Clinical & Bureaucratic Indifference",
   "Blunt Bearer of Bad News",
   "Casual Morbid Confession"
  ],
  "trending_angles": [
-  "A father calculating the 'per plate' loss of a guest who didn't bring a wedding gift",
-  "An HR manager asking an employee to finish a PPT during their own father's 'Terahvi' ceremony",
-  "Friends dividing a 100-rupee petrol bill down to the paisa after a 1km ride",
-  "A son choosing the cheapest cremation package because 'Dad always loved a good discount'",
-  "A landlord charging 'breathing tax' because the tenant started doing yoga in the balcony"
+  "Pandit ji demanding UPI payment mid-mantra because 'cash handling is sin, beta'",
+  "HR asking employee to approve leave for own father's terahvi via Google Form with 3-day notice",
+  "Cousins fighting over who gets Dada's plastic chair vs steel chair in will — 'steel has resale value'",
+  "Society WhatsApp group voting to charge 'oxygen surcharge' for morning walkers post-Diwali AQI",
+  "Best friend itemizing ₹120 petrol split for 2km ride: 'AC was on, so per km rate applies'"
  ],
- "hook_advice": "Use a high-contrast text overlay like 'Shaadi ka bill 5 Lakh?! 💀' within the first 0.5 seconds to stop the scroll.",
- "cover_advice": "Bold Hindi text like 'Kanjusi ki Limit 💀' over a character looking shocked or deadpan.",
- "ideal_seconds": 13,
- "caption_advice": "Use a relatable tag-prompt: 'Tag that kanjoos dost jo 10 rupaye ke liye bhi QR code nikaal le 💀'",
- "updated": "2026-12-07T10:26+00:00",
+ "hook_advice": "Flash high-contrast Hindi hook text in first 0.5s naming the ritual + money conflict: 'Terahvi ka WiFi? 💀' or 'Shaadi ka bill ₹5L?!' — freeze frame on shocked face.",
+ "cover_advice": "Bold Devanagari 'Kanjusi ki Limit 💀' or 'Bill Kaun Bharega?' over deadpan Desi Papa face; keep background identifiable (mandap, ICU, office cabin).",
+ "ideal_seconds": 15,
+ "caption_advice": "Tag prompt tied to the specific micro-betrayal: 'Tag the rishtedaar jo terahvi mein bhi hotspot dhundhta hai 📶💀 #ulti_hasi #darkhumour #desicomedy'",
+ "updated": "2026-12-07T14:02+00:00",
  "reels_analysed": 6
 }
