@@ -1,0 +1,42 @@
+name: Make ready reels
+
+# Keeps a stock of ready-made reels (GitHub release "reel-queue") so every posting slot just posts, even when
+# Gemini is down at that moment. Also restarts the posting loop if it has stopped, so nothing ever needs a click.
+on:
+  schedule:
+    - cron: '15 */3 * * *'
+  workflow_dispatch:
+
+concurrency:
+  group: comedy-make
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  actions: write
+
+jobs:
+  make:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    env:
+      CI: 'true'
+      GH_TOKEN: ${{ github.token }}
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+      INSTAGRAM_ACCOUNT_ID: ${{ secrets.INSTAGRAM_ACCOUNT_ID }}
+      INSTAGRAM_ACCESS_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Restart the posting loop if it stopped
+        run: |
+          alive=$(gh run list -R "$GITHUB_REPOSITORY" -w comedy_reels.yml -L 20 --json status \
+            -q '[.[] | select(.status != "completed")] | length')
+          [ "$alive" -gt 0 ] && echo "posting loop is running" || gh workflow run comedy_reels.yml -R "$GITHUB_REPOSITORY" --ref main
+      - uses: ./.github/actions/comedy-setup
+      - name: Build reels until the stock is full
+        timeout-minutes: 100
+        run: python -m automation.comedy.queue
+      - name: Save the reel history
+        if: always()
+        run: 'automation/comedy/push_data.sh "chore(comedy): ready reels built"'

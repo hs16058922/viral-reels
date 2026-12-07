@@ -1,9 +1,10 @@
 name: Hindi comedy reel at prime time
 
-# Each run sleeps until the next posting slot (1:00 PM, 7:30 PM, 9:30 PM IST; automation/comedy/post.py),
-# writes + voices + renders a fresh Hindi cartoon sketch (Remotion, ~3 min) and posts it to Instagram and
-# YouTube Shorts, then starts the next run itself (GitHub's own cron barely fires on this repo; the 6-hourly
-# cron below only restarts the loop if it stops). Pause everything by committing automation/PAUSED.
+# Each run tops up the stock of ready-made reels (automation/comedy/queue.py), sleeps until the next posting slot
+# (1:00 PM, 7:30 PM, 9:30 PM IST; automation/comedy/post.py), posts the oldest ready reel (or builds one live if the
+# stock is empty) to Instagram and YouTube Shorts, then starts the next run itself, even after a failure.
+# GitHub's own cron barely fires on this repo, so the cron here and the "Make ready reels" workflow only restart
+# the loop if it ever stops. Pause everything by committing automation/PAUSED.
 #
 # Two paths:
 #   scheduled  cron / the loop itself / Run workflow with "post_now" off -> 3 prime-time posts a day
@@ -30,41 +31,36 @@ permissions:
 jobs:
   reel:
     runs-on: ubuntu-24.04
-    timeout-minutes: 350  # up to 5.5 h asleep + ~10 min of work, under GitHub's 6 h limit
+    timeout-minutes: 350  # setup + one spare reel (<= 45 min) + up to 4 h asleep + posting, under GitHub's 6 h limit
+    env:
+      CI: 'true'
+      GH_TOKEN: ${{ github.token }}
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}  # free ":free" models only
+      INSTAGRAM_ACCOUNT_ID: ${{ secrets.INSTAGRAM_ACCOUNT_ID }}
+      INSTAGRAM_ACCESS_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
+      YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+      YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+      YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.10'
-      - name: Python packages
-        run: pip install -q requests pydantic pydantic-settings python-dotenv edge-tts numpy
+      - uses: ./.github/actions/comedy-setup
+      - name: Build a spare reel while there's time
+        if: ${{ !inputs.post_now }}
+        continue-on-error: true  # a failed spare never costs the slot
+        timeout-minutes: 45
+        env:
+          COMEDY_QUEUE: '2'
+        run: python -m automation.comedy.queue --if-idle
+      - name: Save the reel history
+        if: ${{ !inputs.post_now }}
+        run: 'automation/comedy/push_data.sh "chore(comedy): ready reel built"'
       - name: Sleep until the next posting slot
         if: ${{ !inputs.post_now }}
-        run: python -m automation.comedy.post --sleep 5.5
+        run: python -m automation.comedy.post --sleep 4
       - name: Latest history (hours may have passed)
         run: git pull -q --ff-only origin main
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '22'
-          cache: npm
-          cache-dependency-path: cartoon/package-lock.json
-      - name: FFmpeg and Chrome libraries
-        run: |
-          for i in 1 2 3; do sudo apt-get update -q && sudo apt-get install -y -q ffmpeg libnss3 libgbm1 libxkbcommon0 \
-            libatk-bridge2.0-0 libcups2 libxcomposite1 libxdamage1 libxrandr2 libasound2t64 >/dev/null && break; sleep 15; done
-      - name: Remotion
-        working-directory: cartoon
-        run: npm ci --no-audit --no-fund && npx remotion browser ensure
-      - name: Build and post the reel
-        env:
-          CI: 'true'
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}  # free ":free" models only
-          INSTAGRAM_ACCOUNT_ID: ${{ secrets.INSTAGRAM_ACCOUNT_ID }}
-          INSTAGRAM_ACCESS_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
-          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
-          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
-          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+      - name: Post the reel
         run: python -m automation.comedy.post ${{ inputs.post_now && '--force' || '' }}
       - uses: actions/upload-artifact@v4
         if: always()
@@ -77,17 +73,7 @@ jobs:
           if-no-files-found: ignore
       - name: Save the publish history
         if: always()
-        run: |
-          git config --local user.email "action@github.com"
-          git config --local user.name "GitHub Action Bot"
-          git add automation/published_history.json data/comedy_history.json data/comedy_playbook.json data/comedy_stats.json 2>/dev/null || true
-          git diff --staged --quiet && exit 0
-          git commit -q -m "chore(comedy): reel posted [skip ci]"
-          git checkout -- . && git clean -fdq -e export -e cartoon/node_modules
-          for i in 1 2 3 4 5; do git pull -q --rebase origin main && git push -q origin HEAD:main && exit 0; sleep 10; done
-          exit 1
+        run: 'automation/comedy/push_data.sh "chore(comedy): reel posted"'
       - name: Start the next run of the loop
-        if: ${{ !cancelled() && !inputs.post_now }}  # manual posts never start a second loop; a failed build retries in the same slot (the live-caption check stops double posts)
-        env:
-          GH_TOKEN: ${{ github.token }}
+        if: ${{ !cancelled() && !inputs.post_now }}  # manual posts never start a second loop; a failed post retries in the same slot (live checks stop double posts)
         run: gh workflow run comedy_reels.yml -R "${{ github.repository }}" --ref main

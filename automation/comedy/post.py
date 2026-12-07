@@ -67,6 +67,13 @@ def _load_history() -> list[dict]:
     return json.loads(HISTORY.read_text()) if HISTORY.exists() else []
 
 
+def live_last_post() -> dt.datetime | None:
+    """Time of the newest post on the Instagram account itself."""
+    from automation.comedy.learn import _get
+    data = _get(f"{os.environ['INSTAGRAM_ACCOUNT_ID']}/media", fields="timestamp", limit=1).get("data", [])
+    return dt.datetime.fromisoformat(data[0]["timestamp"].replace("+0000", "+00:00")) if data else None
+
+
 def caption(r: dict) -> str:
     tags = " ".join(dict.fromkeys(["#hindicomedy", "#comedy", "#funny", "#cartoon", *r.get("hashtags", [])][:10]))
     return (f"{r['title']}\n\n{r['caption']}\n\nजिस दोस्त का ये हाल होगा, उसे भेजो 📤\n"
@@ -149,10 +156,15 @@ def run(force: bool = False) -> int:
     if not force and not due(now, history):
         log.info("%s UTC: not a posting slot", f"{now:%H:%M}")
         return 0
-    from automation.comedy import learn
-    learn.refresh()  # apply the latest analytics (our reels + the niche) to this reel
-    from automation.comedy.build import build
-    r = build()
+    from automation.comedy import learn, queue
+    if not force and (live := live_last_post()) and now - live < MIN_GAP:  # the history commit may have been lost
+        log.info("Instagram already has a post from %s UTC: this slot is done", f"{live:%H:%M}")
+        return 0
+    r = queue.take()  # a reel built ahead of time: the slot doesn't depend on Gemini or a render
+    if not r:
+        learn.refresh()  # apply the latest analytics (our reels + the niche) to this reel
+        from automation.comedy.build import build
+        r = build()
     permalink = post_instagram(r)
     entry = {"id": r["id"], "title": r["title"], "permalink": permalink, "published_at": dt.datetime.utcnow().isoformat(),
              "account": "ulti__hasi", "kind": "hindi_comedy"}
