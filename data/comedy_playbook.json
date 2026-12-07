@@ -1,39 +1,39 @@
 {
  "confidence": "low",
- "evidence": "With all 5 reels under 24 hours old, early signals indicate that our shortest clip (12.3s) achieved the highest watch-through (62%) and views (1473). Niche trends confirm high engagement on relatable Indian middle-class dilemmas with sharp, dark comedic turns.",
+ "evidence": "Short clips (12.3s) are hitting 1.5k views quickly, but our longest clip (18.3s) maintained a superior 69% watch-through, suggesting that high-relatability Indian family settings (funerals/ceremonies) can sustain longer attention than generic hospital tropes.",
  "lean_into": [
-  "Strict 11–12.5 second runtimes to maintain watch-through rates above 60%",
-  "Diversifying settings across office appraisals, wedding functions, landlord negotiations, and family dinners",
-  "Relatable middle-class Indian frugality escalated to extreme, cold-hearted logical limits",
-  "Blunt authority figures (bosses, landlords, elders) delivering bad news completely unfazed",
-  "High-contrast on-screen hook text delivered within the first 1 second",
-  "Hard cut on the final syllable of the punchline to trigger instant loop replays"
+  "Middle-class ceremonies (weddings, funerals, mundans) treated as logistical or financial burdens",
+  "The 'Desi Papa' voice delivering cold, budget-focused logic over emotional sentiment",
+  "Strict 12-14 second duration to maximize the chance of a 70%+ watch-through rate",
+  "Hard-cut endings immediately after the punchline to force a replay loop",
+  "Visual hooks featuring immediate conflict like 'Shaadi cancel?' or 'Bill kaun bharega?'",
+  "Transactional Betrayal between best friends over trivial amounts of money or food"
  ],
  "avoid": [
-  "Over-indexing on hospital settings back-to-back, which can fatigue the feed",
-  "Runtimes exceeding 14 seconds that drag watch-through completion rates down",
-  "Slow multi-turn dialogue setups delaying the central conflict past second 2",
-  "Absurd or extreme tropes (organ trade, violent crimes) that lose everyday relatability",
-  "Soft or delayed laugh tracks that mute the dark punchline's shock value"
+  "Hospital and ICU settings for the next 3 posts to prevent audience fatigue",
+  "Organ-theft jokes (kidneys/livers) which are currently oversaturated in the Hindi meme niche",
+  "Dialogue setups that take longer than 3 seconds to establish the premise",
+  "Soft or fading laugh tracks; use sharp, jarring 'evil' laughs for the dark punctuation",
+  "Abstract scenarios; stick to situations the average Indian 18-35 year old has faced"
  ],
  "engines_ranked": [
   "Extreme Utilitarian Calculation",
-  "Blunt Bearer of Bad News",
   "Transactional Betrayal",
   "Clinical & Bureaucratic Indifference",
+  "Blunt Bearer of Bad News",
   "Casual Morbid Confession"
  ],
  "trending_angles": [
-  "Boss offering an employee a bonus only if they convince their teammate to resign without severance",
-  "Middle-class dad shutting off the main power switch at 9 PM to save electricity during family dinner",
-  "Wedding host uninviting the groom's childhood friends to stay within the per-plate budget",
-  "Landlord offering a rent discount if the tenant agrees to turn off the water heater completely in winter",
-  "Best friends dividing a restaurant bill to the exact rupee after one person had an extra fry"
+  "A father calculating the 'per plate' loss of a guest who didn't bring a wedding gift",
+  "An HR manager asking an employee to finish a PPT during their own father's 'Terahvi' ceremony",
+  "Friends dividing a 100-rupee petrol bill down to the paisa after a 1km ride",
+  "A son choosing the cheapest cremation package because 'Dad always loved a good discount'",
+  "A landlord charging 'breathing tax' because the tenant started doing yoga in the balcony"
  ],
- "hook_advice": "Present an everyday middle-class dilemma in the first second with clear text like 'Appraisal mein 50% cut? 💀'",
- "cover_advice": "Combine a deadpan character facial expression with bold Hindi hook text to drive initial taps",
- "ideal_seconds": 12,
- "caption_advice": "Use a share-prompting deadpan line: 'Tag that kanjoos dost jo shaadi ke card pe bhi guest kam karwaye 💀'",
- "updated": "2026-12-07T07:22+00:00",
- "reels_analysed": 5
+ "hook_advice": "Use a high-contrast text overlay like 'Shaadi ka bill 5 Lakh?! 💀' within the first 0.5 seconds to stop the scroll.",
+ "cover_advice": "Bold Hindi text like 'Kanjusi ki Limit 💀' over a character looking shocked or deadpan.",
+ "ideal_seconds": 13,
+ "caption_advice": "Use a relatable tag-prompt: 'Tag that kanjoos dost jo 10 rupaye ke liye bhi QR code nikaal le 💀'",
+ "updated": "2026-12-07T10:26+00:00",
+ "reels_analysed": 6
 }
