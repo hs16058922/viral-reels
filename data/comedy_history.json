@@ -224,5 +224,29 @@
   "end_sound": "evil_crowd_laugh",
   "seconds": 18.3,
   "date": "2026-12-07"
+ },
+ {
+  "id": "dadaji_petrol_fare_12071719",
+  "title": "पेट्रोल का हिसाब",
+  "place": "chai_stall",
+  "theme": "dark money joke",
+  "joke_style": "dark_misdirection",
+  "names": [
+   "रोहन",
+   "समीर"
+  ],
+  "voices": [
+   "young_man",
+   "fast_dukaandar"
+  ],
+  "punchline": "वापसी का भी 100 लगेगा, अकेला ही तो लौटेगा!",
+  "tts": "gemini",
+  "engine": "Extreme Utilitarian Calculation",
+  "score": 9,
+  "hook_text": "पेट्रोल का सौ रुपये",
+  "cover_text": "पेट्रोल का सौ!",
+  "end_sound": "evil_crowd_laugh",
+  "seconds": 14.2,
+  "date": "2026-12-07"
  }
 ]

@@ -1,39 +1,39 @@
 {
  "confidence": "low",
- "evidence": "The funeral-ceremony reel (18.3s, 68% watch-through) outperformed hospital reels (12-14s, 52-71%) despite being 6h old, proving high-relatability family rituals sustain longer attention. All reels show near-zero shares/saves/comments, indicating premises aren't yet 'tag-worthy' enough for viral loops.",
+ "evidence": "Hospital discount and funeral logistics hit 68-70% watch-through, confirming cold economic trade-offs in emotional desi settings retain eyes. However, shares remain flat at zero across all six reels, showing that pure shock value fails to trigger peer-to-peer tagging without sharper everyday micro-relatability.",
  "lean_into": [
-  "Middle-class ceremony logistics (wedding seating charts, mundan catering, griha-pravesh gift ledgers) framed as cold budget meetings",
-  "Desi Papa voice delivering spreadsheet logic over sacred sentiment",
-  "14-16 second sweet spot: long enough for a 3-beat setup, short enough to loop",
-  "Hard-cut to evil laugh + 'Follow @ulti__hasi' text within 0.3s of punchline",
-  "Visual hook text in first 0.5s: 'Shaadi ka bill ₹5L?! 💀' or 'Terahvi ka WiFi password?'",
-  "Transactional betrayal between friends/relatives over ₹50-500 (petrol split, chai bill, gift recoil)"
+  "Rotate across 4 core worlds: corporate appraisal/office, wedding negotiation, housing society meetings, and family ceremonies",
+  "Pair ruthless economic greed with sacred/emotional obligations (shagun envelopes, notice periods, society maintenance)",
+  "Dial in duration strictly to 13-15 seconds for a snappy 3-beat rhythm (setup, twist, dark punchline)",
+  "Use 'desi_papa' or 'fast_dukaandar' voices for calculating, unemotional authority figures",
+  "Add explicit conversational betrayal between peers to spark friend-tagging in comments",
+  "Retain the instant cutoff into evil_crowd_laugh within 0.2s of the final punchline word"
  ],
  "avoid": [
-  "Pure domestic poisoning/spousal murder jokes (Zehar wali chai: 52% watch-through, 236 views)",
-  "Organ-theft punchlines (kidney/liver) — niche saturated, low differentiation",
-  "Soft laugh tracks or fade-outs; the evil_crowd_laugh is the brand signature",
-  "Abstract 'rich vs poor' setups without a specific Indian bureaucratic form or ritual",
-  "Reusing hospital ward background more than 1 in 4 reels — visual fatigue risk"
+  "Hospital ICU/organ harvesting premises for the next 3 reels (prevent audience visual fatigue)",
+  "Spousal poisoning or murder tropes (performed worst at 52% watch-through, 237 views)",
+  "Slow narrative setups longer than 4 seconds before the conflict is established",
+  "Generic rich-vs-poor dialogues without tangible desi cultural artifacts (UPI, shagun, appraisal)",
+  "Muted or gradual sound fade-outs that dilute the shock-laugh climax"
  ],
  "engines_ranked": [
-  "Clinical & Bureaucratic Indifference",
   "Extreme Utilitarian Calculation",
+  "Clinical & Bureaucratic Indifference",
   "Transactional Betrayal",
   "Blunt Bearer of Bad News",
   "Casual Morbid Confession"
  ],
  "trending_angles": [
-  "Pandit ji demanding UPI payment mid-mantra because 'cash handling is sin, beta'",
-  "HR asking employee to approve leave for own father's terahvi via Google Form with 3-day notice",
-  "Cousins fighting over who gets Dada's plastic chair vs steel chair in will — 'steel has resale value'",
-  "Society WhatsApp group voting to charge 'oxygen surcharge' for morning walkers post-Diwali AQI",
-  "Best friend itemizing ₹120 petrol split for 2km ride: 'AC was on, so per km rate applies'"
+  "Office HR deducting half-day salary for an employee stepping out to cremate their own uncle",
+  "Frugal relative calculating the exact buffet plate cost at a wedding before deciding the shagun envelope amount",
+  "Society secretary issuing a fine for late maintenance while a member's house is actively flooding",
+  "Friend demanding 18% GST and per-kilometer AC surcharge on a casual 3 km scooter lift",
+  "Colleague secretly extending a project deadline while pretending to console a grieving teammate on Slack"
  ],
- "hook_advice": "Flash high-contrast Hindi hook text in first 0.5s naming the ritual + money conflict: 'Terahvi ka WiFi? 💀' or 'Shaadi ka bill ₹5L?!' — freeze frame on shocked face.",
- "cover_advice": "Bold Devanagari 'Kanjusi ki Limit 💀' or 'Bill Kaun Bharega?' over deadpan Desi Papa face; keep background identifiable (mandap, ICU, office cabin).",
- "ideal_seconds": 15,
- "caption_advice": "Tag prompt tied to the specific micro-betrayal: 'Tag the rishtedaar jo terahvi mein bhi hotspot dhundhta hai 📶💀 #ulti_hasi #darkhumour #desicomedy'",
- "updated": "2026-12-07T14:02+00:00",
+ "hook_advice": "Display high-contrast Devanagari text declaring the financial/social conflict within 0.5s with an instant character gasping sound.",
+ "cover_advice": "High-contrast visual of a deadpan face beside a shocking Devanagari dilemma like 'शगुन का हिसाब 💀' or 'छुट्टी कटेगी!'.",
+ "ideal_seconds": 14,
+ "caption_advice": "Drive shares via direct tag bait: 'Tag that kanjoos dost jo shagun ka lifafa khali deta hai ✉️💀 #ulti_hasi #darkhumour #desicomedy'",
+ "updated": "2026-12-07T17:04+00:00",
  "reels_analysed": 6
 }
