@@ -51,7 +51,7 @@ class TestScript(unittest.TestCase):
         from automation.comedy import jokes
         pitches = '{"jokes": [{"dialogue": "a / b", "punchline": "b"}, {"dialogue": "c / d", "punchline": "d"}]}'
         verdict = '{"scores": [4, 8], "best": 1, "sharper_punchline": "D!", "why": "x"}'
-        with mock.patch.object(jokes.llm, "ask", side_effect=[pitches, verdict]):
+        with mock.patch.object(jokes.llm, "ask", side_effect=['{"jokes": [{"dialogue": "a "b"}]}', pitches, verdict]):
             win = jokes.pick(["old"])
         self.assertEqual((win["punchline"], win["score"], win["sharper_punchline"]), ("d", 8, "D!"))
 

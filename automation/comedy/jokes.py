@@ -95,8 +95,15 @@ def pick(recent_punchlines: list[str], n: int = 12, recent_themes: list[str] = (
     from automation.comedy.learn import playbook_prompt
     pb = playbook_prompt()
     recent = "\n".join(f"- {p}" for p in recent_punchlines[-25:]) or "- (none yet)"
-    text = llm.ask(BRAINSTORM.format(n=n, style=STYLE, recent=recent, playbook=pb, themes="; ".join(recent_themes[-5:]) or "(none yet)"), temperature=1.0)
-    jokes = json.loads(text[text.index("{"):text.rindex("}") + 1])["jokes"]
+    for attempt in range(3):  # free models under load sometimes return broken JSON: ask again, never lose the slot
+        text = llm.ask(BRAINSTORM.format(n=n, style=STYLE, recent=recent, playbook=pb, themes="; ".join(recent_themes[-5:]) or "(none yet)"), temperature=1.0)
+        try:
+            jokes = json.loads(text[text.index("{"):text.rindex("}") + 1])["jokes"]
+            break
+        except (ValueError, KeyError) as e:
+            log.warning("brainstorm JSON unusable (%s), asking again", str(e)[:120])
+            if attempt == 2:
+                raise
     jokes = [j for j in jokes if isinstance(j, dict) and j.get("punchline") and j.get("dialogue")]
     if not jokes:
         raise ValueError("brainstorm returned no jokes")

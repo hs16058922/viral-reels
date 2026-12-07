@@ -87,7 +87,7 @@ jobs:
           for i in 1 2 3 4 5; do git pull -q --rebase origin main && git push -q origin HEAD:main && exit 0; sleep 10; done
           exit 1
       - name: Start the next run of the loop
-        if: success() && !inputs.post_now  # manual posts never start a second loop; any failure stops the loop (nothing can repost); the 6-hourly cron restarts it
+        if: ${{ !cancelled() && !inputs.post_now }}  # manual posts never start a second loop; a failed build retries in the same slot (the live-caption check stops double posts)
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh workflow run comedy_reels.yml -R "${{ github.repository }}" --ref main
