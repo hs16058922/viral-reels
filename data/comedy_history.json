@@ -272,5 +272,29 @@
   "end_sound": "evil_crowd_laugh",
   "seconds": 17.1,
   "date": "2026-12-08"
+ },
+ {
+  "id": "momos_ventilator_hisab_12081407",
+  "title": "मोमोज़ का आख़िरी हिसाब",
+  "place": "park",
+  "theme": "dark money debt joke",
+  "joke_style": "dark comedy",
+  "names": [
+   "राहुल",
+   "अमित"
+  ],
+  "voices": [
+   "young_man",
+   "cool_dude"
+  ],
+  "punchline": "कल के 140 रुपये मोमोज़ के... आंटी से अभी माँगूँ या तेरहवीं का इंतज़ार?",
+  "tts": "gemini",
+  "engine": "Casual Morbid Confession",
+  "score": 9,
+  "hook_text": "वेंटिलेटर वाले दोस्त का हिसाब?",
+  "cover_text": "दोस्ती का अंतिम हिसाब?",
+  "end_sound": "evil_crowd_laugh",
+  "seconds": 17.4,
+  "date": "2026-12-08"
  }
 ]

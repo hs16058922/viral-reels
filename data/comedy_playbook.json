@@ -1,39 +1,39 @@
 {
- "confidence": "medium",
- "evidence": "Utilitarian financial calculation maintains 65-70% watch-through at 14s, whereas poison or organ-trade absurdities collapse to ~51% watch-through and sub-300 views. Zero shares across all 8 reels confirm the distribution ceiling (~1.5k views) is blocked by a complete absence of peer-to-peer tagging hooks.",
+ "confidence": "low",
+ "evidence": "Utilitarian financial logic (petrol, ICU discounts) maintains a 65-70% watch-through, while organ-trade and poison plots drop to 51%. Zero shares across all reels indicate a lack of 'tag-a-friend' relatability in the current scripts.",
  "lean_into": [
-  "Everyday micro-transactions turned morbid (wedding shagun, splitting auto fares, flat deposits)",
-  "Tight 12-14 second pacing with punchline landing at second 11 for immediate replay loop",
-  "Blunt paternal or transactional figures using the 'fast_dukaandar' and 'desi_papa' voices",
-  "Relatable social embarrassment setups that trigger 'Tag that kanjoos dost' behavior",
-  "Setting variety across PG rooms, corporate appraisal desks, and family wedding buffets",
-  "Punchline-first sound sync where evil laugh hits precisely on the final syllable"
+  "Social debt and UPI etiquette turned morbid (splitting bills for tragedies)",
+  "Seasonal relatability like winter laziness or wedding season costs",
+  "Transactional betrayal between 'besties' or siblings",
+  "12-14 second duration to maximize the replay loop potential",
+  "Punchlines that land exactly 2 seconds before the video ends",
+  "Deadpan 'desi_papa' or 'fast_dukaandar' voices for authority figures"
  ],
  "avoid": [
-  "Hospital and ICU wards for the next 4 reels to break visual and contextual fatigue",
-  "Murder, poison, or physical bodily harm plots that kill audience relatability",
-  "Pacing over 15 seconds that drags watch-through below the critical 65% algorithmic threshold",
-  "Generic jokes without identifiable Indian friction points like UPI, security deposits, or notice periods",
-  "Softening the deadpan punchline with moral disclaimers or defensive captions"
+  "Hospital and ICU settings to prevent visual and thematic fatigue",
+  "Organ harvesting or kidney-stealing plots which show low reach and watch-through",
+  "Scripts exceeding 16 seconds that dilute the punchline's impact",
+  "Generic 'poison' jokes that lack modern Indian friction points",
+  "Softening the dark twist with moralizing captions"
  ],
  "engines_ranked": [
   "Extreme Utilitarian Calculation",
-  "Clinical & Bureaucratic Indifference",
   "Transactional Betrayal",
+  "Clinical & Bureaucratic Indifference",
   "Blunt Bearer of Bad News",
   "Casual Morbid Confession"
  ],
  "trending_angles": [
-  "Flatmate asking for late roommate's security deposit share before informing the parents",
-  "Colleague demanding reimbursement for a shared cab ride taken to an office colleague's condolence meet",
-  "Relative calculating plate cost at a wedding buffet to decide exact cash amount in Shagun envelope",
-  "Manager adjusting casual leaves against an employee's medical emergency recovery time",
-  "Friend asking to split petrol money via UPI right after surviving a near-fatal road slip together"
+  "Calculating the exact Shagun amount based on the per-plate cost of the wedding buffet",
+  "A friend asking for their share of the 'party' money while the host is in a minor accident",
+  "Siblings negotiating who gets the bigger room after a relative moves out or passes",
+  "Winter laziness: choosing not to help someone because the blanket is too warm",
+  "Colleague asking for a 'referral' or 'handover' during a co-worker's funeral"
  ],
- "hook_advice": "Display high-contrast Hindi text within the first 1.5 seconds stating an outrageous financial conflict over an everyday situation.",
- "cover_advice": "A frozen deadpan caricature staring at a mobile screen showing a UPI payment request with text: 'दोस्ती का अंतिम हिसाब 💸'",
+ "hook_advice": "Use high-contrast yellow text on a dark background asking a question about money or social debt within 1.5 seconds.",
+ "cover_advice": "A deadpan character holding a phone with a UPI 'Payment Requested' notification and text: 'दोस्ती का अंतिम हिसाब? 💸'",
  "ideal_seconds": 13,
- "caption_advice": "Explicitly prompt peer tagging: 'Tag that dost jo antim sanskar ka bhi splitwise banaye 💀👇 #darkhumour #hindicomedy #ulti_hasi'",
- "updated": "2026-12-08T12:18+00:00",
- "reels_analysed": 8
+ "caption_advice": "Use a specific tag-bait prompt: 'Tag that dost jo Shagun ke lifafe mein bhi GST kaat le 💀👇 #darkhumour #ulti_hasi'",
+ "updated": "2026-12-08T13:57+00:00",
+ "reels_analysed": 9
 }
