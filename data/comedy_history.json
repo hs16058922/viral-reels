@@ -296,5 +296,53 @@
   "end_sound": "evil_crowd_laugh",
   "seconds": 17.4,
   "date": "2026-12-08"
+ },
+ {
+  "id": "ac_room_advance_booking_12081722",
+  "title": "दादाजी का AC कमरा",
+  "place": "living_room",
+  "theme": "family inheritance dark humor",
+  "joke_style": "dark logic twist",
+  "names": [
+   "मोंटी",
+   "गोलू"
+  ],
+  "voices": [
+   "cool_dude",
+   "chotu_kid"
+  ],
+  "punchline": "था! डॉक्टर ने बोला है दादाजी दो दिन के मेहमान हैं... एडवांस बुकिंग समझ ले!",
+  "tts": "gemini",
+  "engine": "Inheritance Greed",
+  "score": 9,
+  "hook_text": "कमरे के लिए पोते का जुगाड़",
+  "cover_text": "AC कमरे का लालच",
+  "end_sound": "evil_crowd_laugh",
+  "seconds": 17.1,
+  "date": "2026-12-08"
+ },
+ {
+  "id": "hr_leave_half_day_12081729",
+  "title": "दादाजी का हाफ़-डे",
+  "place": "office",
+  "theme": "corporate leave dark humor",
+  "joke_style": "dark comedy",
+  "names": [
+   "वरुण",
+   "एचआर मैडम"
+  ],
+  "voices": [
+   "young_man",
+   "strict_teacher"
+  ],
+  "punchline": "वीकेंड पर मरते तो लीव अप्रूव होती, हाफ़-डे ही मिलेगा!",
+  "tts": "gemini",
+  "engine": "Clinical & Bureaucratic Indifference",
+  "score": 9,
+  "hook_text": "दादाजी की मौत पर हाफ़-डे?",
+  "cover_text": "मैयत पर हाफ़ डे!",
+  "end_sound": "evil_crowd_laugh",
+  "seconds": 16.9,
+  "date": "2026-12-08"
  }
 ]

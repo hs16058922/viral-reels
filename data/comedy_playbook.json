@@ -1,39 +1,38 @@
 {
- "confidence": "low",
- "evidence": "Utilitarian financial logic (petrol, ICU discounts) maintains a 65-70% watch-through, while organ-trade and poison plots drop to 51%. Zero shares across all reels indicate a lack of 'tag-a-friend' relatability in the current scripts.",
+ "confidence": "medium",
+ "evidence": "Utilitarian financial logic and bureaucratic indifference consistently reach 65-70% watch-through, whereas kidney/poison tropes drop retention to 51-52%. Total lack of shares highlights an urgent need for everyday relatable tag-bait situations.",
  "lean_into": [
-  "Social debt and UPI etiquette turned morbid (splitting bills for tragedies)",
-  "Seasonal relatability like winter laziness or wedding season costs",
-  "Transactional betrayal between 'besties' or siblings",
-  "12-14 second duration to maximize the replay loop potential",
-  "Punchlines that land exactly 2 seconds before the video ends",
-  "Deadpan 'desi_papa' or 'fast_dukaandar' voices for authority figures"
+  "Absurd financial calculations tied to middle-class Indian social obligations",
+  "Tight 14-second scripts that force seamless instant replays",
+  "Deadpan authority voices like 'desi_papa' and 'fast_dukaandar'",
+  "Diversified everyday locations: wedding halls, office cubicles, tea stalls",
+  "Punchlines landing 1.5 seconds before the video ends to catch replays",
+  "Relatable relationship dynamics like sibling rivalry or cheap friends"
  ],
  "avoid": [
-  "Hospital and ICU settings to prevent visual and thematic fatigue",
-  "Organ harvesting or kidney-stealing plots which show low reach and watch-through",
-  "Scripts exceeding 16 seconds that dilute the punchline's impact",
-  "Generic 'poison' jokes that lack modern Indian friction points",
-  "Softening the dark twist with moralizing captions"
+  "Organ harvesting, kidney trade, or poison-based plotlines",
+  "Consecutive hospital or ICU settings to prevent visual fatigue",
+  "Scripts longer than 16 seconds with slow pacing",
+  "Absurd crimes or violence that break tag-a-friend relatability"
  ],
  "engines_ranked": [
   "Extreme Utilitarian Calculation",
-  "Transactional Betrayal",
   "Clinical & Bureaucratic Indifference",
   "Blunt Bearer of Bad News",
+  "Transactional Betrayal",
   "Casual Morbid Confession"
  ],
  "trending_angles": [
-  "Calculating the exact Shagun amount based on the per-plate cost of the wedding buffet",
-  "A friend asking for their share of the 'party' money while the host is in a minor accident",
-  "Siblings negotiating who gets the bigger room after a relative moves out or passes",
-  "Winter laziness: choosing not to help someone because the blanket is too warm",
-  "Colleague asking for a 'referral' or 'handover' during a co-worker's funeral"
+  "Deducting per-plate catering costs from the wedding Shagun envelope",
+  "Splitting a Uber/Auto UPI bill while taking a friend to an urgent exam",
+  "Office HR deducting leave salary for attending a relative's teerth yatra or ritual",
+  "Winter blanket laziness: refusing to get up even when the house alarm rings",
+  "Siblings arguing over who inherits the bigger bedroom after a grandparent passes"
  ],
- "hook_advice": "Use high-contrast yellow text on a dark background asking a question about money or social debt within 1.5 seconds.",
- "cover_advice": "A deadpan character holding a phone with a UPI 'Payment Requested' notification and text: 'दोस्ती का अंतिम हिसाब? 💸'",
- "ideal_seconds": 13,
- "caption_advice": "Use a specific tag-bait prompt: 'Tag that dost jo Shagun ke lifafe mein bhi GST kaat le 💀👇 #darkhumour #ulti_hasi'",
- "updated": "2026-12-08T13:57+00:00",
- "reels_analysed": 9
+ "hook_advice": "Show bold yellow text posing a relatable money or social dilemma within the first 1.5 seconds.",
+ "cover_advice": "Use deadpan character faces with text stating a shocking everyday financial trade-off.",
+ "ideal_seconds": 14,
+ "caption_advice": "Include an explicit tag prompt: 'Tag that dost jo har cheez ka bill split karta hai 💀👇 #darkhumour #hindicomedy #ulti_hasi'",
+ "updated": "2026-12-08T17:19+00:00",
+ "reels_analysed": 10
 }
