@@ -248,5 +248,29 @@
   "end_sound": "evil_crowd_laugh",
   "seconds": 14.2,
   "date": "2026-12-07"
+ },
+ {
+  "id": "dadi_ki_expiry_joke_12080726",
+  "title": "दादी का बजट",
+  "place": "living_room",
+  "theme": "dark family frugal logic",
+  "joke_style": "dark cartoon",
+  "names": [
+   "सोनू",
+   "मम्मी"
+  ],
+  "voices": [
+   "naughty_boy",
+   "mummy"
+  ],
+  "punchline": "दादी की एक्सपायरी अगले हफ्ते की है, 200 रुपये क्यों फूंकने?",
+  "tts": "gemini",
+  "engine": "Extreme Utilitarian Calculation",
+  "score": 9,
+  "hook_text": "दादी की 'Expiry' आ गई?",
+  "cover_text": "इतनी भारी कंजूसी?",
+  "end_sound": "evil_crowd_laugh",
+  "seconds": 17.1,
+  "date": "2026-12-08"
  }
 ]
