@@ -368,5 +368,30 @@
   "end_sound": "evil_crowd_laugh",
   "seconds": 17.5,
   "date": "2026-12-09"
+ },
+ {
+  "id": "petrol_ka_hisaab_38_12091354",
+  "world": "friends",
+  "title": "पेट्रोल का 8 रुपये का हिसाब",
+  "place": "bus_stop",
+  "theme": "petrol money dark joke",
+  "joke_style": "frugal friend twist",
+  "names": [
+   "दीपक",
+   "बंटी"
+  ],
+  "voices": [
+   "pehelwan",
+   "naughty_boy"
+  ],
+  "punchline": "तुझे बाय बोलने में 2 मिनट बाइक स्टार्ट रखी थी, उसका!",
+  "tts": "gemini",
+  "engine": "extreme stinginess",
+  "score": 9,
+  "hook_text": "8 रुपये का ये हिसाब?",
+  "cover_text": "पक्के दोस्त का कच्चा हिसाब",
+  "end_sound": "sad_trombone",
+  "seconds": 17.0,
+  "date": "2026-12-09"
  }
 ]
