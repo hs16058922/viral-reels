@@ -393,5 +393,55 @@
   "end_sound": "sad_trombone",
   "seconds": 17.0,
   "date": "2026-12-09"
+ },
+ {
+  "id": "paneer_ghata_relative_12091402",
+  "world": "kids",
+  "title": "पनीर का 250 रुपये घाटा",
+  "place": "living_room",
+  "theme": "relative money frugal dark humor",
+  "joke_style": "savage kid financial dark humor",
+  "names": [
+   "राकेश अंकल",
+   "चिंटू"
+  ],
+  "voices": [
+   "desi_papa",
+   "chotu_kid"
+  ],
+  "punchline": "नहीं, आपके आने पर मम्मी 300 का पनीर मंगाती हैं—सीधा ढाई सौ का घाटा है!",
+  "tts": "gemini",
+  "engine": "kid with zero filter",
+  "score": 8,
+  "hook_text": "50 रुपये देकर 250 का नुकसान?",
+  "cover_text": "50 का ख़तरनाक घाटा",
+  "end_sound": "crowd_laugh",
+  "seconds": 16.2,
+  "date": "2026-12-09"
+ },
+ {
+  "id": "ex_girlfriend_teddy_bill_12091407",
+  "world": "love",
+  "title": "पुराने प्यार का नया हिसाब",
+  "place": "rooftop",
+  "theme": "dark ex breakup joke",
+  "joke_style": "savage twist",
+  "names": [
+   "रिया",
+   "कबीर"
+  ],
+  "voices": [
+   "young_girl",
+   "cool_dude"
+  ],
+  "punchline": "UPI स्क्रीनशॉट भेज दे, नई वाली को 'दिलदार' होने का सबूत दिखाना है!",
+  "tts": "gemini",
+  "engine": "hidden selfish motive",
+  "score": 8,
+  "hook_text": "पुराने प्यार का 500 का हिसाब?",
+  "cover_text": "ब्रेकअप के बाद का UPI",
+  "end_sound": "crowd_laugh",
+  "seconds": 19.1,
+  "date": "2026-12-09"
  }
 ]
