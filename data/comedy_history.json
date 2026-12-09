@@ -443,5 +443,30 @@
   "end_sound": "crowd_laugh",
   "seconds": 19.1,
   "date": "2026-12-09"
+ },
+ {
+  "id": "padosan_ki_nigrani_12091605",
+  "world": "neighbours",
+  "title": "रात 2 बजे का राज़",
+  "place": "living_room",
+  "theme": "nosy neighbor dark twist",
+  "joke_style": "dark family humor",
+  "names": [
+   "शीला जी",
+   "मंजू भाभी"
+  ],
+  "voices": [
+   "strict_teacher",
+   "mummy"
+  ],
+  "punchline": "तो आते ही पानी पिला देतीं, मेरी नींद तो बच जाती!",
+  "tts": "gemini",
+  "engine": "the victim turns out worse",
+  "score": 8,
+  "hook_text": "रात 2 बजे पड़ोसन की निगरानी?",
+  "cover_text": "पड़ोसन का रात 2 बजे का राज़!",
+  "end_sound": "crowd_laugh",
+  "seconds": 16.9,
+  "date": "2026-12-09"
  }
 ]
