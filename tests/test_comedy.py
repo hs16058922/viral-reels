@@ -52,8 +52,27 @@ class TestScript(unittest.TestCase):
         pitches = '{"jokes": [{"dialogue": "a / b", "punchline": "b"}, {"dialogue": "c / d", "punchline": "d"}]}'
         verdict = '{"scores": [4, 8], "best": 1, "sharper_punchline": "D!", "why": "x"}'
         with mock.patch.object(jokes.llm, "ask", side_effect=['{"jokes": [{"dialogue": "a "b"}]}', pitches, verdict]):
-            win = jokes.pick(["old"])
+            win = jokes.pick([{"punchline": "old"}])
         self.assertEqual((win["punchline"], win["score"], win["sharper_punchline"]), ("d", 8, "D!"))
+
+
+    def test_worlds_rotate_and_death_is_capped(self):
+        from automation.comedy import jokes
+        recent = [{"world": w, "punchline": "x"} for w in list(jokes.WORLDS)[:6]]
+        with mock.patch("automation.comedy.learn.world_weights", return_value={}):
+            picked = jokes.choose_worlds(recent)
+        self.assertEqual(len(set(picked)), 3)
+        self.assertFalse(set(picked) & set(list(jokes.WORLDS)[:6]))
+        self.assertIn("NO death", jokes.death_rule([{"punchline": "दादाजी की तेरहवीं"}]))
+        self.assertNotIn("NO death", jokes.death_rule([{"punchline": "बॉस ने छुट्टी नहीं दी"}]))
+
+    def test_bank_parses_amar_ujala_slides(self):
+        from automation.comedy import bank
+        page = ('<div class="x" id="image_caption_1"><p>intro text here, hansi hai.<span> <br /> डॉक्टर - क्या तकलीफ है?'
+                '<br /> मरीज - चाय पीता हूं तो आंख में दर्द। <br /> डॉक्टर - चम्मच निकाल लो!</p></span></div>')
+        self.assertEqual(bank.parse(page), [["डॉक्टर - क्या तकलीफ है?", "मरीज - चाय पीता हूं तो आंख में दर्द।",
+                                             "डॉक्टर - चम्मच निकाल लो!"]])
+        self.assertEqual(bank.world_of("/photo-gallery/humour/funny-saas-bahu-jokes-2026-12-08"), "saas_bahu")
 
 
 class TestVoices(unittest.TestCase):

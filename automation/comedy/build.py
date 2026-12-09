@@ -156,18 +156,25 @@ def build(s: dict | None = None) -> dict:
     remotion(["still", "src/index.ts", "Reel", str(cover), f"--props={work / 'cover.json'}",
               f"--frame={min(p['punch'] + 20, p['durationInFrames'] - 1)}", "--image-format=jpeg", "--jpeg-quality=92"])
     shutil.rmtree(pub, ignore_errors=True)
-    history.append({"id": s["id"], "title": s.get("title"), "place": s["place"], "theme": s.get("theme"),
+    made = {"id": s["id"], "world": s.get("world"), "title": s.get("title"), "place": s["place"], "theme": s.get("theme"),
                     "joke_style": s.get("joke_style"), "names": [c.get("name") for c in s["characters"]],
                     "voices": [c["voice"] for c in s["characters"]], "punchline": s["lines"][-1]["text"], "tts": s.get("tts"),
                     "engine": (s.get("joke") or {}).get("engine"), "score": (s.get("joke") or {}).get("score"),
                     "hook_text": s["hook_text"], "cover_text": s.get("cover_text"), "end_sound": s.get("end_sound"),
-                    "seconds": round(total, 1), "date": time.strftime("%Y-%m-%d")})
-    HISTORY.parent.mkdir(exist_ok=True)
-    HISTORY.write_text(json.dumps(history[-200:], ensure_ascii=False, indent=1))
+                    "seconds": round(total, 1), "date": time.strftime("%Y-%m-%d")}
+    remember(made)
     log.info("reel ready: %s (%.1f s)", video, total)
     return {"id": s["id"], "video": str(video), "cover": str(cover), "title": s.get("title", ""),
             "hook": s["hook_text"], "caption": s.get("caption", ""), "hashtags": s.get("hashtags", []),
-            "seconds": round(total, 1)}
+            "seconds": round(total, 1), "made": made}
+
+
+def remember(made: dict) -> None:
+    """Record what a reel was made of (the learning loop joins it with Instagram stats by id)."""
+    history = load_history()
+    if not any(h["id"] == made["id"] for h in history):
+        HISTORY.parent.mkdir(exist_ok=True)
+        HISTORY.write_text(json.dumps((history + [made])[-200:], ensure_ascii=False, indent=1))
 
 
 if __name__ == "__main__":

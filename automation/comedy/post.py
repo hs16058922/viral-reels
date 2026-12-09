@@ -165,6 +165,9 @@ def run(force: bool = False) -> int:
         learn.refresh()  # apply the latest analytics (our reels + the niche) to this reel
         from automation.comedy.build import build
         r = build()
+    if r.get("made"):
+        from automation.comedy.build import remember
+        remember(r["made"])
     permalink = post_instagram(r)
     entry = {"id": r["id"], "title": r["title"], "permalink": permalink, "published_at": dt.datetime.utcnow().isoformat(),
              "account": "ulti__hasi", "kind": "hindi_comedy"}

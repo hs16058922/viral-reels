@@ -45,7 +45,10 @@ def prompt(recent: list[dict], voices: dict[str, str], joke: dict) -> str:
     secs = advice("ideal_seconds", "20")
     cap_tip = advice("caption_advice", "one punchy line that makes people tag a friend")
     cover_tip = advice("cover_advice", "a shocking half-statement that makes people tap to see the rest")
-    return f"""You stage dark Hindi cartoon jokes as 15-30 second Reels. The joke is already chosen by our judges:
+    names = ", ".join(dict.fromkeys(n for r in recent[-10:] for n in r.get("names", []) if n)) or "(none)"
+    voices_used = ", ".join(dict.fromkeys(v for r in recent[-3:] for v in r.get("voices", []))) or "(none)"
+    hooks = " | ".join(r["hook_text"] for r in recent[-6:] if r.get("hook_text")) or "(none)"
+    return f"""You stage savage Hindi cartoon jokes as 15-30 second Reels. The joke is already chosen by our judges:
 THE JOKE: {core}
 FINAL PUNCHLINE (keep it word for word or make it even shorter; it must be the LAST line): {punch}
 
@@ -53,7 +56,8 @@ Turn it into ONE sketch. Return ONLY JSON.
 1. HOOK (decides whether anyone watches): the first spoken line starts IN the situation (no "नमस्ते", no
    introductions) with something at stake: death, money, a secret, a shocking request. Max 10 words.
    hook_text: on-screen teaser shown for the first 2 seconds, max 6 words, creates a curiosity gap that only the
-   ending closes, e.g. "दादी के आख़िरी शब्द सुनो...", "हलवाई ने जो कहा, रूह काँप गई", "बेटे की असली प्लानिंग देखो".
+   ending closes and that a viewer can't scroll past, e.g. "पति ने जो जवाब दिया...", "आंटी की बोलती बंद",
+   "बॉस को ये नहीं पूछना चाहिए था", "इस दोस्त को टैग करो जो...". Different wording from recent hooks: {hooks}.
    Never spoil the punchline. Our analysis says: {hook_tip}
    cover_text: 2-4 BIG words for the reel's cover image that make people tap ({cover_tip}). Never the punchline.
 2. Keep the joke's misdirection: the setup lines must make the viewer expect love, grief or duty. Do not add
@@ -63,6 +67,7 @@ Turn it into ONE sketch. Return ONLY JSON.
    (~2.5 spoken words per second): cut every word that doesn't serve the punchline.
 4. Pick the place, time, characters and voices that make it funniest, and different from these recent reels:
 {rec}
+   NEVER reuse these recent character names: {names}. Prefer voices not used in the last 3 reels ({voices_used}).
 5. Hard limits: no suicide or self-harm, sexual content, slurs, religion, caste, politics, region or body-shaming,
    real people or real tragedies.
 
@@ -150,8 +155,7 @@ def clean(s: dict, voices: dict[str, str]) -> dict:
 def write(recent: list[dict], voices: dict[str, str], attempts: int = 3) -> dict:
     """Pick the funniest dark joke first (brainstorm + judge), then stage it as a sketch."""
     from automation.comedy import jokes
-    joke = jokes.pick([r.get("punchline", "") for r in recent if r.get("punchline")],
-                      recent_themes=[f"{r.get('place')}, {r.get('theme')}" for r in recent if r.get("theme")])
+    joke = jokes.pick(recent)
     log.info("joke (%s, score %s): %s", joke.get("engine"), joke.get("score"), joke.get("dialogue", "")[:200])
     err = ""
     for _ in range(attempts):
@@ -159,7 +163,7 @@ def write(recent: list[dict], voices: dict[str, str], attempts: int = 3) -> dict
         try:
             data = json.loads(text[text.index("{"):text.rindex("}") + 1])
             s = clean(data.get("sketch", data) if isinstance(data, dict) else data, voices)
-            s["joke"] = joke
+            s["joke"], s["world"] = joke, joke.get("world")
             return s
         except (ValueError, json.JSONDecodeError, StopIteration, TypeError, AttributeError) as e:
             err = str(e)[:200]

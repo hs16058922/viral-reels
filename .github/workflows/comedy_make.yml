@@ -34,6 +34,9 @@ jobs:
             -q '[.[] | select(.status != "completed")] | length')
           [ "$alive" -gt 0 ] && echo "posting loop is running" || gh workflow run comedy_reels.yml -R "$GITHUB_REPOSITORY" --ref main
       - uses: ./.github/actions/comedy-setup
+      - name: Fresh jokes for the joke bank
+        continue-on-error: true
+        run: python -m automation.comedy.bank --pages 15
       - name: Build reels until the stock is full
         timeout-minutes: 100
         run: python -m automation.comedy.queue

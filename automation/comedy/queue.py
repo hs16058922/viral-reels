@@ -69,6 +69,9 @@ def take() -> dict | None:
                                capture_output=True)
             r = json.loads((EXPORT / f"{rid}.json").read_text())
             r["video"], r["cover"] = str(EXPORT / r["video"]), str(EXPORT / r["cover"])
+            if "made" not in r:  # built before the world rotation (old death-heavy prompts): dropped
+                log.info("dropping old-format ready reel %s", rid)
+                continue
             if Path(r["video"]).exists():
                 log.info("posting ready reel %s", rid)
                 return r

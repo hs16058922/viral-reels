@@ -71,9 +71,38 @@ def our_reels() -> list[dict]:
             "watch_through": round(watch / secs, 2) if secs else None,
             "share_rate": round(m.get("shares", 0) / views, 4) if views else 0,
             **{k: info.get(k) for k in ("engine", "score", "place", "voices", "hook_text", "cover_text", "punchline",
-                                        "seconds", "tts", "end_sound", "theme")},
+                                        "seconds", "tts", "end_sound", "theme", "world")},
         })
     return rows
+
+
+def by_world(rows: list[dict]) -> dict[str, dict]:
+    """Average views / watch-through / shares per world, from reels older than a day (computed, not guessed)."""
+    out: dict[str, dict] = {}
+    for r in rows:
+        if r.get("world") and r.get("age_hours", 0) >= 24:
+            g = out.setdefault(r["world"], {"reels": 0, "views": 0, "watch": [], "shares": 0})
+            g["reels"] += 1
+            g["views"] += r["views"]
+            g["shares"] += r["shares"] + r["saves"]
+            if r.get("watch_through"):
+                g["watch"].append(r["watch_through"])
+    return {w: {"reels": g["reels"], "avg_views": round(g["views"] / g["reels"]), "shares_saves": g["shares"],
+                "avg_watch_through": round(sum(g["watch"]) / len(g["watch"]), 2) if g["watch"] else None}
+            for w, g in out.items()}
+
+
+def world_weights() -> dict[str, float]:
+    """How often each world should come up: its average views against ours overall (0.6-2.0); worlds with one
+    reel or none are left to the caller's exploration bonus."""
+    if not STATS.exists():
+        return {}
+    worlds = by_world(json.loads(STATS.read_text()))
+    known = {w: g for w, g in worlds.items() if g["reels"] >= 2}
+    if not known:
+        return {}
+    mean = sum(g["avg_views"] for g in known.values()) / len(known) or 1
+    return {w: max(0.6, min(2.0, g["avg_views"] / mean)) for w, g in known.items()}
 
 
 def niche() -> list[dict]:
@@ -102,14 +131,20 @@ saves, comments; likes matter least. Fresh posts (< 24 h) are still being tested
 OUR REELS (what we made + how they did):
 {ours}
 
+PER-WORLD AVERAGES, computed from the numbers above (reels older than 24 h). Trust these over impressions, and
+don't draw conclusions from a world with fewer than 3 reels:
+{worlds}
+
 TOP POSTS IN THE HINDI COMEDY NICHE RIGHT NOW (likes/comments only; Instagram hides their views):
 {niche}
 
 PREVIOUS PLAYBOOK (keep what still holds, change what the numbers contradict):
 {old}
 
-Write tomorrow's playbook. Keep the channel varied: recommend several different worlds and joke engines,
-never one setting for every reel (a feed of only hospital jokes loses followers even if one did well).
+Write tomorrow's playbook. The writer already rotates worlds (pati-patni, school, office, siblings, saas-bahu,
+friends, shop, money, neighbours, afterlife...) and caps death jokes: your job is HOW to make jokes land in any
+world (hooks, pacing, punchline style, character dynamics), not which single topic to repeat. Never recommend
+death, funerals, hospitals or one setting as the thing to lean into.
 Relatability drives shares: trending_angles must be everyday Indian family/office/friends situations people
 have personally lived (never crime, violence, organ trades or absurd scams), with the dark twist on top. Be concrete and evidence-based; with fewer than 5 reels of ours, lean on the niche
 and comedy craft and say confidence is low. Never suggest softening the dark tone or breaking the hard limits
@@ -120,7 +155,6 @@ Return ONLY JSON:
   "lean_into": ["max 6 short, concrete instructions for the joke writer, e.g. 'afterlife bureaucracy jokes hold
                  viewers 2x longer'"],
   "avoid": ["max 5 things that underperformed or feel stale"],
-  "engines_ranked": ["joke engines from best to worst"],
   "trending_angles": ["max 5 topics/situations the niche is laughing at now that we could make dark"],
   "hook_advice": "one line on what the first 2 seconds + on-screen hook text should do",
   "cover_advice": "one line on cover text that makes people tap",
@@ -132,6 +166,7 @@ Return ONLY JSON:
 def make_playbook(ours: list[dict], top: list[dict]) -> dict:
     old = PLAYBOOK.read_text() if PLAYBOOK.exists() else "(none yet)"
     text = llm.ask(PROMPT.format(ours=json.dumps(ours, ensure_ascii=False, indent=0) if ours else "(no reels yet)",
+                                 worlds=json.dumps(by_world(ours), ensure_ascii=False) or "(none yet)",
                                  niche="\n".join(f"- #{x['tag']} {x['type']} {x['likes']} likes {x['comments']} comments: "
                                                  f"{x['caption']}" for x in top) or "(unavailable)",
                                  old=old[:3000]), temperature=0.4)
@@ -147,8 +182,7 @@ def playbook_prompt() -> str:
         return ""
     pb = json.loads(PLAYBOOK.read_text())
     lines = [f"WHAT OUR AUDIENCE AND THE NICHE REWARD (daily analysis, confidence {pb.get('confidence', 'low')}):"]
-    for key, label in (("lean_into", "Lean into"), ("avoid", "Avoid"), ("trending_angles", "Trending angles to make dark"),
-                       ("engines_ranked", "Best joke engines first")):
+    for key, label in (("lean_into", "Lean into"), ("avoid", "Avoid"), ("trending_angles", "Trending angles to make dark")):
         if pb.get(key):
             lines.append(f"{label}: " + "; ".join(map(str, pb[key])))
     lines.append("Still try one fresh idea in every batch: the algorithm also rewards novelty.")

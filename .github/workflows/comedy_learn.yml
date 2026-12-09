@@ -3,7 +3,8 @@ name: Daily content learning
 # Reads our reels' Instagram stats + what's winning in the Hindi comedy niche, and writes
 # data/comedy_playbook.json, which the joke writer, judge and stager read before every reel.
 # Every posting run also refreshes it right before writing (automation/comedy/post.py), so each reel uses the
-# latest stats; this daily run keeps it current on days nothing posts.
+# latest stats; this daily run keeps it current on days nothing posts. It also adds the day's new jokes to
+# data/joke_bank.json (automation/comedy/bank.py), which the writer remixes.
 on:
   schedule:
     - cron: '30 1 * * *'  # 7:00 AM IST, before the day's first post
@@ -33,12 +34,8 @@ jobs:
           INSTAGRAM_ACCOUNT_ID: ${{ secrets.INSTAGRAM_ACCOUNT_ID }}
           INSTAGRAM_ACCESS_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
         run: python -m automation.comedy.learn
+      - name: Fresh jokes for the joke bank (Amar Ujala's daily joke galleries)
+        continue-on-error: true
+        run: python -m automation.comedy.bank --pages 40
       - name: Save it
-        run: |
-          git config --local user.email "action@github.com"
-          git config --local user.name "GitHub Action Bot"
-          git add data/comedy_playbook.json data/comedy_stats.json
-          git diff --staged --quiet && exit 0
-          git commit -q -m "chore(comedy): daily playbook [skip ci]"
-          for i in 1 2 3 4 5; do git pull -q --rebase origin main && git push -q origin HEAD:main && exit 0; sleep 10; done
-          exit 1
+        run: 'automation/comedy/push_data.sh "chore(comedy): daily playbook + joke bank"'

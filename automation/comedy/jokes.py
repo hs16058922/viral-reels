@@ -8,6 +8,8 @@ from __future__ import annotations
 import json
 import logging
 import os
+import random
+import re
 
 from automation import llm
 
@@ -16,72 +18,108 @@ log = logging.getLogger("viral_reels.comedy.jokes")
 JUDGE_MODELS = tuple(m for m in os.getenv("COMEDY_JUDGE_MODELS", "gemini-4-hydrogen").split(",") if m)
 
 STYLE = """
-EXAMPLES OF THE TONE WE WANT (score 8-9/10). Never reuse them; beat them.
-1. यमराज: "चलो शर्मा जी, टाइम पूरा हुआ।" / शर्मा जी: "रुकिए, जाने से पहले एक आख़िरी काम है।" /
-   यमराज: "परिवार से मिलना है?" / शर्मा जी: "नहीं, वाई-फाई का पासवर्ड बदलना है। मेरे बाद फ़्री में चलाएँगे?"
-2. टीचर: "चिंटू, बड़े होकर क्या बनोगे?" / चिंटू: "दादाजी जितना अमीर।" / टीचर: "शाबाश! मेहनत करोगे?" /
-   चिंटू: "नहीं मैडम, बस उनकी वसीयत का इंतज़ार।"
-3. एजेंट: "ये पॉलिसी लीजिए, आपके मरने पर परिवार को एक करोड़!" / पति: "और अगर मैं नहीं मरा?" /
+EXAMPLES OF THE TONE WE WANT (score 8-9/10): savage, petty, brutally honest, a little evil. Never reuse them.
+1. आंटी: "बेटा, शादी कब कर रहे हो?" / लड़का: "आप बताइए आंटी, आप कब तक हो?"
+2. यमराज: "चलो शर्मा जी, टाइम पूरा हुआ।" / शर्मा जी: "रुकिए, एक आख़िरी काम।" / यमराज: "परिवार से मिलना है?" /
+   शर्मा जी: "नहीं, वाई-फाई का पासवर्ड बदलना है। मेरे बाद फ़्री में चलाएँगे?"
+3. पत्नी: "शादी से पहले तुम चाँद-तारे तोड़ लाने वाले थे!" / पति: "और तुम कहती थी तुम्हें बस मेरा प्यार चाहिए।" /
+   पत्नी: "तो?" / पति: "दोनों ने झूठ बोला। हिसाब बराबर।"
+4. दोस्त: "भाई, गोवा का प्लान फ़ाइनल!" / दूसरा: "सच में? पैसे, छुट्टी, टिकट?" / दोस्त: "नहीं... बस प्लान फ़ाइनल है, हर साल की तरह।"
+5. एजेंट: "ये पॉलिसी लीजिए, आपके मरने पर परिवार को एक करोड़!" / पति: "और अगर मैं नहीं मरा?" /
    एजेंट (पत्नी की तरफ़ मुड़कर): "मैडम, प्लान आप समझ लीजिए।"
-4. यमराज: "नाम?" / आदमी: "रमेश... पर मेरा टाइम तो बाकी था!" / यमराज: "पता है, ग़लत रमेश उठा लिया।
-   वापस भेजने का फ़ॉर्म सरकारी है, सात साल लगेंगे।"
-5. अंतिम संस्कार में रिश्तेदार: "बड़े भले आदमी थे, मुझसे पाँच हज़ार उधार लिए थे।" / बेटा: "जानता हूँ अंकल,
-   जाते-जाते बोले थे, ऊपर आकर ले लेना।"
-6. भूत: "मैं इस घर में सौ साल से भटक रहा हूँ!" / नया किरायेदार: "सौ साल? और मालिक ने किराया नहीं बढ़ाया?" /
+6. भूत: "मैं इस घर में सौ साल से भटक रहा हूँ!" / किरायेदार: "सौ साल? और मालिक ने किराया नहीं बढ़ाया?" /
    भूत: "बढ़ाया था... इसीलिए तो भूत बना।"
-7. बीवी: "मेरे मरने के बाद दूसरी शादी करोगे?" / पति: "पागल हो? ... इतनी अच्छी किस्मत कहाँ मेरी।"
-8. डॉक्टर: "बधाई हो, ऑपरेशन सफल रहा!" / मरीज़: "थैंक यू डॉक्टर!" / डॉक्टर: "अरे आपको नहीं, आपके
-   बेटे को बोल रहा था, बिल वो भरेगा।"
 
-WHY THEY WORK: the setup makes you expect love, duty or grief; the punchline reveals greed, laziness, cruelty or
-a dark truth everyone recognises. Short. The hit lands in the last few words. No explanation after it.
+WHY THEY WORK: the setup makes you expect politeness, love or duty; the last few words reveal greed, laziness,
+pettiness or a truth nobody says out loud. Short. No explanation after the hit.
 """
 
-REF = ('एजेंट: "ये पॉलिसी लीजिए, आपके मरने पर परिवार को एक करोड़!" / पति: "और अगर मैं नहीं मरा?" / '
-       'एजेंट (पत्नी की तरफ़ मुड़कर): "मैडम, प्लान आप समझ लीजिए।"')
+REF = ('पत्नी: "शादी से पहले तुम चाँद-तारे तोड़ लाने वाले थे!" / पति: "और तुम कहती थी तुम्हें बस मेरा प्यार चाहिए।" / '
+       'पत्नी: "तो?" / पति: "दोनों ने झूठ बोला। हिसाब बराबर।"')
 
-BRAINSTORM = """You are India's darkest, sharpest sketch-comedy writer. Pitch {n} ORIGINAL dark Hindi jokes for a
-cartoon Reel (2-3 characters, 3-6 short lines). People must laugh even if they don't want to.
-EVERY joke must be properly DARK: it must involve death, dying, the afterlife, funerals, wills, hospitals, ghosts,
-or someone's shocking cruelty/greed toward a loved one. A merely silly, cute or wholesome joke is a failed pitch.
-Go as dark as the hard limits allow: the audience should gasp, feel guilty, and laugh anyway.
+# Every reel is set in a different world; the daily stats decide which worlds come up more often.
+WORLDS = {
+    "pati_patni": "पति-पत्नी: shopping, maayka, anniversaries, the remote, who's right",
+    "school": "school, tuition, exams, report cards, teachers, parent-teacher meetings",
+    "doctor": "doctor's clinic: fees, diets, tests, self-diagnosis from Google (not ICU/death)",
+    "office": "office: boss, appraisals, leave, WFH calls, salary day, interviews",
+    "family": "mummy-papa: pocket money, stinginess, the AC, comparing you to Sharma ji's son",
+    "siblings": "bhai-behen: fights, the remote, rakhi gifts, blaming each other",
+    "saas_bahu": "saas-bahu, devrani-jethani, jija-sali, nanad-bhabhi household politics",
+    "love": "dating, crushes, breakups, arranged-marriage meetings, rishta aunties",
+    "friends": "dosti: borrowing money, trips that never happen, roommates, group chats",
+    "police_chor": "chor-police, traffic challan, court, lawyers",
+    "shop": "dukandar-grahak, sabziwala, doodhwala, bargaining, the maid, delivery boys",
+    "kids": "a kid with zero filter embarrassing the adults",
+    "neighbours": "padosi: the society WhatsApp group, gossip aunty, parking fights",
+    "money": "EMI, UPI splits, credit cards, kanjoosi, splitting the bill",
+    "afterlife": "Yamraj, Chitragupta, heaven's queue, ghosts with everyday problems",
+}
+DEATH = ("मर", "मौत", "देहांत", "तेरहवीं", "अंतिम", "श्मशान", "वसीयत", "वेंटिलेटर", "ICU", "आईसीयू", "एक्सपायरी", "यमराज",
+         "भूत", "स्वर्ग", "दादाजी", "दादी", "funeral", "death")
 
-RELATABLE FIRST (this decides whether people share it): every joke starts from an ordinary situation that a
-20-35 year old Indian has personally lived or seen in their own family, e.g. mummy-papa at the dinner table,
-a rishtedaar asking "शादी कब?", board results, salary day and EMIs, the WiFi or Netflix password, a group
-trip that never happens, the boss on leave days, the neighbour aunty, wedding food, property and the
-family will, saving money on everything, dadi's old remedies. The darkness comes from a selfish, greedy, lazy
-or brutally honest truth that people recognise in THEIR relatives ("ye toh mere chacha hain"), revealed in
-the last few words.
-NOT relatable (never pitch these): organ selling or kidney trades, murder, poisoning, kidnapping, bombs,
-crime plots, surgery gore, absurd hospital scams, anything a normal family would never actually say.
-Mentioning death, a funeral, an old age, a will or Yamraj is fine; violence and crime are not.
+
+def choose_worlds(recent: list[dict], k: int = 3) -> list[str]:
+    """k worlds for this reel: none of the last 6 reels' worlds, weighted by how each world performs for us."""
+    from automation.comedy.learn import world_weights
+    used = {r.get("world") for r in recent[-6:]}
+    pool = [w for w in WORLDS if w not in used] or list(WORLDS)
+    weights = world_weights()
+    out = []
+    while pool and len(out) < k:
+        w = random.choices(pool, [weights.get(x, 1.3) for x in pool])[0]  # unknown worlds get an exploration bonus
+        out.append(w)
+        pool.remove(w)
+    return out
+
+
+def death_rule(recent: list[dict]) -> str:
+    """Death/funeral jokes are capped: one in four reels at most."""
+    text = " ".join(f"{r.get('punchline', '')} {r.get('hook_text', '')} {r.get('theme', '')}" for r in recent[-3:])
+    if any(w in text for w in DEATH):
+        return ("THIS BATCH: NO death, dying, funerals, terahvi, wills, ICU, Yamraj, ghosts or old relatives dying. "
+                "Our last reels used death; find the darkness in pettiness, greed, laziness and brutal honesty.")
+    return "At most 3 pitches may touch death or the afterlife; the rest find darkness in everyday cruelty."
+
+
+BRAINSTORM = """You are India's sharpest, most savage sketch-comedy writer. Pitch {n} ORIGINAL Hindi jokes for a
+cartoon Reel (2-3 characters, 3-6 short lines). People must laugh out loud and send it to a friend.
+DARK here means SAVAGE: a selfish, petty, greedy, lazy or brutally honest truth said out loud, the thing everyone
+thinks and nobody says. Never wholesome, never a pun for its own sake.
+{death}
+
+WORLDS FOR THIS REEL (pitch about {per} jokes in each, each a different situation inside it):
+{worlds}
+RELATABLE FIRST: every joke starts from an ordinary moment a 20-35 year old Indian has personally lived. The twist
+is something they recognise in their own wife, boss, chacha or best friend ("ye toh mera dost hai").
+Never: crime plots, organ trades, murder, poisoning, kidnapping, surgery gore, absurd scams.
+
+CLASSIC JOKES PEOPLE ARE FORWARDING THIS WEEK (in these worlds). Use them as raw material: keep a premise people
+already find funny, then give it a NEW angle, new characters and a sharper, more savage punchline. Never copy a
+punchline or retell a joke unchanged (everyone has seen it); a remix must beat the original.
+{seeds}
 {playbook}{style}
-Use different engines across your pitches: hidden selfish motive, savage reply, kid with zero filter, afterlife
-bureaucracy (Yamraj, Chitragupta, heaven queue), deadpan about death, marriage misery, office/boss cruelty,
-relatives at funerals or weddings, inheritance greed, stingy parents, ghosts with mundane problems, literal
-misunderstanding, the victim turns out to be worse.
+Mix engines: savage reply, hidden selfish motive, kid with zero filter, literal misunderstanding, the victim turns
+out worse, deadpan honesty, role reversal, escalation, callback.
 Hard limits: no suicide or self-harm, no sexual content, no slurs, no religion, caste, politics, region or
 body-shaming, no real people or real tragedies.
 Do NOT repeat these recent punchlines or their ideas:
 {recent}
-VARIETY (viewers unfollow a channel that repeats itself): our last reels were set in / about: {themes}.
-At most 2 of your pitches may use those settings or subjects; spread the rest across different worlds
-(home, school, office, wedding, afterlife, ghosts, shop, travel, friends, neighbours...).
-Return ONLY JSON: {{"jokes": [{{"setup": "the situation in one line", "dialogue": "the full joke, lines separated
-by ' / ' with speaker names", "punchline": "the last line", "engine": "which engine"}}]}}
+Return ONLY JSON: {{"jokes": [{{"world": "one of the world keys above", "seed": "id of the classic you remixed or
+empty", "setup": "the situation in one line", "dialogue": "the full joke, lines separated by ' / ' with speaker
+names", "punchline": "the last line", "engine": "which engine"}}]}}
 """
 
-JUDGE = """You are a brutal judge for a Hindi dark-comedy Reels channel. Score each joke 1-10 for how hard a
-20-35 year old Indian would laugh AND send it to a specific friend or the family group saying "ye toh apne ghar
-ki baat hai". Relatability is half the score: the situation must be one they have lived. Score 4 at most any
-joke built on crime, violence, organ trades, poisoning or absurd scams, however dark (predictable or old = 3-4, mild smile = 5-6,
-real laugh = 7-8, can't stop laughing = 9-10). Subtract 2 from a joke set in the same world as our last reels
-({themes}): the feed must feel fresh. A joke that is NOT dark (no death, afterlife, illness, ghosts or
-shocking cruelty) scores 4 at most, however clever. Reward surprise, darkness, recognisable truth and brevity; punish
-jokes that are old, explained, preachy, unclear without context, or that break these limits: suicide/self-harm,
+JUDGE = """You are a brutal judge for a Hindi comedy Reels channel. Score each joke 1-10 for how hard a 20-35 year
+old Indian would laugh AND send it to a specific friend or the family group saying "ye toh apne ghar ki baat hai".
+Scale: old, predictable or a known chutkula retold = 2-4; mild smile = 5; real laugh = 6-7; laugh out loud and
+share = 8; can't stop laughing = 9-10. USE THE WHOLE SCALE: at most 2 jokes may score 8 or more, and give the
+jokes different scores wherever you can tell them apart.
+Relatability is half the score. Wholesome or toothless = 5 at most. Crime, violence, organ trades, poisoning or
+absurd scams = 4 at most. Reward surprise, a savage truth, brevity and a punchline that lands in the last words;
+punish jokes that are explained, preachy, unclear without context, or that break these limits: suicide/self-harm,
 sexual content, slurs, religion, caste, politics, body-shaming, real people.
-For reference, this one is a 8: {ref}
+For reference, this one is an 8: {ref}
 {playbook}JOKES:
 {jokes}
 Return ONLY JSON: {{"scores": [one number per joke, in order], "best": index of the funniest,
@@ -90,13 +128,21 @@ Return ONLY JSON: {{"scores": [one number per joke, in order], "best": index of 
 """
 
 
-def pick(recent_punchlines: list[str], n: int = 12, recent_themes: list[str] = ()) -> dict:
-    """Brainstorm n jokes, judge them, return the winner {setup, dialogue, punchline, engine, score}."""
+def pick(recent_reels: list[dict], n: int = 12) -> dict:
+    """Brainstorm n jokes in 3 fresh worlds (remixing trending classics from the joke bank), judge them, return
+    the winner {world, setup, dialogue, punchline, engine, score}."""
+    from automation.comedy import bank
     from automation.comedy.learn import playbook_prompt
     pb = playbook_prompt()
-    recent = "\n".join(f"- {p}" for p in recent_punchlines[-25:]) or "- (none yet)"
+    worlds = choose_worlds(recent_reels)
+    seed_jokes = bank.seeds(worlds)
+    seeds = "\n".join(f"- [{j['id']}] ({j['world']}) " + " / ".join(j["lines"]) for j in seed_jokes) or "- (none today)"
+    recent = "\n".join(f"- {r['punchline']}" for r in recent_reels[-25:] if r.get("punchline")) or "- (none yet)"
+    prompt = BRAINSTORM.format(n=n, per=max(2, n // len(worlds)), style=STYLE, recent=recent, playbook=pb, seeds=seeds,
+                               death=death_rule(recent_reels), worlds="\n".join(f"- {w}: {WORLDS[w]}" for w in worlds))
+    log.info("worlds this reel: %s; %d classics to remix", ", ".join(worlds), len(seed_jokes))
     for attempt in range(3):  # free models under load sometimes return broken JSON: ask again, never lose the slot
-        text = llm.ask(BRAINSTORM.format(n=n, style=STYLE, recent=recent, playbook=pb, themes="; ".join(recent_themes[-5:]) or "(none yet)"), temperature=1.0)
+        text = llm.ask(prompt, temperature=1.0)
         try:
             jokes = json.loads(text[text.index("{"):text.rindex("}") + 1])["jokes"]
             break
@@ -109,15 +155,18 @@ def pick(recent_punchlines: list[str], n: int = 12, recent_themes: list[str] = (
         raise ValueError("brainstorm returned no jokes")
     listing = "\n".join(f"{i}. {j['dialogue']}" for i, j in enumerate(jokes))
     try:
-        text = llm.ask(JUDGE.format(ref=REF, jokes=listing, playbook=pb, themes="; ".join(recent_themes[-3:]) or "(none yet)"), temperature=0.2, prefer=JUDGE_MODELS)
+        text = llm.ask(JUDGE.format(ref=REF, jokes=listing, playbook=pb), temperature=0.2, prefer=JUDGE_MODELS)
         verdict = json.loads(text[text.index("{"):text.rindex("}") + 1])
         best = verdict.get("best", 0)
         best = best if isinstance(best, int) and 0 <= best < len(jokes) else 0
         win = {**jokes[best], "score": (verdict.get("scores") or [None] * len(jokes))[best]}
         if verdict.get("sharper_punchline"):
-            win["sharper_punchline"] = verdict["sharper_punchline"]
+            win["sharper_punchline"] = re.sub(r'^[^:"]{1,25}:\s*|^"|"$', "", verdict["sharper_punchline"].strip()).strip('"')
         log.info("judge scores %s -> #%d (%s): %s", verdict.get("scores"), best, win.get("engine"), str(verdict.get("why"))[:120])
-        return win
     except Exception as e:  # noqa: BLE001 — an unjudged pitch from a strong writer is still usable
         log.warning("judge failed (%s); using the first pitch", str(e)[:120])
-        return jokes[0]
+        win = jokes[0]
+    if win.get("world") not in WORLDS:
+        win["world"] = worlds[0]
+    bank.mark_used([win.get("seed")])  # a remixed classic is never handed out again
+    return win
