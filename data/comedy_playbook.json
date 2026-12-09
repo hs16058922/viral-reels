@@ -1,38 +1,39 @@
 {
  "confidence": "medium",
- "evidence": "Utilitarian financial logic and bureaucratic indifference consistently reach 65-70% watch-through, whereas kidney/poison tropes drop retention to 51-52%. Total lack of shares highlights an urgent need for everyday relatable tag-bait situations.",
+ "evidence": "Tight 13-14s scripts centered on financial absurdity consistently achieve 65-70% watch-through and 1.4k+ views. Conversely, organ theft and poison concepts flop hard at 51-52% watch-through and under 250 views; relatable petty debts (Momos) earned our first organic share.",
  "lean_into": [
-  "Absurd financial calculations tied to middle-class Indian social obligations",
-  "Tight 14-second scripts that force seamless instant replays",
-  "Deadpan authority voices like 'desi_papa' and 'fast_dukaandar'",
-  "Diversified everyday locations: wedding halls, office cubicles, tea stalls",
-  "Punchlines landing 1.5 seconds before the video ends to catch replays",
-  "Relatable relationship dynamics like sibling rivalry or cheap friends"
+  "Pacing strictly locked to 13-14 seconds with punchlines landing at second 12 for high replay loops",
+  "Extreme middle-class utilitarian calculations over petty money (UPI splits, shagun, food bills)",
+  "Relatable social dynamics: stingy roommates, toxic HR, freeloading best friends, and greedy relatives",
+  "Varied everyday settings: wedding catering counters, office cubicles, metro gates, and tea stalls",
+  "Deadpan authority voice pairings (desi_papa, fast_dukaandar) delivering shocking logic casually",
+  "Call-to-action framing designed to trigger 'tag your cheap friend' share behavior"
  ],
  "avoid": [
-  "Organ harvesting, kidney trade, or poison-based plotlines",
-  "Consecutive hospital or ICU settings to prevent visual fatigue",
-  "Scripts longer than 16 seconds with slow pacing",
-  "Absurd crimes or violence that break tag-a-friend relatability"
+  "Poison, murder, organ trade, or grotesque crime tropes (consistently sub-250 views)",
+  "Hospital and ICU settings consecutively to prevent audience fatigue",
+  "Scripts dragging beyond 16 seconds without rapid-fire dialogue turns",
+  "Supernatural or ghost premises that lack immediate middle-class relatability",
+  "Moralizing or softening the dark punchline with apologetic dialogue"
  ],
  "engines_ranked": [
   "Extreme Utilitarian Calculation",
   "Clinical & Bureaucratic Indifference",
-  "Blunt Bearer of Bad News",
-  "Transactional Betrayal",
-  "Casual Morbid Confession"
+  "Casual Morbid Confession",
+  "Inheritance Greed",
+  "Blunt Bearer of Bad News"
  ],
  "trending_angles": [
-  "Deducting per-plate catering costs from the wedding Shagun envelope",
-  "Splitting a Uber/Auto UPI bill while taking a friend to an urgent exam",
-  "Office HR deducting leave salary for attending a relative's teerth yatra or ritual",
-  "Winter blanket laziness: refusing to get up even when the house alarm rings",
-  "Siblings arguing over who inherits the bigger bedroom after a grandparent passes"
+  "Deducting diesel and parking charges from the wedding Shagun envelope",
+  "Colleague demanding a friend's leftover Wi-Fi router recharge password during mourning",
+  "Roommate demanding a 50-50 UPI split for the emergency auto ride to the clinic",
+  "Office HR demanding a half-day punch-in before attending an urgent funeral ritual",
+  "Winter blanket laziness: refusing to step out of the quilt even when the house geyser bursts"
  ],
- "hook_advice": "Show bold yellow text posing a relatable money or social dilemma within the first 1.5 seconds.",
- "cover_advice": "Use deadpan character faces with text stating a shocking everyday financial trade-off.",
+ "hook_advice": "Show bold yellow text posing a petty financial dispute or awkward everyday dilemma within the first 1.5 seconds.",
+ "cover_advice": "Pair a deadpan cartoon expression with a bold text hook stating an absurd financial trade-off.",
  "ideal_seconds": 14,
- "caption_advice": "Include an explicit tag prompt: 'Tag that dost jo har cheez ka bill split karta hai 💀👇 #darkhumour #hindicomedy #ulti_hasi'",
- "updated": "2026-12-08T17:19+00:00",
- "reels_analysed": 10
+ "caption_advice": "Drive shares with tag-bait: 'Tag that friend jo Yamraj se bhi 50 rupaye ka UPI maang le 💀👇 #darkhumour #hindicomedy #ulti_hasi'",
+ "updated": "2026-12-09T07:24+00:00",
+ "reels_analysed": 11
 }

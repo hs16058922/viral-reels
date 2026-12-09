@@ -344,5 +344,29 @@
   "end_sound": "evil_crowd_laugh",
   "seconds": 16.9,
   "date": "2026-12-08"
+ },
+ {
+  "id": "flat_aur_yamraj_12090727",
+  "title": "चार हज़ार का आलीशान फ़्लैट",
+  "place": "haunted_house",
+  "theme": "cheap rent dark deal",
+  "joke_style": "dark frugal satire",
+  "names": [
+   "ब्रोकर",
+   "सुनीता"
+  ],
+  "voices": [
+   "fast_dukaandar",
+   "mummy"
+  ],
+  "punchline": "टोकन लो भैया, चार हज़ार में तो यमराज के साथ भी बालकनी शेयर कर लेंगे!",
+  "tts": "gemini",
+  "engine": "Hidden Selfish Motive",
+  "score": 8,
+  "hook_text": "4000 में 3BHK फ़्लैट का राज़?",
+  "cover_text": "4000 का ख़ूनी फ़्लैट",
+  "end_sound": "evil_crowd_laugh",
+  "seconds": 17.5,
+  "date": "2026-12-09"
  }
 ]
