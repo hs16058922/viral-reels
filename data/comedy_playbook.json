@@ -1,39 +1,32 @@
 {
  "confidence": "medium",
- "evidence": "Tight 13-14s scripts centered on financial absurdity consistently achieve 65-70% watch-through and 1.4k+ views. Conversely, organ theft and poison concepts flop hard at 51-52% watch-through and under 250 views; relatable petty debts (Momos) earned our first organic share.",
+ "evidence": "Watch-through rates above 65% on 13-14s scripts consistently cross 1.3k-1.5k views, while absurd crime tropes like organ selling and poison tea flop under 52% watch-through (<250 views). Relatable petty money calculations and cold indifference deliver the highest retention.",
  "lean_into": [
-  "Pacing strictly locked to 13-14 seconds with punchlines landing at second 12 for high replay loops",
-  "Extreme middle-class utilitarian calculations over petty money (UPI splits, shagun, food bills)",
-  "Relatable social dynamics: stingy roommates, toxic HR, freeloading best friends, and greedy relatives",
-  "Varied everyday settings: wedding catering counters, office cubicles, metro gates, and tea stalls",
-  "Deadpan authority voice pairings (desi_papa, fast_dukaandar) delivering shocking logic casually",
-  "Call-to-action framing designed to trigger 'tag your cheap friend' share behavior"
+  "Locking script duration strictly to 13-14 seconds with punchline landing around second 11 for high replay loops",
+  "Extreme middle-class stinginess and absurd financial math applied to everyday social situations",
+  "Deadpan authority vs innocent dynamic where shocking/selfish logic is delivered completely casually",
+  "Relatable everyday Indian setups: bill splitting, office leaves, festive gifts, borrowing items, and roommate rules",
+  "High visual contrast: calm, normal character animations paired with completely unhinged dialogue",
+  "Triggering share behavior by framing dilemmas around universal 'cheap friend' or 'toxic boss' tropes"
  ],
  "avoid": [
-  "Poison, murder, organ trade, or grotesque crime tropes (consistently sub-250 views)",
-  "Hospital and ICU settings consecutively to prevent audience fatigue",
-  "Scripts dragging beyond 16 seconds without rapid-fire dialogue turns",
-  "Supernatural or ghost premises that lack immediate middle-class relatability",
-  "Moralizing or softening the dark punchline with apologetic dialogue"
- ],
- "engines_ranked": [
-  "Extreme Utilitarian Calculation",
-  "Clinical & Bureaucratic Indifference",
-  "Casual Morbid Confession",
-  "Inheritance Greed",
-  "Blunt Bearer of Bad News"
+  "Organ theft, poison, or violent crime tropes (consistently flop below 250 views)",
+  "Ghost or supernatural setups lacking immediate grounded middle-class relatability",
+  "Pacing scripts over 16 seconds without rapid-fire back-and-forth dialogue",
+  "Softening the dark punchline with apologetic or moralizing character reactions",
+  "Repeating hospital or medical environments in consecutive uploads"
  ],
  "trending_angles": [
-  "Deducting diesel and parking charges from the wedding Shagun envelope",
-  "Colleague demanding a friend's leftover Wi-Fi router recharge password during mourning",
-  "Roommate demanding a 50-50 UPI split for the emergency auto ride to the clinic",
-  "Office HR demanding a half-day punch-in before attending an urgent funeral ritual",
-  "Winter blanket laziness: refusing to step out of the quilt even when the house geyser bursts"
+  "Friend deducting petrol money down to the rupee for dropping someone at an urgent appointment",
+  "Office manager demanding a project status update while an employee is dealing with a personal emergency",
+  "Sibling asking to claim the elder brother's gaming console/sneakers while he gets grounded by parents",
+  "Roommate calculating UPI split for fan electricity usage down to the exact minutes spent in the room",
+  "Wedding guest ranking shagun envelope amounts to decide how many pieces of paneer they can eat"
  ],
- "hook_advice": "Show bold yellow text posing a petty financial dispute or awkward everyday dilemma within the first 1.5 seconds.",
- "cover_advice": "Pair a deadpan cartoon expression with a bold text hook stating an absurd financial trade-off.",
+ "hook_advice": "Hook viewers in the first 1.5s with bold yellow Hindi text posing an uncomfortable financial or social dilemma.",
+ "cover_advice": "Combine a deadpan cartoon facial expression with cover text highlighting an absurd everyday compromise.",
  "ideal_seconds": 14,
- "caption_advice": "Drive shares with tag-bait: 'Tag that friend jo Yamraj se bhi 50 rupaye ka UPI maang le 💀👇 #darkhumour #hindicomedy #ulti_hasi'",
- "updated": "2026-12-09T07:24+00:00",
+ "caption_advice": "Drive tag shares with: 'Tag that friend jo 10 rupaye ke UPI split ke liye dosti tod de 💀👇 #darkhumour #hindicomedy #ulti_hasi'",
+ "updated": "2026-12-09T13:25+00:00",
  "reels_analysed": 11
 }
