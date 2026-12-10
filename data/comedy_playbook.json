@@ -1,32 +1,32 @@
 {
- "confidence": "medium",
- "evidence": "Money/frugal themes in everyday settings (home, chai stall, bus stop) consistently hit 1.3k–1.6k views with 60–65% watch-through at 14–16s; hospital/death reels are volatile (156–1.5k views) and drop retention past 15s. The 'kid with zero filter' and 'extreme utilitarian calculation' engines outperform 'inheritance greed' or 'stinginess' when runtime stays ≤15s.",
+ "confidence": "low",
+ "evidence": "Money/frugal reels in everyday settings (home, chai stall, bus stop) consistently hit 1.3k–1.6k views with 60–65% watch-through at 14–16s. Hospital/death reels show 10x variance (156–1.5k) and retention drops past 15s. 'Clinical bureaucratic indifference' and 'extreme utilitarian calculation' engines score 9/10 when runtime stays ≤14s. Shares/saves remain near zero across all themes.",
  "lean_into": [
-  "Cap every script at 14 seconds: 2s hook (specific ₹ amount on screen), 8s escalation, punchline lands by 11s, hard audio cut at 13s",
+  "Cap scripts at 13 seconds: 1.5s hook (specific ₹ amount on screen), 7s escalation, punchline by 10s, hard audio cut at 12.5s",
   "Pair a sincere/emotional character with a cold, calculator-brained character who treats relationships like line items",
   "Deliver the dark line as deadpan practicality—zero malice, zero remorse, just 'obvious logic'",
-  "Anchor the conflict in a relatable micro-transaction: borrowed charger, shared auto, relative's visit, tiffin dues, password sharing",
-  "End with the laugh track + instant black frame to catch the replay before the swipe",
-  "Open mid-argument—no greetings, no setup shots, first frame shows the demand"
+  "Anchor conflict in relatable micro-transaction: shared auto, relative's visit, tiffin dues, password sharing, charger borrowing",
+  "End with laugh track + instant black frame to catch replay before swipe",
+  "Open mid-argument—no greetings, first frame shows the demand"
  ],
  "avoid": [
-  "Hospital, funeral, ICU, or organ-theft settings—view variance is 10x and retention unpredictable",
-  "Supernatural/ghost/poison tropes—they flatline under 250 views",
-  "Runtime creep past 16s; every extra second costs ~3% watch-through",
-  "Characters showing guilt, hesitation, or 'just kidding' after the punchline",
+  "Hospital, funeral, ICU, organ-theft settings—view variance 10x, retention unpredictable",
+  "Supernatural/ghost/poison tropes—flatline under 250 views",
+  "Runtime past 15s—every extra second costs ~3% watch-through",
+  "Characters showing guilt, hesitation, or 'just kidding' after punchline",
   "Explaining the math—let the one-liner land and cut"
  ],
  "trending_angles": [
   "Wedding guest mentally deducting plate cost + parking from shagun envelope before sealing it",
-  "Sibling invoicing 'rent' for the shared charger/AC/Netflix password used during exams",
+  "Sibling invoicing 'rent' for shared charger/AC/Netflix password used during exams",
   "Auto driver adding 'return surcharge' because 'main wapas khali jaaunga'",
-  "Kid presenting itemized bill to dad for 'expenses incurred' while relatives occupied the AC room",
+  "Kid presenting itemized bill to dad for 'expenses incurred' while relatives occupied AC room",
   "Colleague sending UPI request for 'emotional labour' after listening to 20-min work rant"
  ],
- "hook_advice": "Flash a single, outrageous ₹ figure or petty demand in bold text within the first 2 seconds (e.g. '₹300 paneer bill for your 50₹ gift?').",
+ "hook_advice": "Flash a single, outrageous ₹ figure or petty demand in bold text within first 2 seconds (e.g. '₹300 paneer bill for your ₹50 gift?').",
  "cover_advice": "Split face—one character shocked, one deadpan—with high-contrast Hindi text teasing the absurd compromise ('AC room = advance booking for 2 days').",
- "ideal_seconds": 14,
+ "ideal_seconds": 13,
  "caption_advice": "Tag the friend/relative who puts a price tag on every favour: 'Tag that rishtedaar jo chai ke bhi paise maangta hai 💀👇 #darkhumour #hindicomedy'",
- "updated": "2026-12-10T13:58+00:00",
+ "updated": "2026-12-10T15:55+00:00",
  "reels_analysed": 15
 }
