@@ -493,5 +493,30 @@
   "end_sound": "crowd_laugh",
   "seconds": 15.8,
   "date": "2026-12-10"
+ },
+ {
+  "id": "salary_roster_reel_12101412",
+  "world": "office",
+  "title": "40 हज़ार का रोस्टर",
+  "place": "office",
+  "theme": "corporate dark humor",
+  "joke_style": "salary reality check",
+  "names": [
+   "बॉस",
+   "शर्मा जी"
+  ],
+  "voices": [
+   "angrez_boss",
+   "desi_papa"
+  ],
+  "punchline": "ठीक है सर, 40 हज़ार: 10 एंट्री, 11 चाय, 12 वॉशरूम, 1 बैक पेन।",
+  "tts": "gemini",
+  "engine": "deadpan honesty",
+  "score": 8,
+  "hook_text": "40 हज़ार का रोस्टर?",
+  "cover_text": "40K का रोस्टर",
+  "end_sound": "evil_crowd_laugh",
+  "seconds": 20.2,
+  "date": "2026-12-10"
  }
 ]

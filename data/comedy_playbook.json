@@ -1,32 +1,32 @@
 {
  "confidence": "medium",
- "evidence": "Scripts locked between 13-15 seconds consistently maintain 65-70% watch-through, whereas 17+ second scripts drag retention down to ~52%. Disconnected crime or surreal tropes (poison, organs, ghosts) flatline under 250 views, while relatable, unapologetic transactional pettiness reliably hits 1.4k-1.6k views.",
+ "evidence": "Money/frugal themes in everyday settings (home, chai stall, bus stop) consistently hit 1.3k–1.6k views with 60–65% watch-through at 14–16s; hospital/death reels are volatile (156–1.5k views) and drop retention past 15s. The 'kid with zero filter' and 'extreme utilitarian calculation' engines outperform 'inheritance greed' or 'stinginess' when runtime stays ≤15s.",
  "lean_into": [
-  "Lock runtimes strictly to 13-14 seconds: 3s setup, 7s escalation, punchline landing cleanly by second 11",
-  "Contrast dynamic: pair one emotionally sincere character with one shamelessly utilitarian, cold-calculating character",
-  "Unapologetic delivery: the speaker delivers shocking selfishness not as malice, but as obvious practical common sense",
-  "Grounded social friction: monetize everyday favors, borrowed items, family etiquette, and micro-debts",
-  "Hard audio cut immediately following the punchline laugh track to capture quick replays before user swipe-away",
-  "Opening directly inside the conflict without introductory greetings or context setting"
+  "Cap every script at 14 seconds: 2s hook (specific ₹ amount on screen), 8s escalation, punchline lands by 11s, hard audio cut at 13s",
+  "Pair a sincere/emotional character with a cold, calculator-brained character who treats relationships like line items",
+  "Deliver the dark line as deadpan practicality—zero malice, zero remorse, just 'obvious logic'",
+  "Anchor the conflict in a relatable micro-transaction: borrowed charger, shared auto, relative's visit, tiffin dues, password sharing",
+  "End with the laugh track + instant black frame to catch the replay before the swipe",
+  "Open mid-argument—no greetings, no setup shots, first frame shows the demand"
  ],
  "avoid": [
-  "Violent crime, poison, or organ-theft concepts that break everyday relatability",
-  "Supernatural, ghost, or fantasy plots lacking real human social friction",
-  "Runtime bloat past 16 seconds that drags average watch-through under 55%",
-  "Characters showing moral remorse, guilt, or second thoughts after dropping the dark punchline",
-  "Over-explaining the punchline logic instead of letting the punchy one-liner hit instantly"
+  "Hospital, funeral, ICU, or organ-theft settings—view variance is 10x and retention unpredictable",
+  "Supernatural/ghost/poison tropes—they flatline under 250 views",
+  "Runtime creep past 16s; every extra second costs ~3% watch-through",
+  "Characters showing guilt, hesitation, or 'just kidding' after the punchline",
+  "Explaining the math—let the one-liner land and cut"
  ],
  "trending_angles": [
-  "Shaadi lifafa calculation: Guest deducting the cost of food and parking before deciding shagun envelope cash",
-  "Sibling silence tax: Charging daily interest to keep a broken household appliance a secret from parents",
-  "Sick leave negotiation: Boss approving bedrest on the strict condition that client calls are answered during drips",
-  "Flatmate power audit: Roommate demanding separate utility fees for charging a friend's phone overnight",
-  "Neighbourly interest rate: Demanding compound interest or favors for a cup of sugar lent three weeks ago"
+  "Wedding guest mentally deducting plate cost + parking from shagun envelope before sealing it",
+  "Sibling invoicing 'rent' for the shared charger/AC/Netflix password used during exams",
+  "Auto driver adding 'return surcharge' because 'main wapas khali jaaunga'",
+  "Kid presenting itemized bill to dad for 'expenses incurred' while relatives occupied the AC room",
+  "Colleague sending UPI request for 'emotional labour' after listening to 20-min work rant"
  ],
- "hook_advice": "Display a specific, outrageous rupee or privilege demand on screen in the first 2 seconds to provoke instant disbelief.",
- "cover_advice": "Show an outraged cartoon expression with high-contrast text teasing an absurd, hyper-petty compromise.",
+ "hook_advice": "Flash a single, outrageous ₹ figure or petty demand in bold text within the first 2 seconds (e.g. '₹300 paneer bill for your 50₹ gift?').",
+ "cover_advice": "Split face—one character shocked, one deadpan—with high-contrast Hindi text teasing the absurd compromise ('AC room = advance booking for 2 days').",
  "ideal_seconds": 14,
- "caption_advice": "Trigger comment tags with: 'Tag that friend jo har choti cheez ka alag hisaab banata hai 💀👇 #darkhumour #hindicomedy'",
- "updated": "2026-12-10T07:23+00:00",
- "reels_analysed": 14
+ "caption_advice": "Tag the friend/relative who puts a price tag on every favour: 'Tag that rishtedaar jo chai ke bhi paise maangta hai 💀👇 #darkhumour #hindicomedy'",
+ "updated": "2026-12-10T13:58+00:00",
+ "reels_analysed": 15
 }
