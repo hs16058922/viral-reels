@@ -1,32 +1,32 @@
 {
  "confidence": "medium",
- "evidence": "Scripts timed tightly between 13-14 seconds consistently hit 65-70% watch-through and reach 1.4k+ views, whereas far-fetched crime concepts (poisoning, organ harvesting) sink below 250 views at ~50% retention. Transactional, everyday cold logic outperforms exaggerated melodrama across all setups.",
+ "evidence": "Scripts locked between 13-15 seconds consistently maintain 65-70% watch-through, whereas 17+ second scripts drag retention down to ~52%. Disconnected crime or surreal tropes (poison, organs, ghosts) flatline under 250 views, while relatable, unapologetic transactional pettiness reliably hits 1.4k-1.6k views.",
  "lean_into": [
-  "Locking duration strictly to 13-14 seconds with punchlines landing at second 11 to maximize instant replay",
-  "Subverting emotional or urgent situations with ruthlessly petty financial math or convenience",
-  "Deadpan delivery where the speaker behaves as if their selfish behavior is 100% justified",
-  "Two-beat dialogue structure: establish the grounded situation in 4s, detonate the dark twist by 12s",
-  "Universal middle-class friction points (UPI splits, borrowed items, workplace PTO, sibling rivalry)",
-  "Hard cuts immediately after punchline audio to trigger watch-through loop before the user scrolls"
+  "Lock runtimes strictly to 13-14 seconds: 3s setup, 7s escalation, punchline landing cleanly by second 11",
+  "Contrast dynamic: pair one emotionally sincere character with one shamelessly utilitarian, cold-calculating character",
+  "Unapologetic delivery: the speaker delivers shocking selfishness not as malice, but as obvious practical common sense",
+  "Grounded social friction: monetize everyday favors, borrowed items, family etiquette, and micro-debts",
+  "Hard audio cut immediately following the punchline laugh track to capture quick replays before user swipe-away",
+  "Opening directly inside the conflict without introductory greetings or context setting"
  ],
  "avoid": [
-  "Organ harvesting, poison, or physical crime tropes that break relatable grounded reality",
-  "Supernatural or ghost gimmicks lacking personal, everyday behavioral stakes",
-  "Scripts extending past 16 seconds that slow down the setup-to-punchline rhythm",
-  "Apologetic, moralizing, or guilty character reactions after the dark punchline",
-  "Over-explaining the punchline instead of letting the uncomfortable math click instantly"
+  "Violent crime, poison, or organ-theft concepts that break everyday relatability",
+  "Supernatural, ghost, or fantasy plots lacking real human social friction",
+  "Runtime bloat past 16 seconds that drags average watch-through under 55%",
+  "Characters showing moral remorse, guilt, or second thoughts after dropping the dark punchline",
+  "Over-explaining the punchline logic instead of letting the punchy one-liner hit instantly"
  ],
  "trending_angles": [
-  "Friend demanding a 30-rupee UPI split while the other is in the middle of a massive family crisis",
-  "Manager calculating unbilled billable hours before agreeing to approve an urgent leave request",
-  "Sibling volunteering to take the blame for a ruined appliance only in exchange for full room ownership",
-  "Flatmate rationing the Wi-Fi hotspot password according to who contributed to yesterday's milk packet",
-  "Relative bringing a cheap sweet box purely to snoop and extract details about a cousin's new appraisal"
+  "Shaadi lifafa calculation: Guest deducting the cost of food and parking before deciding shagun envelope cash",
+  "Sibling silence tax: Charging daily interest to keep a broken household appliance a secret from parents",
+  "Sick leave negotiation: Boss approving bedrest on the strict condition that client calls are answered during drips",
+  "Flatmate power audit: Roommate demanding separate utility fees for charging a friend's phone overnight",
+  "Neighbourly interest rate: Demanding compound interest or favors for a cup of sugar lent three weeks ago"
  ],
- "hook_advice": "Open immediately on high conflict with bold on-screen Hindi text presenting an outrageous everyday calculation.",
- "cover_advice": "Show an exasperated cartoon character with text teasing a ridiculously petty demand or compromise.",
+ "hook_advice": "Display a specific, outrageous rupee or privilege demand on screen in the first 2 seconds to provoke instant disbelief.",
+ "cover_advice": "Show an outraged cartoon expression with high-contrast text teasing an absurd, hyper-petty compromise.",
  "ideal_seconds": 14,
- "caption_advice": "Drive tagging shares with: 'Tag that friend jo har cheez ka hisaab nikalta hai 💀👇 #darkhumour #hindicomedy #ulti_hasi'",
- "updated": "2026-12-09T15:54+00:00",
- "reels_analysed": 13
+ "caption_advice": "Trigger comment tags with: 'Tag that friend jo har choti cheez ka alag hisaab banata hai 💀👇 #darkhumour #hindicomedy'",
+ "updated": "2026-12-10T07:23+00:00",
+ "reels_analysed": 14
 }

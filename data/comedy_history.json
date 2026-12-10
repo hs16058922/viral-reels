@@ -468,5 +468,30 @@
   "end_sound": "crowd_laugh",
   "seconds": 16.9,
   "date": "2026-12-09"
+ },
+ {
+  "id": "maid_importance_fee_12100725",
+  "world": "shop",
+  "title": "कामवाली का अनोखा लॉजिक",
+  "place": "kitchen",
+  "theme": "maid salary dark logic",
+  "joke_style": "satirical daily life comedy",
+  "names": [
+   "सुधा जी",
+   "कमला"
+  ],
+  "voices": [
+   "strict_teacher",
+   "young_girl"
+  ],
+  "punchline": "अहमियत सिखाने की अलग फ़ीस है!",
+  "tts": "gemini",
+  "engine": "deadpan honesty",
+  "score": 8,
+  "hook_text": "5 दिन छुट्टी, सैलरी फ़ुल?",
+  "cover_text": "कामवाली की भारी फ़ीस",
+  "end_sound": "crowd_laugh",
+  "seconds": 15.8,
+  "date": "2026-12-10"
  }
 ]
