@@ -593,5 +593,30 @@
   "end_sound": "badum",
   "seconds": 16.6,
   "date": "2026-12-11"
+ },
+ {
+  "id": "netflix_breakup_hisab_12111612",
+  "world": "love",
+  "title": "ब्रेकअप का नेटफ़्लिक्स बिल",
+  "place": "park",
+  "theme": "breakup money pettiness",
+  "joke_style": "savage deadpan roast",
+  "names": [
+   "पूजा",
+   "रोहित"
+  ],
+  "voices": [
+   "young_girl",
+   "young_man"
+  ],
+  "punchline": "गिरा हुआ होता तो लेट-फ़ीस भी जोड़ता। चुपचाप स्कैन कर।",
+  "tts": "gemini",
+  "engine": "transactional micro-auditing",
+  "score": 8,
+  "hook_text": "ब्रेकअप पर ₹2800 का बिल?",
+  "cover_text": "₹2800 का ब्रेकअप बिल?",
+  "end_sound": "evil_crowd_laugh",
+  "seconds": 17.7,
+  "date": "2026-12-11"
  }
 ]
