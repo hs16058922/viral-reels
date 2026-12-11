@@ -543,5 +543,30 @@
   "end_sound": "sad_trombone",
   "seconds": 15.6,
   "date": "2026-12-11"
+ },
+ {
+  "id": "gym_shirt_rent_12101608",
+  "world": "siblings",
+  "title": "जिम में शर्ट का किराया",
+  "place": "gym",
+  "theme": "sibling dark money joke",
+  "joke_style": "transactional family betrayal",
+  "names": [
+   "विक्की",
+   "नेहा"
+  ],
+  "voices": [
+   "young_man",
+   "phone_call"
+  ],
+  "punchline": "मम्मी का ₹500 इमोशनल-सपोर्ट फीस। UPI ID फैमिली ग्रुप पे।",
+  "tts": "gemini",
+  "engine": "sibling invoicing rent",
+  "score": 8,
+  "hook_text": "जिम में शर्ट का किराया?",
+  "cover_text": "शर्ट का किराया",
+  "end_sound": "evil_crowd_laugh",
+  "seconds": 16.7,
+  "date": "2026-12-10"
  }
 ]
