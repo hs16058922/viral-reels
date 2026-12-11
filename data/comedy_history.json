@@ -518,5 +518,30 @@
   "end_sound": "evil_crowd_laugh",
   "seconds": 20.2,
   "date": "2026-12-10"
+ },
+ {
+  "id": "flatmate_shampoo_delivery_joke_12110725",
+  "world": "money",
+  "title": "इमरजेंसी डिलीवरी फ़ीस",
+  "place": "rooftop",
+  "theme": "petty flatmate money logic",
+  "joke_style": "dark hostel money humor",
+  "names": [
+   "निखिल",
+   "गौरव"
+  ],
+  "voices": [
+   "cool_dude",
+   "naughty_boy"
+  ],
+  "punchline": "2 रुपये का शैम्पू और 48 इमरजेंसी डिलीवरी फ़ीस... हिसाब बराबर!",
+  "tts": "gemini",
+  "engine": "hidden selfish motive",
+  "score": 9,
+  "hook_text": "50 रुपये का अनोखा हिसाब",
+  "cover_text": "50 रुपये का हिसाब",
+  "end_sound": "sad_trombone",
+  "seconds": 15.6,
+  "date": "2026-12-11"
  }
 ]
