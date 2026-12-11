@@ -568,5 +568,30 @@
   "end_sound": "evil_crowd_laugh",
   "seconds": 16.7,
   "date": "2026-12-10"
+ },
+ {
+  "id": "rooftop_coffee_hisaab_12111404",
+  "world": "friends",
+  "title": "रूफ़टॉप कैफ़े का बिल",
+  "place": "chai_stall",
+  "theme": "cheap friend coffee roast",
+  "joke_style": "deadpan roast",
+  "names": [
+   "चिराग",
+   "बल्लू"
+  ],
+  "voices": [
+   "fast_dukaandar",
+   "pehelwan"
+  ],
+  "punchline": "तो घर बैठ, तेरी शक्ल देखने के ₹800 नहीं फूँक सकता मैं।",
+  "tts": "gemini",
+  "engine": "brutal honesty",
+  "score": 8,
+  "hook_text": "800 रुपये की कॉफ़ी का सच!",
+  "cover_text": "800 की कॉफ़ी?",
+  "end_sound": "badum",
+  "seconds": 16.6,
+  "date": "2026-12-11"
  }
 ]

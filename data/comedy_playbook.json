@@ -1,32 +1,32 @@
 {
- "confidence": "low",
- "evidence": "Runtimes under 15s consistently hit 64–70% watch-through, whereas 17s+ reels degrade retention to ~52%. High audience engagement stems from hyper-relatable pettiness and social hypocrisy, while crime, poison, and paranormal tropes consistently crash below 250 views.",
+ "confidence": "medium",
+ "evidence": "Runtimes between 13.5s and 16.5s regularly capture 64–70% watch-through, whereas runtimes past 18s slip below 55%. Relatable micro-greed and hyper-specific rupee calculations drive top reach and saves (e.g. ₹250 paneer loss, ₹500 breakup UPI), while absurd crime, poison, and supernatural premises consistently crater below 250 views.",
  "lean_into": [
-  "Keep total duration tightly locked at 13–15 seconds to drive 65%+ watch-through and trigger algorithmic replays.",
-  "Open in media res with an immediate accusation or micro-transaction demand within the first 1.5 seconds.",
-  "Pair an emotionally earnest character against a cold, hyper-transactional realist who treats human relationships like accounting ledgers.",
-  "Deliver the dark punchline deadpan as plain common sense—no villainous smirks or apologies.",
-  "End abruptly on the punchline beat with an instant audio hit to catch passive loopers before swipe-away.",
-  "Anchor conflicts around hyper-specific Indian numbers (e.g., ₹8 petrol, 1 extra roti, 10-minute hotspot sharing)."
+  "Lock clip length between 13 and 15 seconds to maximize replay loops and hit 65%+ completion rate.",
+  "Root the conflict in unapologetic transactional pettiness where a relationship is reduced to rupee/service ledgers.",
+  "Open instantly on the second character's reaction to an outrageous demand with zero introductory chit-chat.",
+  "Deliver the dark punchline with flat, deadpan conviction as if speaking basic financial or domestic sense.",
+  "Pair a socially naive or emotional character against a cold, shameless opportunist who weaponizes social guilt.",
+  "End abruptly immediately after the punchline hits so the laugh track blends straight into the replay."
  ],
  "avoid": [
-  "Literal crime, poisoning, spousal harm, or supernatural/ghost premises (consistently sub-250 views).",
-  "Expository greetings, setups, or scene introductions that delay the premise past 2 seconds.",
-  "Runtimes dragging past 16 seconds without multi-layer visual escalation.",
-  "Punchlines requiring mathematical explanation or verbal justifications.",
-  "Characters softening the blow or showing remorse after the punchline lands."
+  "Overt physical harm, poison, organ trafficking, or ghost/supernatural tropes that tank reach below 300 views.",
+  "Runtimes dragging beyond 17 seconds that dilute pace and drop watch-through below 55%.",
+  "Slow narrative setups where the central argument isn't stated in the first 2 seconds.",
+  "Apologetic pauses or character reactions that linger after the punchline has already landed.",
+  "Generic punchlines lacking hyper-specific Indian cultural metrics (like ₹50 shagun cuts, cold-water baths, extra rotis)."
  ],
  "trending_angles": [
-  "Shaadi shagun: Guest opening the envelope at the buffet counter to remove ₹200 because the paneer dish ran out.",
-  "Flatmate hotspot: Sibling/roommate billing per 100MB used during a Wi-Fi outage with an added 'peak-hour surcharge'.",
-  "Office Secret Santa: Colleague gifting an expired ₹50 chocolate solely to claim the ₹500 return gift from leadership.",
-  "Neighbourhood barter: Aunty returning a borrowed katori of sugar 25% empty as a 'service fee' for walking over.",
-  "Winter bath blackmail: Younger sibling demanding weekly hush-money after catching elder brother faking shower sounds."
+  "Shaadi buffet cut: Relative deducting ₹200 from the shagun envelope right at the food counter because the paneer ran out.",
+  "Borrowing tax: Neighbour returning a borrowed cup of sugar 20% empty as a 'delivery convenience charge'.",
+  "Winter geyser bill: Sibling threatening to expose elder brother's fake-shower sounds unless paid hush money for the electricity bill.",
+  "Office Secret Santa: Colleague gifting an expired ₹40 desk chocolate specifically to exploit the team lead's ₹500 return gift.",
+  "Group trip audit: Friend invoicing ₹15 per head for mobile hotspot sharing while stranded without network on the highway."
  ],
- "hook_advice": "Display a specific petty Rupee demand or unapologetic accusation on-screen in bold Hindi text within the first 1.5 seconds.",
- "cover_advice": "Shocked versus deadpan face split with large high-contrast Hindi text teasing the shameless compromise.",
+ "hook_advice": "Flash an aggressive, hyper-specific rupee demand or shocking accusation on-screen within the first 1.5 seconds.",
+ "cover_advice": "High-contrast split visual of outrage vs cold indifference with bold Hindi text teasing an audacious bill.",
  "ideal_seconds": 14,
- "caption_advice": "Prompt tagging on relatable stingy behavior: 'Tag that friend jo 10 rupaye ke hotspot ka bhi bill bhejta hai 💀👇 #darkhumour #hindicomedy'",
- "updated": "2026-12-11T07:22+00:00",
- "reels_analysed": 17
+ "caption_advice": "Call out relatable stinginess with a provocative tag trigger: 'Aise dost/rishtedaar ko tag karo jo 10 rupaye ka bhi hisaab rakhte hain 💀👇 #darkhumour #hindicomedy'",
+ "updated": "2026-12-11T13:53+00:00",
+ "reels_analysed": 18
 }
