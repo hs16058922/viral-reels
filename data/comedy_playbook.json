@@ -1,31 +1,31 @@
 {
  "confidence": "medium",
- "evidence": "Runtimes between 13.5 and 15.5 seconds consistently deliver 62-70% watch-through, while clips over 17 seconds decay to ~53%. Shares and saves trigger exclusively on hyper-relatable domestic friction and petty micro-invoicing (breakup receipts, paneer quotas, snack debts), whereas shock-value medical/crime premises consistently collapse reach below 250.",
+ "evidence": "Videos under 16 seconds consistently achieve 63-70% watch-through, whereas runtimes above 17 seconds drop to ~53%. Relatable petty financial transactions (breakup bills, paneer split, ex-UPI proofs) generate all channel shares/saves, while organ-harvesting shock humor drops reach to under 250 views.",
  "lean_into": [
-  "Cap script runtime strictly between 13.5 and 15.0 seconds to maximize completion rate and force replay loops.",
-  "Open in media res within the first 1.5 seconds with an aggressive financial accusation or absurd personal invoice.",
-  "Pair a shameless, deadpan pragmatist justifying selfish logic against a completely bewildered straight character.",
-  "Anchor punchlines in relatable, ultra-specific Indian micro-frictions (exact rupee cuts, UPI proofs, chore evasions).",
-  "Cut video and audio dead on the final syllable of the punchline so the laugh track loops instantly into the opening line."
+  "Maintain script runtime strictly between 14.0 and 15.5 seconds to maximize completion rate and replay loops.",
+  "Hook viewers instantly within 1.5 seconds with an unfair bill, itemized invoice, or shameless accusation.",
+  "Contrast hyper-rational selfish logic against a bewildered straight character across any set or world.",
+  "Use exact rupee figures, real-life micro-frictions, and hyper-specific Desi details to drive shares.",
+  "Hard-cut audio on the punchline's final syllable to trigger instantaneous loop replays."
  ],
  "avoid": [
-  "Morbid shock-value premises (organ selling, poisonings, fatal illness) that reliably throttle distribution below 250 views.",
-  "Run lengths exceeding 16 seconds that erode watch-through metrics below the 60% algorithmic threshold.",
-  "Polite setup dialogue or soft conversational warm-ups that delay the core conflict past second 2.",
-  "Abstract or generic arguments that lack tangible rupee amounts, physical items, or specific stakes.",
-  "Lingering post-punchline dead air or slow laugh fades that break instant replay momentum."
+  "Organ selling or graphic medical premises that trigger algorithmic suppression below 250 views.",
+  "Script runtimes over 17 seconds that drag watch-through below the 60% algorithmic baseline.",
+  "Polite dialogue or conversational setups that delay conflict past second 2.",
+  "Generic arguments lacking concrete numbers, specific items, or clear stakes.",
+  "Lingering laugh tracks or visual dead air after the punchline."
  ],
  "trending_angles": [
-  "Winter Geyser Surcharge: Flatmate or sibling killing the main power switch at 3 minutes and demanding ₹20 per extra warm bucket.",
-  "Wedding Lifafa Proration: Uncle deducting ₹250 from the cash envelope at the stage because the paneer tikka ran out.",
-  "Winter Quilt Border Tax: Spouse or sibling measuring blanket square inches and charging rent for sharing body heat.",
-  "Office Secret Santa Audit: Colleague demanding a store receipt before accepting a mug to prove the full ₹500 budget was spent.",
-  "Delivery Rain-Fee Split: Roommate demanding an exact ₹7.50 UPI transfer for their fraction of the platform handling charge on chai."
+  "Geyser Electricity Audit: Flatmate measuring hot water usage in liters and sending a ₹15 UPI charge per extra bucket.",
+  "Group Trip Convenience Tax: Friend adding a ₹100 management surcharge for creating the WhatsApp trip group.",
+  "Winter Blanket Quota: Sibling charging body-heat rent for sharing 10 inches of the heavy winter quilt.",
+  "Swiggy Delivery Tip Split: Roommate insisting on an exact ₹3.50 cash transfer for their share of the driver tip.",
+  "Wedding Lifafa Proration: Relative deducting ₹200 from the cash envelope because the starters ran out early."
  ],
- "hook_advice": "Hit the viewer with an immediate, unfair financial demand or blunt confrontation on screen within the first 1.5 seconds.",
- "cover_advice": "Show an exaggerated, furious character reaction paired with short, high-contrast Hindi text naming a petty domestic invoice.",
- "ideal_seconds": 14,
- "caption_advice": "Tag that one hyper-calculating friend who turns every favor into an itemized bill: 'Us hisaabi dost ko tag karo 💀👇 #hindicomedy #darkhumour'",
- "updated": "2026-12-12T13:53+00:00",
- "reels_analysed": 21
+ "hook_advice": "Show an absurdly specific financial demand or blunt confrontation on screen within the first 1.5 seconds.",
+ "cover_advice": "Combine a shocked character visual with high-contrast text displaying an unfair petty invoice.",
+ "ideal_seconds": 15,
+ "caption_advice": "Tag that one hyper-calculating friend who bills you for every single favor 💀👇 #hindicomedy #darkhumour",
+ "updated": "2026-12-12T16:03+00:00",
+ "reels_analysed": 22
 }
