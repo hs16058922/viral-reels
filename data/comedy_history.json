@@ -643,5 +643,30 @@
   "end_sound": "evil_crowd_laugh",
   "seconds": 20.0,
   "date": "2026-12-12"
+ },
+ {
+  "id": "ac_rent_father_son_12121355",
+  "world": "family",
+  "title": "AC का अनोखा किराया",
+  "place": "living_room",
+  "theme": "father son ac bill",
+  "joke_style": "dark domestic invoice roast",
+  "names": [
+   "सोनू",
+   "महेश जी"
+  ],
+  "voices": [
+   "chotu_kid",
+   "desi_papa"
+  ],
+  "punchline": "AC 18 पर है—बाप-बेटे का रिश्ता सिर्फ़ 24 डिग्री तक मुफ़्त है।",
+  "tts": "gemini",
+  "engine": "petty greed",
+  "score": 8,
+  "hook_text": "AC की हवा का किराया?",
+  "cover_text": "AC का ₹150 बिल!",
+  "end_sound": "evil_crowd_laugh",
+  "seconds": 16.6,
+  "date": "2026-12-12"
  }
 ]

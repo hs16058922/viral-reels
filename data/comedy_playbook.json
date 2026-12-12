@@ -1,31 +1,31 @@
 {
  "confidence": "medium",
- "evidence": "Runtimes under 16 seconds consistently achieve 63-70% watch-through, while clips over 17 seconds decay to 52-55%. Every recorded save and share stemmed from relatable petty micro-transactions (breakup UPI, paneer budgets, delivery surcharges), while abstract shock tropes repeatedly flopped below 250 views.",
+ "evidence": "Runtimes between 13.5 and 15.5 seconds consistently deliver 62-70% watch-through, while clips over 17 seconds decay to ~53%. Shares and saves trigger exclusively on hyper-relatable domestic friction and petty micro-invoicing (breakup receipts, paneer quotas, snack debts), whereas shock-value medical/crime premises consistently collapse reach below 250.",
  "lean_into": [
-  "Lock clip length strictly between 13.5 and 15.0 seconds to maximize watch-through and force instant loop replays.",
-  "Bypass greetings and start in media res with an aggressive financial dispute or absurd social invoice in the first 2 seconds.",
-  "Pair a hyper-rational opportunist justifying pure selfishness as basic common sense against a bewildered straight man.",
-  "Ground the dark punchline in mundane Indian friction points (exact rupee fractions, household chores, UPI receipts).",
-  "Cut audio and visuals instantly on the final syllable of the punchline so the laugh track loops cleanly into the start."
+  "Cap script runtime strictly between 13.5 and 15.0 seconds to maximize completion rate and force replay loops.",
+  "Open in media res within the first 1.5 seconds with an aggressive financial accusation or absurd personal invoice.",
+  "Pair a shameless, deadpan pragmatist justifying selfish logic against a completely bewildered straight character.",
+  "Anchor punchlines in relatable, ultra-specific Indian micro-frictions (exact rupee cuts, UPI proofs, chore evasions).",
+  "Cut video and audio dead on the final syllable of the punchline so the laugh track loops instantly into the opening line."
  ],
  "avoid": [
-  "Shock-value tropes (organ harvesting, poisoning, ghost premises) that consistently cap views below 250.",
-  "Scripts extending beyond 16 seconds that pull algorithmic completion rates under 60%.",
-  "Soft opening dialogue ('aur bhai kaisa hai', 'ek baat bata') that delays the core hook past second 2.",
-  "Vague arguments lacking tangible rupee figures, specific items, or clear transactional stakes.",
-  "Lingering post-punchline dead air or slow laugh fades that disrupt automatic looping."
+  "Morbid shock-value premises (organ selling, poisonings, fatal illness) that reliably throttle distribution below 250 views.",
+  "Run lengths exceeding 16 seconds that erode watch-through metrics below the 60% algorithmic threshold.",
+  "Polite setup dialogue or soft conversational warm-ups that delay the core conflict past second 2.",
+  "Abstract or generic arguments that lack tangible rupee amounts, physical items, or specific stakes.",
+  "Lingering post-punchline dead air or slow laugh fades that break instant replay momentum."
  ],
  "trending_angles": [
-  "Winter Geyser Tariff: Sibling charging ₹20 per bucket of hot water or flipping the main switch mid-shower.",
-  "Wedding Shagun Proration: Relative deducting ₹150 from the cash envelope at the counter because starters ran out.",
-  "Office Secret Santa Audit: Colleague demanding an itemized store receipt to verify the exact ₹500 budget cap was spent.",
-  "Room Heater Depreciation: Flatmate billing an hourly 'coil usage surcharge' when a friend sits near their heater.",
-  "Delivery App Fee Splitter: Friend demanding ₹4.50 for their share of the platform handling and rain fee on one samosa."
+  "Winter Geyser Surcharge: Flatmate or sibling killing the main power switch at 3 minutes and demanding ₹20 per extra warm bucket.",
+  "Wedding Lifafa Proration: Uncle deducting ₹250 from the cash envelope at the stage because the paneer tikka ran out.",
+  "Winter Quilt Border Tax: Spouse or sibling measuring blanket square inches and charging rent for sharing body heat.",
+  "Office Secret Santa Audit: Colleague demanding a store receipt before accepting a mug to prove the full ₹500 budget was spent.",
+  "Delivery Rain-Fee Split: Roommate demanding an exact ₹7.50 UPI transfer for their fraction of the platform handling charge on chai."
  ],
- "hook_advice": "Deliver a confrontational money accusation or stingy demand on-screen within the first 1.5 seconds.",
- "cover_advice": "Display a stunned character reaction with bold Hindi text naming a petty domestic bill (e.g. 'गीज़र का ₹20 टैक्स?').",
+ "hook_advice": "Hit the viewer with an immediate, unfair financial demand or blunt confrontation on screen within the first 1.5 seconds.",
+ "cover_advice": "Show an exaggerated, furious character reaction paired with short, high-contrast Hindi text naming a petty domestic invoice.",
  "ideal_seconds": 14,
- "caption_advice": "Trigger comments and sends by telling viewers: 'Aise hisaabi dost ko tag karo jo saans lene ka bhi bill bana de 💀👇 #hindicomedy #darkhumour'",
- "updated": "2026-12-12T07:25+00:00",
- "reels_analysed": 20
+ "caption_advice": "Tag that one hyper-calculating friend who turns every favor into an itemized bill: 'Us hisaabi dost ko tag karo 💀👇 #hindicomedy #darkhumour'",
+ "updated": "2026-12-12T13:53+00:00",
+ "reels_analysed": 21
 }
