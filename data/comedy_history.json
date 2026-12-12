@@ -618,5 +618,30 @@
   "end_sound": "evil_crowd_laugh",
   "seconds": 17.7,
   "date": "2026-12-11"
+ },
+ {
+  "id": "pizza_slice_bill_12120729",
+  "world": "neighbours",
+  "title": "पिज़्ज़ा स्लाइस का हिसाब",
+  "place": "living_room",
+  "theme": "petty friend split dark humor",
+  "joke_style": "stingy flatmate bill confrontation",
+  "names": [
+   "अमित",
+   "राहुल"
+  ],
+  "voices": [
+   "cool_dude",
+   "naughty_boy"
+  ],
+  "punchline": "वो भूखे नहीं मरते—50 पैसे राउंड ऑफ़ करके ₹84 भेज।",
+  "tts": "gemini",
+  "engine": "hyper-rational opportunist",
+  "score": 8,
+  "hook_text": "एक स्लाइस का 84 रुपये बिल?",
+  "cover_text": "स्लाइस का ₹84 टैक्स?",
+  "end_sound": "evil_crowd_laugh",
+  "seconds": 20.0,
+  "date": "2026-12-12"
  }
 ]
