@@ -83,7 +83,7 @@ TONE = {"neutral": "in a natural conversational tone", "happy": "in an excited, 
 
 # Comic timing: every voice a bit faster (pitch unchanged) and no dead air inside a line.
 SPEED = float(os.getenv("COMEDY_VOICE_SPEED", "1.1"))
-MAX_PAUSE = 0.3  # seconds of silence kept inside a line ("..." still gets a beat, not a gap)
+MAX_PAUSE = 0.2  # seconds of silence kept inside a line ("..." still gets a beat, not a gap)
 # Dark punchlines land deadpan: said as if it's the most normal thing in the world.
 PUNCH_TONE = "deadpan and casual, as if it is completely normal, landing the last words clearly"
 

@@ -65,8 +65,10 @@ const Floor: React.FC<{ color: string; tiles?: boolean }> = ({ color, tiles }) =
   </g>
 );
 
-const Sign: React.FC<{ x: number; y: number; w: number; text?: string; bg: string; fg: string; font: string }> = ({ x, y, w, text, bg, fg, font }) =>
-  text ? (
+// Signs hang above the characters' heads (y 500-1000 is where heads and faces are).
+const Sign: React.FC<{ x: number; y: number; w: number; text?: string; bg: string; fg: string; font: string }> = ({ x, y: y0, w, text, bg, fg, font }) => {
+  const y = y0 >= 400 ? 370 : y0;
+  return text ? (
     <g>
       <rect x={x} y={y} width={w} height={110} rx={14} fill={bg} stroke={shade(bg, -0.35)} strokeWidth={8} />
       <text x={x + w / 2} y={y + 76} textAnchor="middle" fontFamily={font} fontWeight={800} fontSize={60} fill={fg}>
@@ -74,6 +76,7 @@ const Sign: React.FC<{ x: number; y: number; w: number; text?: string; bg: strin
       </text>
     </g>
   ) : null;
+};
 
 export const Background: React.FC<{ s: Setting; font: string }> = ({ s, font }) => {
   const wall = s.wall ?? "#f3d9a4";
