@@ -62,7 +62,8 @@ Turn it into ONE sketch. Return ONLY JSON.
    cover_text: 2-4 BIG words for the reel's cover image that make people tap ({cover_tip}). Never the punchline.
 2. Keep the joke's misdirection: the setup lines must make the viewer expect love, grief or duty. Do not add
    lines that hint at the twist. Do not add anything after the punchline. Do not soften the darkness.
-3. 3-6 lines, each max 14 words, 25-70 words total, simple spoken Hindi in Devanagari, no emojis. Use "!", "?",
+3. 3-4 lines, each max 10 words, 18-34 words total (viewers leave after ~9 seconds: the punchline must land
+   by then), simple spoken Hindi in Devanagari, no emojis. Use "!", "?",
    "..." so the actors can perform it. Our audience data says the dialogue should run about {secs} seconds
    (~2.5 spoken words per second): cut every word that doesn't serve the punchline.
 4. Pick the place, time, characters and voices that make it funniest, and different from these recent reels:
@@ -137,8 +138,10 @@ def clean(s: dict, voices: dict[str, str]) -> dict:
         ln["delivery"] = str(ln.get("delivery") or "")[:160]
         ln["reactions"] = {k: v for k, v in (ln.get("reactions") or {}).items() if k in ids and v in EMOTIONS}
     words = sum(len(ln["text"].split()) for ln in lines)
-    if not 20 <= words <= 95:
-        raise ValueError(f"{words} words: keep it 35-75")
+    if not 14 <= words <= 42:
+        raise ValueError(f"{words} words: keep it 18-34 so the punchline lands before viewers leave")
+    if lines[0]["action"] == "walk_in":  # everyone must be on screen in the very first frame
+        lines[0]["action"] = "point"
     s["lines"] = lines
     s["place"] = _pick(s.get("place"), PLACES, "living_room")
     s["end_sound"] = _pick(s.get("end_sound"), END_SOUNDS, "badum")

@@ -70,6 +70,8 @@ def our_reels() -> list[dict]:
             "shares": m.get("shares", 0), "saves": m.get("saved", 0), "avg_watch_s": round(watch, 1),
             "watch_through": round(watch / secs, 2) if secs else None,
             "share_rate": round(m.get("shares", 0) / views, 4) if views else 0,
+            # > 1: the average viewer heard the whole punchline; < 1: they left before it landed
+            "reached_punch": round(watch / info["punch_at"], 2) if info.get("punch_at") else None,
             **{k: info.get(k) for k in ("engine", "score", "place", "voices", "hook_text", "cover_text", "punchline",
                                         "seconds", "tts", "end_sound", "theme", "world")},
         })
@@ -141,9 +143,15 @@ TOP POSTS IN THE HINDI COMEDY NICHE RIGHT NOW (likes/comments only; Instagram hi
 PREVIOUS PLAYBOOK (keep what still holds, change what the numbers contradict):
 {old}
 
+KEY METRIC: reached_punch = avg watch time / second the punchline finishes. Below 1.0 the average viewer
+leaves before the joke lands, and nothing else matters until that is fixed.
+SMALL NUMBERS: shares and saves are 0-2 per reel; never claim a pattern "drives shares" from them. Views of
+~1000-1500 are Instagram's standard first test batch: a reel only breaks out when watch-through and shares beat it.
+
 Write tomorrow's playbook. The writer already rotates worlds (pati-patni, school, office, siblings, saas-bahu,
 friends, shop, money, neighbours, afterlife...) and caps death jokes: your job is HOW to make jokes land in any
-world (hooks, pacing, punchline style, character dynamics), not which single topic to repeat. Never recommend
+world (hooks, pacing, punchline style, character dynamics), not which single topic or joke formula to repeat (never prescribe a formula like "₹ amounts" or "bills": the
+feed then turns into one joke). Never recommend
 death, funerals, hospitals or one setting as the thing to lean into.
 Relatability drives shares: trending_angles must be everyday Indian family/office/friends situations people
 have personally lived (never crime, violence, organ trades or absurd scams), with the dark twist on top. Be concrete and evidence-based; with fewer than 5 reels of ours, lean on the niche
@@ -158,7 +166,7 @@ Return ONLY JSON:
   "trending_angles": ["max 5 topics/situations the niche is laughing at now that we could make dark"],
   "hook_advice": "one line on what the first 2 seconds + on-screen hook text should do",
   "cover_advice": "one line on cover text that makes people tap",
-  "ideal_seconds": number between 12 and 35,
+  "ideal_seconds": number between 10 and 18,
   "caption_advice": "one line"}}
 """
 

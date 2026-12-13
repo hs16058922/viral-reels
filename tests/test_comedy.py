@@ -50,10 +50,13 @@ class TestScript(unittest.TestCase):
     def test_judge_picks_the_winner(self):
         from automation.comedy import jokes
         pitches = '{"jokes": [{"dialogue": "a / b", "punchline": "b"}, {"dialogue": "c / d", "punchline": "d"}]}'
+        punched = '{"jokes": [{"dialogue": "a / b", "punchline": "b"}, {"dialogue": "c / tight d", "punchline": "d"}]}'
         verdict = '{"scores": [4, 8], "best": 1, "sharper_punchline": "D!", "why": "x"}'
-        with mock.patch.object(jokes.llm, "ask", side_effect=['{"jokes": [{"dialogue": "a "b"}]}', pitches, verdict]):
+        with mock.patch.object(jokes.llm, "ask", side_effect=['{"jokes": [{"dialogue": "a "b"}]}', pitches, punched, verdict]):
             win = jokes.pick([{"punchline": "old"}])
         self.assertEqual((win["punchline"], win["score"], win["sharper_punchline"]), ("d", 8, "D!"))
+        self.assertEqual((win["dialogue"], win["original"]), ("c / tight d", "c / d"))  # judged after the punch-up
+        self.assertIn(win["engine"], jokes.ENGINES)
 
 
     def test_worlds_rotate_and_death_is_capped(self):
@@ -65,6 +68,8 @@ class TestScript(unittest.TestCase):
         self.assertFalse(set(picked) & set(list(jokes.WORLDS)[:6]))
         self.assertIn("NO death", jokes.death_rule([{"punchline": "दादाजी की तेरहवीं"}]))
         self.assertNotIn("NO death", jokes.death_rule([{"punchline": "बॉस ने छुट्टी नहीं दी"}]))
+        self.assertIn("NO money", jokes.money_rule([{"punchline": "₹84 भेज"}, {"punchline": "बिल भर"}, {"punchline": "x"}]))
+        self.assertNotIn(jokes.choose_engines([{"engine": "callback"}])[0], ["callback"])
 
     def test_bank_parses_amar_ujala_slides(self):
         from automation.comedy import bank

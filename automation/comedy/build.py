@@ -27,8 +27,8 @@ EXPORT = ROOT / "export"
 HISTORY = ROOT / "data" / "comedy_history.json"
 SFX = ROOT / "assets" / "sfx"
 FPS = 30
-GAP, PUNCH_PAUSE = 0.2, 0.8  # seconds: between lines, the beat before the punchline
-LAUGH, TAIL = 1.4, 0.7  # laughs before the spoken follow CTA starts, and after it ends
+GAP, PUNCH_PAUSE = 0.15, 0.5  # seconds: between lines, the beat before the punchline
+LAUGH, TAIL = 0.6, 0.3  # laughs before the spoken follow CTA starts, and after it ends
 CTA = sorted((ROOT / "assets" / "cta").glob("cta*.wav"))  # "दोस्त को भेजो, और फॉलो करो उल्टी हँसी!" etc.
 HANDLE = os.getenv("CHANNEL_HANDLE", "@ulti__hasi")  # shown on the end card and in captions
 COLORS = ["#e63946", "#1d70b8", "#2a9d8f", "#8e44ad", "#f77f00", "#d62f7a"]
@@ -60,7 +60,7 @@ def timeline(s: dict, work: Path) -> tuple[list[dict], float]:
     cast = {c["id"]: c["voice"] for c in s["characters"]}
     wavs, engine = voice.voice_lines(s["lines"], cast, work)
     s["tts"] = engine
-    out, t = [], 0.2
+    out, t = [], 0.05
     for i, (ln, wav) in enumerate(zip(s["lines"], wavs)):
         if i == len(s["lines"]) - 1:
             t += PUNCH_PAUSE - GAP  # comic timing: a beat before the punchline
@@ -156,7 +156,7 @@ def build(s: dict | None = None) -> dict:
     remotion(["still", "src/index.ts", "Reel", str(cover), f"--props={work / 'cover.json'}",
               f"--frame={min(p['punch'] + 20, p['durationInFrames'] - 1)}", "--image-format=jpeg", "--jpeg-quality=92"])
     shutil.rmtree(pub, ignore_errors=True)
-    made = {"id": s["id"], "world": s.get("world"), "title": s.get("title"), "place": s["place"], "theme": s.get("theme"),
+    made = {"id": s["id"], "world": s.get("world"), "punch_at": round(lines[-1]["t"] + lines[-1]["d"], 1), "title": s.get("title"), "place": s["place"], "theme": s.get("theme"),
                     "joke_style": s.get("joke_style"), "names": [c.get("name") for c in s["characters"]],
                     "voices": [c["voice"] for c in s["characters"]], "punchline": s["lines"][-1]["text"], "tts": s.get("tts"),
                     "engine": (s.get("joke") or {}).get("engine"), "score": (s.get("joke") or {}).get("score"),

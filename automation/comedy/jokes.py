@@ -55,6 +55,20 @@ WORLDS = {
     "money": "EMI, UPI splits, credit cards, kanjoosi, splitting the bill",
     "afterlife": "Yamraj, Chitragupta, heaven's queue, ghosts with everyday problems",
 }
+# Joke shapes. Each reel gets a few not used in the last reels, so the feed doesn't turn into one formula
+# (it did: 10 reels in a row of "someone sends a ₹ bill for something").
+ENGINES = {
+    "savage_reply": "an innocent question gets a brutally honest comeback",
+    "kid_no_filter": "a kid says out loud what the adults hide",
+    "literal": "someone takes a phrase literally, with a selfish result",
+    "victim_worse": "the one complaining turns out to be the bigger villain",
+    "role_reversal": "the expected roles flip (kid lectures papa, bahu manages saas, employee fires boss)",
+    "escalation": "each line raises the stakes until the absurd last line",
+    "hidden_motive": "the caring act turns out to have a selfish reason",
+    "callback": "the last line turns the first line upside down",
+    "deadpan_truth": "someone calmly says the thing everyone thinks and nobody says",
+    "misunderstanding": "two people talk about different things; the reveal is petty",
+}
 DEATH = ("मर", "मौत", "देहांत", "तेरहवीं", "अंतिम", "श्मशान", "वसीयत", "वेंटिलेटर", "ICU", "आईसीयू", "एक्सपायरी", "यमराज",
          "भूत", "स्वर्ग", "दादाजी", "दादी", "funeral", "death")
 
@@ -71,6 +85,24 @@ def choose_worlds(recent: list[dict], k: int = 3) -> list[str]:
         out.append(w)
         pool.remove(w)
     return out
+
+
+MONEY = ("₹", "रुपये", "रुपए", "UPI", "बिल", "हिसाब", "किराया", "फ़ीस", "फीस", "पैसे", "EMI")
+
+
+def choose_engines(recent: list[dict], k: int = 4) -> list[str]:
+    used = {r.get("engine") for r in recent[-3:]}
+    pool = [e for e in ENGINES if e not in used]
+    return random.sample(pool, min(k, len(pool)))
+
+
+def money_rule(recent: list[dict]) -> str:
+    """'Someone charges money for X' became the default joke; it may return only after a break."""
+    hits = sum(any(w in f"{r.get('punchline', '')} {r.get('hook_text', '')}" for w in MONEY) for r in recent[-3:])
+    if hits >= 2:
+        return ("THIS BATCH: NO money punchlines: no bills, ₹ amounts, UPI, rent, fees, hisaab or splitting costs. "
+                "Our last reels all ended on money; the audience is tired of it.")
+    return "At most 2 pitches may end on money (bills, ₹, UPI, hisaab)."
 
 
 def death_rule(recent: list[dict]) -> str:
@@ -99,21 +131,36 @@ already find funny, then give it a NEW angle, new characters and a sharper, more
 punchline or retell a joke unchanged (everyone has seen it); a remix must beat the original.
 {seeds}
 {playbook}{style}
-Mix engines: savage reply, hidden selfish motive, kid with zero filter, literal misunderstanding, the victim turns
-out worse, deadpan honesty, role reversal, escalation, callback.
+{money}
+JOKE SHAPES FOR THIS BATCH (use each one at least twice; tag every pitch with its key):
+{engines}
+SHORT WINS: viewers leave after ~9 seconds, so the punchline must land by then. 3-4 lines, 30 words total at most,
+punchline 10 words at most, no line that explains the joke.
 Hard limits: no suicide or self-harm, no sexual content, no slurs, no religion, caste, politics, region or
 body-shaming, no real people or real tragedies.
 Do NOT repeat these recent punchlines or their ideas:
 {recent}
 Return ONLY JSON: {{"jokes": [{{"world": "one of the world keys above", "seed": "id of the classic you remixed or
 empty", "setup": "the situation in one line", "dialogue": "the full joke, lines separated by ' / ' with speaker
-names", "punchline": "the last line", "engine": "which engine"}}]}}
+names", "punchline": "the last line", "engine": "one of the joke shape keys above"}}]}}
+"""
+
+PUNCHUP = """You are the punch-up writer on a Hindi comedy show. Make each of these jokes HIT harder, keeping its
+premise and its twist. For each one: cut it to 3-4 lines and 30 words at most, make the setup line create
+expectation in under 8 words, make the punchline 10 words or fewer with the surprising word as late as natural spoken Hindi word order allows (never twist the grammar for it), delete anything
+that explains the joke, and make the characters sound like real people talking (spoken Hindi, Devanagari).
+If a joke can't be improved, return it unchanged. Hard limits as before: no suicide/self-harm, sexual content,
+slurs, religion, caste, politics, body-shaming, real people.
+JOKES:
+{jokes}
+Return ONLY JSON: {{"jokes": [{{"dialogue": "lines separated by ' / ' with speaker names", "punchline": "the last
+line"}}, ... one per input joke, same order]}}
 """
 
 JUDGE = """You are a brutal judge for a Hindi comedy Reels channel. Score each joke 1-10 for how hard a 20-35 year
 old Indian would laugh AND send it to a specific friend or the family group saying "ye toh apne ghar ki baat hai".
 Scale: old, predictable or a known chutkula retold = 2-4; mild smile = 5; real laugh = 6-7; laugh out loud and
-share = 8; can't stop laughing = 9-10. USE THE WHOLE SCALE: at most 2 jokes may score 8 or more, and give the
+share = 8; can't stop laughing = 9-10. Longer than 30 words or a punchline over 10 words: minus 2. USE THE WHOLE SCALE: at most 2 jokes may score 8 or more, and give the
 jokes different scores wherever you can tell them apart.
 Relatability is half the score. Wholesome or toothless = 5 at most. Crime, violence, organ trades, poisoning or
 absurd scams = 4 at most. Reward surprise, a savage truth, brevity and a punchline that lands in the last words;
@@ -128,6 +175,22 @@ Return ONLY JSON: {{"scores": [one number per joke, in order], "best": index of 
 """
 
 
+def punch_up(jokes: list[dict]) -> list[dict]:
+    """Second pass: a punch-up writer tightens every pitch (shorter setup, punchline word last). Keeps the
+    originals if the pass fails or returns a different number of jokes."""
+    listing = "\n".join(f"{i}. {j['dialogue']}" for i, j in enumerate(jokes))
+    try:
+        text = llm.ask(PUNCHUP.format(jokes=listing), temperature=0.6)
+        better = json.loads(text[text.index("{"):text.rindex("}") + 1])["jokes"]
+        if len(better) != len(jokes):
+            raise ValueError(f"{len(better)} jokes back for {len(jokes)}")
+        return [{**j, "dialogue": b.get("dialogue") or j["dialogue"], "punchline": b.get("punchline") or j["punchline"],
+                 "original": j["dialogue"]} for j, b in zip(jokes, better)]
+    except Exception as e:  # noqa: BLE001
+        log.warning("punch-up failed (%s); judging the first drafts", str(e)[:120])
+        return jokes
+
+
 def pick(recent_reels: list[dict], n: int = 12) -> dict:
     """Brainstorm n jokes in 3 fresh worlds (remixing trending classics from the joke bank), judge them, return
     the winner {world, setup, dialogue, punchline, engine, score}."""
@@ -138,8 +201,10 @@ def pick(recent_reels: list[dict], n: int = 12) -> dict:
     seed_jokes = bank.seeds(worlds)
     seeds = "\n".join(f"- [{j['id']}] ({j['world']}) " + " / ".join(j["lines"]) for j in seed_jokes) or "- (none today)"
     recent = "\n".join(f"- {r['punchline']}" for r in recent_reels[-25:] if r.get("punchline")) or "- (none yet)"
+    engines = choose_engines(recent_reels)
     prompt = BRAINSTORM.format(n=n, per=max(2, n // len(worlds)), style=STYLE, recent=recent, playbook=pb, seeds=seeds,
-                               death=death_rule(recent_reels), worlds="\n".join(f"- {w}: {WORLDS[w]}" for w in worlds))
+                               death=death_rule(recent_reels), worlds="\n".join(f"- {w}: {WORLDS[w]}" for w in worlds),
+                               money=money_rule(recent_reels), engines="\n".join(f"- {e}: {ENGINES[e]}" for e in engines))
     log.info("worlds this reel: %s; %d classics to remix", ", ".join(worlds), len(seed_jokes))
     for attempt in range(3):  # free models under load sometimes return broken JSON: ask again, never lose the slot
         text = llm.ask(prompt, temperature=1.0)
@@ -153,6 +218,7 @@ def pick(recent_reels: list[dict], n: int = 12) -> dict:
     jokes = [j for j in jokes if isinstance(j, dict) and j.get("punchline") and j.get("dialogue")]
     if not jokes:
         raise ValueError("brainstorm returned no jokes")
+    jokes = punch_up(jokes)
     listing = "\n".join(f"{i}. {j['dialogue']}" for i, j in enumerate(jokes))
     try:
         text = llm.ask(JUDGE.format(ref=REF, jokes=listing, playbook=pb), temperature=0.2, prefer=JUDGE_MODELS)
@@ -168,5 +234,7 @@ def pick(recent_reels: list[dict], n: int = 12) -> dict:
         win = jokes[0]
     if win.get("world") not in WORLDS:
         win["world"] = worlds[0]
+    if win.get("engine") not in ENGINES:
+        win["engine"] = engines[0] if engines else None
     bank.mark_used([win.get("seed")])  # a remixed classic is never handed out again
     return win
