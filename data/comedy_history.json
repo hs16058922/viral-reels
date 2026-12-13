@@ -719,5 +719,57 @@
   "end_sound": "evil_crowd_laugh",
   "seconds": 12.2,
   "date": "2026-12-13"
+ },
+ {
+  "id": "hdmi_cable_meeting_joke_12131347",
+  "world": "office",
+  "punch_at": 10.5,
+  "title": "मीटिंग का सच",
+  "place": "office",
+  "theme": "office dark logic twist",
+  "joke_style": "double_meaning_misdirection",
+  "names": [
+   "मिस नीलम",
+   "करण"
+  ],
+  "voices": [
+   "strict_teacher",
+   "naughty_boy"
+  ],
+  "punchline": "प्रोजेक्टर की HDMI केबल, मैम!",
+  "tts": "gemini",
+  "engine": "literal",
+  "score": 8,
+  "hook_text": "मीटिंग में ये क्या हरकत थी?",
+  "cover_text": "मीटिंग में गंदी हरकत?",
+  "end_sound": "crowd_laugh",
+  "seconds": 13.4,
+  "date": "2026-12-13"
+ },
+ {
+  "id": "mattress_guarantee_roast_12131358",
+  "world": "shop",
+  "punch_at": 7.2,
+  "title": "गद्दे की अनोखी गारंटी",
+  "place": "kirana_shop",
+  "theme": "mattress shop roast twist",
+  "joke_style": "situational dark humor",
+  "names": [
+   "राजेश",
+   "बनवारी"
+  ],
+  "voices": [
+   "desi_papa",
+   "fast_dukaandar"
+  ],
+  "punchline": "गद्दे की गारंटी है, आपकी कमर की नहीं!",
+  "tts": "gemini",
+  "engine": "misunderstanding",
+  "score": 8,
+  "hook_text": "गद्दे की ये कैसी गारंटी?",
+  "cover_text": "रात भर दबाव?",
+  "end_sound": "evil_crowd_laugh",
+  "seconds": 11.0,
+  "date": "2026-12-13"
  }
 ]
