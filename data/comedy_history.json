@@ -668,5 +668,30 @@
   "end_sound": "evil_crowd_laugh",
   "seconds": 16.6,
   "date": "2026-12-12"
+ },
+ {
+  "id": "paratha_splitwise_hisaab_12130726",
+  "world": "saas_bahu",
+  "title": "पराठे का स्प्लिटवाइज़ बिल",
+  "place": "kitchen",
+  "theme": "family food split bill",
+  "joke_style": "petty family dark roast",
+  "names": [
+   "बबीता",
+   "डिंपल"
+  ],
+  "voices": [
+   "mummy",
+   "strict_teacher"
+  ],
+  "punchline": "8 तो आपके मायके वाले खा गए—जोमैटो रेट से 160 रुपये स्प्लिटवाइज़ कर दो!",
+  "tts": "gemini",
+  "engine": "petty calculation",
+  "score": 8,
+  "hook_text": "नाश्ते का ₹160 बिल?",
+  "cover_text": "पराठे का ₹160 बिल!",
+  "end_sound": "evil_crowd_laugh",
+  "seconds": 18.8,
+  "date": "2026-12-13"
  }
 ]

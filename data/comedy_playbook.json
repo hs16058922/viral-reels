@@ -1,31 +1,31 @@
 {
- "confidence": "medium",
- "evidence": "Videos under 16 seconds consistently achieve 63-70% watch-through, whereas runtimes above 17 seconds drop to ~53%. Relatable petty financial transactions (breakup bills, paneer split, ex-UPI proofs) generate all channel shares/saves, while organ-harvesting shock humor drops reach to under 250 views.",
+ "confidence": "high",
+ "evidence": "Short runtimes between 14.0 and 16.0s hold watch-through above 63-70%, while runtimes past 17s drag retention down to ~52-55%. High share-and-save rates correlate exclusively with petty transactional disputes featuring explicit micro-currency figures (₹84, ₹250, ₹500, ₹2800).",
  "lean_into": [
-  "Maintain script runtime strictly between 14.0 and 15.5 seconds to maximize completion rate and replay loops.",
-  "Hook viewers instantly within 1.5 seconds with an unfair bill, itemized invoice, or shameless accusation.",
-  "Contrast hyper-rational selfish logic against a bewildered straight character across any set or world.",
-  "Use exact rupee figures, real-life micro-frictions, and hyper-specific Desi details to drive shares.",
-  "Hard-cut audio on the punchline's final syllable to trigger instantaneous loop replays."
+  "Strictly cap length between 14.0 and 15.5 seconds to protect watch-through and encourage automatic replays.",
+  "Open in media res at second 0 with a concrete rupee demand or itemized accusation in text and speech.",
+  "Structure characters as an unashamed hyper-rational opportunist steamrolling a bewildered straight man.",
+  "Anchor every conflict in hyper-relatable micro-expenses (splits, AC temperature, Wi-Fi, delivery fees).",
+  "Cut abruptly on the final punchline word with a snappy sound cue to exploit Instagram loop behavior."
  ],
  "avoid": [
-  "Organ selling or graphic medical premises that trigger algorithmic suppression below 250 views.",
-  "Script runtimes over 17 seconds that drag watch-through below the 60% algorithmic baseline.",
-  "Polite dialogue or conversational setups that delay conflict past second 2.",
-  "Generic arguments lacking concrete numbers, specific items, or clear stakes.",
-  "Lingering laugh tracks or visual dead air after the punchline."
+  "Runtimes exceeding 17 seconds which predictably drop watch-through below the 60% algorithmic threshold.",
+  "Vague banter or greeting pleasantries that delay the central conflict past the 1.5-second mark.",
+  "Extravagant non-relatable premises like organ harvesting or extreme medical crimes that trigger reach suppression.",
+  "Unquantified disputes lacking punchy, specific numbers, items, or exact time units.",
+  "Drawn-out laugh tracks or silent visual padding after the punchline lands."
  ],
  "trending_angles": [
-  "Geyser Electricity Audit: Flatmate measuring hot water usage in liters and sending a ₹15 UPI charge per extra bucket.",
-  "Group Trip Convenience Tax: Friend adding a ₹100 management surcharge for creating the WhatsApp trip group.",
-  "Winter Blanket Quota: Sibling charging body-heat rent for sharing 10 inches of the heavy winter quilt.",
-  "Swiggy Delivery Tip Split: Roommate insisting on an exact ₹3.50 cash transfer for their share of the driver tip.",
-  "Wedding Lifafa Proration: Relative deducting ₹200 from the cash envelope because the starters ran out early."
+  "Winter Geyser Surcharge: Flatmate billing ₹15 per bucket of hot water based on exact immersion rod meter readings.",
+  "Lifafa Proration Deduction: Relative cutting ₹300 from a wedding gift envelope because the paneer tikka ran out.",
+  "Hotspot Metering Tax: Friend charging ₹1 per megabyte shared during a cab ride with zero shame.",
+  "Work-From-Home Chai Audit: Sibling demanding ₹40 utility surcharge for boiling milk during an office Zoom call.",
+  "Group Trip Admin Fee: Roommate levying a ₹150 non-negotiable management commission for creating the Goa WhatsApp group."
  ],
- "hook_advice": "Show an absurdly specific financial demand or blunt confrontation on screen within the first 1.5 seconds.",
- "cover_advice": "Combine a shocked character visual with high-contrast text displaying an unfair petty invoice.",
+ "hook_advice": "Flash an outrageously specific rupee demand or blunt petty invoice on screen within the first 1.5 seconds.",
+ "cover_advice": "Pair high-contrast text stating a bizarre micro-bill with a wildly confrontational character expression.",
  "ideal_seconds": 15,
- "caption_advice": "Tag that one hyper-calculating friend who bills you for every single favor 💀👇 #hindicomedy #darkhumour",
- "updated": "2026-12-12T16:03+00:00",
- "reels_analysed": 22
+ "caption_advice": "Tag that one dost or flatmate who calculates paisa-paisa like an auditor 💀👇 #hindicomedy #darkhumour",
+ "updated": "2026-12-13T07:23+00:00",
+ "reels_analysed": 23
 }
