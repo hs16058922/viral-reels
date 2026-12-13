@@ -1,32 +1,32 @@
 {
  "confidence": "high",
- "evidence": "Runtimes under 16.0s consistently maintain watch-through above 63-70% with average watch times clustering near 10-11s, while lengths >= 17s pull retention down to 52-55%. High engagement occurs when an unhinged opportunist treats an emotional or social situation with cold, unapologetic pragmatism.",
+ "evidence": "Average watch time hits an invisible ceiling at 9.5-11 seconds across all videos; reels over 16s suffer watch-through drops below 55%, while 12-14s reels sustain 63-70% retention. Delivery must compress so punchlines conclude before the 10-second mark to guarantee reached_punch exceeds 1.0.",
  "lean_into": [
-  "Hard runtime ceiling of 13.5 to 15.0 seconds to keep the punchline hitting before the 10-second drop-off.",
-  "Open instantly in medias res at 0.0s with an unreasonable accusation or transactional conflict.",
-  "Pair a straight-laced moral character against an unapologetic, hyper-rational sociopath.",
-  "Cut instantly on the final syllable of the punchline into a 0.5s evil laugh or rimshot to force loops.",
-  "Deliver the twist with deadpan entitlement rather than cartoonish rage to increase sting.",
-  "Ground the dark comedic escalation in hyper-ordinary Indian relational moments (borrowing, favors, family duty)."
+  "Strict 12.0 to 14.0 second runtime ceiling to lock the punchline before the 10-second audience drop-off.",
+  "Open in medias res at 0.0 seconds with high interpersonal friction rather than conversational setup.",
+  "Pair a naive moral straight-man against a deadpan, unapologetically selfish pragmatist.",
+  "Deliver the dark twist with chillingly calm rationality rather than cartoonish anger.",
+  "End abruptly on the final syllable of the punchline directly into the laugh track to trigger replays.",
+  "Base motivations in petty everyday selfishness (credit-hogging, emotional leverage, social obligations)."
  ],
  "avoid": [
-  "Runtimes over 16.5 seconds which drag watch-through below the 60% distribution bar.",
-  "Repetitive invoice/bill/split-sheet formulas that reduce comedy to mere accounting math.",
-  "Vague opening greetings or contextual establishing dialogue taking more than 1.5 seconds.",
-  "Bizarre, illegal tropes (kidney selling, organ crime) that invite algorithmic reach suppression.",
-  "Lingering sound cues or awkward dead air after the punchline lands."
+  "Runtimes exceeding 15 seconds that drag watch-through below the 60% threshold.",
+  "Repetitive calculator, invoice, and bill-splitting mechanics that make jokes feel like math problems.",
+  "Slow narrative setups, greetings, or back-and-forth banter that delay the premise past 2 seconds.",
+  "Bizarre, implausible tropes like organ trade or hospital malpractice that kill everyday relatability.",
+  "Post-punchline dead air, trailing chuckles, or sluggish transition animations."
  ],
  "trending_angles": [
-  "Exam Center Favor: Class topper offering to leave answers visible only in exchange for taking the full blame when caught.",
-  "WFH Borrowing Boundary: Flatmate charging personal data consumption tax because colleague attended office Zoom call on their hotspot.",
-  "Wedding Lifafa Proration: Chacha deducting catering plate cost right out of the shagun envelope because the starter was cold.",
-  "Office Secret Santa Dark Twist: Colleague gifting an alarm clock purely to bring up coworker's late logins in front of the boss.",
-  "Borrowing Clothes Leverage: Sibling letting brother wear branded jacket only on condition he acts as human shield during parents' scolding."
+  "Rishta Bio Inspection: Relative casually praising the groom's cooking skills solely because the bride's family hasn't promised a maid.",
+  "Office Appraisal Confession: Colleague volunteering to give positive peer feedback only to highlight a flaw as 'growth potential'.",
+  "Borrowed Clothes Return: Friend returning a designer jacket heavily stained and claiming they added 'vintage character' for free.",
+  "Festival Gift Re-gifting: Sibling caught re-gifting a dry fruit box claiming it was an intentional lesson in generational wealth circulation.",
+  "Gym Spotter Betrayal: Gym partner offering to spot a heavy bench press only while negotiating an inconvenient personal favor."
  ],
- "hook_advice": "Start with a direct, accusatory question or high-friction statement within the first 1.5 seconds.",
- "cover_advice": "Display high-contrast, blunt confrontational text hinting at an absurd demand or betrayal.",
- "ideal_seconds": 14,
- "caption_advice": "Tag that one friend/colleague who has zero shame and 100% entitlement 💀👇 #hindicomedy #darkhumour",
- "updated": "2026-12-13T13:29+00:00",
- "reels_analysed": 23
+ "hook_advice": "Start immediately with an accusatory statement or sudden clash that poses an unresolved social tension within 1.5 seconds.",
+ "cover_advice": "Use short, sharp 3-5 word high-contrast text stating a blatant social betrayal or unhinged demand.",
+ "ideal_seconds": 13,
+ "caption_advice": "Tag that one friend who twists every sweet moment into a personal advantage 💀👇 #hindicomedy #darkhumour",
+ "updated": "2026-12-13T14:54+00:00",
+ "reels_analysed": 24
 }
