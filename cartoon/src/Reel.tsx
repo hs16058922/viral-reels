@@ -31,7 +31,7 @@ const Hook: React.FC<{ text: string; f: number; fps: number; until: number }> = 
     <div style={{ position: "absolute", top: 170, left: 50, right: 50, display: "flex", justifyContent: "center", opacity: out }}>
       <div
         style={{
-          transform: `scale(${pop}) rotate(${-2 + Math.sin(f / 8)}deg)`,
+          transform: `scale(${0.8 + 0.2 * pop}) rotate(${-2 + Math.sin(f / 8)}deg)`,  // readable from frame 0
           background: "#ffd23f",
           color: "#1a1a1a",
           border: "8px solid #1a1a1a",

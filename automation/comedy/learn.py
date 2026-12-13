@@ -164,8 +164,9 @@ Return ONLY JSON:
                  viewers 2x longer'"],
   "avoid": ["max 5 things that underperformed or feel stale"],
   "trending_angles": ["max 5 topics/situations the niche is laughing at now that we could make dark"],
-  "hook_advice": "one line on what the first 2 seconds + on-screen hook text should do",
-  "cover_advice": "one line on cover text that makes people tap",
+  "hook_advice": "one line on what the first 2 seconds + on-screen hook text should do, for ANY joke topic
+                  (never tied to one subject such as money amounts)",
+  "cover_advice": "one line on cover text that makes people tap, for ANY joke topic",
   "ideal_seconds": number between 10 and 18,
   "caption_advice": "one line"}}
 """

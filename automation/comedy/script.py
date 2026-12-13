@@ -58,7 +58,9 @@ Turn it into ONE sketch. Return ONLY JSON.
    hook_text: on-screen teaser shown for the first 2 seconds, max 6 words, creates a curiosity gap that only the
    ending closes and that a viewer can't scroll past, e.g. "पति ने जो जवाब दिया...", "आंटी की बोलती बंद",
    "बॉस को ये नहीं पूछना चाहिए था", "इस दोस्त को टैग करो जो...". Different wording from recent hooks: {hooks}.
-   Never spoil the punchline. Our analysis says: {hook_tip}
+   Never spoil the punchline. hook_text and cover_text must be about THIS joke's situation and use only facts
+   from its dialogue: never invent amounts, prices or details that aren't in the joke. Our analysis says
+   (apply only where it fits this joke): {hook_tip}
    cover_text: 2-4 BIG words for the reel's cover image that make people tap ({cover_tip}). Never the punchline.
 2. Keep the joke's misdirection: the setup lines must make the viewer expect love, grief or duty. Do not add
    lines that hint at the twist. Do not add anything after the punchline. Do not soften the darkness.
