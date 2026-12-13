@@ -693,5 +693,31 @@
   "end_sound": "evil_crowd_laugh",
   "seconds": 18.8,
   "date": "2026-12-13"
+ },
+ {
+  "id": "shadi_ka_khali_lifafa_12131334",
+  "world": "money",
+  "punch_at": 8.3,
+  "title": "शादी का ख़ाली लिफ़ाफ़ा",
+  "place": "wedding",
+  "theme": "wedding envelope dark betrayal",
+  "joke_style": "cunning friend wedding roast",
+  "names": [
+   "अमन",
+   "कल्पेश"
+  ],
+  "voices": [
+   "young_man",
+   "fast_dukaandar"
+  ],
+  "punchline": "तभी तो ऊपर नाम तेरा लिखा है!",
+  "tts": "gemini",
+  "engine": "victim_worse",
+  "score": 8,
+  "hook_text": "शादी में ख़ाली लिफ़ाफ़ा?",
+  "cover_text": "लिफ़ाफ़े में धोखा!",
+  "end_sound": "evil_crowd_laugh",
+  "seconds": 12.2,
+  "date": "2026-12-13"
  }
 ]
