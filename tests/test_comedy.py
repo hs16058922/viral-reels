@@ -59,6 +59,16 @@ class TestScript(unittest.TestCase):
         self.assertIn(win["engine"], jokes.ENGINES)
 
 
+    def test_judge_favours_double_meaning(self):
+        from automation.comedy import jokes
+        pitches = ('{"jokes": [{"dialogue": "a / b", "punchline": "b", "engine": "savage_reply"},'
+                   ' {"dialogue": "c / d", "punchline": "d", "engine": "double_meaning"}]}')
+        verdict = '{"scores": [8, 6], "best": 0, "sharper_punchline": "B!", "why": "x"}'
+        with mock.patch.object(jokes.llm, "ask", side_effect=[pitches, "{}", verdict]):
+            win = jokes.pick([])
+        self.assertEqual((win["punchline"], win["score"]), ("d", 6))  # 6 + 2 bonus ties 8: double meaning wins
+        self.assertNotIn("sharper_punchline", win)  # the judge's sharpening was for the other joke
+
     def test_worlds_rotate_and_death_is_capped(self):
         from automation.comedy import jokes
         recent = [{"world": w, "punchline": "x"} for w in list(jokes.WORLDS)[:6]]

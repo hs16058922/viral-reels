@@ -71,6 +71,7 @@ ENGINES = {
     "double_meaning": "every line sounds naughty (adult double meaning) but the words stay clean; the last line "
                       "reveals the innocent or savage real meaning, or a clean line lands a naughty thought",
 }
+DOUBLE_BONUS = float(os.getenv("COMEDY_DOUBLE_BONUS", "2"))
 ADULT_OK = {"pati_patni", "love", "saas_bahu", "office", "friends", "neighbours", "doctor", "shop", "police_chor"}
 DEATH = ("मर", "मौत", "देहांत", "तेरहवीं", "अंतिम", "श्मशान", "वसीयत", "वेंटिलेटर", "ICU", "आईसीयू", "एक्सपायरी", "यमराज",
          "भूत", "स्वर्ग", "दादाजी", "दादी", "funeral", "death")
@@ -242,8 +243,14 @@ def pick(recent_reels: list[dict], n: int = 12) -> dict:
         verdict = json.loads(text[text.index("{"):text.rindex("}") + 1])
         best = verdict.get("best", 0)
         best = best if isinstance(best, int) and 0 <= best < len(jokes) else 0
-        win = {**jokes[best], "score": (verdict.get("scores") or [None] * len(jokes))[best]}
-        if verdict.get("sharper_punchline"):
+        scores = verdict.get("scores") or []
+        judged = best
+        if len(scores) == len(jokes) and all(isinstance(x, (int, float)) for x in scores):
+            # the channel wants adult flavour: a double-meaning joke gets +DOUBLE_BONUS over the judge's score
+            adj = [x + (DOUBLE_BONUS if j.get("engine") == "double_meaning" else 0) for x, j in zip(scores, jokes)]
+            best = max(range(len(jokes)), key=lambda i: (adj[i], jokes[i].get("engine") == "double_meaning", i == judged))
+        win = {**jokes[best], "score": scores[best] if len(scores) == len(jokes) else None}
+        if verdict.get("sharper_punchline") and best == judged:
             win["sharper_punchline"] = re.sub(r'^[^:"]{1,25}:\s*|^"|"$', "", verdict["sharper_punchline"].strip()).strip('"')
         log.info("judge scores %s -> #%d (%s): %s", verdict.get("scores"), best, win.get("engine"), str(verdict.get("why"))[:120])
     except Exception as e:  # noqa: BLE001 — an unjudged pitch from a strong writer is still usable
