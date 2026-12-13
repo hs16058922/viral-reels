@@ -119,10 +119,10 @@ const Laughs: React.FC<{ f: number; punch: number; end: number }> = ({ f, punch,
 };
 
 // Cover image: big tap-bait text over the punchline moment (characters mid-reaction), inside the 3:4 grid crop.
-const Cover: React.FC<{ text: string }> = ({ text }) => (
+const Cover: React.FC<{ text: string; tag?: string }> = ({ text, tag }) => (
   <div style={{ position: "absolute", top: 170, left: 30, right: 30, display: "flex", flexDirection: "column", alignItems: "center", gap: 18, background: "rgba(18,12,28,0.82)", border: "6px solid #1a1a1a", borderRadius: 44, padding: "30px 20px 40px" }}>
     <div style={{ background: "#c0172b", color: "#fff", fontFamily, fontWeight: 800, fontSize: 46, padding: "6px 30px", borderRadius: 18, border: "5px solid #1a1a1a", transform: "rotate(-3deg)" }}>
-      डार्क जोक
+      {tag || "सैवेज जोक"}
     </div>
     <div style={{ fontFamily, fontWeight: 800, fontSize: 128, lineHeight: 1.12, color: "#ffd23f", textAlign: "center", WebkitTextStroke: "10px #1a1a1a", paintOrder: "stroke fill", textShadow: "0 12px 0 #1a1a1a" }}>
       {text}
@@ -192,7 +192,7 @@ export const Reel: React.FC<ReelProps> = (p) => {
         </g>
       </svg>
       {p.cover_text ? (
-        <Cover text={p.cover_text} />
+        <Cover text={p.cover_text} tag={p.cover_tag} />
       ) : (
         <>
           <Hook text={p.hook_text} f={f} fps={fps} until={hookUntil} />

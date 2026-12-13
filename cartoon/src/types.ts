@@ -54,4 +54,5 @@ export type ReelProps = {
   follow?: string; // channel handle shown on the end card
   cta_at?: number; // frame where the spoken follow CTA starts
   cover_text?: string; // set only when rendering the cover image
+  cover_tag?: string; // small label above the cover text, e.g. "डबल मीनिंग"
 };

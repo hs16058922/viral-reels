@@ -36,6 +36,10 @@ class TestScript(unittest.TestCase):
         self.assertEqual(a["look"]["skin"], "#e0ac69")
         self.assertEqual(b["look"]["hair"], script.LOOK["hair"][0])
 
+    def test_scene_fits_the_jokes_world(self):
+        self.assertEqual(script.clean(sketch(place="kirana_shop"), voice.DESCRIPTIONS, "neighbours")["place"], "rooftop")
+        self.assertEqual(script.clean(sketch(place="park"), voice.DESCRIPTIONS, "neighbours")["place"], "park")
+
     def test_rejects_unusable_sketches(self):
         with self.assertRaises(ValueError):
             script.clean(sketch(characters=sketch()["characters"][:1]), voice.DESCRIPTIONS)

@@ -12,6 +12,15 @@ log = logging.getLogger("viral_reels.comedy.script")
 
 PLACES = ["living_room", "kitchen", "classroom", "office", "chai_stall", "park", "hospital", "kirana_shop", "wedding",
           "bus_stop", "police_station", "gym", "doctor_clinic", "train_coach", "rooftop", "heaven_gate", "haunted_house"]
+# Where each joke world happens (the model once set a neighbours joke in a grocery shop).
+WORLD_PLACES = {
+    "pati_patni": ["living_room", "kitchen", "rooftop"], "school": ["classroom"], "doctor": ["doctor_clinic", "hospital"],
+    "office": ["office"], "family": ["living_room", "kitchen"], "siblings": ["living_room", "rooftop"],
+    "saas_bahu": ["kitchen", "living_room"], "love": ["park", "chai_stall", "rooftop"],
+    "friends": ["chai_stall", "park", "train_coach", "bus_stop", "gym"], "police_chor": ["police_station"],
+    "shop": ["kirana_shop", "chai_stall"], "kids": ["living_room", "classroom", "park"], "neighbours": ["rooftop", "park"],
+    "money": ["living_room", "chai_stall", "office"], "afterlife": ["heaven_gate", "haunted_house"],
+}
 SFX = ["none", "boing", "punch", "drum_roll", "gong", "evil_laugh", "cartoon_laugh", "applause"]
 END_SOUNDS = ["crowd_laugh", "evil_crowd_laugh", "sad_trombone", "badum"]
 EMOTIONS = ["neutral", "happy", "angry", "shocked", "sad", "smug", "confused", "laughing", "scared", "shy"]
@@ -97,7 +106,7 @@ sad_trombone suits a loser ending). A crowd laugh always plays after it.
 
 JSON:
 {{"id": "english_snake_case_slug", "title": "Hindi title", "theme": "2-4 english words", "joke_style": str,
-  "hook_text": str, "cover_text": str, "place": one of {PLACES}, "time": "day"|"evening"|"night",
+  "hook_text": str, "cover_text": str, "place": one of {WORLD_PLACES.get(joke.get("world") or "", PLACES)}, "time": "day"|"evening"|"night",
   "sign_text": "optional 1-3 Hindi words for a sign/board in the scene, or empty",
   "wall": "hex colour of the walls (pick a fresh one)", "accent": "hex colour of curtains/sofa/awning",
   "characters": [...], "lines": [...], "end_sound": str,
@@ -110,7 +119,7 @@ def _pick(v, options, default):
     return v if v in options else default
 
 
-def clean(s: dict, voices: dict[str, str]) -> dict:
+def clean(s: dict, voices: dict[str, str], world: str | None = None) -> dict:
     """Repair what the model got slightly wrong; raise ValueError on what can't be repaired."""
     chars = s.get("characters") or []
     if not 2 <= len(chars) <= 3:
@@ -146,7 +155,8 @@ def clean(s: dict, voices: dict[str, str]) -> dict:
     if lines[0]["action"] == "walk_in":  # everyone must be on screen in the very first frame
         lines[0]["action"] = "point"
     s["lines"] = lines
-    s["place"] = _pick(s.get("place"), PLACES, "living_room")
+    fits = WORLD_PLACES.get(world or "", PLACES)
+    s["place"] = _pick(s.get("place"), fits, fits[0])
     s["end_sound"] = _pick(s.get("end_sound"), END_SOUNDS, "badum")
     for k in ("wall", "accent"):
         if not re.fullmatch(r"#[0-9a-fA-F]{6}", str(s.get(k, ""))):
@@ -168,7 +178,7 @@ def write(recent: list[dict], voices: dict[str, str], attempts: int = 3) -> dict
         text = llm.ask(prompt(recent, voices, joke) + (f"\nYour last answer was rejected: {err}. Fix that." if err else ""))
         try:
             data = json.loads(text[text.index("{"):text.rindex("}") + 1])
-            s = clean(data.get("sketch", data) if isinstance(data, dict) else data, voices)
+            s = clean(data.get("sketch", data) if isinstance(data, dict) else data, voices, joke.get("world"))
             s["joke"], s["world"] = joke, joke.get("world")
             return s
         except (ValueError, json.JSONDecodeError, StopIteration, TypeError, AttributeError) as e:
