@@ -69,6 +69,9 @@ class TestScript(unittest.TestCase):
         self.assertIn("NO death", jokes.death_rule([{"punchline": "दादाजी की तेरहवीं"}]))
         self.assertNotIn("NO death", jokes.death_rule([{"punchline": "बॉस ने छुट्टी नहीं दी"}]))
         self.assertIn("NO money", jokes.money_rule([{"punchline": "₹84 भेज"}, {"punchline": "बिल भर"}, {"punchline": "x"}]))
+        self.assertIn("ADULT FLAVOUR", jokes.adult_rule(["kids", "pati_patni"]))
+        self.assertNotIn("ADULT FLAVOUR", jokes.adult_rule(["kids", "school"]))
+        self.assertNotIn("ADULT FLAVOUR", jokes.adult_rule(["love"], [{"engine": "double_meaning"}]))
         self.assertNotIn(jokes.choose_engines([{"engine": "callback"}])[0], ["callback"])
 
     def test_bank_parses_amar_ujala_slides(self):
