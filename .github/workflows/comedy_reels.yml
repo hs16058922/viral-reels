@@ -1,7 +1,7 @@
 name: Hindi comedy reel at prime time
 
 # Each run tops up the stock of ready-made reels (automation/comedy/queue.py), sleeps until the next posting slot
-# (1:00 AM, 1:30 PM, 7:00 PM IST; automation/comedy/post.py), posts the oldest ready reel (or builds one live if the
+# (7:00 AM, 1:30 PM, 7:00 PM IST; automation/comedy/post.py), posts the oldest ready reel (or builds one live if the
 # stock is empty) to Instagram and YouTube Shorts, then starts the next run itself, even after a failure.
 # GitHub's own cron barely fires on this repo, so the cron here and the "Make ready reels" workflow only restart
 # the loop if it ever stops. Pause everything by committing automation/PAUSED.
