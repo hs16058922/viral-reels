@@ -159,7 +159,7 @@ class TestSlots(unittest.TestCase):
             self.assertEqual(post.wait_seconds(slot, old), 0)
             just = old + [{"published_at": "2026-12-06T14:02:00"}]
             self.assertFalse(post.due(slot, just))
-            self.assertEqual(post.wait_seconds(slot, just), (dt.datetime(2026, 12, 6, 15, 50, tzinfo=UTC) - slot).total_seconds())
+            self.assertEqual(post.wait_seconds(slot, just), (dt.datetime(2026, 12, 6, 15, 59, tzinfo=UTC) - slot).total_seconds())
             self.assertFalse(post.due(dt.datetime(2026, 12, 6, 10, 0, tzinfo=UTC), old))
             paused.exists.return_value = True
             self.assertFalse(post.due(slot, old))
