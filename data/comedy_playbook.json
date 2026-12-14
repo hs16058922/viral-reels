@@ -1,32 +1,32 @@
 {
  "confidence": "high",
- "evidence": "Average watch time hits an invisible ceiling at 9.5-11 seconds across all videos; reels over 16s suffer watch-through drops below 55%, while 12-14s reels sustain 63-70% retention. Delivery must compress so punchlines conclude before the 10-second mark to guarantee reached_punch exceeds 1.0.",
+ "evidence": "Average watch time hits an unyielding wall between 9 and 11 seconds across all reels regardless of runtime; videos over 16 seconds drop retention to 52-57%, while 12-14 second cuts sustain 62-70% watch-through. The account remains trapped in the standard 1,200-1,500 view testing bucket because punchlines arrive too late to trigger algorithmic replay signals.",
  "lean_into": [
-  "Strict 12.0 to 14.0 second runtime ceiling to lock the punchline before the 10-second audience drop-off.",
-  "Open in medias res at 0.0 seconds with high interpersonal friction rather than conversational setup.",
-  "Pair a naive moral straight-man against a deadpan, unapologetically selfish pragmatist.",
-  "Deliver the dark twist with chillingly calm rationality rather than cartoonish anger.",
-  "End abruptly on the final syllable of the punchline directly into the laugh track to trigger replays.",
-  "Base motivations in petty everyday selfishness (credit-hogging, emotional leverage, social obligations)."
+  "Strict 12.0 to 13.5 second total runtime to land the punchline cleanly before the 10-second drop-off.",
+  "Open in medias res at 0.0 seconds with an unresolved accusation or shameless demand.",
+  "Pair an emotionally expressive straight-man against a deadpan pragmatist who casually flips the blame.",
+  "Frame the dark twist as cold, calculated practicality rather than overt malice.",
+  "Cut immediately on the final punchline syllable straight into the laugh track to force seamless replays.",
+  "Ground conflicts in relatable Indian social hypocrisies: borrowed favors, rishta politics, and shared spaces."
  ],
  "avoid": [
-  "Runtimes exceeding 15 seconds that drag watch-through below the 60% threshold.",
-  "Repetitive calculator, invoice, and bill-splitting mechanics that make jokes feel like math problems.",
-  "Slow narrative setups, greetings, or back-and-forth banter that delay the premise past 2 seconds.",
-  "Bizarre, implausible tropes like organ trade or hospital malpractice that kill everyday relatability.",
-  "Post-punchline dead air, trailing chuckles, or sluggish transition animations."
+  "Repetitive UPI, rupee-splitting, and bill-invoicing premises that turn comedy into routine math problems.",
+  "Runtimes stretching past 15 seconds that systematically pull watch-through below 60%.",
+  "Slow narrative introductions, greetings, or back-and-forth context setting before the confrontation.",
+  "Absurd, alienating extremes like organ harvesting or clinical malpractice that discard everyday relatability.",
+  "Dead air or slow character exit animations after the punchline has already landed."
  ],
  "trending_angles": [
-  "Rishta Bio Inspection: Relative casually praising the groom's cooking skills solely because the bride's family hasn't promised a maid.",
-  "Office Appraisal Confession: Colleague volunteering to give positive peer feedback only to highlight a flaw as 'growth potential'.",
-  "Borrowed Clothes Return: Friend returning a designer jacket heavily stained and claiming they added 'vintage character' for free.",
-  "Festival Gift Re-gifting: Sibling caught re-gifting a dry fruit box claiming it was an intentional lesson in generational wealth circulation.",
-  "Gym Spotter Betrayal: Gym partner offering to spot a heavy bench press only while negotiating an inconvenient personal favor."
+  "Shaadi Gift Auditing: Relative inspecting shagun envelopes backstage to calibrate the exact amount to return at the next wedding.",
+  "Borrowed Car Empty Tank: Friend returning a car on reserve fuel and claiming they saved engine wear by keeping the car lightweight.",
+  "Appraisal Peer Sabotage: Coworker enthusiastically volunteering to praise you to the manager only to highlight your dependence on guidance.",
+  "Flatmate AC Deduction: Roommate demanding extra rent because your room gets morning sunlight and forces the living room AC to work harder.",
+  "Rishta Bio Inspection: Chacha rejecting a high-earning prospective match because their family is too healthy to leave early inheritance."
  ],
- "hook_advice": "Start immediately with an accusatory statement or sudden clash that poses an unresolved social tension within 1.5 seconds.",
- "cover_advice": "Use short, sharp 3-5 word high-contrast text stating a blatant social betrayal or unhinged demand.",
- "ideal_seconds": 13,
- "caption_advice": "Tag that one friend who twists every sweet moment into a personal advantage 💀👇 #hindicomedy #darkhumour",
- "updated": "2026-12-13T14:54+00:00",
- "reels_analysed": 24
+ "hook_advice": "Start mid-argument with one character visibly cornering another over an unbelievable boundary violation.",
+ "cover_advice": "Use 3 to 4 high-contrast Hindi words naming a shocking social betrayal or shameless act.",
+ "ideal_seconds": 12,
+ "caption_advice": "Tag that one person who always has a toxic excuse ready 💀👇 #hindicomedy #darkhumour",
+ "updated": "2026-12-14T01:31+00:00",
+ "reels_analysed": 25
 }

@@ -771,5 +771,31 @@
   "end_sound": "evil_crowd_laugh",
   "seconds": 11.0,
   "date": "2026-12-13"
+ },
+ {
+  "id": "dost_ki_car_scam_12140133",
+  "world": "friends",
+  "punch_at": 6.8,
+  "title": "दोस्त की नई कार",
+  "place": "bus_stop",
+  "theme": "cheap friend car trap",
+  "joke_style": "savage twist",
+  "names": [
+   "रोहन",
+   "संजू"
+  ],
+  "voices": [
+   "cool_dude",
+   "pehelwan"
+  ],
+  "punchline": "रिज़र्व पर है, इज़्ज़त बचाने फुल कराएगा!",
+  "tts": "gemini",
+  "engine": "hidden_motive",
+  "score": 8,
+  "hook_text": "दोस्त की इतनी बड़ी दरियादिली?",
+  "cover_text": "दोस्त का घटिया खेल",
+  "end_sound": "evil_crowd_laugh",
+  "seconds": 9.7,
+  "date": "2026-12-14"
  }
 ]
