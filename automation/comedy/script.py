@@ -80,8 +80,7 @@ Turn it into ONE sketch. Return ONLY JSON.
 4. Pick the place, time, characters and voices that make it funniest, and different from these recent reels:
 {rec}
    NEVER reuse these recent character names: {names}. Prefer voices not used in the last 3 reels ({voices_used}).
-5. Keep any double meaning in the joke intact (deliver it straight-faced; the subtitles show the clean words).
-   Hard limits: no suicide or self-harm, explicit sexual content (innuendo and double meaning are fine, explicit words or acts are not), anything sexual involving kids or students, slurs, religion, caste, politics, region or body-shaming,
+5. Hard limits: no suicide or self-harm, sexual content or innuendo, slurs, religion, caste, politics, region or body-shaming,
    real people or real tragedies.
 
 CHARACTERS: 2 (a third only if the joke can't work without one: 2 voices are performed as one natural

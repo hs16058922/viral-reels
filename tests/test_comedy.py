@@ -63,16 +63,6 @@ class TestScript(unittest.TestCase):
         self.assertIn(win["engine"], jokes.ENGINES)
 
 
-    def test_judge_favours_double_meaning(self):
-        from automation.comedy import jokes
-        pitches = ('{"jokes": [{"dialogue": "a / b", "punchline": "b", "engine": "savage_reply"},'
-                   ' {"dialogue": "c / d", "punchline": "d", "engine": "double_meaning"}]}')
-        verdict = '{"scores": [8, 6], "best": 0, "sharper_punchline": "B!", "why": "x"}'
-        with mock.patch.object(jokes.llm, "ask", side_effect=[pitches, "{}", verdict]):
-            win = jokes.pick([])
-        self.assertEqual((win["punchline"], win["score"]), ("d", 6))  # 6 + 2 bonus ties 8: double meaning wins
-        self.assertNotIn("sharper_punchline", win)  # the judge's sharpening was for the other joke
-
     def test_worlds_rotate_and_death_is_capped(self):
         from automation.comedy import jokes
         recent = [{"world": w, "punchline": "x"} for w in list(jokes.WORLDS)[:6]]
@@ -83,9 +73,6 @@ class TestScript(unittest.TestCase):
         self.assertIn("NO death", jokes.death_rule([{"punchline": "दादाजी की तेरहवीं"}]))
         self.assertNotIn("NO death", jokes.death_rule([{"punchline": "बॉस ने छुट्टी नहीं दी"}]))
         self.assertIn("NO money", jokes.money_rule([{"punchline": "₹84 भेज"}, {"punchline": "बिल भर"}, {"punchline": "x"}]))
-        self.assertIn("ADULT FLAVOUR", jokes.adult_rule(["kids", "pati_patni"]))
-        self.assertNotIn("ADULT FLAVOUR", jokes.adult_rule(["kids", "school"]))
-        self.assertNotIn("ADULT FLAVOUR", jokes.adult_rule(["love"], [{"engine": "double_meaning"}]))
         self.assertNotIn(jokes.choose_engines([{"engine": "callback"}])[0], ["callback"])
 
     def test_bank_parses_amar_ujala_slides(self):

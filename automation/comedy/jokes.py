@@ -68,11 +68,7 @@ ENGINES = {
     "callback": "the last line turns the first line upside down",
     "deadpan_truth": "someone calmly says the thing everyone thinks and nobody says",
     "misunderstanding": "two people talk about different things; the reveal is petty",
-    "double_meaning": "every line sounds naughty (adult double meaning) but the words stay clean; the last line "
-                      "reveals the innocent or savage real meaning, or a clean line lands a naughty thought",
 }
-DOUBLE_BONUS = float(os.getenv("COMEDY_DOUBLE_BONUS", "2"))
-ADULT_OK = {"pati_patni", "love", "saas_bahu", "office", "friends", "neighbours", "doctor", "shop", "police_chor"}
 DEATH = ("मर", "मौत", "देहांत", "तेरहवीं", "अंतिम", "श्मशान", "वसीयत", "वेंटिलेटर", "ICU", "आईसीयू", "एक्सपायरी", "यमराज",
          "भूत", "स्वर्ग", "दादाजी", "दादी", "funeral", "death")
 
@@ -92,18 +88,6 @@ def choose_worlds(recent: list[dict], k: int = 3) -> list[str]:
 
 
 MONEY = ("₹", "रुपये", "रुपए", "UPI", "बिल", "हिसाब", "किराया", "फ़ीस", "फीस", "पैसे", "EMI")
-
-
-def adult_rule(worlds: list[str], recent: list[dict] = ()) -> str:
-    """Adult flavour: double-meaning (dvi-arthi) jokes in the grown-up worlds; never near kids, and not after
-    the last 2 reels already were double meaning (so it stays a flavour, not the whole feed)."""
-    ok = [w for w in worlds if w in ADULT_OK]
-    if not ok or any(r.get("engine") == "double_meaning" for r in recent[-2:]):
-        return "No double meaning in this batch."
-    return (f"ADULT FLAVOUR: about 4 pitches should be desi double-meaning jokes, set in {', '.join(ok)}: the "
-            "audience's mind goes to the gutter, the words stay clean enough for TV (no explicit words, body parts or "
-            "acts), and the punchline flips it: an innocent meaning that makes them laugh at their own dirty mind, or "
-            "a savage reveal. Adults only: never kids or students in these, never non-consent.")
 
 
 def choose_engines(recent: list[dict], k: int = 4) -> list[str]:
@@ -148,12 +132,11 @@ punchline or retell a joke unchanged (everyone has seen it); a remix must beat t
 {seeds}
 {playbook}{style}
 {money}
-{adult}
 JOKE SHAPES FOR THIS BATCH (use each one at least twice; tag every pitch with its key):
 {engines}
 SHORT WINS: viewers leave after ~9 seconds, so the punchline must land by then. 3-4 lines, 30 words total at most,
 punchline 10 words at most, no line that explains the joke.
-Hard limits: no suicide or self-harm, no explicit sexual content (innuendo and double meaning are fine, explicit words or acts are not), anything sexual involving kids or students, no slurs, no religion, caste, politics, region or
+Hard limits: no suicide or self-harm, no sexual content or innuendo, no slurs, no religion, caste, politics, region or
 body-shaming, no real people or real tragedies.
 Do NOT repeat these recent punchlines or their ideas:
 {recent}
@@ -166,7 +149,7 @@ PUNCHUP = """You are the punch-up writer on a Hindi comedy show. Make each of th
 premise and its twist. For each one: cut it to 3-4 lines and 30 words at most, make the setup line create
 expectation in under 8 words, make the punchline 10 words or fewer with the surprising word as late as natural spoken Hindi word order allows (never twist the grammar for it), delete anything
 that explains the joke, and make the characters sound like real people talking (spoken Hindi, Devanagari).
-If a joke can't be improved, return it unchanged. Hard limits as before: no suicide/self-harm, explicit sexual content (innuendo and double meaning are fine, explicit words or acts are not), anything sexual involving kids or students,
+If a joke can't be improved, return it unchanged. Hard limits as before: no suicide/self-harm, sexual content or innuendo,
 slurs, religion, caste, politics, body-shaming, real people.
 JOKES:
 {jokes}
@@ -182,8 +165,7 @@ jokes different scores wherever you can tell them apart.
 Relatability is half the score. Wholesome or toothless = 5 at most. Crime, violence, organ trades, poisoning or
 absurd scams = 4 at most. Reward surprise, a savage truth, brevity and a punchline that lands in the last words;
 punish jokes that are explained, preachy, unclear without context, or that break these limits: suicide/self-harm,
-explicit sexual content (innuendo and double meaning are fine, explicit words or acts are not), anything sexual involving kids or students, slurs, religion, caste, politics, body-shaming, real people.
-A clever double meaning (innocent words, naughty thought, innocent or savage reveal) is a strength, not a risk.
+sexual content or innuendo, slurs, religion, caste, politics, body-shaming, real people.
 For reference, this one is an 8: {ref}
 {playbook}JOKES:
 {jokes}
@@ -222,7 +204,7 @@ def pick(recent_reels: list[dict], n: int = 12) -> dict:
     engines = choose_engines(recent_reels)
     prompt = BRAINSTORM.format(n=n, per=max(2, n // len(worlds)), style=STYLE, recent=recent, playbook=pb, seeds=seeds,
                                death=death_rule(recent_reels), worlds="\n".join(f"- {w}: {WORLDS[w]}" for w in worlds),
-                               money=money_rule(recent_reels), adult=adult_rule(worlds, recent_reels), engines="\n".join(f"- {e}: {ENGINES[e]}" for e in engines))
+                               money=money_rule(recent_reels), engines="\n".join(f"- {e}: {ENGINES[e]}" for e in engines))
     log.info("worlds this reel: %s; %d classics to remix", ", ".join(worlds), len(seed_jokes))
     for attempt in range(3):  # free models under load sometimes return broken JSON: ask again, never lose the slot
         text = llm.ask(prompt, temperature=1.0)
@@ -244,13 +226,8 @@ def pick(recent_reels: list[dict], n: int = 12) -> dict:
         best = verdict.get("best", 0)
         best = best if isinstance(best, int) and 0 <= best < len(jokes) else 0
         scores = verdict.get("scores") or []
-        judged = best
-        if len(scores) == len(jokes) and all(isinstance(x, (int, float)) for x in scores):
-            # the channel wants adult flavour: a double-meaning joke gets +DOUBLE_BONUS over the judge's score
-            adj = [x + (DOUBLE_BONUS if j.get("engine") == "double_meaning" else 0) for x, j in zip(scores, jokes)]
-            best = max(range(len(jokes)), key=lambda i: (adj[i], jokes[i].get("engine") == "double_meaning", i == judged))
         win = {**jokes[best], "score": scores[best] if len(scores) == len(jokes) else None}
-        if verdict.get("sharper_punchline") and best == judged:
+        if verdict.get("sharper_punchline"):
             win["sharper_punchline"] = re.sub(r'^[^:"]{1,25}:\s*|^"|"$', "", verdict["sharper_punchline"].strip()).strip('"')
         log.info("judge scores %s -> #%d (%s): %s", verdict.get("scores"), best, win.get("engine"), str(verdict.get("why"))[:120])
     except Exception as e:  # noqa: BLE001 — an unjudged pitch from a strong writer is still usable

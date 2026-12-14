@@ -151,8 +151,7 @@ def build(s: dict | None = None) -> dict:
     video, cover = EXPORT / f"{s['id']}_reel.mp4", EXPORT / f"{s['id']}_cover.jpg"
     remotion(["render", "src/index.ts", "Reel", str(video), f"--props={work / 'props.json'}", "--crf=18"])
     # Cover: the punchline moment (big reactions) with big tap-bait text instead of subtitles.
-    tag = "डबल मीनिंग" if (s.get("joke") or {}).get("engine") == "double_meaning" else "सैवेज जोक"
-    (work / "cover.json").write_text(json.dumps({**p, "cover_text": s.get("cover_text") or s.get("title", ""), "cover_tag": tag},
+    (work / "cover.json").write_text(json.dumps({**p, "cover_text": s.get("cover_text") or s.get("title", ""), "cover_tag": "सैवेज जोक"},
                                                 ensure_ascii=False))
     remotion(["still", "src/index.ts", "Reel", str(cover), f"--props={work / 'cover.json'}",
               f"--frame={min(p['punch'] + 20, p['durationInFrames'] - 1)}", "--image-format=jpeg", "--jpeg-quality=92"])

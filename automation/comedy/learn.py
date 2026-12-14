@@ -156,7 +156,7 @@ death, funerals, hospitals or one setting as the thing to lean into.
 Relatability drives shares: trending_angles must be everyday Indian family/office/friends situations people
 have personally lived (never crime, violence, organ trades or absurd scams), with the dark twist on top. Be concrete and evidence-based; with fewer than 5 reels of ours, lean on the niche
 and comedy craft and say confidence is low. Never suggest softening the dark tone or breaking the hard limits
-(no suicide/self-harm, explicit sexual content (innuendo and double meaning are fine, explicit words or acts are not), anything sexual involving kids or students, slurs, religion, caste, politics, body-shaming, real people).
+(no suicide/self-harm, sexual content or innuendo, slurs, religion, caste, politics, body-shaming, real people).
 Return ONLY JSON:
 {{"confidence": "low|medium|high",
   "evidence": "2-3 lines: what the numbers show",
