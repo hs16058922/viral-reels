@@ -823,5 +823,31 @@
   "end_sound": "evil_crowd_laugh",
   "seconds": 11.0,
   "date": "2026-12-14"
+ },
+ {
+  "id": "society_group_satsang_12141339",
+  "world": "neighbours",
+  "punch_at": 12.2,
+  "title": "सोसाइटी ग्रुप का बवाल",
+  "place": "park",
+  "theme": "society whatsapp group roast",
+  "joke_style": "savage confrontation",
+  "names": [
+   "गुप्ता जी",
+   "मिश्रा जी"
+  ],
+  "voices": [
+   "dadaji",
+   "strict_teacher"
+  ],
+  "punchline": "यहाँ गटर साफ़ करवाना है, सत्संग नहीं!",
+  "tts": "gemini",
+  "engine": "deadpan_truth",
+  "score": 9,
+  "hook_text": "सोसाइटी ग्रुप से निकाला बाहर?",
+  "cover_text": "ग्रुप से निकाला बाहर!",
+  "end_sound": "crowd_laugh",
+  "seconds": 16.1,
+  "date": "2026-12-14"
  }
 ]

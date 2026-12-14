@@ -1,32 +1,32 @@
 {
  "confidence": "high",
- "evidence": "Average watch time hits a ceiling between 9.0 and 11.0 seconds regardless of total length; videos stretching past 16 seconds drop retention to 52-57%, while 11-13 second clips achieve 65-70% watch-through. Reached-punch rates remain under 0.90 on longer scripts because the punchline lands after viewer attention drops, keeping posts trapped in the 1,200-1,500 view testing tier.",
+ "evidence": "Viewer watch duration consistently hits a wall between 8.0 and 10.5 seconds regardless of runtime. Videos over 13 seconds cause reached_punch to drop below 0.85, whereas tight cuts under 12 seconds push reached_punch toward 1.0 and watch-through above 65%, which is critical for escaping the 1,200–1,500 initial view ceiling.",
  "lean_into": [
-  "Cap total video length strictly between 11.0 and 12.5 seconds so the entire joke resolves before the 9-second drop.",
-  "Land the punchline by second 8.5 and cut sharply into the laugh track to maximize replays and watch-through above 80%.",
-  "Open mid-confrontation at second 0.0 with immediate emotional tension and zero warm-up lines.",
-  "Pair a completely bewildered straight-man against a deadpan character displaying unapologetic, petty selfishness.",
-  "Deliver punchlines in a single crisp Hindi clause rather than a multi-part explanatory sentence.",
-  "Rotate through relatable daily friction: society group politics, borrowed belongings, workplace sabotage, and relative hypocrisy."
+  "Strictly conclude the punchline by second 8.5 so the entire comedic turn finishes before the 9-second retention drop.",
+  "Structure scripts into exactly three snappy dialogue turns: conflict hook (0-3s), straight-man pushback (3-6s), dark punchline (6-8.5s).",
+  "Open in medias res mid-argument with zero setup, pleasantries, or scene-setting background lines.",
+  "Deliver the dark punch in a single, unapologetic Hindi clause without trailing explanations.",
+  "Contrast an earnest, socially obedient straight-man against a brazen, deadpan character who violates unwritten social norms.",
+  "Cut instantly to a sharp laugh track and punchy visual reaction right at the punchline to trigger automatic looping."
  ],
  "avoid": [
-  "Transactional rupee bills, UPI splits, and itemized accounts that repeat the same comedic formula.",
-  "Total runtime stretching beyond 14 seconds where retention reliably degrades.",
-  "Hospital, ICU, and clinical mortality backdrops that alienate broad social audiences.",
-  "Multi-sentence punchlines where the second character has to explain their dark logic twice.",
-  "Lingering pauses or dead air between dialogue turns and before the end sound."
+  "Repetitive monetary calculations, UPI splits, and itemized bill disputes that homogenize the feed.",
+  "Video durations stretching beyond 12.5 seconds where viewer drop-off sharply degrades completion rate.",
+  "Hospital, ICU, and clinical mortality themes that repel casual viewers and trigger sensitive content flags.",
+  "Explaining the dark logic twice through multi-part punchlines or redundant post-punch dialogue.",
+  "Pacing lags or dead pauses during character dialogue transitions before the punchline lands."
  ],
  "trending_angles": [
-  "Workplace Screen Time: Manager confronting an employee over a 4-minute idle status, revealing the company monitors eye movement via webcam.",
-  "Borrowed Wedding Outfit: Friend demanding dry-cleaning costs and rental interest after lending a traditional jacket for an evening.",
-  "Society Parking Vigilante: Neighbor measuring scooter tire distance by centimeters while parking their own car over two visitor slots.",
-  "Exam Notes Sabotage: Class topper 'helpfully' highlighting useless textbook chapters for a struggling friend to protect their rank.",
-  "Diwali Mithai Auditing: Relative opening gift boxes at home to regift the cheapest soan papdi to neighbors they dislike."
+  "Office Appraisal Politics: An employee pretending to comfort a burnt-out colleague while immediately volunteering to replace them on the promotion track.",
+  "Apartment Society Lift Standoff: A neighbor smiling warmly while deliberately letting the lift doors close on someone rushing with heavy groceries.",
+  "Borrowed Festival Clothes: A cousin returning a stained designer kurta and gaslighting the owner into thinking it was already ruined when borrowed.",
+  "WhatsApp Group Purge: An uncle discreetly removing extended relatives from the family group just before announcing an exclusive vacation trip.",
+  "Exam Preparation Sabotage: A top student convincing an anxious friend that tomorrow's exam will be easy so the friend stops studying."
  ],
- "hook_advice": "Open mid-argument with one character directly challenging another over an outrageous violation of normal boundaries.",
- "cover_advice": "Use 3 to 4 punchy Hindi words highlighting shameless entitlement or an absurd social betrayal.",
- "ideal_seconds": 12,
- "caption_advice": "Tag that one person who would defend this with a completely straight face 💀👇 #hindicomedy #darkhumour",
- "updated": "2026-12-14T08:02+00:00",
- "reels_analysed": 26
+ "hook_advice": "Start mid-confrontation with an immediate accusation targeting an outrageous social boundary violation happening right in front of the viewer.",
+ "cover_advice": "Feature a high-contrast 3-4 word Hindi phrase highlighting shameless audacity or hypocritical family and friend behavior.",
+ "ideal_seconds": 11,
+ "caption_advice": "Tag that one friend who would pull this off with a completely straight face 💀👇 #hindicomedy #darkhumour",
+ "updated": "2026-12-14T13:33+00:00",
+ "reels_analysed": 27
 }
