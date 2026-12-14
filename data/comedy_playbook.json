@@ -1,32 +1,32 @@
 {
  "confidence": "high",
- "evidence": "Average watch time hits an unyielding wall between 9 and 11 seconds across all reels regardless of runtime; videos over 16 seconds drop retention to 52-57%, while 12-14 second cuts sustain 62-70% watch-through. The account remains trapped in the standard 1,200-1,500 view testing bucket because punchlines arrive too late to trigger algorithmic replay signals.",
+ "evidence": "Average watch time hits a ceiling between 9.0 and 11.0 seconds regardless of total length; videos stretching past 16 seconds drop retention to 52-57%, while 11-13 second clips achieve 65-70% watch-through. Reached-punch rates remain under 0.90 on longer scripts because the punchline lands after viewer attention drops, keeping posts trapped in the 1,200-1,500 view testing tier.",
  "lean_into": [
-  "Strict 12.0 to 13.5 second total runtime to land the punchline cleanly before the 10-second drop-off.",
-  "Open in medias res at 0.0 seconds with an unresolved accusation or shameless demand.",
-  "Pair an emotionally expressive straight-man against a deadpan pragmatist who casually flips the blame.",
-  "Frame the dark twist as cold, calculated practicality rather than overt malice.",
-  "Cut immediately on the final punchline syllable straight into the laugh track to force seamless replays.",
-  "Ground conflicts in relatable Indian social hypocrisies: borrowed favors, rishta politics, and shared spaces."
+  "Cap total video length strictly between 11.0 and 12.5 seconds so the entire joke resolves before the 9-second drop.",
+  "Land the punchline by second 8.5 and cut sharply into the laugh track to maximize replays and watch-through above 80%.",
+  "Open mid-confrontation at second 0.0 with immediate emotional tension and zero warm-up lines.",
+  "Pair a completely bewildered straight-man against a deadpan character displaying unapologetic, petty selfishness.",
+  "Deliver punchlines in a single crisp Hindi clause rather than a multi-part explanatory sentence.",
+  "Rotate through relatable daily friction: society group politics, borrowed belongings, workplace sabotage, and relative hypocrisy."
  ],
  "avoid": [
-  "Repetitive UPI, rupee-splitting, and bill-invoicing premises that turn comedy into routine math problems.",
-  "Runtimes stretching past 15 seconds that systematically pull watch-through below 60%.",
-  "Slow narrative introductions, greetings, or back-and-forth context setting before the confrontation.",
-  "Absurd, alienating extremes like organ harvesting or clinical malpractice that discard everyday relatability.",
-  "Dead air or slow character exit animations after the punchline has already landed."
+  "Transactional rupee bills, UPI splits, and itemized accounts that repeat the same comedic formula.",
+  "Total runtime stretching beyond 14 seconds where retention reliably degrades.",
+  "Hospital, ICU, and clinical mortality backdrops that alienate broad social audiences.",
+  "Multi-sentence punchlines where the second character has to explain their dark logic twice.",
+  "Lingering pauses or dead air between dialogue turns and before the end sound."
  ],
  "trending_angles": [
-  "Shaadi Gift Auditing: Relative inspecting shagun envelopes backstage to calibrate the exact amount to return at the next wedding.",
-  "Borrowed Car Empty Tank: Friend returning a car on reserve fuel and claiming they saved engine wear by keeping the car lightweight.",
-  "Appraisal Peer Sabotage: Coworker enthusiastically volunteering to praise you to the manager only to highlight your dependence on guidance.",
-  "Flatmate AC Deduction: Roommate demanding extra rent because your room gets morning sunlight and forces the living room AC to work harder.",
-  "Rishta Bio Inspection: Chacha rejecting a high-earning prospective match because their family is too healthy to leave early inheritance."
+  "Workplace Screen Time: Manager confronting an employee over a 4-minute idle status, revealing the company monitors eye movement via webcam.",
+  "Borrowed Wedding Outfit: Friend demanding dry-cleaning costs and rental interest after lending a traditional jacket for an evening.",
+  "Society Parking Vigilante: Neighbor measuring scooter tire distance by centimeters while parking their own car over two visitor slots.",
+  "Exam Notes Sabotage: Class topper 'helpfully' highlighting useless textbook chapters for a struggling friend to protect their rank.",
+  "Diwali Mithai Auditing: Relative opening gift boxes at home to regift the cheapest soan papdi to neighbors they dislike."
  ],
- "hook_advice": "Start mid-argument with one character visibly cornering another over an unbelievable boundary violation.",
- "cover_advice": "Use 3 to 4 high-contrast Hindi words naming a shocking social betrayal or shameless act.",
+ "hook_advice": "Open mid-argument with one character directly challenging another over an outrageous violation of normal boundaries.",
+ "cover_advice": "Use 3 to 4 punchy Hindi words highlighting shameless entitlement or an absurd social betrayal.",
  "ideal_seconds": 12,
- "caption_advice": "Tag that one person who always has a toxic excuse ready 💀👇 #hindicomedy #darkhumour",
- "updated": "2026-12-14T01:31+00:00",
- "reels_analysed": 25
+ "caption_advice": "Tag that one person who would defend this with a completely straight face 💀👇 #hindicomedy #darkhumour",
+ "updated": "2026-12-14T08:02+00:00",
+ "reels_analysed": 26
 }

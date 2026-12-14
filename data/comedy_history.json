@@ -797,5 +797,31 @@
   "end_sound": "evil_crowd_laugh",
   "seconds": 9.7,
   "date": "2026-12-14"
+ },
+ {
+  "id": "bhai_behan_ki_deal_12140810",
+  "world": "siblings",
+  "punch_at": 8.1,
+  "title": "भाई-बहन की डील",
+  "place": "living_room",
+  "theme": "sibling blackmail dark confession",
+  "joke_style": "savage sibling rivalry",
+  "names": [
+   "अंकुर",
+   "पिंकी"
+  ],
+  "voices": [
+   "young_man",
+   "young_girl"
+  ],
+  "punchline": "जलाई तूने, मैंने बस माचिस दी!",
+  "tts": "gemini",
+  "engine": "escalation",
+  "score": 8,
+  "hook_text": "मम्मी के सामने खुली पोल!",
+  "cover_text": "मासूमियत का ढोंग!",
+  "end_sound": "evil_crowd_laugh",
+  "seconds": 11.0,
+  "date": "2026-12-14"
  }
 ]
