@@ -1,32 +1,32 @@
 {
  "confidence": "high",
- "evidence": "Viewer watch duration consistently hits a wall between 8.0 and 10.5 seconds regardless of runtime. Videos over 13 seconds cause reached_punch to drop below 0.85, whereas tight cuts under 12 seconds push reached_punch toward 1.0 and watch-through above 65%, which is critical for escaping the 1,200–1,500 initial view ceiling.",
+ "evidence": "Average watch time hits a ceiling between 9.0 and 11.0 seconds across all worlds. Keeping video length between 11 and 12.5 seconds pushes reached_punch above 0.95 and watch-through to 65-70%, whereas runtimes above 14 seconds cause immediate completion drops below 55%.",
  "lean_into": [
-  "Strictly conclude the punchline by second 8.5 so the entire comedic turn finishes before the 9-second retention drop.",
-  "Structure scripts into exactly three snappy dialogue turns: conflict hook (0-3s), straight-man pushback (3-6s), dark punchline (6-8.5s).",
-  "Open in medias res mid-argument with zero setup, pleasantries, or scene-setting background lines.",
-  "Deliver the dark punch in a single, unapologetic Hindi clause without trailing explanations.",
-  "Contrast an earnest, socially obedient straight-man against a brazen, deadpan character who violates unwritten social norms.",
-  "Cut instantly to a sharp laugh track and punchy visual reaction right at the punchline to trigger automatic looping."
+  "Deliver the punchline cleanly before second 10 so the comedic payload lands inside peak retention.",
+  "Structure setups strictly in three snappy beats: high-stakes accusation (0-3s), straight-man pushback (3-7s), dark reality-check punchline (7-10s).",
+  "Keep character lines under 12 Hindi words per turn to maintain rapid TTS momentum without dead air.",
+  "Make the punchline character casually unapologetic about their shamelessness rather than defensive.",
+  "Root the dark twist in petty, recognizable social boundary violations (dumping blame, saving face, opportunistic laziness).",
+  "Cut video instantly on the punchline line with an evil laugh or sting to trigger frictionless automatic loops."
  ],
  "avoid": [
-  "Repetitive monetary calculations, UPI splits, and itemized bill disputes that homogenize the feed.",
-  "Video durations stretching beyond 12.5 seconds where viewer drop-off sharply degrades completion rate.",
-  "Hospital, ICU, and clinical mortality themes that repel casual viewers and trigger sensitive content flags.",
-  "Explaining the dark logic twice through multi-part punchlines or redundant post-punch dialogue.",
-  "Pacing lags or dead pauses during character dialogue transitions before the punchline lands."
+  "Video durations exceeding 13 seconds, which reliably drag watch-through below 60%.",
+  "Repetitive itemized bills, UPI screenshots, and rupee-math setups that turn distinct worlds into the same joke formula.",
+  "Hospital, ICU, and clinical mortality themes that repel casual viewers and trigger moderation flags.",
+  "Conversational filler, pleasantries, or scene setup before establishing the central conflict.",
+  "Explanatory taglines or secondary punchline dialogue after the comedic shock has already hit."
  ],
  "trending_angles": [
-  "Office Appraisal Politics: An employee pretending to comfort a burnt-out colleague while immediately volunteering to replace them on the promotion track.",
-  "Apartment Society Lift Standoff: A neighbor smiling warmly while deliberately letting the lift doors close on someone rushing with heavy groceries.",
-  "Borrowed Festival Clothes: A cousin returning a stained designer kurta and gaslighting the owner into thinking it was already ruined when borrowed.",
-  "WhatsApp Group Purge: An uncle discreetly removing extended relatives from the family group just before announcing an exclusive vacation trip.",
-  "Exam Preparation Sabotage: A top student convincing an anxious friend that tomorrow's exam will be easy so the friend stops studying."
+  "Shaadi Buffet Tactics: A guest openly calculating buffet plates to ensure they consume more value than the shagun envelope cash.",
+  "Borrowed Vehicle Return: A roommate returning a bike on pure reserve claiming they conserved engine life by coasting downhill.",
+  "Society Parking Usurpation: A neighbor parking diagonally across two slots claiming they are 'protecting' the other spot from bad drivers.",
+  "Workplace Favor Delegation: A senior colleague dumping weekend work on an intern framed as a 'leadership testing opportunity'.",
+  "Family WhatsApp Exile: An uncle stealthily removing extended cousins from the family group just before final holiday bookings to avoid freeloaders."
  ],
- "hook_advice": "Start mid-confrontation with an immediate accusation targeting an outrageous social boundary violation happening right in front of the viewer.",
- "cover_advice": "Feature a high-contrast 3-4 word Hindi phrase highlighting shameless audacity or hypocritical family and friend behavior.",
+ "hook_advice": "Start mid-sentence with an indignant accusation confronting someone caught red-handed in a brazen social taboo.",
+ "cover_advice": "Use a bold 3-4 word Hindi accusation highlighting outrageous audacity or social hypocrisy.",
  "ideal_seconds": 11,
- "caption_advice": "Tag that one friend who would pull this off with a completely straight face 💀👇 #hindicomedy #darkhumour",
- "updated": "2026-12-14T13:33+00:00",
+ "caption_advice": "Tag that one shameless person who would do this with a straight face 💀👇 #hindicomedy #darkhumour",
+ "updated": "2026-12-14T16:22+00:00",
  "reels_analysed": 27
 }
