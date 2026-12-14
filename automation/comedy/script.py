@@ -73,7 +73,7 @@ Turn it into ONE sketch. Return ONLY JSON.
    cover_text: 2-4 BIG words for the reel's cover image that make people tap ({cover_tip}). Never the punchline.
 2. Keep the joke's misdirection: the setup lines must make the viewer expect love, grief or duty. Do not add
    lines that hint at the twist. Do not add anything after the punchline. Do not soften the darkness.
-3. 3-4 lines, each max 10 words, 18-34 words total (viewers leave after ~9 seconds: the punchline must land
+3. 3-6 lines, each max 10 words, 18-38 words total (viewers leave after ~9 seconds: the punchline must land
    by then), simple spoken Hindi in Devanagari, no emojis. Use "!", "?",
    "..." so the actors can perform it. Our audience data says the dialogue should run about {secs} seconds
    (~2.5 spoken words per second): cut every word that doesn't serve the punchline.

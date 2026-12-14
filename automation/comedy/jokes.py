@@ -29,9 +29,14 @@ EXAMPLES OF THE TONE WE WANT (score 8-9/10): savage, petty, brutally honest, a l
    एजेंट (पत्नी की तरफ़ मुड़कर): "मैडम, प्लान आप समझ लीजिए।"
 6. भूत: "मैं इस घर में सौ साल से भटक रहा हूँ!" / किरायेदार: "सौ साल? और मालिक ने किराया नहीं बढ़ाया?" /
    भूत: "बढ़ाया था... इसीलिए तो भूत बना।"
+7. मम्मी: "खाना खा ले।" / बेटा: "भूख नहीं है।" / मम्मी: "हाँ, बाहर से ठूँस के आया होगा!" / बेटा: "अच्छा, खा लेता हूँ।" /
+   मम्मी: "हाँ, यहाँ तो बस खाने ही आता है।"
 
 WHY THEY WORK: the setup makes you expect politeness, love or duty; the last few words reveal greed, laziness,
 pettiness or a truth nobody says out loud. Short. No explanation after the hit.
+SPOKEN, NOT WRITTEN: characters talk like a real desi household or yaar-dost group ("सुनो ना", "यार", "अरे भाई",
+"अच्छा?", "तो?"), short back-and-forth, everyday characters everyone has at home (strict papa, taunting mummy,
+nosy padosan, kanjoos dost, salesman). Never literary Hindi, never a chutkula read aloud.
 """
 
 REF = ('पत्नी: "शादी से पहले तुम चाँद-तारे तोड़ लाने वाले थे!" / पति: "और तुम कहती थी तुम्हें बस मेरा प्यार चाहिए।" / '
@@ -68,6 +73,8 @@ ENGINES = {
     "callback": "the last line turns the first line upside down",
     "deadpan_truth": "someone calmly says the thing everyone thinks and nobody says",
     "misunderstanding": "two people talk about different things; the reveal is petty",
+    "no_win_trap": "an elder scolds for one thing, then scolds for the exact opposite: the victim cannot win",
+    "character_logic": "a familiar desi type explains his own ridiculous logic with total confidence",
 }
 DEATH = ("मर", "मौत", "देहांत", "तेरहवीं", "अंतिम", "श्मशान", "वसीयत", "वेंटिलेटर", "ICU", "आईसीयू", "एक्सपायरी", "यमराज",
          "भूत", "स्वर्ग", "दादाजी", "दादी", "funeral", "death")
@@ -134,8 +141,8 @@ punchline or retell a joke unchanged (everyone has seen it); a remix must beat t
 {money}
 JOKE SHAPES FOR THIS BATCH (use each one at least twice; tag every pitch with its key):
 {engines}
-SHORT WINS: viewers leave after ~9 seconds, so the punchline must land by then. 3-4 lines, 30 words total at most,
-punchline 10 words at most, no line that explains the joke.
+SHORT WINS: viewers leave after ~9 seconds, so the punchline must land by then. 3-6 short spoken lines, 34 words total at
+most, punchline 10 words at most, no line that explains the joke.
 Hard limits: no suicide or self-harm, no sexual content or innuendo, no slurs, no religion, caste, politics, region or
 body-shaming, no real people or real tragedies.
 Do NOT repeat these recent punchlines or their ideas:
@@ -146,7 +153,7 @@ names", "punchline": "the last line", "engine": "one of the joke shape keys abov
 """
 
 PUNCHUP = """You are the punch-up writer on a Hindi comedy show. Make each of these jokes HIT harder, keeping its
-premise and its twist. For each one: cut it to 3-4 lines and 30 words at most, make the setup line create
+premise and its twist. For each one: cut it to 3-6 short lines and 34 words at most, make the setup line create
 expectation in under 8 words, make the punchline 10 words or fewer with the surprising word as late as natural spoken Hindi word order allows (never twist the grammar for it), delete anything
 that explains the joke, and make the characters sound like real people talking (spoken Hindi, Devanagari).
 If a joke can't be improved, return it unchanged. Hard limits as before: no suicide/self-harm, sexual content or innuendo,
@@ -160,9 +167,9 @@ line"}}, ... one per input joke, same order]}}
 JUDGE = """You are a brutal judge for a Hindi comedy Reels channel. Score each joke 1-10 for how hard a 20-35 year
 old Indian would laugh AND send it to a specific friend or the family group saying "ye toh apne ghar ki baat hai".
 Scale: old, predictable or a known chutkula retold = 2-4; mild smile = 5; real laugh = 6-7; laugh out loud and
-share = 8; can't stop laughing = 9-10. Longer than 30 words or a punchline over 10 words: minus 2. USE THE WHOLE SCALE: at most 2 jokes may score 8 or more, and give the
+share = 8; can't stop laughing = 9-10. Longer than 34 words or a punchline over 10 words: minus 2. USE THE WHOLE SCALE: at most 2 jokes may score 8 or more, and give the
 jokes different scores wherever you can tell them apart.
-Relatability is half the score. Wholesome or toothless = 5 at most. Crime, violence, organ trades, poisoning or
+Relatability is half the score; stiff, written-sounding dialogue loses 1. Wholesome or toothless = 5 at most. Crime, violence, organ trades, poisoning or
 absurd scams = 4 at most. Reward surprise, a savage truth, brevity and a punchline that lands in the last words;
 punish jokes that are explained, preachy, unclear without context, or that break these limits: suicide/self-harm,
 sexual content or innuendo, slurs, religion, caste, politics, body-shaming, real people.

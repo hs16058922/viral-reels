@@ -24,14 +24,15 @@ const cameraX = (p: ReelProps, f: number) => {
 };
 
 const Hook: React.FC<{ text: string; f: number; fps: number; until: number }> = ({ text, f, fps, until }) => {
-  if (f > until + 8) return null;
+  // Big teaser first, then it shrinks to a small title strip that stays up (viewers who keep watching are still
+  // promised the payoff).
   const pop = spring({ frame: f, fps, config: { damping: 9, stiffness: 160 } });
-  const out = interpolate(f, [until, until + 8], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  const small = interpolate(f, [until, until + 8], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
   return (
-    <div style={{ position: "absolute", top: 170, left: 50, right: 50, display: "flex", justifyContent: "center", opacity: out }}>
+    <div style={{ position: "absolute", top: 170 - 90 * small, left: 50, right: 50, display: "flex", justifyContent: "center" }}>
       <div
         style={{
-          transform: `scale(${0.8 + 0.2 * pop}) rotate(${-2 + Math.sin(f / 8)}deg)`,  // readable from frame 0
+          transform: `scale(${(0.8 + 0.2 * pop) * (1 - 0.45 * small)}) rotate(${(-2 + Math.sin(f / 8)) * (1 - small)}deg)`,
           background: "#ffd23f",
           color: "#1a1a1a",
           border: "8px solid #1a1a1a",
