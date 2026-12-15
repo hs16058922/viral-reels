@@ -849,5 +849,31 @@
   "end_sound": "crowd_laugh",
   "seconds": 16.1,
   "date": "2026-12-14"
+ },
+ {
+  "id": "papi_jethani_ke_bartan_12150135",
+  "world": "saas_bahu",
+  "punch_at": 5.8,
+  "title": "पाप धोने के बर्तन",
+  "place": "kitchen",
+  "theme": "family dark roast",
+  "joke_style": "sarcastic family twist",
+  "names": [
+   "सुनीता",
+   "मीना"
+  ],
+  "voices": [
+   "mummy",
+   "phone_call"
+  ],
+  "punchline": "आपके पुराने पाप जो धोने हैं!",
+  "tts": "gemini",
+  "engine": "savage_reply",
+  "score": 8,
+  "hook_text": "पुण्य के नाम पर धोखा?",
+  "cover_text": "इतना बड़ा ढोंग?",
+  "end_sound": "evil_crowd_laugh",
+  "seconds": 8.7,
+  "date": "2026-12-15"
  }
 ]

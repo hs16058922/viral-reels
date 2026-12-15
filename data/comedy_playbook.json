@@ -1,32 +1,32 @@
 {
  "confidence": "high",
- "evidence": "Average watch time hits a ceiling between 9.0 and 11.0 seconds across all worlds. Keeping video length between 11 and 12.5 seconds pushes reached_punch above 0.95 and watch-through to 65-70%, whereas runtimes above 14 seconds cause immediate completion drops below 55%.",
+ "evidence": "Average watch time hard-caps at 7-11 seconds across all genres. Clips at 10-11.5 seconds hit 0.65-0.69 watch-through and near 1.0 reached_punch, whereas scripts over 15 seconds drag completion down to 52-57% regardless of topic.",
  "lean_into": [
-  "Deliver the punchline cleanly before second 10 so the comedic payload lands inside peak retention.",
-  "Structure setups strictly in three snappy beats: high-stakes accusation (0-3s), straight-man pushback (3-7s), dark reality-check punchline (7-10s).",
-  "Keep character lines under 12 Hindi words per turn to maintain rapid TTS momentum without dead air.",
-  "Make the punchline character casually unapologetic about their shamelessness rather than defensive.",
-  "Root the dark twist in petty, recognizable social boundary violations (dumping blame, saving face, opportunistic laziness).",
-  "Cut video instantly on the punchline line with an evil laugh or sting to trigger frictionless automatic loops."
+  "Deliver the punchline by second 8-9 so average retention (6.5-10s) fully catches the comedic pay-off.",
+  "Tight 3-beat rhythm: sharp accusation (0-2s), futile defense (2-5s), shamelessly selfish twist (5-8s).",
+  "Casually unrepentant characters who expose their petty opportunism with complete straight-faced confidence.",
+  "Everyday domestic friction (stealing credit, weaponized guilt, selective fairness, shifting blame).",
+  "Immediate audio cutoff and evil crowd sting right on the punchline word to trigger auto-replays.",
+  "Snappy TTS dialogue capped at 8-10 words per turn to prevent pacing drag."
  ],
  "avoid": [
-  "Video durations exceeding 13 seconds, which reliably drag watch-through below 60%.",
-  "Repetitive itemized bills, UPI screenshots, and rupee-math setups that turn distinct worlds into the same joke formula.",
-  "Hospital, ICU, and clinical mortality themes that repel casual viewers and trigger moderation flags.",
-  "Conversational filler, pleasantries, or scene setup before establishing the central conflict.",
-  "Explanatory taglines or secondary punchline dialogue after the comedic shock has already hit."
+  "Runtimes over 12 seconds, which mathematically guarantee viewers drop before reached_punch.",
+  "Repetitive UPI, split bills, and rupee-calculation formulas that dilute comedy into repetitive math.",
+  "Hospital, organ donation, disease, or cemetery tropes that risk moderation suppressions.",
+  "Opening conversational runway or contextual setup; never start with 'suno' or polite greetings.",
+  "Post-punchline commentary or character reactions that ruin the replay loop."
  ],
  "trending_angles": [
-  "Shaadi Buffet Tactics: A guest openly calculating buffet plates to ensure they consume more value than the shagun envelope cash.",
-  "Borrowed Vehicle Return: A roommate returning a bike on pure reserve claiming they conserved engine life by coasting downhill.",
-  "Society Parking Usurpation: A neighbor parking diagonally across two slots claiming they are 'protecting' the other spot from bad drivers.",
-  "Workplace Favor Delegation: A senior colleague dumping weekend work on an intern framed as a 'leadership testing opportunity'.",
-  "Family WhatsApp Exile: An uncle stealthily removing extended cousins from the family group just before final holiday bookings to avoid freeloaders."
+  "Office Credit Hijack: A colleague presenting a teammate's late-night slide deck to the boss as 'a mentorship exercise in fixing bad work'.",
+  "Family WhatsApp Drama: A relative muting the family group for months, only unmuting to post a critical critique of someone's cooking.",
+  "Borrowing With Intent: A friend borrowing an outfit for an interview, openly admitting they'll return it unwashed so the owner has to dry-clean it.",
+  "Selective Chores: A sibling volunteering for the one easiest chore solely to legally excuse themselves from helping with everything else.",
+  "Neighborhood Courtesy: A neighbor returning borrowed sugar or tools only when they need to inspect why the other flat bought new appliances."
  ],
- "hook_advice": "Start mid-sentence with an indignant accusation confronting someone caught red-handed in a brazen social taboo.",
- "cover_advice": "Use a bold 3-4 word Hindi accusation highlighting outrageous audacity or social hypocrisy.",
+ "hook_advice": "Start mid-argument with an aggressive moral accusation that forces the viewer to stick around to see who is wrong.",
+ "cover_advice": "Use a punchy 3-word accusation exposing shameless audacity or hypocrisy in clean Hindi.",
  "ideal_seconds": 11,
- "caption_advice": "Tag that one shameless person who would do this with a straight face 💀👇 #hindicomedy #darkhumour",
- "updated": "2026-12-14T16:22+00:00",
- "reels_analysed": 27
+ "caption_advice": "Aise besharam logon ko tag karo jo seedhe munh sach bolte hain 💀👇 #darkhumour #hindicomedy",
+ "updated": "2026-12-15T01:32+00:00",
+ "reels_analysed": 28
 }
