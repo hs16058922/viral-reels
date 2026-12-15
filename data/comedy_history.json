@@ -875,5 +875,31 @@
   "end_sound": "evil_crowd_laugh",
   "seconds": 8.7,
   "date": "2026-12-15"
+ },
+ {
+  "id": "sharma_ji_ka_sanskar_12150815",
+  "world": "family",
+  "punch_at": 7.0,
+  "title": "पचास बीघा ज़मीन का चक्कर",
+  "place": "living_room",
+  "theme": "father son property roast",
+  "joke_style": "savage family roast",
+  "names": [
+   "मदन लाल",
+   "बंटी"
+  ],
+  "voices": [
+   "desi_papa",
+   "naughty_boy"
+  ],
+  "punchline": "क्योंकि उनके पास पचास बीघा ज़मीन है!",
+  "tts": "gemini",
+  "engine": "kid_no_filter",
+  "score": 8,
+  "hook_text": "पैर छूने का असली राज़!",
+  "cover_text": "शर्मा जी के संस्कार!",
+  "end_sound": "evil_crowd_laugh",
+  "seconds": 10.8,
+  "date": "2026-12-15"
  }
 ]

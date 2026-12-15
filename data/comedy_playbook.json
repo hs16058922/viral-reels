@@ -1,32 +1,31 @@
 {
  "confidence": "high",
- "evidence": "Average watch time hard-caps at 7-11 seconds across all genres. Clips at 10-11.5 seconds hit 0.65-0.69 watch-through and near 1.0 reached_punch, whereas scripts over 15 seconds drag completion down to 52-57% regardless of topic.",
+ "evidence": "Reels under 13 seconds consistently achieve 0.65-0.70 watch-through and high completion rates, whereas scripts stretching past 16 seconds drop retention to ~0.52. High-performing content relies on shameless relational hypocrisy (relatives, money audit, office drama) rather than repeating identical bill-split formulas.",
  "lean_into": [
-  "Deliver the punchline by second 8-9 so average retention (6.5-10s) fully catches the comedic pay-off.",
-  "Tight 3-beat rhythm: sharp accusation (0-2s), futile defense (2-5s), shamelessly selfish twist (5-8s).",
-  "Casually unrepentant characters who expose their petty opportunism with complete straight-faced confidence.",
-  "Everyday domestic friction (stealing credit, weaponized guilt, selective fairness, shifting blame).",
-  "Immediate audio cutoff and evil crowd sting right on the punchline word to trigger auto-replays.",
-  "Snappy TTS dialogue capped at 8-10 words per turn to prevent pacing drag."
+  "Deliver the core punchline between seconds 8 and 10 to ensure retention catches the full punchline.",
+  "Structure characters with unapologetic self-interest who state their dark motives with complete deadpan confidence.",
+  "Ground jokes in relatable Indian domestic scenarios: manipulative relatives, workplace credit-stealing, and petty scorekeeping.",
+  "Keep TTS dialogue turns capped under 8 words to maintain rapid pacing.",
+  "Cut audio immediately on the punchline keyword paired with a sharp sound sting to trigger auto-replays."
  ],
  "avoid": [
-  "Runtimes over 12 seconds, which mathematically guarantee viewers drop before reached_punch.",
-  "Repetitive UPI, split bills, and rupee-calculation formulas that dilute comedy into repetitive math.",
-  "Hospital, organ donation, disease, or cemetery tropes that risk moderation suppressions.",
-  "Opening conversational runway or contextual setup; never start with 'suno' or polite greetings.",
-  "Post-punchline commentary or character reactions that ruin the replay loop."
+  "Scripts longer than 13 seconds that push the punchline past the core audience watch duration.",
+  "Repetitive split-bill or UPI rupee calculation formulas that dilute comedic variety.",
+  "Over-indexing on medical, ICU, or funeral themes that trigger content fatigue or platform flags.",
+  "Introductory greetings or polite context-building that delay conflict past second 2.",
+  "Post-punchline character commentary or extended laughter that ruins the replay loop."
  ],
  "trending_angles": [
-  "Office Credit Hijack: A colleague presenting a teammate's late-night slide deck to the boss as 'a mentorship exercise in fixing bad work'.",
-  "Family WhatsApp Drama: A relative muting the family group for months, only unmuting to post a critical critique of someone's cooking.",
-  "Borrowing With Intent: A friend borrowing an outfit for an interview, openly admitting they'll return it unwashed so the owner has to dry-clean it.",
-  "Selective Chores: A sibling volunteering for the one easiest chore solely to legally excuse themselves from helping with everything else.",
-  "Neighborhood Courtesy: A neighbor returning borrowed sugar or tools only when they need to inspect why the other flat bought new appliances."
+  "Relative Favor Audit: A distant uncle asking for free expert advice, admitting he only called because hired help costs money.",
+  "Workplace Credit Steal: A coworker presenting a teammate's slides to the boss as a 'mentorship exercise in fixing flawed work'.",
+  "Wedding Gift Grading: A host checking gift envelopes at the entrance to assign dinner table seating based on amount.",
+  "Borrowed Vehicle Tax: A friend returning a borrowed vehicle empty, arguing the wear-and-tear discount covers the petrol.",
+  "Selective Family Chores: A sibling taking the single easiest task to excuse themselves from helping with everything else."
  ],
- "hook_advice": "Start mid-argument with an aggressive moral accusation that forces the viewer to stick around to see who is wrong.",
- "cover_advice": "Use a punchy 3-word accusation exposing shameless audacity or hypocrisy in clean Hindi.",
- "ideal_seconds": 11,
- "caption_advice": "Aise besharam logon ko tag karo jo seedhe munh sach bolte hain 💀👇 #darkhumour #hindicomedy",
- "updated": "2026-12-15T01:32+00:00",
- "reels_analysed": 28
+ "hook_advice": "Start mid-confrontation with a bold moral accusation or audacious demand within the first 2 seconds.",
+ "cover_advice": "Use 3-4 words of punchy text exposing shameless hypocrisy or betrayal in clear Hindi.",
+ "ideal_seconds": 11.5,
+ "caption_advice": "Tag karo us besharam dost ko jo aisi hi logic deta hai 💀👇 #darkhumour #hindicomedy",
+ "updated": "2026-12-15T08:08+00:00",
+ "reels_analysed": 29
 }
