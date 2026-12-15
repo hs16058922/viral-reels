@@ -85,7 +85,12 @@
 "/photo-gallery/humour/doctor-patient-jokes-in-hindi-doctor-patient-viral-chutkule-in-hindi-2026-12-14",
 "/photo-gallery/humour/funny-jokes-in-hindi-saas-bahu-jokes-in-hindi-latest-jokes-in-hindi-2026-12-14",
 "/photo-gallery/humour/father-son-jokes-in-hindi-baap-beta-jokes-funniest-jokes-dad-jokes-2026-12-14",
-"/photo-gallery/humour/jokes-in-hindi-devar-bhabhi-jokes-in-hindi-devar-bhabhi-chutkule-in-hindi-best-jokes-2026-12-14"
+"/photo-gallery/humour/jokes-in-hindi-devar-bhabhi-jokes-in-hindi-devar-bhabhi-chutkule-in-hindi-best-jokes-2026-12-14",
+"/photo-gallery/humour/jokes-in-hindi-bhaiya-bhabhi-jokes-in-hindi-majedar-chutkule-in-hindi-latest-jokes-2026-12-15",
+"/photo-gallery/humour/doctor-patient-devrani-jethani-brother-sister-comedy-hindi-jokes-goes-viral-on-internet-2026-12-15",
+"/photo-gallery/humour/saas-bahu-boyfriend-girlfriend-milkman-lady-hilarious-jokes-goes-viral-on-internet-2026-12-15",
+"/photo-gallery/humour/landlord-tenant-husband-wife-doctor-patient-boyfriend-girlfriend-hilarious-jokes-goes-viral-2026-12-15",
+"/photo-gallery/humour/landlord-tenant-husband-wife-teacher-student-baba-lady-jokes-goes-viral-on-internet-2026-12-15"
 ],
 "jokes": [
 {
@@ -4226,6 +4231,230 @@
 ],
 "src": "/photo-gallery/humour/jokes-in-hindi-devar-bhabhi-jokes-in-hindi-devar-bhabhi-chutkule-in-hindi-best-jokes-2026-12-14",
 "added": "2026-12-14",
+"used": false
+},
+{
+"id": "5173dbfe74d2",
+"world": "siblings",
+"lines": [
+"भाभी- बताओ जी, मैं कैसी लग रही हूं?",
+"भैया- बिल्कुल चांद जैसी।",
+"भाभी- सच में?",
+"भैया- हां, बस थोड़ा दाग कम होते तो और अच्छी लगती।"
+],
+"src": "/photo-gallery/humour/jokes-in-hindi-bhaiya-bhabhi-jokes-in-hindi-majedar-chutkule-in-hindi-latest-jokes-2026-12-15",
+"added": "2026-12-15",
+"used": false
+},
+{
+"id": "e9ee4600df27",
+"world": "siblings",
+"lines": [
+"भाभी- शादी से पहले आप कहते थे कि मेरे लिए चांद-तारे तोड़ लाऊंगा।",
+"भैया- हां तो?",
+"भाभी- अब क्या हुआ?",
+"भैया- अब बिजली का बिल देखकर घर का बल्ब भी नहीं तोड़ पा रहा हूं।",
+"कॉमेडी जोक्स: सास- बहू तुम्हारे मायके में भी इतना काम होता है? बहू का जवाब सुनकर हंसते-हंसते हो जाएंगे लोटपोट"
+],
+"src": "/photo-gallery/humour/jokes-in-hindi-bhaiya-bhabhi-jokes-in-hindi-majedar-chutkule-in-hindi-latest-jokes-2026-12-15",
+"added": "2026-12-15",
+"used": false
+},
+{
+"id": "3f0a9159aab3",
+"world": "siblings",
+"lines": [
+"भाभी- जी, मेरी कौन-सी बात आपको सबसे अच्छी लगती है?",
+"भैया- तुम्हारी सारी बातें।",
+"भाभी- और सबसे बुरी?",
+"भैया- जब तुम पूछती हो कि मेरी कौन-सी बात अच्छी लगती है।",
+"देसी जोक्स: डॉक्टर- आप रोज कितने घंटे मोबाइल चलाते हैं? मरीज का जवाब सुनकर ठहाके लगाने को हो जाएंगे मजबूर"
+],
+"src": "/photo-gallery/humour/jokes-in-hindi-bhaiya-bhabhi-jokes-in-hindi-majedar-chutkule-in-hindi-latest-jokes-2026-12-15",
+"added": "2026-12-15",
+"used": false
+},
+{
+"id": "b328f6d4fa26",
+"world": "siblings",
+"lines": [
+"भैया- भगवान से एक ही दुआ मांगी थी कि मुझे खूबसूरत बीवी मिले।",
+"भाभी- फिर क्या हुआ?",
+"भैया- भगवान ने खूबसूरत बीवी दे दी, लेकिन उसकी हर बात मानने की सजा भी दे दी।"
+],
+"src": "/photo-gallery/humour/jokes-in-hindi-bhaiya-bhabhi-jokes-in-hindi-majedar-chutkule-in-hindi-latest-jokes-2026-12-15",
+"added": "2026-12-15",
+"used": false
+},
+{
+"id": "2adb749f83c1",
+"world": "doctor",
+"lines": [
+"मरीज - डॉक्टर साहब, मुझे लगता है कि मैं अदृश्य हो गया हूं।",
+"डॉक्टर - कौन बोल रहा है? मुझे तो कोई दिखाई नहीं दे रहा!",
+"मरीज - अरे वाह डॉक्टर साहब, आप तो बड़े होशियार हैं!"
+],
+"src": "/photo-gallery/humour/doctor-patient-devrani-jethani-brother-sister-comedy-hindi-jokes-goes-viral-on-internet-2026-12-15",
+"added": "2026-12-15",
+"used": false
+},
+{
+"id": "1ae0baedd140",
+"world": "doctor",
+"lines": [
+"जेठानी - छोटी, तुम्हारी जिंदगी में सबसे बड़ी खुशी क्या है?",
+"देवरानी - जब घर में सब लोग मेरी तारीफ करते हैं।",
+"जेठानी - और सबसे बड़ा दुख?",
+"देवरानी - जब तारीफ करने के बाद अगला काम भी मुझे ही दे देते हैं!"
+],
+"src": "/photo-gallery/humour/doctor-patient-devrani-jethani-brother-sister-comedy-hindi-jokes-goes-viral-on-internet-2026-12-15",
+"added": "2026-12-15",
+"used": false
+},
+{
+"id": "71857224dacd",
+"world": "doctor",
+"lines": [
+"जेठानी - छोटी, महीने के आखिर में तुम्हारे पास पैसे बचते हैं?",
+"देवरानी - नहीं दीदी।",
+"जेठानी - तो खर्च कैसे चलाती हो?",
+"देवरानी - महीने की शुरुआत में पति से पैसे लेती हूं और महीने के आखिर में उन्हें बताती हूं कि पैसे कहां गए!"
+],
+"src": "/photo-gallery/humour/doctor-patient-devrani-jethani-brother-sister-comedy-hindi-jokes-goes-viral-on-internet-2026-12-15",
+"added": "2026-12-15",
+"used": false
+},
+{
+"id": "98138b847788",
+"world": "saas_bahu",
+"lines": [
+"सास- बहू, तुम्हारे मायके में भी इतना काम होता है?",
+"बहू - नहीं मम्मी जी।",
+"सास - तो वहां तुम क्या करती थीं?",
+"बहू - वहां तो मैं मेहमान थी, यहां तो स्थायी कर्मचारी हूं!"
+],
+"src": "/photo-gallery/humour/saas-bahu-boyfriend-girlfriend-milkman-lady-hilarious-jokes-goes-viral-on-internet-2026-12-15",
+"added": "2026-12-15",
+"used": false
+},
+{
+"id": "4698d98e2659",
+"world": "saas_bahu",
+"lines": [
+"सास - बहू, मैंने तुम्हें कल क्या कहा था?",
+"बहू - मम्मी जी, आपने कहा था कि घर में मेरी कोई नहीं सुनता।",
+"सास - तो आज क्या कर रही हो?",
+"बहू - वही बात याद रखकर चुप बैठी हूं!"
+],
+"src": "/photo-gallery/humour/saas-bahu-boyfriend-girlfriend-milkman-lady-hilarious-jokes-goes-viral-on-internet-2026-12-15",
+"added": "2026-12-15",
+"used": false
+},
+{
+"id": "91f020f1cdcf",
+"world": "saas_bahu",
+"lines": [
+"महिला - भैया, आज से मुझे आधा दूध देना।",
+"दूधवाला - जी मैडम, लेकिन क्यों?",
+"महिला - घर में दूध ज्यादा बच जाता है।",
+"दूधवाला - कोई बात नहीं मैडम, आधा दूध दूंगा और बिल पूरा बनाऊंगा।",
+"महिला - वो कैसे?",
+"दूधवाला - ताकि दूध बचाने की आपकी मेहनत का पूरा सम्मान हो!"
+],
+"src": "/photo-gallery/humour/saas-bahu-boyfriend-girlfriend-milkman-lady-hilarious-jokes-goes-viral-on-internet-2026-12-15",
+"added": "2026-12-15",
+"used": false
+},
+{
+"id": "e05b0df71fa4",
+"world": "pati_patni",
+"lines": [
+"मकान मालकिन- बेटा तुम दो महीने से किराया नहीं हो रहे हो।",
+"आरव- आंटी मैं जल्द ही आपको पूरा किराया दे दूंगा।",
+"मकान मालकिन- ये तो मैं पिछले दो महीने से सुन रही हूं।",
+"आरव- आंटी दो महीने और सुन लीजिए प्लीज।"
+],
+"src": "/photo-gallery/humour/landlord-tenant-husband-wife-doctor-patient-boyfriend-girlfriend-hilarious-jokes-goes-viral-2026-12-15",
+"added": "2026-12-15",
+"used": false
+},
+{
+"id": "416daf587594",
+"world": "pati_patni",
+"lines": [
+"बॉयफ्रेंड- तुम्हें पता है मैं तुम्हारे लिए क्या कर सकता हूं।",
+"गर्लफ्रेंड- नहीं, बताओ जरा।",
+"बॉयफ्रेंड- चांद-तारे तोड़कर ला सकता हूं।",
+"गर्लफ्रेंड- अरे तुम अपनी मम्मी से हमारे बारे में बात करो न।",
+"बॉयफ्रेंड- यार डील तो चांद-तारे तोड़ने की हुई थी। मम्मी बीच में कहां से आ गई।"
+],
+"src": "/photo-gallery/humour/landlord-tenant-husband-wife-doctor-patient-boyfriend-girlfriend-hilarious-jokes-goes-viral-2026-12-15",
+"added": "2026-12-15",
+"used": false
+},
+{
+"id": "aa2230713fb1",
+"world": "pati_patni",
+"lines": [
+"डॉक्टर- तुमने दवाई खाई फिर भी तुम्हारी बीमारी कम क्यों नहीं हुई।",
+"मरीज- सर आपने दो बार दवाई खाने को बोला था, मैंने भी वैसे ही खाई है।",
+"डॉक्टर - दो बार कैसे खाई है मुझे समझाओ।",
+"मरीज- सर, दो दिन में एक बार तो हो गई न दोबार।"
+],
+"src": "/photo-gallery/humour/landlord-tenant-husband-wife-doctor-patient-boyfriend-girlfriend-hilarious-jokes-goes-viral-2026-12-15",
+"added": "2026-12-15",
+"used": false
+},
+{
+"id": "0a9b91892de1",
+"world": "pati_patni",
+"lines": [
+"मालकिन- तुम छुट्टी बहुत लेती हो और काम ठीक नहीं करती हो।",
+"कामवाली- मैडम काम तो आप भी नहीं करती हैं, मैं कुछ कहती हूं क्या?",
+"मालकिन- तुम्हें क्या पता मेरे पास कितना काम है।",
+"कामवाली- हां, घरवालों की चुगली करना भी बहुत जरूरी काम है, इसका तो मुझे समय ही नहीं मिलता है।"
+],
+"src": "/photo-gallery/humour/landlord-tenant-husband-wife-doctor-patient-boyfriend-girlfriend-hilarious-jokes-goes-viral-2026-12-15",
+"added": "2026-12-15",
+"used": false
+},
+{
+"id": "eb922e39ed17",
+"world": "pati_patni",
+"lines": [
+"पति- तुम्हें खाने की क्लास ले लेनी चाहिए। खाना अच्छा नहीं बना पा रही हो।",
+"पत्नी- तुम्हें भी दूसरी नौकरी तलाश लेनी चाहिए, खर्चा दे नहीं पा रहे हो।",
+"पति- तुम्हे पैसों की क्या जरूरत, जो मांगती हो मिल तो जाता है।",
+"पत्नी- तुम्हें भी अच्छे खाने की क्या जरूरत, जो बोलते हो बन तो जाता है।"
+],
+"src": "/photo-gallery/humour/landlord-tenant-husband-wife-teacher-student-baba-lady-jokes-goes-viral-on-internet-2026-12-15",
+"added": "2026-12-15",
+"used": false
+},
+{
+"id": "d59291a1a7df",
+"world": "pati_patni",
+"lines": [
+"मोनू - क्या कर रहे हो भाई?",
+"सोनू - खा रहा हूं भाई..",
+"मोनू - अकेले-अकेले...?",
+"सोनू - अबे बीवी से ताने खा रहा हूं, आजा तू भी खा ले...!!!"
+],
+"src": "/photo-gallery/humour/landlord-tenant-husband-wife-teacher-student-baba-lady-jokes-goes-viral-on-internet-2026-12-15",
+"added": "2026-12-15",
+"used": false
+},
+{
+"id": "06d15f5fded2",
+"world": "pati_patni",
+"lines": [
+"मकान मालिक - घर में क्या-क्या सुविधाएं चाहिए तुम्हें?",
+"किराएदार - बस अच्छी धूप, खुली हवा और शांति चाहिए।",
+"मकान मालिक - और कुछ?",
+"किराएदार - जी, किराया थोड़ा कम और मकान मालिक थोड़ा दूर चाहिए!"
+],
+"src": "/photo-gallery/humour/landlord-tenant-husband-wife-teacher-student-baba-lady-jokes-goes-viral-on-internet-2026-12-15",
+"added": "2026-12-15",
 "used": false
 }
 ]
