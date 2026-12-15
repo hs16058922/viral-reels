@@ -1,31 +1,32 @@
 {
  "confidence": "high",
- "evidence": "Reels between 10.5 and 12.5 seconds achieve peak watch-through (0.63-0.70) and reached_punch rates up to 0.98, whereas scripts past 16 seconds suffer retention drops to ~0.52. High-performing content centers on unapologetic relational hypocrisy across family, money, and workplace dynamics.",
+ "evidence": "Reels under 13 seconds consistently achieve reached_punch scores of 0.96-0.98, whereas 16s+ scripts lose 45% of viewers before the joke lands. Relational worlds like 'Love' and 'Kids' show the highest engagement and share potential in current niche data.",
  "lean_into": [
-  "Cap script duration strictly between 11.0 and 12.5 seconds so the punchline lands before second 10.",
-  "Use deadpan, zero-filter characters (like blunt kids or unapologetic elders) to state dark motives casually.",
-  "Focus on relatable Indian domestic conflicts like family double standards, workplace credit-stealing, and petty self-interest.",
-  "Keep TTS dialogue turns short (under 7 words) to maintain rapid back-and-forth momentum.",
-  "End audio precisely on the punchline keyword with a punchy sting to drive immediate replays."
+  "Strictly cap total duration at 12 seconds to ensure the punchline finishes before the average drop-off point.",
+  "Focus on 'Relational Betrayal'—characters choosing minor personal gain over long-term bonds (Love, Siblings, Friends).",
+  "Use 'The Shameless Truth' engine: a character admits a dark motive casually rather than hiding it.",
+  "Keep dialogue to maximum 3 turns (Hook -> Build -> Punch) to maintain rapid pacing.",
+  "Leverage 'Kids with No Filter' or 'Savage Elders' to deliver the most offensive logic.",
+  "Cut audio within 0.2s of the punchline keyword to force an immediate replay loop."
  ],
  "avoid": [
-  "Scripts running over 15 seconds that push the punchline beyond average user watch duration.",
-  "Repetitive split-bill or UPI calculations that make different worlds feel like the same joke.",
-  "Over-indexing on hospital or ICU settings that cause thematic fatigue.",
-  "Polite context-building or intro greetings that delay the hook past second 2.",
-  "Post-punchline character reactions or lingering audio that break the replay loop."
+  "Scripts exceeding 14 seconds that delay the punchline past the 10-second mark.",
+  "Hospital, ICU, or funeral settings for the next 5 posts to prevent thematic fatigue.",
+  "Introductory greetings or 'context setting'—start the Reel mid-argument.",
+  "Formulaic 'UPI/Bill' jokes; focus on emotional or social hypocrisy instead.",
+  "Characters acting surprised by the dark punchline; deadpan acceptance is funnier."
  ],
  "trending_angles": [
-  "Family Obligation Audit: A relative demanding free expert work while charging for minor domestic favors.",
-  "Workplace Delegation Trap: A coworker passing off their risky task as a 'growth opportunity' for a junior.",
-  "Sibling Scorekeeping: A sibling bringing up a 5-year-old favor to excuse themselves from basic house chores.",
-  "Borrowed Item Durability: A friend returning something broken and claiming they 'tested its limits for your safety'.",
-  "Fake Sympathy Neighbor: A neighbor offering concern purely to collect gossip for the building society group."
+  "Ex-Investment Recovery: Asking for a specific gift back because the new partner would 'look better in it'.",
+  "Wedding Gift Audit: A guest openly calculating the plate cost before deciding the envelope amount.",
+  "Parental Coaching: A parent scolding a kid for a lie that the parent actually instructed them to tell.",
+  "Inheritance Impatience: A relative 'measuring the curtains' in a room while the owner is only mildly sick.",
+  "Friendship Convenience: A friend admitting they only invited someone to split the petrol or parking cost."
  ],
- "hook_advice": "Start mid-argument with a shocking moral accusation or outrageous demand within the first 2 seconds.",
- "cover_advice": "Expose the shameless hypocrisy or betrayal in 3-4 bold, punchy Hindi words.",
+ "hook_advice": "Start with a direct, shocking moral accusation or a blatant admission of a selfish motive in the first 1.5 seconds.",
+ "cover_advice": "Highlight a 'Shameless Betrayal' or 'Hidden Motive' using 3-4 bold Hindi words (e.g., 'दोस्ती में इतना धोखा?').",
  "ideal_seconds": 11.5,
- "caption_advice": "Tag us besharam ko jo aisi exact reasoning deta hai 💀👇 #darkhumour #hindicomedy #desimemes",
- "updated": "2026-12-15T13:37+00:00",
+ "caption_advice": "Tag us 'besharam' dost ko jo yeh sach bolne ki himmat rakhta hai 💀👇 #darkhumour #hindicomedy #desimemes",
+ "updated": "2026-12-15T20:53+00:00",
  "reels_analysed": 30
 }
