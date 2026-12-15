@@ -1,31 +1,31 @@
 {
  "confidence": "high",
- "evidence": "Reels under 13 seconds consistently achieve 0.65-0.70 watch-through and high completion rates, whereas scripts stretching past 16 seconds drop retention to ~0.52. High-performing content relies on shameless relational hypocrisy (relatives, money audit, office drama) rather than repeating identical bill-split formulas.",
+ "evidence": "Reels between 10.5 and 12.5 seconds achieve peak watch-through (0.63-0.70) and reached_punch rates up to 0.98, whereas scripts past 16 seconds suffer retention drops to ~0.52. High-performing content centers on unapologetic relational hypocrisy across family, money, and workplace dynamics.",
  "lean_into": [
-  "Deliver the core punchline between seconds 8 and 10 to ensure retention catches the full punchline.",
-  "Structure characters with unapologetic self-interest who state their dark motives with complete deadpan confidence.",
-  "Ground jokes in relatable Indian domestic scenarios: manipulative relatives, workplace credit-stealing, and petty scorekeeping.",
-  "Keep TTS dialogue turns capped under 8 words to maintain rapid pacing.",
-  "Cut audio immediately on the punchline keyword paired with a sharp sound sting to trigger auto-replays."
+  "Cap script duration strictly between 11.0 and 12.5 seconds so the punchline lands before second 10.",
+  "Use deadpan, zero-filter characters (like blunt kids or unapologetic elders) to state dark motives casually.",
+  "Focus on relatable Indian domestic conflicts like family double standards, workplace credit-stealing, and petty self-interest.",
+  "Keep TTS dialogue turns short (under 7 words) to maintain rapid back-and-forth momentum.",
+  "End audio precisely on the punchline keyword with a punchy sting to drive immediate replays."
  ],
  "avoid": [
-  "Scripts longer than 13 seconds that push the punchline past the core audience watch duration.",
-  "Repetitive split-bill or UPI rupee calculation formulas that dilute comedic variety.",
-  "Over-indexing on medical, ICU, or funeral themes that trigger content fatigue or platform flags.",
-  "Introductory greetings or polite context-building that delay conflict past second 2.",
-  "Post-punchline character commentary or extended laughter that ruins the replay loop."
+  "Scripts running over 15 seconds that push the punchline beyond average user watch duration.",
+  "Repetitive split-bill or UPI calculations that make different worlds feel like the same joke.",
+  "Over-indexing on hospital or ICU settings that cause thematic fatigue.",
+  "Polite context-building or intro greetings that delay the hook past second 2.",
+  "Post-punchline character reactions or lingering audio that break the replay loop."
  ],
  "trending_angles": [
-  "Relative Favor Audit: A distant uncle asking for free expert advice, admitting he only called because hired help costs money.",
-  "Workplace Credit Steal: A coworker presenting a teammate's slides to the boss as a 'mentorship exercise in fixing flawed work'.",
-  "Wedding Gift Grading: A host checking gift envelopes at the entrance to assign dinner table seating based on amount.",
-  "Borrowed Vehicle Tax: A friend returning a borrowed vehicle empty, arguing the wear-and-tear discount covers the petrol.",
-  "Selective Family Chores: A sibling taking the single easiest task to excuse themselves from helping with everything else."
+  "Family Obligation Audit: A relative demanding free expert work while charging for minor domestic favors.",
+  "Workplace Delegation Trap: A coworker passing off their risky task as a 'growth opportunity' for a junior.",
+  "Sibling Scorekeeping: A sibling bringing up a 5-year-old favor to excuse themselves from basic house chores.",
+  "Borrowed Item Durability: A friend returning something broken and claiming they 'tested its limits for your safety'.",
+  "Fake Sympathy Neighbor: A neighbor offering concern purely to collect gossip for the building society group."
  ],
- "hook_advice": "Start mid-confrontation with a bold moral accusation or audacious demand within the first 2 seconds.",
- "cover_advice": "Use 3-4 words of punchy text exposing shameless hypocrisy or betrayal in clear Hindi.",
+ "hook_advice": "Start mid-argument with a shocking moral accusation or outrageous demand within the first 2 seconds.",
+ "cover_advice": "Expose the shameless hypocrisy or betrayal in 3-4 bold, punchy Hindi words.",
  "ideal_seconds": 11.5,
- "caption_advice": "Tag karo us besharam dost ko jo aisi hi logic deta hai 💀👇 #darkhumour #hindicomedy",
- "updated": "2026-12-15T08:08+00:00",
- "reels_analysed": 29
+ "caption_advice": "Tag us besharam ko jo aisi exact reasoning deta hai 💀👇 #darkhumour #hindicomedy #desimemes",
+ "updated": "2026-12-15T13:37+00:00",
+ "reels_analysed": 30
 }

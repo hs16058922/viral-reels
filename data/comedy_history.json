@@ -901,5 +901,31 @@
   "end_sound": "evil_crowd_laugh",
   "seconds": 10.8,
   "date": "2026-12-15"
+ },
+ {
+  "id": "exam_fail_friendship_12151401",
+  "world": "school",
+  "punch_at": 8.0,
+  "title": "सच्चा दोस्त या गद्दार?",
+  "place": "classroom",
+  "theme": "exam cheating betrayal",
+  "joke_style": "dark logic",
+  "names": [
+   "आर्यन",
+   "विजय"
+  ],
+  "voices": [
+   "cool_dude",
+   "young_man"
+  ],
+  "punchline": "फिर अगले साल मेरे साथ कौन बैठेगा?",
+  "tts": "gemini",
+  "engine": "escalation",
+  "score": 8,
+  "hook_text": "एग्जाम हॉल में गजब धोखा!",
+  "cover_text": "दोस्त का काला सच",
+  "end_sound": "evil_crowd_laugh",
+  "seconds": 11.9,
+  "date": "2026-12-15"
  }
 ]
