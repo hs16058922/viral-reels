@@ -979,5 +979,31 @@
   "end_sound": "badum",
   "seconds": 12.1,
   "date": "2026-12-16"
+ },
+ {
+  "id": "rishtedaar_ki_chai_12161358",
+  "world": "pati_patni",
+  "punch_at": 8.0,
+  "title": "रिश्तेदारी की चाय",
+  "place": "living_room",
+  "theme": "lazy husband savage wife",
+  "joke_style": "roast twist",
+  "names": [
+   "मुकेश",
+   "पूनम"
+  ],
+  "voices": [
+   "desi_papa",
+   "strict_teacher"
+  ],
+  "punchline": "हाथों को रिश्तेदार समझ के काम पे लगाओ!",
+  "tts": "gemini",
+  "engine": "victim_worse",
+  "score": 8,
+  "hook_text": "मम्मी की चाय पर कलेश!",
+  "cover_text": "रिश्तेदारी का ढोंग!",
+  "end_sound": "sad_trombone",
+  "seconds": 10.9,
+  "date": "2026-12-16"
  }
 ]
