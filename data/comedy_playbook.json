@@ -1,32 +1,32 @@
 {
  "confidence": "high",
- "evidence": "Reels under 13 seconds consistently achieve reached_punch scores of 0.96-0.98, whereas 16s+ scripts lose 45% of viewers before the joke lands. Relational worlds like 'Love' and 'Kids' show the highest engagement and share potential in current niche data.",
+ "evidence": "Scripts under 12 seconds consistently maintain reached_punch between 0.86 and 0.98, whereas 14s+ posts suffer steep drop-offs (reached_punch 0.71-0.72) before the payoff. Relatable social hypocrisy (siblings, office politics, fake friends) sustains 60%+ watch-through without needing morbid hospital tropes.",
  "lean_into": [
-  "Strictly cap total duration at 12 seconds to ensure the punchline finishes before the average drop-off point.",
-  "Focus on 'Relational Betrayal'—characters choosing minor personal gain over long-term bonds (Love, Siblings, Friends).",
-  "Use 'The Shameless Truth' engine: a character admits a dark motive casually rather than hiding it.",
-  "Keep dialogue to maximum 3 turns (Hook -> Build -> Punch) to maintain rapid pacing.",
-  "Leverage 'Kids with No Filter' or 'Savage Elders' to deliver the most offensive logic.",
-  "Cut audio within 0.2s of the punchline keyword to force an immediate replay loop."
+  "Cap overall script length strictly under 11.5 seconds to ensure reached_punch reaches near 1.0.",
+  "Structure as 3 tight beats: Provocation -> Justification -> Shameless Dark Truth.",
+  "Deliver the core punchline by second 9 so drop-off never cuts the joke short.",
+  "Focus on everyday relational hypocrisy where characters prioritize petty comfort over social decency.",
+  "End abruptly on the punchline's final keyword to capture replay loops.",
+  "Use deadpan delivery where neither character acknowledges how morally messed up the punchline is."
  ],
  "avoid": [
-  "Scripts exceeding 14 seconds that delay the punchline past the 10-second mark.",
-  "Hospital, ICU, or funeral settings for the next 5 posts to prevent thematic fatigue.",
-  "Introductory greetings or 'context setting'—start the Reel mid-argument.",
-  "Formulaic 'UPI/Bill' jokes; focus on emotional or social hypocrisy instead.",
-  "Characters acting surprised by the dark punchline; deadpan acceptance is funnier."
+  "Scripts extending beyond 13 seconds that push the punchline past the viewer retention cliff.",
+  "Hospital, ICU, organ, and terminal illness tropes to prevent niche burnout.",
+  "Repetitive bill/UPI calculation formulas; shift to emotional and reputational pettiness.",
+  "Slow introductory exposition—open directly in the middle of an ongoing friction point.",
+  "Over-dramatic reaction sounds or animations that dilute the cold impact of the dark punchline."
  ],
  "trending_angles": [
-  "Ex-Investment Recovery: Asking for a specific gift back because the new partner would 'look better in it'.",
-  "Wedding Gift Audit: A guest openly calculating the plate cost before deciding the envelope amount.",
-  "Parental Coaching: A parent scolding a kid for a lie that the parent actually instructed them to tell.",
-  "Inheritance Impatience: A relative 'measuring the curtains' in a room while the owner is only mildly sick.",
-  "Friendship Convenience: A friend admitting they only invited someone to split the petrol or parking cost."
+  "Office Appraisal Flattery: A junior showering praise on a terrible manager solely to secure festival leave approval.",
+  "Society Parking Politics: A neighbour offering 'free advice' to park elsewhere just to save their own walking distance.",
+  "Borrowed Sibling Stuff: Sibling generously gifting an item back only after discovering it is permanently ruined.",
+  "PTM Report Card Blame: A parent publicly dividing academic credit based strictly on whose side of the family the kid resembles.",
+  "Chai Stall Volunteering: A friend aggressively insisting to pay the chai bill solely because they don't have change for a bigger debt."
  ],
- "hook_advice": "Start with a direct, shocking moral accusation or a blatant admission of a selfish motive in the first 1.5 seconds.",
- "cover_advice": "Highlight a 'Shameless Betrayal' or 'Hidden Motive' using 3-4 bold Hindi words (e.g., 'दोस्ती में इतना धोखा?').",
- "ideal_seconds": 11.5,
- "caption_advice": "Tag us 'besharam' dost ko jo yeh sach bolne ki himmat rakhta hai 💀👇 #darkhumour #hindicomedy #desimemes",
- "updated": "2026-12-15T20:53+00:00",
- "reels_analysed": 30
+ "hook_advice": "Start mid-conflict with an aggressive moral accusation or contradictory statement in the first 1.5 seconds.",
+ "cover_advice": "Highlight a shocking breach of trust or shameless confession in 3-4 bold Hindi words.",
+ "ideal_seconds": 11.0,
+ "caption_advice": "Tag that one person who will shamelessly defend this logic 💀👇 #darkhumour #hindicomedy #desimemes",
+ "updated": "2026-12-16T01:31+00:00",
+ "reels_analysed": 31
 }

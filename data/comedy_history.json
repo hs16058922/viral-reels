@@ -927,5 +927,31 @@
   "end_sound": "evil_crowd_laugh",
   "seconds": 11.9,
   "date": "2026-12-15"
+ },
+ {
+  "id": "kalesh_ki_wajah_12160143",
+  "world": "kids",
+  "punch_at": 9.7,
+  "title": "कलेश की असली वजह",
+  "place": "living_room",
+  "theme": "father son homework roast",
+  "joke_style": "dark family roast",
+  "names": [
+   "हरीश",
+   "चिंटू"
+  ],
+  "voices": [
+   "pehelwan",
+   "chotu_kid"
+  ],
+  "punchline": "आप टाइम पे घर आ गए थे!",
+  "tts": "gemini",
+  "engine": "character_logic",
+  "score": 8,
+  "hook_text": "घर में कलेश की असली वजह!",
+  "cover_text": "कलेश का असली राज़",
+  "end_sound": "badum",
+  "seconds": 13.6,
+  "date": "2026-12-16"
  }
 ]
