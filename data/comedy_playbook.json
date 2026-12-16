@@ -1,32 +1,32 @@
 {
  "confidence": "high",
- "evidence": "Scripts under 11.5 seconds consistently achieve reached_punch between 0.95 and 1.02 with watch-throughs over 63%, whereas 13s+ posts drop sharply to 0.71-0.72 before the punchline lands. Shameless, self-serving ulterior motives in everyday settings retain audience attention far better than drawn-out conversational setups.",
+ "evidence": "Videos under 12 seconds with punchlines landing before second 8.5 consistently hit reached_punch >= 1.0 and watch-through over 65%. Any video running 13 seconds or longer craters reached_punch to 0.71-0.72, meaning the average viewer drops out before hearing the joke.",
  "lean_into": [
-  "Lock overall duration strictly between 10.0 and 11.5 seconds so reached_punch remains near 1.0.",
-  "Deliver the core punchline by second 8.5 to secure the payoff before viewer drop-off occurs.",
-  "Structure around cold, unrepentant self-interest where an act of apparent kindness masks a petty advantage.",
-  "Open in media res during an active friction point, eliminating all introductory greetings.",
-  "Cut instantly on the punchline's final word to exploit replay loops for algorithm rank.",
-  "Pair starkly contrasting archetypes (e.g., blunt kid vs. hypocritical parent, unapologetic junior vs. clueless boss)."
+  "Cap total video length between 10.5 and 11.5 seconds so avg watch time exceeds the punchline timestamp.",
+  "Deliver the final punchline by second 8.5 at the latest, leaving 2 seconds for laugh track and loop restart.",
+  "Open instantly on an absurd accusation or selfish demand without introductory setup or pleasantries.",
+  "Anchor punchlines in unapologetic personal convenience over social decency.",
+  "Pair an overtly sincere character with an aggressively pragmatic, selfish counterpart.",
+  "Cut audio sharply on the punchline's operative word to encourage automatic replay loops."
  ],
  "avoid": [
-  "Scripts exceeding 12.5 seconds that drag the punchline past the retention cliff.",
-  "Repetitive UPI, split bills, and monetary calculation gags that feel formulaic.",
-  "Hospital, ICU, and terminal illness setups that alienate mainstream comedy scrollers.",
-  "Polite conversational build-ups that delay the core conflict past second 2.",
-  "Overly absurd shock endings that detach the humor from grounded Indian social reality."
+  "Run times over 12.5 seconds that push the punchline past viewer attention span.",
+  "Repetitive monetary calculation, split-bill, or UPI punchline formulas.",
+  "Hospital, ICU, or deathbed jokes that depress mainstream scrollers.",
+  "Explanatory back-and-forth dialogue before establishing the core conflict.",
+  "Surreal or absurd setups that lack recognizable Indian family or social friction."
  ],
  "trending_angles": [
-  "Sharma Ji comparison: A parent defending their kid's bad grades only because the topper's family owes them a pending favour.",
-  "Wedding shagun ledger: An uncle meticulously tracking old envelopes solely to downgrade his gift to match past stinginess.",
-  "Office Secret Santa: A colleague passing off expired company freebies as an 'exclusive premium gift' to the team lead.",
-  "Sibling chore delegation: An elder sibling offering to wash dishes only to conceal a broken heirloom bowl before parents return.",
-  "Borrowed vehicle etiquette: A friend returning a bike on empty and claiming they did a favour by keeping it lightweight."
+  "Diwali gift redistribution: Regifting a dry-fruit box specifically to an annoying relative because you noticed the expiry date is tomorrow.",
+  "WFH camera excuse: A colleague defending leaving their video off during a team meeting because they are attending another company's interview.",
+  "Neighbour parcel hostage: Keeping a neighbour's delivery parcel untouched for days solely until they return a borrowed ladder.",
+  "AC remote gatekeeping: An elder sibling hiding the remote and claiming parental authority only to preserve their own blanket temperature.",
+  "Wedding car seat etiquette: Offering a friend a lift to a family function only to make them sit in the middle seat to balance luggage."
  ],
- "hook_advice": "Start mid-sentence with an unreasonable accusation or an overly suspicious favour that triggers immediate cognitive dissonance.",
- "cover_advice": "Display 3-4 bold Hindi words highlighting a shameless social betrayal or exposed hypocrisy.",
- "ideal_seconds": 10.8,
- "caption_advice": "Tag that one person whose 'help' always comes with hidden terms and conditions 💀👇 #darkhumour #hindicomedy #relatable",
- "updated": "2026-12-16T08:05+00:00",
+ "hook_advice": "Start mid-argument with a jarring, unhinged accusation that forces viewers to stay to understand the context.",
+ "cover_advice": "Use 3-4 bold Hindi words exposing a shameless act of social hypocrisy or everyday betrayal.",
+ "ideal_seconds": 11.0,
+ "caption_advice": "Tag that one person who would shamelessly do this in real life 💀👇 #darkhumour #hindicomedy #relatable",
+ "updated": "2026-12-16T12:50+00:00",
  "reels_analysed": 32
 }
