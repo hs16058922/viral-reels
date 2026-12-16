@@ -1,32 +1,32 @@
 {
  "confidence": "high",
- "evidence": "Scripts under 12 seconds consistently maintain reached_punch between 0.86 and 0.98, whereas 14s+ posts suffer steep drop-offs (reached_punch 0.71-0.72) before the payoff. Relatable social hypocrisy (siblings, office politics, fake friends) sustains 60%+ watch-through without needing morbid hospital tropes.",
+ "evidence": "Scripts under 11.5 seconds consistently achieve reached_punch between 0.95 and 1.02 with watch-throughs over 63%, whereas 13s+ posts drop sharply to 0.71-0.72 before the punchline lands. Shameless, self-serving ulterior motives in everyday settings retain audience attention far better than drawn-out conversational setups.",
  "lean_into": [
-  "Cap overall script length strictly under 11.5 seconds to ensure reached_punch reaches near 1.0.",
-  "Structure as 3 tight beats: Provocation -> Justification -> Shameless Dark Truth.",
-  "Deliver the core punchline by second 9 so drop-off never cuts the joke short.",
-  "Focus on everyday relational hypocrisy where characters prioritize petty comfort over social decency.",
-  "End abruptly on the punchline's final keyword to capture replay loops.",
-  "Use deadpan delivery where neither character acknowledges how morally messed up the punchline is."
+  "Lock overall duration strictly between 10.0 and 11.5 seconds so reached_punch remains near 1.0.",
+  "Deliver the core punchline by second 8.5 to secure the payoff before viewer drop-off occurs.",
+  "Structure around cold, unrepentant self-interest where an act of apparent kindness masks a petty advantage.",
+  "Open in media res during an active friction point, eliminating all introductory greetings.",
+  "Cut instantly on the punchline's final word to exploit replay loops for algorithm rank.",
+  "Pair starkly contrasting archetypes (e.g., blunt kid vs. hypocritical parent, unapologetic junior vs. clueless boss)."
  ],
  "avoid": [
-  "Scripts extending beyond 13 seconds that push the punchline past the viewer retention cliff.",
-  "Hospital, ICU, organ, and terminal illness tropes to prevent niche burnout.",
-  "Repetitive bill/UPI calculation formulas; shift to emotional and reputational pettiness.",
-  "Slow introductory exposition—open directly in the middle of an ongoing friction point.",
-  "Over-dramatic reaction sounds or animations that dilute the cold impact of the dark punchline."
+  "Scripts exceeding 12.5 seconds that drag the punchline past the retention cliff.",
+  "Repetitive UPI, split bills, and monetary calculation gags that feel formulaic.",
+  "Hospital, ICU, and terminal illness setups that alienate mainstream comedy scrollers.",
+  "Polite conversational build-ups that delay the core conflict past second 2.",
+  "Overly absurd shock endings that detach the humor from grounded Indian social reality."
  ],
  "trending_angles": [
-  "Office Appraisal Flattery: A junior showering praise on a terrible manager solely to secure festival leave approval.",
-  "Society Parking Politics: A neighbour offering 'free advice' to park elsewhere just to save their own walking distance.",
-  "Borrowed Sibling Stuff: Sibling generously gifting an item back only after discovering it is permanently ruined.",
-  "PTM Report Card Blame: A parent publicly dividing academic credit based strictly on whose side of the family the kid resembles.",
-  "Chai Stall Volunteering: A friend aggressively insisting to pay the chai bill solely because they don't have change for a bigger debt."
+  "Sharma Ji comparison: A parent defending their kid's bad grades only because the topper's family owes them a pending favour.",
+  "Wedding shagun ledger: An uncle meticulously tracking old envelopes solely to downgrade his gift to match past stinginess.",
+  "Office Secret Santa: A colleague passing off expired company freebies as an 'exclusive premium gift' to the team lead.",
+  "Sibling chore delegation: An elder sibling offering to wash dishes only to conceal a broken heirloom bowl before parents return.",
+  "Borrowed vehicle etiquette: A friend returning a bike on empty and claiming they did a favour by keeping it lightweight."
  ],
- "hook_advice": "Start mid-conflict with an aggressive moral accusation or contradictory statement in the first 1.5 seconds.",
- "cover_advice": "Highlight a shocking breach of trust or shameless confession in 3-4 bold Hindi words.",
- "ideal_seconds": 11.0,
- "caption_advice": "Tag that one person who will shamelessly defend this logic 💀👇 #darkhumour #hindicomedy #desimemes",
- "updated": "2026-12-16T01:31+00:00",
- "reels_analysed": 31
+ "hook_advice": "Start mid-sentence with an unreasonable accusation or an overly suspicious favour that triggers immediate cognitive dissonance.",
+ "cover_advice": "Display 3-4 bold Hindi words highlighting a shameless social betrayal or exposed hypocrisy.",
+ "ideal_seconds": 10.8,
+ "caption_advice": "Tag that one person whose 'help' always comes with hidden terms and conditions 💀👇 #darkhumour #hindicomedy #relatable",
+ "updated": "2026-12-16T08:05+00:00",
+ "reels_analysed": 32
 }

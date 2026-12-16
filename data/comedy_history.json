@@ -953,5 +953,31 @@
   "end_sound": "badum",
   "seconds": 13.6,
   "date": "2026-12-16"
+ },
+ {
+  "id": "bike_ka_petrol_logic_12160820",
+  "world": "money",
+  "punch_at": 8.3,
+  "title": "बाइक का अनोखा पिकअप",
+  "place": "chai_stall",
+  "theme": "friend bike petrol scam",
+  "joke_style": "savage twist",
+  "names": [
+   "सुमित",
+   "तन्वी"
+  ],
+  "voices": [
+   "fast_dukaandar",
+   "young_girl"
+  ],
+  "punchline": "टैंक हल्का रहेगा तो पिकअप मस्त देगी!",
+  "tts": "gemini",
+  "engine": "misunderstanding",
+  "score": 8,
+  "hook_text": "बाइक वापस करने का गजब लॉजिक!",
+  "cover_text": "दोस्ती में महा लूट!",
+  "end_sound": "badum",
+  "seconds": 12.1,
+  "date": "2026-12-16"
  }
 ]
