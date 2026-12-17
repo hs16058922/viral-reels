@@ -1057,5 +1057,31 @@
   "end_sound": "evil_crowd_laugh",
   "seconds": 12.0,
   "date": "2026-12-17"
+ },
+ {
+  "id": "kaamwali_ka_hukm_12171347",
+  "world": "shop",
+  "punch_at": 6.3,
+  "title": "कामवाली का फरमान",
+  "place": "kirana_shop",
+  "theme": "maid savage reality check",
+  "joke_style": "savage household roast",
+  "names": [
+   "नीता",
+   "चमेली"
+  ],
+  "voices": [
+   "mummy",
+   "young_girl"
+  ],
+  "punchline": "वरना अगली बाई ढूंढते घुटने घिस जाएंगे।",
+  "tts": "gemini",
+  "engine": "role_reversal",
+  "score": 8,
+  "hook_text": "कामवाली का नया फरमान सुनिए!",
+  "cover_text": "कामवाली की खुली धमकी!",
+  "end_sound": "evil_crowd_laugh",
+  "seconds": 9.2,
+  "date": "2026-12-17"
  }
 ]
