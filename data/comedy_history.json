@@ -1005,5 +1005,31 @@
   "end_sound": "sad_trombone",
   "seconds": 10.9,
   "date": "2026-12-16"
+ },
+ {
+  "id": "aakhri_momo_ka_sach_12170136",
+  "world": "siblings",
+  "punch_at": 6.9,
+  "title": "आख़िरी मोमो का सच",
+  "place": "rooftop",
+  "theme": "sibling betrayal momo",
+  "joke_style": "dark logic twist",
+  "names": [
+   "दीया",
+   "कबीर"
+  ],
+  "voices": [
+   "news_anchor",
+   "cool_dude"
+  ],
+  "punchline": "खाली डिब्बा तुझे ही फेंकना पड़ेगा।",
+  "tts": "gemini",
+  "engine": "deadpan_truth",
+  "score": 8,
+  "hook_text": "बहन के निस्वार्थ प्यार की सच्चाई",
+  "cover_text": "सगे भाई का कट गया",
+  "end_sound": "sad_trombone",
+  "seconds": 10.8,
+  "date": "2026-12-17"
  }
 ]

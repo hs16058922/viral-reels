@@ -1,32 +1,32 @@
 {
  "confidence": "high",
- "evidence": "Videos under 12 seconds with punchlines landing before second 8.5 consistently hit reached_punch >= 1.0 and watch-through over 65%. Any video running 13 seconds or longer craters reached_punch to 0.71-0.72, meaning the average viewer drops out before hearing the joke.",
+ "evidence": "Reels under 12s consistently hit watch-through rates above 65% and reached_punch >= 0.95 to 1.07 (e.g., 'सच्चा दोस्त या गद्दार?' at 11.9s reached 1.07). Videos exceeding 13.5s crash reached_punch to 0.71-0.87, dropping viewers before the punchline lands.",
  "lean_into": [
-  "Cap total video length between 10.5 and 11.5 seconds so avg watch time exceeds the punchline timestamp.",
-  "Deliver the final punchline by second 8.5 at the latest, leaving 2 seconds for laugh track and loop restart.",
-  "Open instantly on an absurd accusation or selfish demand without introductory setup or pleasantries.",
-  "Anchor punchlines in unapologetic personal convenience over social decency.",
-  "Pair an overtly sincere character with an aggressively pragmatic, selfish counterpart.",
-  "Cut audio sharply on the punchline's operative word to encourage automatic replay loops."
+  "Strictly limit total reel duration to 10.5-11.5 seconds so average watch time surpasses punchline delivery.",
+  "Deliver the final punchline by second 8.5 to guarantee reached_punch remains >= 1.0.",
+  "Open in media res on a confrontational or morally inverted accusation to lock retention instantly.",
+  "Use deadpan utilitarianism: character acts entirely reasonable about a shameless, selfish decision.",
+  "Pair high-energy moral outrage from speaker 1 with flat, unbothered pragmatism from speaker 2.",
+  "Keep punchlines under 7 words to hit fast and trigger immediate auto-replay loops."
  ],
  "avoid": [
-  "Run times over 12.5 seconds that push the punchline past viewer attention span.",
-  "Repetitive monetary calculation, split-bill, or UPI punchline formulas.",
-  "Hospital, ICU, or deathbed jokes that depress mainstream scrollers.",
-  "Explanatory back-and-forth dialogue before establishing the core conflict.",
-  "Surreal or absurd setups that lack recognizable Indian family or social friction."
+  "Run times over 12.5 seconds that cause viewer drop-off before the punchline.",
+  "Formulas centered exclusively around precise rupee bills or UPI split calculations.",
+  "Hospitals, ventilators, organ theft, and deathbed setups that trigger feed fatigue.",
+  "Slow two-line narrative warmups before introducing the central conflict.",
+  "Surreal or cartoonish premises that detach from grounded Indian interpersonal tension."
  ],
  "trending_angles": [
-  "Diwali gift redistribution: Regifting a dry-fruit box specifically to an annoying relative because you noticed the expiry date is tomorrow.",
-  "WFH camera excuse: A colleague defending leaving their video off during a team meeting because they are attending another company's interview.",
-  "Neighbour parcel hostage: Keeping a neighbour's delivery parcel untouched for days solely until they return a borrowed ladder.",
-  "AC remote gatekeeping: An elder sibling hiding the remote and claiming parental authority only to preserve their own blanket temperature.",
-  "Wedding car seat etiquette: Offering a friend a lift to a family function only to make them sit in the middle seat to balance luggage."
+  "Office sick leave audit: Congratulating a colleague on their wedding while noting down that they took sick leave on a Friday.",
+  "Borrowed wedding attire: Borrowing a cousin's designer blazer and returning it with dry cleaning tags removed because 'it was already worn'.",
+  "Society elevator etiquette: Pressing the door close button while maintaining direct eye contact with a rushing neighbour.",
+  "Family WhatsApp group admin power: Muting a relative solely to avoid seeing their morning motivational forward during breakfast.",
+  "Leftover sharing generosity: Offering the last bite of outside street food to a sibling solely to make them dispose of the greasy box."
  ],
- "hook_advice": "Start mid-argument with a jarring, unhinged accusation that forces viewers to stay to understand the context.",
- "cover_advice": "Use 3-4 bold Hindi words exposing a shameless act of social hypocrisy or everyday betrayal.",
+ "hook_advice": "Start mid-argument with a high-stakes accusation of selfishness that forces the viewer to stay for justification.",
+ "cover_advice": "Use 3 to 4 bold Hindi words highlighting an unapologetic act of social treason or hypocrisy.",
  "ideal_seconds": 11.0,
- "caption_advice": "Tag that one person who would shamelessly do this in real life 💀👇 #darkhumour #hindicomedy #relatable",
- "updated": "2026-12-16T12:50+00:00",
- "reels_analysed": 32
+ "caption_advice": "Tag that one person whose conscience clearly took a permanent leave 💀👇 #darkhumour #hindicomedy #relatable",
+ "updated": "2026-12-17T01:32+00:00",
+ "reels_analysed": 34
 }
