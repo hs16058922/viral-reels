@@ -102,7 +102,10 @@
 "/photo-gallery/humour/hindi-jokes-funny-son-father-jokes-in-hindi-majedar-chutkule-in-hindi-2026-12-16",
 "/photo-gallery/humour/jokes-in-hindi-husband-wife-jokes-in-hindi-pati-patni-ke-latest-jokes-2026-12-16",
 "/photo-gallery/humour/funny-jokes-in-hindi-devar-bhabhi-jokes-in-hindi-latest-jokes-in-hindi-2026-12-16",
-"/photo-gallery/humour/funny-saas-bahu-hilarious-comedy-funny-hindi-jokes-goes-viral-on-internet-2026-12-17"
+"/photo-gallery/humour/funny-saas-bahu-hilarious-comedy-funny-hindi-jokes-goes-viral-on-internet-2026-12-17",
+"/photo-gallery/humour/saas-bahu-friends-lady-hilarious-viral-jokes-know-all-details-here-2026-12-17",
+"/photo-gallery/humour/funny-nanad-bhabhi-milk-man-lady-hilarious-comedy-jokes-goes-viral-on-internet-2026-12-17",
+"/photo-gallery/humour/doctor-and-nurse-jokes-that-will-make-you-laugh-out-loud-2026-12-17"
 ],
 "jokes": [
 {
@@ -4965,6 +4968,125 @@
 "बहू- फिर चैन से राज करूंगी!"
 ],
 "src": "/photo-gallery/humour/funny-saas-bahu-hilarious-comedy-funny-hindi-jokes-goes-viral-on-internet-2026-12-17",
+"added": "2026-12-17",
+"used": false
+},
+{
+"id": "07ddb2aea21f",
+"world": "saas_bahu",
+"lines": [
+"आरव: यार, तू इतना दुखी क्यों है?",
+"टिन्नू: मेरी गर्लफ्रेंड ने मुझे छोड़ दिया…",
+"आरव: क्यों?",
+"टिन्नू: मैंने कहा था, “तुम्हारी आंखों में पूरा जहान है।”",
+"आरव: फिर?",
+"टिन्नू: उसने चश्मा पहन लिया।"
+],
+"src": "/photo-gallery/humour/saas-bahu-friends-lady-hilarious-viral-jokes-know-all-details-here-2026-12-17",
+"added": "2026-12-17",
+"used": false
+},
+{
+"id": "3ccd33c0099c",
+"world": "saas_bahu",
+"lines": [
+"गीता- आपकी नई बहू कैसी है?",
+"बबीता- बहुत मेहनत करती है, इतनी गर्मी में भी दिन-रात लगी रहती है,",
+"गीता- बेहोश"
+],
+"src": "/photo-gallery/humour/saas-bahu-friends-lady-hilarious-viral-jokes-know-all-details-here-2026-12-17",
+"added": "2026-12-17",
+"used": false
+},
+{
+"id": "2b89e63df3ae",
+"world": "saas_bahu",
+"lines": [
+"बॉस- तुम्हें मेरा चुटकुला समझ में नहीं आया क्या?",
+"सनी- सर, मेरा दूसरी कंपनी में सेलेक्शन हो गया है!"
+],
+"src": "/photo-gallery/humour/saas-bahu-friends-lady-hilarious-viral-jokes-know-all-details-here-2026-12-17",
+"added": "2026-12-17",
+"used": false
+},
+{
+"id": "12faeaa6ba44",
+"world": "saas_bahu",
+"lines": [
+"ननद - भाभी, आज आप इतनी खुश क्यों हैं?",
+"भाभी - आज मुझे पूरे दिन आराम करने को मिलेगा।",
+"ननद - वाह! किसने छुट्टी दी?",
+"भाभी - तुम्हारे भाई घर पर नहीं हैं!"
+],
+"src": "/photo-gallery/humour/funny-nanad-bhabhi-milk-man-lady-hilarious-comedy-jokes-goes-viral-on-internet-2026-12-17",
+"added": "2026-12-17",
+"used": false
+},
+{
+"id": "1ce3ddd7afc2",
+"world": "saas_bahu",
+"lines": [
+"सास - बहू, तुम्हें मुझसे कोई शिकायत तो नहीं है?",
+"बहू - नहीं मम्मी जी, बस एक छोटी सी इच्छा है।",
+"सास - बताओ, क्या चाहिए?",
+"बहू - आप कभी-कभी बिना किसी वजह के भी मेरी तारीफ कर दिया कीजिए।",
+"सास - अच्छा! आज से कोशिश करूंगी।",
+"बहू - धन्यवाद मम्मी जी, आज तो मेरा दिन बन गया!"
+],
+"src": "/photo-gallery/humour/funny-nanad-bhabhi-milk-man-lady-hilarious-comedy-jokes-goes-viral-on-internet-2026-12-17",
+"added": "2026-12-17",
+"used": false
+},
+{
+"id": "325c242ed87a",
+"world": "doctor",
+"lines": [
+"डॉक्टर - मरीज की तबीयत कैसी है?",
+"नर्स - सर, अब पहले से काफी बेहतर है।",
+"डॉक्टर - कैसे पता चला?",
+"नर्स - सर, पहले वह दवा देखकर मुंह बनाता था, अब दवा मांगकर खा रहा है।"
+],
+"src": "/photo-gallery/humour/doctor-and-nurse-jokes-that-will-make-you-laugh-out-loud-2026-12-17",
+"added": "2026-12-17",
+"used": false
+},
+{
+"id": "bfc465d44370",
+"world": "doctor",
+"lines": [
+"डॉक्टर - आपको सबसे ज्यादा परेशानी कब होती है?",
+"मरीज - जब कोई मुझसे कहता है कि बस पांच मिनट में तैयार हो जाओ।",
+"डॉक्टर - लेकिन यह तो घर की परेशानी लगती है।",
+"मरीज - जी डॉक्टर साहब, घरवाले भी यही कहते हैं कि आपका इलाज कराना पड़ेगा।"
+],
+"src": "/photo-gallery/humour/doctor-and-nurse-jokes-that-will-make-you-laugh-out-loud-2026-12-17",
+"added": "2026-12-17",
+"used": false
+},
+{
+"id": "33e7624a527b",
+"world": "doctor",
+"lines": [
+"नर्स - आपको आराम की बहुत जरूरत है। ज्यादा सोचा मत कीजिए।",
+"मरीज - जी सिस्टर, अब से बिल्कुल नहीं सोचूंगा।",
+"नर्स - बहुत अच्छी बात है।",
+"मरीज - बस यही सोच रहा हूं कि घर जाकर पत्नी को कैसे समझाऊं!"
+],
+"src": "/photo-gallery/humour/doctor-and-nurse-jokes-that-will-make-you-laugh-out-loud-2026-12-17",
+"added": "2026-12-17",
+"used": false
+},
+{
+"id": "4186fb71704a",
+"world": "doctor",
+"lines": [
+"मरीज - डॉक्टर साहब, क्या मैं अब पूरी तरह ठीक हो जाऊंगा?",
+"डॉक्टर - बिल्कुल, बस आपको अपनी आदतें बदलनी होंगी।",
+"मरीज - कौन सी आदत?",
+"डॉक्टर - बार-बार डॉक्टर के पास आने की आदत।",
+"मरीज - ठीक है डॉक्टर साहब, अब किसी दूसरे डॉक्टर के पास जाऊंगा।"
+],
+"src": "/photo-gallery/humour/doctor-and-nurse-jokes-that-will-make-you-laugh-out-loud-2026-12-17",
 "added": "2026-12-17",
 "used": false
 }
