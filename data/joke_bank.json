@@ -101,7 +101,8 @@
 "/photo-gallery/humour/comedy-jokes-in-hindi-latest-jokes-in-hindi-majedar-chutkule-2026-12-16",
 "/photo-gallery/humour/hindi-jokes-funny-son-father-jokes-in-hindi-majedar-chutkule-in-hindi-2026-12-16",
 "/photo-gallery/humour/jokes-in-hindi-husband-wife-jokes-in-hindi-pati-patni-ke-latest-jokes-2026-12-16",
-"/photo-gallery/humour/funny-jokes-in-hindi-devar-bhabhi-jokes-in-hindi-latest-jokes-in-hindi-2026-12-16"
+"/photo-gallery/humour/funny-jokes-in-hindi-devar-bhabhi-jokes-in-hindi-latest-jokes-in-hindi-2026-12-16",
+"/photo-gallery/humour/funny-saas-bahu-hilarious-comedy-funny-hindi-jokes-goes-viral-on-internet-2026-12-17"
 ],
 "jokes": [
 {
@@ -4913,6 +4914,58 @@
 ],
 "src": "/photo-gallery/humour/funny-jokes-in-hindi-devar-bhabhi-jokes-in-hindi-latest-jokes-in-hindi-2026-12-16",
 "added": "2026-12-16",
+"used": false
+},
+{
+"id": "750f65074d58",
+"world": "saas_bahu",
+"lines": [
+"सास- बहू, तुम दिनभर मोबाइल में क्या करती रहती हो?",
+"बहू- मम्मी जी, आपसे ही तो सीख रही हूं।",
+"सास- मुझसे क्या सीखा?",
+"बहू- जब देखो तब आप भी तो पड़ोस वाली आंटी से फोन पर बात करती रहती हैं।"
+],
+"src": "/photo-gallery/humour/funny-saas-bahu-hilarious-comedy-funny-hindi-jokes-goes-viral-on-internet-2026-12-17",
+"added": "2026-12-17",
+"used": false
+},
+{
+"id": "70ac1fe46343",
+"world": "saas_bahu",
+"lines": [
+"सास- बहू, तुम्हें घर के कामों में बिल्कुल मन नहीं लगता?",
+"बहू- लगता है मम्मी जी।",
+"सास- तो फिर काम करती क्यों नहीं?",
+"बहू- मन लगता है, लेकिन शरीर साथ नहीं देता।"
+],
+"src": "/photo-gallery/humour/funny-saas-bahu-hilarious-comedy-funny-hindi-jokes-goes-viral-on-internet-2026-12-17",
+"added": "2026-12-17",
+"used": false
+},
+{
+"id": "771ad8ab8853",
+"world": "saas_bahu",
+"lines": [
+"सास- बहू, तुम्हारे मायके में तुम्हें इतना लाड़-प्यार मिला है, यहां आकर काम करना सीखो।",
+"बहू- जी मम्मी जी।",
+"सास- क्या समझीं?",
+"बहू- यही कि मुझे भी अपने बच्चों को बहुत लाड़-प्यार देना है, ताकि बड़े होकर उन्हें काम न करना पड़े।"
+],
+"src": "/photo-gallery/humour/funny-saas-bahu-hilarious-comedy-funny-hindi-jokes-goes-viral-on-internet-2026-12-17",
+"added": "2026-12-17",
+"used": false
+},
+{
+"id": "4c71869f9f64",
+"world": "saas_bahu",
+"lines": [
+"सास- बहू, अगर मैं तुम्हें एक दिन के लिए घर की रानी बना दूं तो क्या करोगी?",
+"बहू- सबसे पहले आपको एक दिन की छुट्टी पर भेज दूंगी।",
+"सास- और उसके बाद?",
+"बहू- फिर चैन से राज करूंगी!"
+],
+"src": "/photo-gallery/humour/funny-saas-bahu-hilarious-comedy-funny-hindi-jokes-goes-viral-on-internet-2026-12-17",
+"added": "2026-12-17",
 "used": false
 }
 ]
