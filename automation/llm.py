@@ -29,11 +29,11 @@ _TIMEOUTS: dict[str, int] = {}
 
 
 def _post(url: str, model: str, **kw) -> requests.Response:
-    """One short retry on 429 then skip the model for this run (daily quotas don't come back in minutes);
-    brief retries on 5xx; a model that times out twice is skipped."""
+    """429: wait out a per-minute limit (up to 3 times); a daily quota skips the model for this run.
+    Brief retries on 5xx; a model that times out twice is skipped."""
     if model in _EXHAUSTED:
         raise requests.HTTPError(f"{model}: free quota exhausted earlier this run")
-    for attempt in range(3):
+    for attempt in range(4):
         try:
             r = requests.post(url, timeout=TIMEOUT, **kw)
         except requests.Timeout:
@@ -42,9 +42,11 @@ def _post(url: str, model: str, **kw) -> requests.Response:
                 _EXHAUSTED.add(model)
             raise
         if r.status_code == 429:
-            if attempt == 0:
-                log.warning("%s rate-limited, retrying once", model)
-                time.sleep(20)
+            # A per-minute limit clears in a minute; only a daily quota is gone for the run.
+            daily = "perday" in r.text.lower().replace("-", "")  # Gemini "...PerDay...", OpenRouter "free-models-per-day"
+            if not daily and attempt < 3:
+                log.warning("%s rate-limited, waiting a minute", model)
+                time.sleep(35 + 15 * attempt)
                 continue
             _EXHAUSTED.add(model)
         elif r.status_code >= 500 and attempt < 2:
@@ -77,15 +79,19 @@ def _openrouter(prompt: str, model: str, key: str, temperature: float) -> str:
     return data["choices"][0]["message"].get("content") or ""
 
 
-def ask(prompt: str, temperature: float = 0.9, json_out: bool = True, prefer: tuple[str, ...] = ()) -> str:
+def ask(prompt: str, temperature: float = 0.9, json_out: bool = True, prefer: tuple[str, ...] = (),
+        family: str = "gemini") -> str:
     """Text from the first free model that answers (logged, so the Actions log shows who wrote what).
-    `prefer`: stronger (slower) Gemini models to try first, e.g. for the creative steps."""
-    calls = []
+    `prefer`: stronger (slower) Gemini models to try first, e.g. for the creative steps.
+    `family`: which family goes first ("gemini" or "openrouter"); the other is the fallback. Writers and judges
+    from different families keep a model from grading its own jokes."""
+    gem, opr = [], []
     if key := os.getenv("GEMINI_API_KEY") or os.getenv("GOOGLE_API_KEY"):
         models = list(dict.fromkeys([*prefer, *GEMINI_MODELS]))
-        calls += [(m, lambda m=m: _gemini(prompt, m, key, temperature, json_out)) for m in models]
+        gem = [(m, lambda m=m: _gemini(prompt, m, key, temperature, json_out)) for m in models]
     if key2 := os.getenv("OPENROUTER_API_KEY"):
-        calls += [(m, lambda m=m: _openrouter(prompt, m, key2, temperature)) for m in OPENROUTER_MODELS]
+        opr = [(m, lambda m=m: _openrouter(prompt, m, key2, temperature)) for m in OPENROUTER_MODELS]
+    calls = opr + gem if family == "openrouter" else gem + opr
     for name, call in calls:
         try:
             out = call()

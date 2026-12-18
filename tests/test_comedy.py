@@ -1,87 +1,138 @@
-"""Hindi cartoon comedy pipeline: script repair, voices, timeline props, posting slots."""
+"""बंटी का घर pipeline: series and episodes, idea selection, script repair, shots, voices, learning, slots."""
 import datetime as dt
+import json
 import unittest
 from unittest import mock
 
-from automation.comedy import build, post, script, voice
+from automation.comedy import build, cast, ideas, post, script, voice
 
 UTC = dt.timezone.utc
+PAIR = ["mummy", "bunty"]
 
 
 def sketch(**kw):
-    s = {"id": "Pappu Paise!", "title": "t", "hook_text": "देखो 😂 क्या हुआ", "place": "moon", "time": "noon",
-         "characters": [{"id": "Papa", "name": "पापा", "voice": "desi_papa", "look": {"body": "round", "skin": "red"}},
-                        {"id": "pappu", "name": "पप्पू", "voice": "desi_papa", "look": {"hair": "mohawk"}}],
-         "lines": [{"who": "pappu", "text": "पापा, मुझे पाँच सौ रुपये चाहिए अभी के अभी 😂", "emotion": "happy", "action": "jump"},
-                   {"who": "papa", "text": "पैसे क्या पेड़ पर उगते हैं बेटा, बता मुझे?", "emotion": "furious", "action": "point"},
-                   {"who": "ghost", "text": "मैं कौन हूँ", "emotion": "happy", "action": "none"},
-                   {"who": "pappu", "text": "तो फिर अपना बगीचा बेच दो ना पापा जी!", "emotion": "smug", "action": "moonwalk",
-                    "reactions": {"papa": "shocked", "nobody": "happy"}}]}
+    s = {"title": "गीज़र 😂", "hook_text": "गीज़र का टाइम-टेबल", "place": "moon", "time": "noon",
+         "lines": [{"who": "mummy", "text": "बंटी, गीज़र पाँच मिनट से ज़्यादा चला तो बिल तेरे नाम", "emotion": "angry", "action": "walk_in"},
+                   {"who": "bunty", "text": "मम्मी, पाँच मिनट में तो पानी गरम भी नहीं होता!", "emotion": "furious", "shot": "zoom"},
+                   {"who": "papa", "text": "मैं कौन हूँ", "emotion": "happy"},
+                   {"who": "mummy", "text": "तो ठंडे पानी से नहा, सेहत भी बनेगी", "emotion": "smug", "shot": "reaction"},
+                   {"who": "bunty", "text": "और आप?", "emotion": "confused"},
+                   {"who": "mummy", "text": "मैं तो सुबह चार बजे नहा लेती हूँ... जब तेरे पापा का गीज़र चलता है", "emotion": "smug",
+                    "action": "moonwalk", "reactions": {"bunty": "shocked", "papa": "happy"}}]}
     s.update(kw)
     return s
 
 
+class TestShow(unittest.TestCase):
+    def test_cast_and_series_are_consistent(self):
+        for cid, c in cast.CAST.items():
+            self.assertIn(c["voice"], voice.PROFILES, cid)
+            for k, opts in (("body", ("thin", "round", "tall", "short", "kid", "muscular")),
+                            ("outfit", ("kurta", "shirt", "tshirt", "saree", "suit", "vest", "hoodie"))):
+                self.assertIn(c["look"][k], opts, cid)
+        for sid, sr in cast.SERIES.items():
+            for pair in sr["pairs"]:
+                self.assertTrue(set(pair) <= set(cast.CAST), sid)
+                self.assertNotEqual(voice.PROFILES[cast.CAST[pair[0]]["voice"]][0],
+                                    voice.PROFILES[cast.CAST[pair[1]]["voice"]][0], f"{sid}: two speakers, one voice")
+
+    def test_topical_hooks_follow_the_date(self):
+        self.assertIn("winter", cast.topical(dt.date(2026, 12, 28)))  # a range across New Year
+        self.assertIn("winter", cast.topical(dt.date(2027, 1, 5)))
+        self.assertIn("board exams", cast.topical(dt.date(2027, 2, 20)))
+        self.assertIn("July", cast.topical(dt.date(2027, 7, 1)))  # past the calendar: the month itself
+
+    def test_series_rotate_and_serials_continue(self):
+        recent = [{"series": "mummy_logic"}, {"series": "dadi_verdict"}]
+        with mock.patch("automation.comedy.learn.series_weights", return_value={}):
+            self.assertNotIn(script.choose_series(recent), ("mummy_logic", "dadi_verdict"))
+        self.assertEqual(script.episode("mummy_logic", recent + [{"series": "mummy_logic"}])[0], 3)
+        rishta = [{"series": "rishta", "summary": f"s{i}"} for i in range(5)]  # parts 1-4, then part 1 of a new arc
+        part, serial = script.episode("rishta", rishta)
+        self.assertEqual(part, 2)
+        self.assertIn("Part 1: s4", serial)
+        self.assertNotIn("s3", serial)
+        self.assertEqual(script.episode("rishta", [])[0], 1)
+        self.assertEqual(script.label("rishta", 2), "रिश्ता आया है • पार्ट 2")
+        self.assertEqual(script.label("mummy_logic", 7), "मम्मी लॉजिक #7")
+
+
+class TestIdeas(unittest.TestCase):
+    def test_near_repeats_are_dropped(self):
+        games = [{"game": "Mummy times every bath with the cooker whistle"},
+                 {"game": "Mummy times every bath with the cooker whistles"},
+                 {"game": "Dadi reviews Bunty's gym selfies like a film critic"}]
+        self.assertEqual(len(ideas.dedupe(games, [])), 2)
+        self.assertEqual(len(ideas.dedupe(games, ["Dadi reviews Bunty's gym selfie like a film critic"])), 1)
+
+    def test_pitches_from_both_families_keep_only_valid_pairs(self):
+        reply = json.dumps({"games": [{"game": "Mummy rations hot water by the cooker whistle", "pair": PAIR},
+                                      {"game": "Mummy bills Papa for the AC", "pair": ["papa", "dadi"]}]})
+        with mock.patch.object(ideas.llm, "ask", side_effect=[reply, RuntimeError("down")]) as ask, \
+                mock.patch("automation.comedy.learn.playbook_prompt", return_value=""):
+            games = ideas.pitch("mummy_logic", [])
+        self.assertEqual([g["family"] for g in games], ["gemini"])
+        self.assertEqual([c.kwargs["family"] for c in ask.call_args_list], ["gemini", "openrouter"])
+
+    def test_round_robin_follows_both_judges(self):
+        games = [{"game": f"g{i}", "pair": PAIR, "family": "gemini"} for i in range(5)]
+
+        def judge(prompt, **_):  # both judges always prefer the higher-numbered game
+            pairs = [line for line in prompt.splitlines() if line[:1].isdigit()]
+            return json.dumps({"winners": ["A" if int(ln.split("A: g")[1][0]) > int(ln.split("B: g")[1][0]) else "B"
+                                           for ln in pairs]})
+        with mock.patch.object(ideas.llm, "ask", side_effect=judge) as ask:
+            self.assertEqual(ideas.round_robin(games)["game"], "g4")
+        self.assertEqual(ask.call_count, 2)  # one call per family for all 10 duels
+        with mock.patch.object(ideas.llm, "ask", side_effect=RuntimeError("no judges")):
+            self.assertIn(ideas.round_robin(games), games)  # no judge at all: still a winner
+
+
 class TestScript(unittest.TestCase):
     def test_clean_repairs_what_the_model_gets_wrong(self):
-        s = script.clean(sketch(), voice.DESCRIPTIONS)
-        self.assertEqual(s["id"], "pappupaise")
-        self.assertEqual((s["place"], s["time"]), ("living_room", "day"))
-        self.assertNotIn("😂", s["hook_text"])
-        self.assertEqual([ln["who"] for ln in s["lines"]], ["pappu", "papa", "pappu"])  # unknown speaker dropped
-        self.assertEqual(s["lines"][1]["emotion"], "neutral")
-        self.assertEqual(s["lines"][2]["action"], "none")
-        self.assertEqual(s["lines"][2]["reactions"], {"papa": "shocked"})
-        a, b = s["characters"]
-        self.assertNotEqual(a["voice"], b["voice"])  # two characters never share a voice
-        self.assertEqual(a["look"]["skin"], "#e0ac69")
-        self.assertEqual(b["look"]["hair"], script.LOOK["hair"][0])
-
-    def test_scene_fits_the_jokes_world(self):
-        self.assertEqual(script.clean(sketch(place="kirana_shop"), voice.DESCRIPTIONS, "neighbours")["place"], "rooftop")
-        self.assertEqual(script.clean(sketch(place="park"), voice.DESCRIPTIONS, "neighbours")["place"], "park")
+        s = script.clean(sketch(), PAIR, ["kitchen", "living_room"])
+        self.assertEqual((s["place"], s["time"]), ("kitchen", "day"))
+        self.assertNotIn("😂", s["title"])
+        self.assertEqual(len(s["lines"]), 5)  # the stranger's line is dropped
+        self.assertEqual(s["lines"][0]["action"], "point")  # nobody walks in on frame 1
+        self.assertEqual((s["lines"][1]["emotion"], s["lines"][1]["shot"]), ("neutral", "close"))
+        self.assertEqual(s["lines"][2]["shot"], "reaction")
+        self.assertEqual(s["lines"][-1]["action"], "none")
+        self.assertEqual(s["lines"][-1]["reactions"], {"bunty": "shocked"})
 
     def test_rejects_unusable_sketches(self):
-        with self.assertRaises(ValueError):
-            script.clean(sketch(characters=sketch()["characters"][:1]), voice.DESCRIPTIONS)
+        with self.assertRaises(ValueError):  # only one character speaks
+            script.clean(sketch(lines=[ln for ln in sketch()["lines"] if ln["who"] == "mummy"]), PAIR, ["kitchen"])
+        with self.assertRaises(ValueError):  # far too long for 15-20 seconds
+            script.clean(sketch(lines=sketch()["lines"] * 2), PAIR, ["kitchen"])
 
-    def test_write_stages_the_judged_joke(self):
-        joke = {"dialogue": "A / B", "punchline": "P", "engine": "x", "score": 8}
-        with mock.patch("automation.comedy.jokes.pick", return_value=joke), \
-                mock.patch.object(script.llm, "ask", return_value=__import__("json").dumps(sketch())):
-            s = script.write([], voice.DESCRIPTIONS)
-        self.assertEqual((s["id"], s["joke"]["punchline"]), ("pappupaise", "P"))
+    def test_edit_tightens_and_removes_formal_hindi(self):
+        tight = [{"who": "mummy", "text": "गीज़र बंद करो"}, {"who": "bunty", "text": "अभी तो चालू किया है"}]
+        with mock.patch.object(script.llm, "ask") as ask:
+            self.assertEqual(script.edit(tight), tight)  # a draft within the limits is left alone
+        ask.assert_not_called()
+        lines = [{"who": "mummy", "text": "कृपया गीज़र बंद करो"}, {"who": "bunty", "text": "अभी तो चालू किया"}]
+        replies = [json.dumps({"lines": ["अवश्य बंद करो", "अभी तो चालू किया"]}),
+                   json.dumps({"lines": ["गीज़र बंद कर!", "अभी तो चालू किया"]})]
+        with mock.patch.object(script.llm, "ask", side_effect=replies) as ask:
+            out = script.edit(lines)
+        self.assertEqual(out[0]["text"], "गीज़र बंद कर!")
+        self.assertIn("अवश्य", ask.call_args_list[1].args[0])  # the second pass is told what to fix
+        self.assertEqual(script.formal_words(out), [])
+        with mock.patch.object(script.llm, "ask", return_value=json.dumps({"lines": ["one"]})):
+            self.assertEqual(script.edit(lines), lines)  # a broken edit keeps the draft
 
-    def test_judge_picks_the_winner(self):
-        from automation.comedy import jokes
-        pitches = '{"jokes": [{"dialogue": "a / b", "punchline": "b"}, {"dialogue": "c / d", "punchline": "d"}]}'
-        punched = '{"jokes": [{"dialogue": "a / b", "punchline": "b"}, {"dialogue": "c / tight d", "punchline": "d"}]}'
-        verdict = '{"scores": [4, 8], "best": 1, "sharper_punchline": "D!", "why": "x"}'
-        with mock.patch.object(jokes.llm, "ask", side_effect=['{"jokes": [{"dialogue": "a "b"}]}', pitches, punched, verdict]):
-            win = jokes.pick([{"punchline": "old"}])
-        self.assertEqual((win["punchline"], win["score"], win["sharper_punchline"]), ("d", 8, "D!"))
-        self.assertEqual((win["dialogue"], win["original"]), ("c / tight d", "c / d"))  # judged after the punch-up
-        self.assertIn(win["engine"], jokes.ENGINES)
-
-
-    def test_worlds_rotate_and_death_is_capped(self):
-        from automation.comedy import jokes
-        recent = [{"world": w, "punchline": "x"} for w in list(jokes.WORLDS)[:6]]
-        with mock.patch("automation.comedy.learn.world_weights", return_value={}):
-            picked = jokes.choose_worlds(recent)
-        self.assertEqual(len(set(picked)), 3)
-        self.assertFalse(set(picked) & set(list(jokes.WORLDS)[:6]))
-        self.assertIn("NO death", jokes.death_rule([{"punchline": "दादाजी की तेरहवीं"}]))
-        self.assertNotIn("NO death", jokes.death_rule([{"punchline": "बॉस ने छुट्टी नहीं दी"}]))
-        self.assertIn("NO money", jokes.money_rule([{"punchline": "₹84 भेज"}, {"punchline": "बिल भर"}, {"punchline": "x"}]))
-        self.assertNotIn(jokes.choose_engines([{"engine": "callback"}])[0], ["callback"])
-
-    def test_bank_parses_amar_ujala_slides(self):
-        from automation.comedy import bank
-        page = ('<div class="x" id="image_caption_1"><p>intro text here, hansi hai.<span> <br /> डॉक्टर - क्या तकलीफ है?'
-                '<br /> मरीज - चाय पीता हूं तो आंख में दर्द। <br /> डॉक्टर - चम्मच निकाल लो!</p></span></div>')
-        self.assertEqual(bank.parse(page), [["डॉक्टर - क्या तकलीफ है?", "मरीज - चाय पीता हूं तो आंख में दर्द।",
-                                             "डॉक्टर - चम्मच निकाल लो!"]])
-        self.assertEqual(bank.world_of("/photo-gallery/humour/funny-saas-bahu-jokes-2026-12-08"), "saas_bahu")
+    def test_write_builds_an_episode(self):
+        game = {"game": "Mummy rations the geyser", "pair": PAIR, "family": "openrouter"}
+        with mock.patch.object(script, "choose_series", return_value="mummy_logic"), \
+                mock.patch.object(script.ideas, "pick", return_value=game), \
+                mock.patch("automation.comedy.learn.playbook_prompt", return_value=""), \
+                mock.patch.object(script.llm, "ask", return_value=json.dumps(sketch())), \
+                mock.patch.object(script, "edit", side_effect=lambda ls: ls):
+            s = script.write([{"series": "mummy_logic"}])
+        self.assertEqual((s["id"], s["label"], s["episode"]), ("mummy_logic_2", "मम्मी लॉजिक #2", 2))
+        self.assertEqual([c["id"] for c in s["characters"]], PAIR)
+        self.assertEqual(s["characters"][0]["voice"], "mummy")
 
 
 class TestVoices(unittest.TestCase):
@@ -105,15 +156,50 @@ class TestVoices(unittest.TestCase):
 
 
 class TestProps(unittest.TestCase):
-    def test_props_place_characters_and_punchline(self):
-        s = script.clean(sketch(), voice.DESCRIPTIONS)
-        lines = [{**ln, "start": i * 60, "end": i * 60 + 50, "mouth": [0.5] * 50, "t": i * 2.0, "d": 1.6}
-                 for i, ln in enumerate(s["lines"])]
+    def lines(self):
+        s = script.clean(sketch(), PAIR, ["kitchen"])
+        return s, [{**ln, "start": i * 60, "end": i * 60 + (100 if i == 1 else 50), "mouth": [0.5] * 50, "t": i * 2.0, "d": 1.6}
+                   for i, ln in enumerate(s["lines"])]
+
+    def test_shots_cut_on_lines_and_never_hold_too_long(self):
+        _, lines = self.lines()
+        sh = build.shots(lines, PAIR)
+        self.assertEqual(sh[0], {"at": 0, "on": "mummy", "shake": False})  # frame 1: the speaker, close
+        self.assertIn({"at": 115, "on": "mummy", "shake": False}, sh)  # a 3.3 s line cuts to the listener
+        self.assertEqual(sh[3], {"at": 120, "on": "bunty", "shake": True})  # a "reaction" line shows the listener
+        self.assertEqual([x["on"] for x in sh[-2:]], ["bunty", "wide"])  # after the button: reaction, then wide
+        self.assertEqual(sh, sorted(sh, key=lambda x: x["at"]))
+        lines[1]["shot"] = "reaction"  # Bunty's first line: still on Bunty, so viewers see who is talking
+        self.assertEqual(build.shots(lines, PAIR)[1]["on"], "bunty")
+
+    def test_props_carry_the_series_and_the_button(self):
+        s, lines = self.lines()
+        s.update(label="मम्मी लॉजिक #2", characters=[{"id": c, **{k: cast.CAST[c][k] for k in ("name", "voice", "look", "color")}}
+                                                    for c in PAIR])
         p = build.props(s, lines, 9.0, "run/x/mix.wav")
-        self.assertEqual(p["durationInFrames"], 270)
+        self.assertEqual((p["durationInFrames"], p["series_label"], p["show"]), (270, "मम्मी लॉजिक #2", cast.SHOW))
         self.assertEqual([c["side"] for c in p["characters"]], ["left", "right"])
-        self.assertEqual(p["punch"], lines[-1]["start"])
-        self.assertEqual(p["cta_at"], round((4.0 + 1.6 + build.LAUGH) * 30))
+        self.assertEqual((p["punch"], p["button_at"]), (lines[-1]["start"], lines[-1]["end"] + 3))
+
+    def test_caption_never_asks_for_engagement(self):
+        text = post.caption({"title": "गीज़र", "label": "मम्मी लॉजिक #2", "caption": "आपके घर में ये कौन है?",
+                             "hashtags": ["#indianmom"]})
+        self.assertTrue(text.startswith("गीज़र | मम्मी लॉजिक #2"))
+        for ask in ("भेजो", "फॉलो", "टैग", "कमेंट", "शेयर"):
+            self.assertNotIn(ask, text)
+
+
+class TestQueue(unittest.TestCase):
+    def test_old_joke_reels_leave_the_stock(self):
+        from automation.comedy import queue
+        assets = [{"name": n, "createdAt": f"2026-12-1{i}"} for i, n in enumerate(
+            ["parking_ka_kalesh_1.json", "parking_ka_kalesh_1_reel.mp4", "mummy_logic_3_12190800.json",
+             "mummy_logic_3_12190800_reel.mp4", "rishta_1_12191500.json"])]
+        with mock.patch.dict("os.environ", {"GITHUB_REPOSITORY": "x/y", "GH_TOKEN": "t"}), \
+                mock.patch.object(queue, "_gh", return_value=json.dumps({"assets": assets})), \
+                mock.patch.object(queue.subprocess, "run") as run:
+            self.assertEqual(queue.ready(), ["mummy_logic_3_12190800", "rishta_1_12191500"])
+        self.assertEqual([c.args[0][4] for c in run.call_args_list], ["parking_ka_kalesh_1.json", "parking_ka_kalesh_1_reel.mp4"])
 
 
 class TestLearn(unittest.TestCase):
@@ -126,13 +212,30 @@ class TestLearn(unittest.TestCase):
             f = Path(d) / "pb.json"
             with mock.patch.object(learn, "PLAYBOOK", f):
                 self.assertEqual(learn.playbook_prompt(), "")
-                self.assertEqual(learn.advice("hook_advice", "x"), "x")
-                f.write_text(json.dumps({"confidence": "low", "lean_into": ["afterlife jokes"], "avoid": ["puns"],
-                                         "hook_advice": "stakes first"}))
+                f.write_text(json.dumps({"confidence": "low", "lean_into": ["exam-season jokes"], "avoid": ["puns"],
+                                         "hook_advice": "show the game in frame 1"}))
                 block = learn.playbook_prompt()
-                self.assertIn("afterlife jokes", block)
+                self.assertIn("exam-season jokes", block)
                 self.assertIn("Avoid: puns", block)
-                self.assertEqual(learn.advice("hook_advice"), "stakes first")
+                self.assertIn("First 3 seconds: show the game in frame 1", block)
+
+    def test_series_stats_drive_how_often_a_series_comes_up(self):
+        import tempfile
+        from pathlib import Path
+        from automation.comedy import learn
+        row = lambda s, v, sh=0: {"series": s, "views": v, "shares": sh, "sends_per_1k": 1000 * sh / v, "comments": 0,  # noqa: E731
+                                  "completion": 0.5, "skip_rate": 30.0, "age_hours": 30}
+        rows = [row("mummy_logic", 3000, 3)] * 3 + [row("dadi_verdict", 1000)] * 3 + [row("rishta", 9000)] * 2 + \
+            [{**row("mummy_logic", 50000), "age_hours": 2}, {"views": 400, "age_hours": 50}]
+        stats = learn.by_series(rows)
+        self.assertEqual(stats["mummy_logic"]["episodes"], 3)  # the fresh episode waits a day
+        self.assertEqual(stats["mummy_logic"]["sends_per_1k"], 1.0)
+        with tempfile.TemporaryDirectory() as d:
+            f = Path(d) / "stats.json"
+            f.write_text(json.dumps(rows))
+            with mock.patch.object(learn, "STATS", f):
+                w = learn.series_weights()
+        self.assertEqual(w, {"mummy_logic": 1.5, "dadi_verdict": 0.5})  # rishta has too few episodes to judge
 
     def test_every_post_relearns_unless_just_refreshed(self):
         import datetime as dt

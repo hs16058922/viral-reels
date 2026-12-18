@@ -23,6 +23,9 @@ SR = 24000
 MADHUR, SWARA = "hi-IN-MadhurNeural", "hi-IN-SwaraNeural"
 TTS_MODELS = [m.strip() for m in os.getenv("GEMINI_TTS_MODELS", "gemini-3.8-flash-tts,gemini-3.1-flash-tts-preview,"
     "gemini-2.5-flash-preview-tts,gemini-3.8-flash-lite-tts,gemini-2.5-pro-preview-tts").split(",") if m.strip()]
+# ponytail: 3.8 TTS wants speaker-tagged parts for dialogue (400 otherwise); that format is untested, so dialogues go
+# to the models that take the classic "name: line" script. Each model has its own 10 requests/day on the free tier.
+DIALOGUE_MODELS = [m for m in TTS_MODELS if m != "gemini-3.8-flash-tts"]
 
 # name -> (gemini voice, persona for the actor, edge voice, edge pitch, edge rate, ffmpeg effect, short description)
 PROFILES: dict[str, tuple[str, str, str, str, str, str, str]] = {
@@ -56,6 +59,8 @@ PROFILES: dict[str, tuple[str, str, str, str, str, str, str]] = {
              f"asetrate={SR}*1.25,aresample={SR},atempo=0.85", "talking parrot / tiny creature"),
     "phone_call": ("Callirrhoe", "a lady on a crackly phone line", SWARA, "+0Hz", "+4%",
                    "highpass=f=450,lowpass=f=3200", "lady on a phone call"),
+    "khabri_aunty": ("Autonoe", "a gossiping Indian neighbour aunty, sing-song and conspiratorial", SWARA, "+12Hz", "+8%",
+                     "", "gossip neighbour aunty"),
     "cool_dude": ("Zubenelgenubi", "a chill college dude, casual Hinglish", "en-US-AndrewMultilingualNeural", "+6Hz", "+6%",
                   "", "cool college dude"),
 }
@@ -90,7 +95,8 @@ PUNCH_TONE = "deadpan and casual, as if it is completely normal, landing the las
 _TTS_DEAD: set[str] = set()
 
 
-def _gemini_tts(text: str, voice: str, direction: str, out: Path, speakers: dict[str, str] | None = None) -> bool:
+def _gemini_tts(text: str, voice: str, direction: str, out: Path, speakers: dict[str, str] | None = None,
+                models: list[str] | None = None) -> bool:
     """One Gemini TTS call. `speakers` {name: voice} switches to multi-speaker mode: the text is a dialogue
     ("name: line" per line) performed in one go."""
     key = os.getenv("GEMINI_API_KEY") or os.getenv("GOOGLE_API_KEY")
@@ -99,7 +105,7 @@ def _gemini_tts(text: str, voice: str, direction: str, out: Path, speakers: dict
         if speakers else {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": voice}}})
     if not key:
         return False
-    for model in TTS_MODELS:
+    for model in models or TTS_MODELS:
         if model in _TTS_DEAD:
             continue
         for attempt in range(3):
@@ -318,7 +324,7 @@ def _gemini_dialogue(lines: list[dict], cast: dict[str, str], raws: list[Path]) 
     script = "\n".join(f"{ln['who']}: {ln['text']}" for ln in lines)
     full = raws[0].with_name("dialogue.gemini.wav")
     for take in range(2):
-        if not _gemini_tts(script, "", direction, full, speakers={ids[0]: a[0], ids[1]: b[0]}):
+        if not _gemini_tts(script, "", direction, full, speakers={ids[0]: a[0], ids[1]: b[0]}, models=DIALOGUE_MODELS):
             return False
         if split_turns(full, [len(ln["text"].split()) for ln in lines], raws):
             log.info("dialogue voiced in one take (%.1f s)", duration(full))
@@ -335,12 +341,11 @@ def voice_lines(lines: list[dict], cast: dict[str, str], work: Path) -> tuple[li
         last = len(lines) - 1
         texts = [ln["text"] for ln in lines]
         ok = verify(raws, texts) if _gemini_dialogue(lines, cast, raws) else []
-        if ok and not all(ok):
-            log.warning("dialogue take failed the listening check %s: voicing line by line", ok)
-        good = bool(ok) and all(ok)
-        if not good:  # 3 characters, or the dialogue take failed: one call per line
+        good = bool(ok)
+        if not good:  # 3 characters, or no usable dialogue take: one call per line
             good = all(_gemini_line(ln, cast[ln["who"]], r, i == last) for i, (ln, r) in enumerate(zip(lines, raws)))
             ok = verify(raws, texts) if good else []
+        # Only the lines that failed the listening check are voiced again (free TTS allows few requests a day).
         if good:
             for i in [i for i, x in enumerate(ok) if not x]:
                 log.warning("line %d failed the listening check, re-voicing", i)

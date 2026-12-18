@@ -11,9 +11,11 @@ const look = (o: Partial<ReelProps["characters"][0]["look"]>) => ({
 // Studio preview only; real reels pass their props from automation/comedy.
 const sample: ReelProps = {
   fps: 30,
-  durationInFrames: 240,
+  durationInFrames: 300,
   audio: "",
-  hook_text: "पप्पू ने पापा से पैसे माँगे...",
+  hook_text: "बगीचा बेच दो!",
+  show: "बंटी का घर",
+  series_label: "घर की अदालत #1",
   setting: { place: "living_room", time: "evening" },
   characters: [
     { id: "papa", name: "पापा", side: "left", x: 300, color: "#c0392b", look: look({ body: "round", hair: "receding", mustache: "thick", outfit: "vest", glasses: "square" }) },
@@ -24,7 +26,15 @@ const sample: ReelProps = {
     { who: "papa", text: "पैसे पेड़ पर उगते हैं क्या?", emotion: "angry", action: "point", start: 95, end: 170, mouth: Array.from({ length: 75 }, (_, i) => Math.abs(Math.sin(i / 3))) },
     { who: "pappu", text: "तो फिर बगीचा बेच दो!", emotion: "smug", action: "shrug", start: 175, end: 235, mouth: Array.from({ length: 60 }, (_, i) => Math.abs(Math.sin(i / 3))), reactions: { papa: "shocked" } },
   ],
+  shots: [
+    { at: 0, on: "pappu", shake: false },
+    { at: 95, on: "papa", shake: false },
+    { at: 175, on: "pappu", shake: false },
+    { at: 237, on: "papa", shake: true },
+  ],
   punch: 175,
+  button_at: 238,
+  follow: "@ulti__hasi",
 };
 
 export const Root: React.FC = () => (

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""At each prime-time slot: build a fresh Hindi comedy reel and post it to Instagram + YouTube Shorts.
+"""At each prime-time slot: post the next episode of "बंटी का घर" to Instagram + YouTube Shorts.
 
     python -m automation.comedy.post --sleep 5.5   # sleep until the next slot (at most 5.5 h), then exit
     python -m automation.comedy.post [--force]     # build + post now if it's a slot (or --force)
@@ -18,6 +18,7 @@ import time
 from pathlib import Path
 
 from automation.comedy.build import HANDLE
+from automation.comedy.cast import SHOW
 
 ROOT = Path(__file__).resolve().parents[2]
 if str(ROOT) not in sys.path:
@@ -26,8 +27,8 @@ if str(ROOT) not in sys.path:
 log = logging.getLogger("viral_reels.comedy.post")
 HISTORY = ROOT / "automation" / "published_history.json"
 PAUSED = ROOT / "automation" / "PAUSED"
-# UTC. India: 7:00 AM wake-up scroll, 1:30 PM lunch scroll, 7:00 PM evening scroll (IST).
-SLOTS = os.getenv("POST_SLOTS_UTC", "01:30,08:00,13:30")
+# UTC. India: 1:30 PM lunch scroll and 9:00 PM evening scroll (IST). Two a day: quality over volume.
+SLOTS = os.getenv("POST_SLOTS_UTC", "08:00,15:30")
 EARLY, LATE = dt.timedelta(minutes=1), dt.timedelta(minutes=80)
 MIN_GAP = dt.timedelta(minutes=60)  # slots are >= 2 h apart; an extra post_now reel must not cost the next slot
 
@@ -75,9 +76,10 @@ def live_last_post() -> dt.datetime | None:
 
 
 def caption(r: dict) -> str:
-    tags = " ".join(dict.fromkeys(["#hindicomedy", "#comedy", "#funny", "#cartoon", *r.get("hashtags", [])][:10]))
-    return (f"{r['title']}\n\n{r['caption']}\n\nजिस दोस्त का ये हाल होगा, उसे भेजो 📤\n"
-            f"रोज़ नए डार्क जोक्स के लिए फॉलो करो {HANDLE}\n\n{tags}")
+    """Title, an open question, the series. Never an ask for likes/shares/tags/comments: Instagram stops
+    recommending posts that ask."""
+    tags = " ".join(dict.fromkeys(["#hindicomedy", "#desifamily", "#cartoon", "#relatable", *r.get("hashtags", [])][:10]))
+    return f"{r['title']} | {r['label']}\n\n{r['caption']}\n\n{SHOW} • {HANDLE}\n\n{tags}"
 
 
 def already_on_instagram(pub, first_line: str) -> str:
@@ -140,7 +142,7 @@ def post_youtube(r: dict) -> str:
     if not yt.configured():
         return ""
     tags = [t.lstrip("#") for t in r.get("hashtags", [])][:12]
-    meta = {"snippet": {"title": f"{r['title']} #shorts"[:100], "description": f"{r['caption']}\n\n#Shorts " +
+    meta = {"snippet": {"title": f"{r['title']} | {r['label']} #shorts"[:100], "description": f"{r['caption']}\n\n#Shorts " +
                         " ".join(r.get("hashtags", [])[:9]), "tags": tags + ["hindi comedy", "cartoon", "funny"],
                         "categoryId": "23", "defaultLanguage": "hi", "defaultAudioLanguage": "hi"},
             "status": {"privacyStatus": os.getenv("YOUTUBE_PRIVACY") or "public", "selfDeclaredMadeForKids": False}}

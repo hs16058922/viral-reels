@@ -25,6 +25,12 @@ const BODY: Record<Look["body"], { w: number; t: number; leg: number; head: numb
   muscular: { w: 230, t: 260, leg: 230, head: 90, s: 1.05, belly: 0 },
 };
 
+// Height of a puppet's head centre above its feet, and the head radius (puppet units, before the scene's scale).
+export const headOf = (l: Look) => {
+  const b = BODY[l.body] ?? BODY.thin;
+  return { y: (b.leg + b.t + 14 + b.head) * b.s, r: b.head * b.s };
+};
+
 type Pose = { aL: number; aR: number; dx: number; dy: number; rot: number; headRot: number; squash: number; flip: number };
 
 // Body/arm motion for an action, `t` frames after it started; `speaking` adds talking gestures.

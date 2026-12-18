@@ -1,185 +1,192 @@
-"""AI writes one short Hindi cartoon sketch: characters (look + voice), setting, dialogue, punchline.
-Free models only (automation.llm). Recent reels are passed in so places, names, voices and joke themes rotate."""
+"""One episode of "बंटी का घर": pick the series, pick the game (ideas.py), stage it as a 15-20 s sketch, then a
+second model family edits it tighter and a lint catches formal (shuddh) Hindi. Free models only (automation.llm)."""
 from __future__ import annotations
 
+import datetime as dt
 import json
 import logging
+import random
 import re
 
 from automation import llm
+from automation.comedy import ideas
+from automation.comedy.cast import CAST, SERIES, SHOW, bible, topical
 
 log = logging.getLogger("viral_reels.comedy.script")
 
-PLACES = ["living_room", "kitchen", "classroom", "office", "chai_stall", "park", "hospital", "kirana_shop", "wedding",
-          "bus_stop", "police_station", "gym", "doctor_clinic", "train_coach", "rooftop", "heaven_gate", "haunted_house"]
-# Where each joke world happens (the model once set a neighbours joke in a grocery shop).
-WORLD_PLACES = {
-    "pati_patni": ["living_room", "kitchen", "rooftop"], "school": ["classroom"], "doctor": ["doctor_clinic", "hospital"],
-    "office": ["office"], "family": ["living_room", "kitchen"], "siblings": ["living_room", "rooftop"],
-    "saas_bahu": ["kitchen", "living_room"], "love": ["park", "chai_stall", "rooftop"],
-    "friends": ["chai_stall", "park", "train_coach", "bus_stop", "gym"], "police_chor": ["police_station"],
-    "shop": ["kirana_shop", "chai_stall"], "kids": ["living_room", "classroom", "park"], "neighbours": ["rooftop", "park"],
-    "money": ["living_room", "chai_stall", "office"], "afterlife": ["heaven_gate", "haunted_house"],
-}
-SFX = ["none", "boing", "punch", "drum_roll", "gong", "evil_laugh", "cartoon_laugh", "applause"]
-END_SOUNDS = ["crowd_laugh", "evil_crowd_laugh", "sad_trombone", "badum"]
+SFX = ["none", "boing", "punch", "drum_roll", "gong", "whoosh_impact", "ui_pop"]
 EMOTIONS = ["neutral", "happy", "angry", "shocked", "sad", "smug", "confused", "laughing", "scared", "shy"]
 ACTIONS = ["none", "jump", "shake", "facepalm", "point", "fall", "dance", "wave", "laugh", "shrug", "nod", "walk_in",
            "run_away", "spin", "slap_table", "cry"]
-LOOK = {
-    "body": ["thin", "round", "tall", "short", "kid", "muscular"],
-    "head": ["round", "oval", "square", "long"],
-    "hair": ["bald", "spiky", "side_part", "long", "bun", "curly", "ponytail", "cap", "turban", "receding", "puff", "braid",
-             "crown"],
-    "mustache": ["none", "thin", "thick", "handlebar"],
-    "beard": ["none", "stubble", "full", "goatee"],
-    "glasses": ["none", "round", "square", "sunglasses"],
-    "outfit": ["kurta", "shirt", "tshirt", "saree", "suit", "uniform", "vest", "hoodie", "lab_coat", "school", "robe",
-               "ghost_sheet"],
-    "accessory": ["none", "tie", "chain", "scarf", "bindi", "earrings", "tilak", "watch", "gamcha"],
-    "eyes": ["normal", "big", "sleepy", "small"],
-}
-SKINS = ["#f1c27d", "#e0ac69", "#c68642", "#8d5524", "#ffdbac", "#d4a373"]
+SHOTS = ["close", "reaction", "wide"]
+MAX_WORDS = 40
+# Literary Hindi that real families never say at home (LLMs drift into it).
+FORMAL = ("किंतु", "किन्तु", "परंतु", "परन्तु", "अत्यंत", "अत्यन्त", "कृपया", "अतः", "यद्यपि", "तथापि", "अवश्य",
+          "हेतु", "उपरांत", "वार्तालाप", "कदापि", "शीघ्र", "अनुमति", "प्रतीक्षा", "आवश्यकता", "उत्तम", "सम्भव", "संभव")
+EMOJI = re.compile(r"[\U0001F000-\U0001FAFF☀-➿]")
 
+STAGE = """You write one episode of "{show}", a Hindi cartoon sitcom on Instagram Reels about one desi family.
+EPISODE: {label}
+THE GAME (already chosen by our judges): {game}
+TODAY: {today}. What Indian homes are living through now: {topical}. Keep the season and details true to today.
+ONLY THESE TWO SPEAK:
+- {a}
+- {b}
+{serial}{playbook}
+SHAPE (15-20 seconds; viewers decide in the first 3):
+- Line 1 shows the game inside the situation: no greeting, no set-up chat. The viewer gets it in 3 seconds.
+- The first laugh lands by line 2.
+- Then 2-3 lines that escalate the SAME idea, bigger each time. Same joke, bigger, not a new joke.
+- The last line is the button: {button}. Nothing after it, nothing explained.
+4-6 lines, {max_words} words in total at most, each line 12 words at most.
+LANGUAGE: exactly how a Delhi family talks at home: casual Hinglish written in Devanagari, with English words where
+people really use them (WiFi, password, bill, AC, phone, reel, sorry, please). Never formal or literary Hindi.
+Every character stays in character (their trait and voice above). Affectionate, never cruel. No innuendo, religion,
+caste, region, politics, body-shaming or real people.
 
-def prompt(recent: list[dict], voices: dict[str, str], joke: dict) -> str:
-    rec = "\n".join(f"- {r.get('title')} | place {r.get('place')} | names {', '.join(r.get('names', []))} | "
-                    f"voices {', '.join(r.get('voices', []))} | theme {r.get('theme')}" for r in recent[-12:]) or "- (none yet)"
-    vlist = "\n".join(f"  {k}: {v}" for k, v in voices.items())
-    look = "\n".join(f"  {k}: {' | '.join(v)}" for k, v in LOOK.items())
-    core = joke.get("dialogue", "")
-    punch = joke.get("sharper_punchline") or joke.get("punchline", "")
-    from automation.comedy.learn import advice
-    hook_tip = advice("hook_advice", "open mid-situation with stakes, never a greeting")
-    secs = advice("ideal_seconds", "20")
-    cap_tip = advice("caption_advice", "one punchy line that makes people tag a friend")
-    cover_tip = advice("cover_advice", "a shocking half-statement that makes people tap to see the rest")
-    names = ", ".join(dict.fromkeys(n for r in recent[-10:] for n in r.get("names", []) if n)) or "(none)"
-    voices_used = ", ".join(dict.fromkeys(v for r in recent[-3:] for v in r.get("voices", []))) or "(none)"
-    hooks = " | ".join(r["hook_text"] for r in recent[-6:] if r.get("hook_text")) or "(none)"
-    return f"""You stage savage Hindi cartoon jokes as 15-30 second Reels. The joke is already chosen by our judges:
-THE JOKE: {core}
-FINAL PUNCHLINE (keep it word for word or make it even shorter; it must be the LAST line): {punch}
+Per line: "who" (one of {ids}), "text", "emotion" (one of {emotions}), "action" (one of {actions}; "walk_in" never
+on line 1), "shot": "close" (camera on the speaker), "reaction" (camera on the listener while this line is heard:
+use it on escalation lines) or "wide" (both; only for physical moments), "sfx" (one of {sfx}; at most 2 lines),
+"reactions": {{other_id: emotion}} (the listener's face during the line; big on the last line).
+Return ONLY JSON:
+{{"title": "this episode's own 2-4 word Hindi title (not the series name)", "hook_text": "max 6 Hindi words shown on the very first frame: the game as a teaser,
+never the button", "cover_text": "2-4 big Hindi words for the cover", "place": one of {places},
+"time": "day"|"evening"|"night", "lines": [...],
+"summary": "one English sentence: what happened (and the cliffhanger, if any)",
+"caption": "one Hindi line ending in an open question to the viewer (e.g. 'आपके घर में ये कौन है?'). Never ask for
+likes, shares, tags, follows or comments.", "hashtags": ["#hindicomedy", ... 8 in total]}}
+"""
 
-Turn it into ONE sketch. Return ONLY JSON.
-1. HOOK (decides whether anyone watches): the first spoken line starts IN the situation (no "नमस्ते", no
-   introductions) with something at stake: death, money, a secret, a shocking request. Max 10 words.
-   hook_text: on-screen teaser shown for the first 2 seconds, max 6 words, creates a curiosity gap that only the
-   ending closes and that a viewer can't scroll past, e.g. "पति ने जो जवाब दिया...", "आंटी की बोलती बंद",
-   "बॉस को ये नहीं पूछना चाहिए था", "इस दोस्त को टैग करो जो...". Different wording from recent hooks: {hooks}.
-   Never spoil the punchline. hook_text and cover_text must be about THIS joke's situation and use only facts
-   from its dialogue: never invent amounts, prices or details that aren't in the joke. Our analysis says
-   (apply only where it fits this joke): {hook_tip}
-   cover_text: 2-4 BIG words for the reel's cover image that make people tap ({cover_tip}). Never the punchline.
-2. Keep the joke's misdirection: the setup lines must make the viewer expect love, grief or duty. Do not add
-   lines that hint at the twist. Do not add anything after the punchline. Do not soften the darkness.
-3. 3-6 lines, each max 10 words, 18-38 words total (viewers leave after ~9 seconds: the punchline must land
-   by then), simple spoken Hindi in Devanagari, no emojis. Use "!", "?",
-   "..." so the actors can perform it. Our audience data says the dialogue should run about {secs} seconds
-   (~2.5 spoken words per second): cut every word that doesn't serve the punchline.
-4. Pick the place, time, characters and voices that make it funniest, and different from these recent reels:
-{rec}
-   NEVER reuse these recent character names: {names}. Prefer voices not used in the last 3 reels ({voices_used}).
-5. Hard limits: no suicide or self-harm, sexual content or innuendo, slurs, religion, caste, politics, region or body-shaming,
-   real people or real tragedies.
-
-CHARACTERS: 2 (a third only if the joke can't work without one: 2 voices are performed as one natural
-conversation), visually and vocally distinct (contrast body, hair, outfit colour). Give each:
-  "id": short english slug, "name": Hindi name or role (e.g. "पप्पू", "शर्मा जी", "यमराज", "भूत"),
-  "look": pick one value for each key (Yamraj/kings: hair "crown" + outfit "robe"; ghosts: outfit "ghost_sheet"):
-{look}
-     plus "skin" (one of {SKINS}), "hair_color", "outfit_color", "pants_color" (hex colours, pick lively ones),
-  "voice": one of these voice profiles (no two characters share one; match age and gender exactly; make
-           the two voices contrast: male vs female, old vs young, deep vs squeaky, so listeners never confuse them):
-{vlist}
-
-LINES: [{{"who": id, "text": Hindi line, "emotion": one of {EMOTIONS},
-          "delivery": "how to act it in English, e.g. 'whispers, then screams the last word', 'deadpan, long pause
-                       before the last word', 'laughs mid-sentence'",
-          "action": one of {ACTIONS}, "sfx": one of {SFX},
-          "reactions": {{other_character_id: emotion}}  (how the listeners react during this line)}}]
-Vary actions (not the same twice in a row); "walk_in" only on a character's first line, "run_away" only on their
-last line. sfx: at most 2 lines with a sound, only where it lands a beat. The punchline's reactions are big.
-"end_sound": the sting after the punchline, one of {END_SOUNDS} (evil_crowd_laugh suits dark endings,
-sad_trombone suits a loser ending). A crowd laugh always plays after it.
-
-JSON:
-{{"id": "english_snake_case_slug", "title": "Hindi title", "theme": "2-4 english words", "joke_style": str,
-  "hook_text": str, "cover_text": str, "place": one of {WORLD_PLACES.get(joke.get("world") or "", PLACES)}, "time": "day"|"evening"|"night",
-  "sign_text": "optional 1-3 Hindi words for a sign/board in the scene, or empty",
-  "wall": "hex colour of the walls (pick a fresh one)", "accent": "hex colour of curtains/sofa/awning",
-  "characters": [...], "lines": [...], "end_sound": str,
-  "caption": "Hindi Instagram caption, 1-2 lines, ends with a question to the viewer ({cap_tip})",
-  "hashtags": ["#hindicomedy", ...8 total]}}
+EDIT = """You are the script editor of a Hindi family sitcom on Reels. Make these lines hit harder: cut filler words,
+delete anything that explains the joke, and put the funniest word last in each line. Every line must stay a natural,
+complete spoken sentence exactly as a Delhi family says it at home (casual Hinglish in Devanagari, English words
+where people really use them): never telegraphic, never drop है/था/हूँ endings. {max_words} words in total at most,
+12 per line. Keep the speakers, the order, the meaning and the button; if a line is already tight, keep it.{fix}
+LINES:
+{lines}
+Return ONLY JSON: {{"lines": ["line text", ... same count and order]}}
 """
 
 
-def _pick(v, options, default):
-    return v if v in options else default
+def formal_words(lines: list[dict]) -> list[str]:
+    return sorted({w for ln in lines for w in FORMAL if w in ln["text"]})
 
 
-def clean(s: dict, voices: dict[str, str], world: str | None = None) -> dict:
+def choose_series(recent: list[dict]) -> str:
+    """Not the last two episodes' series; then the series our viewers respond to more (learn.series_weights)."""
+    from automation.comedy.learn import series_weights
+    last = [r.get("series") for r in recent if r.get("series")][-2:]
+    pool = [s for s in SERIES if s not in last] or list(SERIES)
+    w = series_weights()
+    return random.choices(pool, [w.get(s, 1.0) for s in pool])[0]
+
+
+def episode(series: str, recent: list[dict]) -> tuple[int, str]:
+    """(episode number, serial context). Serials run in arcs of `parts`; a new arc starts after the last part."""
+    eps = [r for r in recent if r.get("series") == series]
+    n = len(eps) + 1
+    parts = SERIES[series].get("parts")
+    if not parts:
+        return n, ""
+    part = (n - 1) % parts + 1
+    before = [r.get("summary", "") for r in eps[len(eps) - part + 1:]] if part > 1 else []
+    story = " ".join(f"Part {i + 1}: {s}" for i, s in enumerate(before))
+    serial = (f"THIS IS PART {part} OF {parts}. Story so far: {story}\nContinue it: this part must also work for a "
+              f"viewer who missed the earlier ones. " if before else f"THIS IS PART 1 OF {parts}: start a new story. ")
+    serial += "End on a cliffhanger." if part < parts else "This is the last part: the story ends with a twist."
+    return part, serial + "\n"
+
+
+def label(series: str, ep: int) -> str:
+    return f"{SERIES[series]['label']} • पार्ट {ep}" if SERIES[series].get("parts") else f"{SERIES[series]['label']} #{ep}"
+
+
+def clean(s: dict, pair: list[str], places: list[str]) -> dict:
     """Repair what the model got slightly wrong; raise ValueError on what can't be repaired."""
-    chars = s.get("characters") or []
-    if not 2 <= len(chars) <= 3:
-        raise ValueError("need 2-3 characters")
-    used = set()
-    for c in chars:
-        c["id"] = re.sub(r"[^a-z0-9_]", "", str(c.get("id", "")).lower()) or f"c{len(used)}"
-        look = c.setdefault("look", {})
-        for k, opts in LOOK.items():
-            look[k] = _pick(look.get(k), opts, opts[0])
-        for k, d in (("skin", "#e0ac69"), ("hair_color", "#1b1b1b"), ("outfit_color", "#3a7bd5"), ("pants_color", "#2d3436")):
-            if not re.fullmatch(r"#[0-9a-fA-F]{6}", str(look.get(k, ""))):
-                look[k] = d
-        v = c.get("voice") if c.get("voice") in voices else next(x for x in voices if x not in used)
-        if v in used:
-            v = next(x for x in voices if x not in used)
-        c["voice"] = v
-        used.add(v)
-    ids = {c["id"] for c in chars}
-    lines = [ln for ln in s.get("lines") or [] if ln.get("who") in ids and str(ln.get("text", "")).strip()]
-    if not 3 <= len(lines) <= 9:
-        raise ValueError(f"need 3-9 lines with known speakers, got {len(lines)}")
+    lines = [ln for ln in s.get("lines") or [] if isinstance(ln, dict) and ln.get("who") in pair
+             and str(ln.get("text", "")).strip()]
+    if not 3 <= len(lines) <= 7:
+        raise ValueError(f"need 4-6 lines by {pair}, got {len(lines)}")
+    if {ln["who"] for ln in lines} != set(pair):
+        raise ValueError("both characters must speak")
     for ln in lines:
-        ln["text"] = re.sub(r"[\U0001F000-\U0001FAFF☀-➿]", "", ln["text"]).strip()
-        ln["emotion"] = _pick(ln.get("emotion"), EMOTIONS, "neutral")
-        ln["action"] = _pick(ln.get("action"), ACTIONS, "none")
-        ln["sfx"] = _pick(ln.get("sfx"), SFX, "none")
-        ln["delivery"] = str(ln.get("delivery") or "")[:160]
-        ln["reactions"] = {k: v for k, v in (ln.get("reactions") or {}).items() if k in ids and v in EMOTIONS}
-    words = sum(len(ln["text"].split()) for ln in lines)
-    if not 14 <= words <= 42:
-        raise ValueError(f"{words} words: keep it 18-34 so the punchline lands before viewers leave")
-    if lines[0]["action"] == "walk_in":  # everyone must be on screen in the very first frame
+        other = next(c for c in pair if c != ln["who"])
+        ln["text"] = EMOJI.sub("", ln["text"]).strip()
+        ln["emotion"] = ln.get("emotion") if ln.get("emotion") in EMOTIONS else "neutral"
+        ln["action"] = ln.get("action") if ln.get("action") in ACTIONS else "none"
+        ln["shot"] = ln.get("shot") if ln.get("shot") in SHOTS else "close"
+        ln["sfx"] = ln.get("sfx") if ln.get("sfx") in SFX else "none"
+        r = (ln.get("reactions") or {}).get(other)
+        ln["reactions"] = {other: r} if r in EMOTIONS else {}
+    if lines[0]["action"] == "walk_in":  # both characters are on screen from the first frame
         lines[0]["action"] = "point"
+    words = sum(len(ln["text"].split()) for ln in lines)
+    if not 12 <= words <= MAX_WORDS + 6:
+        raise ValueError(f"{words} words: keep it under {MAX_WORDS} so the button lands before viewers leave")
     s["lines"] = lines
-    fits = WORLD_PLACES.get(world or "", PLACES)
-    s["place"] = _pick(s.get("place"), fits, fits[0])
-    s["end_sound"] = _pick(s.get("end_sound"), END_SOUNDS, "badum")
-    for k in ("wall", "accent"):
-        if not re.fullmatch(r"#[0-9a-fA-F]{6}", str(s.get(k, ""))):
-            s.pop(k, None)
-    s["time"] = _pick(s.get("time"), ["day", "evening", "night"], "day")
-    s["id"] = re.sub(r"[^a-z0-9_]", "", str(s.get("id", "")).lower())[:50] or "joke"
-    s["cover_text"] = re.sub(r"[\U0001F000-\U0001FAFF☀-➿]", "", str(s.get("cover_text") or s.get("title", ""))).strip()[:40]
-    s["hook_text"] = re.sub(r"[\U0001F000-\U0001FAFF☀-➿]", "", str(s.get("hook_text", ""))).strip()[:60]
+    s["place"] = s.get("place") if s.get("place") in places else places[0]
+    s["time"] = s.get("time") if s.get("time") in ("day", "evening", "night") else "day"
+    for k, n in (("hook_text", 60), ("cover_text", 40), ("title", 60)):
+        s[k] = EMOJI.sub("", str(s.get(k) or s.get("title") or "")).strip()[:n]
+    s["caption"] = str(s.get("caption") or "")
+    s["hashtags"] = [h for h in s.get("hashtags") or [] if isinstance(h, str) and h.startswith("#")][:8]
     return s
 
 
-def write(recent: list[dict], voices: dict[str, str], attempts: int = 3) -> dict:
-    """Pick the funniest dark joke first (brainstorm + judge), then stage it as a sketch."""
-    from automation.comedy import jokes
-    joke = jokes.pick(recent)
-    log.info("joke (%s, score %s): %s", joke.get("engine"), joke.get("score"), joke.get("dialogue", "")[:200])
+def edit(lines: list[dict]) -> list[dict]:
+    """Only a draft that breaks the limits (too long, or formal Hindi) is edited; a second pass if formal Hindi is
+    still there. Keeps the draft when the edit breaks the shape. (An OpenRouter editor made good Hindi lines worse:
+    it dropped है and broke जो...वो, so the edit stays with Gemini and only runs when needed.)"""
+    too_long = lambda ls: sum(len(ln["text"].split()) for ln in ls) > MAX_WORDS or any(len(ln["text"].split()) > 12 for ln in ls)  # noqa: E731
+    if not (too_long(lines) or formal_words(lines)):
+        return lines
+    for _ in range(2):
+        bad = formal_words(lines)
+        fix = f"\nThese words are formal Hindi nobody says at home; replace them: {', '.join(bad)}" if bad else ""
+        listing = "\n".join(f"{i}. {ln['who']}: {ln['text']}" for i, ln in enumerate(lines))
+        try:
+            text = llm.ask(EDIT.format(max_words=MAX_WORDS, fix=fix, lines=listing), temperature=0.4)
+            new = json.loads(text[text.index("{"):text.rindex("}") + 1])["lines"]
+            new = [re.sub(r"^[^:]{1,20}:\s*", "", EMOJI.sub("", str(t))).strip() for t in new]
+            before, after = (sum(len(t.split()) for t in x) for x in ([ln["text"] for ln in lines], new))
+            if len(new) != len(lines) or not all(new) or after > MAX_WORDS + 6 or after < 0.65 * before:
+                raise ValueError(f"edit changed the shape ({before} -> {after} words): {new}")
+        except Exception as e:  # noqa: BLE001 — the draft is still usable
+            log.warning("edit pass failed (%s); keeping the draft", str(e)[:160])
+            return lines
+        lines = [{**ln, "text": t} for ln, t in zip(lines, new)]
+        if not (too_long(lines) or formal_words(lines)):
+            break
+    return lines
+
+
+def write(recent: list[dict], attempts: int = 3) -> dict:
+    """The next episode: series -> game -> staged sketch -> edit."""
+    from automation.comedy.learn import playbook_prompt
+    series = choose_series(recent)
+    sr = SERIES[series]
+    ep, serial = episode(series, recent)
+    game = ideas.pick(series, recent, serial)
+    pair = game["pair"]
+    prompt = STAGE.format(show=SHOW, label=label(series, ep), today=f"{dt.date.today():%d %B %Y}", topical=topical(),
+                          game=game["game"], a=bible(pair[0]), b=bible(pair[1]), serial=serial,
+                          playbook=playbook_prompt(), button=sr["button"], max_words=MAX_WORDS, ids=pair,
+                          emotions=EMOTIONS, actions=ACTIONS, sfx=SFX, places=sr["places"])
     err = ""
     for _ in range(attempts):
-        text = llm.ask(prompt(recent, voices, joke) + (f"\nYour last answer was rejected: {err}. Fix that." if err else ""))
+        text = llm.ask(prompt + (f"\nYour last answer was rejected: {err}. Fix that." if err else ""), temperature=0.8)
         try:
             data = json.loads(text[text.index("{"):text.rindex("}") + 1])
-            s = clean(data.get("sketch", data) if isinstance(data, dict) else data, voices, joke.get("world"))
-            s["joke"], s["world"] = joke, joke.get("world")
-            return s
-        except (ValueError, json.JSONDecodeError, StopIteration, TypeError, AttributeError) as e:
+            s = clean(data, pair, sr["places"])
+            break
+        except (ValueError, TypeError, AttributeError) as e:
             err = str(e)[:200]
-    raise ValueError(f"no usable script after {attempts} tries: {err}")
+    else:
+        raise ValueError(f"no usable script after {attempts} tries: {err}")
+    log.info("draft: %s", " / ".join(f"{ln['who']}: {ln['text']}" for ln in s["lines"]))
+    s["lines"] = edit(s["lines"])
+    s.update(series=series, episode=ep, label=label(series, ep), game=game["game"], idea_family=game["family"],
+             characters=[{"id": c, **{k: CAST[c][k] for k in ("name", "voice", "look", "color")}} for c in pair])
+    s["id"] = f"{series}_{ep}"
+    log.info("%s: %s | %s", s["label"], s["title"], " / ".join(f"{ln['who']}: {ln['text']}" for ln in s["lines"]))
+    return s

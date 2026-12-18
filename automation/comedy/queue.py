@@ -37,14 +37,23 @@ def enabled() -> bool:
 
 
 def ready() -> list[str]:
-    """Ids of the ready reels, oldest first."""
+    """Ids of the ready episodes, oldest first. Reels from before the series format are deleted from the stock."""
+    from automation.comedy.cast import SERIES
     if not enabled():
         return []
     try:
         assets = json.loads(_gh("release", "view", TAG, "--json", "assets"))["assets"]
     except subprocess.CalledProcessError:
         return []  # no release yet
-    return [a["name"][:-5] for a in sorted(assets, key=lambda a: a["createdAt"]) if a["name"].endswith(".json")]
+    out = []
+    for a in sorted(assets, key=lambda a: a["createdAt"]):
+        if a["name"].startswith(tuple(SERIES)):
+            out += [a["name"][:-5]] if a["name"].endswith(".json") else []
+        else:
+            log.info("dropping old-format reel file %s", a["name"])
+            subprocess.run(["gh", "release", "delete-asset", TAG, a["name"], "-y", "-R", os.environ["GITHUB_REPOSITORY"]],
+                           capture_output=True)
+    return out
 
 
 def add(r: dict) -> None:
@@ -69,9 +78,6 @@ def take() -> dict | None:
                                capture_output=True)
             r = json.loads((EXPORT / f"{rid}.json").read_text())
             r["video"], r["cover"] = str(EXPORT / r["video"]), str(EXPORT / r["cover"])
-            if "punch_at" not in r.get("made", {}):  # built under older, weaker joke rules: dropped
-                log.info("dropping old-format ready reel %s", rid)
-                continue
             if Path(r["video"]).exists():
                 log.info("posting ready reel %s", rid)
                 return r
@@ -89,7 +95,7 @@ def fill(keep: int = KEEP) -> int:
     made = 0
     while len(ready()) < keep and made < keep:
         learn.refresh()
-        add(build())
+        add(build(strict=True))  # stock waits for Gemini's voices; only a live slot may use the fallback
         made += 1
     return made
 

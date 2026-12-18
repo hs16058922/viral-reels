@@ -42,17 +42,21 @@ export type Setting = {
   accent?: string;
 };
 
+export type Shot = { at: number; on: string; shake: boolean }; // on: a character id or "wide"
+
 export type ReelProps = {
   fps: number;
   durationInFrames: number;
   audio: string;
   hook_text: string;
+  show: string; // "बंटी का घर"
+  series_label: string; // "मम्मी लॉजिक #7"
   setting: Setting;
   characters: Character[];
   lines: Line[];
-  punch: number; // frame where the punchline starts
+  shots: Shot[];
+  punch: number; // frame where the button line starts
+  button_at: number; // frame where the cooker whistles
   follow?: string; // channel handle shown on the end card
-  cta_at?: number; // frame where the spoken follow CTA starts
   cover_text?: string; // set only when rendering the cover image
-  cover_tag?: string; // small label above the cover text, e.g. "डबल मीनिंग"
 };
