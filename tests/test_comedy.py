@@ -106,6 +106,17 @@ class TestScript(unittest.TestCase):
         with self.assertRaises(ValueError):  # far too long for 15-20 seconds
             script.clean(sketch(lines=sketch()["lines"] * 2), PAIR, ["kitchen"])
 
+    def test_clarity_check(self):
+        s = script.clean(sketch(), PAIR, ["kitchen"])
+        with mock.patch.object(script.llm, "ask", return_value='{"joke": "x", "clear": false, "problem": "line 5"}') as ask:
+            self.assertEqual(script.unclear(s), "line 5")
+        self.assertIn("मम्मी: बंटी, गीज़र", ask.call_args.args[0])  # the stranger sees names, not ids
+        self.assertEqual(ask.call_args.kwargs["family"], "openrouter")
+        with mock.patch.object(script.llm, "ask", return_value='{"joke": "x", "clear": true, "problem": ""}'):
+            self.assertEqual(script.unclear(s), "")
+        with mock.patch.object(script.llm, "ask", side_effect=RuntimeError("down")):
+            self.assertEqual(script.unclear(s), "")  # a broken check never blocks a reel
+
     def test_edit_tightens_and_removes_formal_hindi(self):
         tight = [{"who": "mummy", "text": "गीज़र बंद करो"}, {"who": "bunty", "text": "अभी तो चालू किया है"}]
         with mock.patch.object(script.llm, "ask") as ask:
@@ -127,9 +138,11 @@ class TestScript(unittest.TestCase):
         with mock.patch.object(script, "choose_series", return_value="mummy_logic"), \
                 mock.patch.object(script.ideas, "pick", return_value=game), \
                 mock.patch("automation.comedy.learn.playbook_prompt", return_value=""), \
-                mock.patch.object(script.llm, "ask", return_value=json.dumps(sketch())), \
-                mock.patch.object(script, "edit", side_effect=lambda ls: ls):
+                mock.patch.object(script.llm, "ask", return_value=json.dumps(sketch())) as ask, \
+                mock.patch.object(script, "edit", side_effect=lambda ls: ls), \
+                mock.patch.object(script, "unclear", side_effect=["the last line needs the backstory", ""]):
             s = script.write([{"series": "mummy_logic"}])
+        self.assertIn("could not follow it (the last line needs the backstory)", ask.call_args_list[1].args[0])
         self.assertEqual((s["id"], s["label"], s["episode"]), ("mummy_logic_2", "मम्मी लॉजिक #2", 2))
         self.assertEqual([c["id"] for c in s["characters"]], PAIR)
         self.assertEqual(s["characters"][0]["voice"], "mummy")

@@ -38,6 +38,8 @@ SHAPE (15-20 seconds; viewers decide in the first 3):
 - The first laugh lands by line 2.
 - Then 2-3 lines that escalate the SAME idea, bigger each time. Same joke, bigger, not a new joke.
 - The last line is the button: {button}. Nothing after it, nothing explained.
+A stranger scrolling past sees ONLY these lines, once: every line must follow from the one before, and any fact the
+button depends on must be set up in an earlier line. No twist that needs knowing the story behind it.
 4-6 lines, {max_words} words in total at most, each line 12 words at most.
 LANGUAGE: exactly how a Delhi family talks at home: casual Hinglish written in Devanagari, with English words where
 people really use them (WiFi, password, bill, AC, phone, reel, sorry, please). Never formal or literary Hindi.
@@ -66,6 +68,28 @@ LINES:
 {lines}
 Return ONLY JSON: {{"lines": ["line text", ... same count and order]}}
 """
+
+
+CLARITY = """A stranger scrolling Instagram sees this 15-second Hindi cartoon sketch once, with the on-screen title
+"{hook}" and nothing else. Read it as that stranger.
+{lines}
+Answer in English. Return ONLY JSON: {{"joke": "the joke in one sentence (empty if you can't tell)",
+"clear": true only if every line follows from the one before and the last line's twist is understood without any
+explanation or outside story, "problem": "the line that loses the stranger and why (empty if clear)"}}
+"""
+
+
+def unclear(s: dict) -> str:
+    """'' if a model from the other family can follow the sketch cold; else what loses it. A failed check passes."""
+    listing = "\n".join(f"{CAST[ln['who']]['name']}: {ln['text']}" for ln in s["lines"])
+    try:
+        text = llm.ask(CLARITY.format(hook=s["hook_text"], lines=listing), temperature=0.2, family="openrouter")
+        v = json.loads(text[text.index("{"):text.rindex("}") + 1])
+    except Exception as e:  # noqa: BLE001
+        log.warning("clarity check failed (%s); not blocking", str(e)[:120])
+        return ""
+    log.info("clarity: %s | %s", v.get("joke"), v.get("problem") or "clear")
+    return "" if v.get("clear") is True else str(v.get("problem") or "the joke is not understandable")[:300]
 
 
 def formal_words(lines: list[dict]) -> list[str]:
@@ -178,13 +202,16 @@ def write(recent: list[dict], attempts: int = 3) -> dict:
         try:
             data = json.loads(text[text.index("{"):text.rindex("}") + 1])
             s = clean(data, pair, sr["places"])
-            break
         except (ValueError, TypeError, AttributeError) as e:
             err = str(e)[:200]
+            continue
+        log.info("draft: %s", " / ".join(f"{ln['who']}: {ln['text']}" for ln in s["lines"]))
+        s["lines"] = edit(s["lines"])
+        if not (problem := unclear(s)):
+            break
+        err = f"a test viewer could not follow it ({problem}); make every line follow from the one before"
     else:
         raise ValueError(f"no usable script after {attempts} tries: {err}")
-    log.info("draft: %s", " / ".join(f"{ln['who']}: {ln['text']}" for ln in s["lines"]))
-    s["lines"] = edit(s["lines"])
     s.update(series=series, episode=ep, label=label(series, ep), game=game["game"], idea_family=game["family"],
              characters=[{"id": c, **{k: CAST[c][k] for k in ("name", "voice", "look", "color")}} for c in pair])
     s["id"] = f"{series}_{ep}"
