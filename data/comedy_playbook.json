@@ -1,0 +1,29 @@
+{
+ "confidence": "low",
+ "evidence": "Skip rates below 30% consistently correlate with breaking the 1k view barrier. Transactional humor involving specific rupee amounts (AC bills, pizza tax) outperforms generic 'savage' replies.",
+ "lean_into": [
+  "Hyper-rational petty logic (e.g., charging family members for AC or Wi-Fi)",
+  "Bunty as the 'no-filter' truth-teller exposing household hypocrisy",
+  "Kamwali Bai behaving like a corporate HR manager with leave policies",
+  "Specific transactional friction (petrol math, delivery fees, split bills)",
+  "Clinical indifference in dark situations (hospital/tehravi) which showed high view potential",
+  "Tag-able moments where one character is 'that one friend' who is extremely stingy"
+ ],
+ "avoid": [
+  "Vague clickbait hooks like 'Mummy ki baat suno' which have 40%+ skip rates",
+  "Generic sibling 'deals' that lack a specific, relatable household item",
+  "One-off jokes without a clear series structure or recurring character motivation",
+  "Setups longer than 15 seconds that don't reach the punchline quickly",
+  "Generic 'savage' endings that don't subvert a specific social expectation"
+ ],
+ "trending_angles": [
+  "Mummy's 'Guest vs. Kid' double standards (the Paneer logic)",
+  "The 'Stingy Friend' who calculates petrol costs for the 2-minute goodbye",
+  "Society WhatsApp group politics and the fear of being 'removed'",
+  "Hospital bill anxiety and the absurdity of 'discounts' on health",
+  "The 'Transactional Breakup'—returning items or splitting old bills via UPI"
+ ],
+ "hook_advice": "Feature specific numbers, bills, or 'threats' in the on-screen text (e.g., '₹84 Pizza Tax?' or 'Kamwali ki Warning') to trigger immediate curiosity and drop skip rates below 30%.",
+ "updated": "2026-12-18T22:02+00:00",
+ "reels_analysed": 39
+}
