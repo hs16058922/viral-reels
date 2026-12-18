@@ -109,7 +109,9 @@
 "/photo-gallery/humour/desi-jokes-student-teacher-why-don-t-you-pay-attention-to-your-studies-student-teacher-jokes-2026-12-17",
 "/photo-gallery/humour/chutkule-in-hindi-father-son-jokes-in-hindi-latest-jokes-in-hindi-2026-12-17",
 "/photo-gallery/humour/funny-jokes-when-the-lawyer-bought-40-beautiful-cards-7-days-before-valentine-s-day-best-jokes-2026-12-17",
-"/photo-gallery/humour/jokes-in-hindi-pintu-to-chintu-why-was-your-sister-in-law-hitting-you-so-much-yesterday-evening-funny-jokes-2026-12-17"
+"/photo-gallery/humour/jokes-in-hindi-pintu-to-chintu-why-was-your-sister-in-law-hitting-you-so-much-yesterday-evening-funny-jokes-2026-12-17",
+"/photo-gallery/humour/father-son-husband-wife-hilarious-comedy-hindi-jokes-goes-viral-on-internet-2026-12-18",
+"/photo-gallery/humour/mother-son-driver-boy-saas-bahu-hilarious-comedy-jokes-goes-viral-on-internet-2026-12-18"
 ],
 "jokes": [
 {
@@ -5285,6 +5287,106 @@
 ],
 "src": "/photo-gallery/humour/jokes-in-hindi-pintu-to-chintu-why-was-your-sister-in-law-hitting-you-so-much-yesterday-evening-funny-jokes-2026-12-17",
 "added": "2026-12-17",
+"used": false
+},
+{
+"id": "d038051e07d6",
+"world": "pati_patni",
+"lines": [
+"आरव- पापा मुझे एक बाइक दिला दीजिए।",
+"पापा- तुमने पड़ोसी की बेटी को देखा है, वो रोज बस में बैठ के जाती है।",
+"आरव- पापा यही तो नहीं देखा जाता मुझसे।"
+],
+"src": "/photo-gallery/humour/father-son-husband-wife-hilarious-comedy-hindi-jokes-goes-viral-on-internet-2026-12-18",
+"added": "2026-12-18",
+"used": false
+},
+{
+"id": "095d10417f76",
+"world": "pati_patni",
+"lines": [
+"पिकू : वेटर, ऐसी चाय पिलाओ जिसे पीकर मन झूम उठे और बदन नाचने लगे।",
+"वेटर: सर हमारे यहां भैंस का दूध आता है, नागिन का नहीं।"
+],
+"src": "/photo-gallery/humour/father-son-husband-wife-hilarious-comedy-hindi-jokes-goes-viral-on-internet-2026-12-18",
+"added": "2026-12-18",
+"used": false
+},
+{
+"id": "4fc63134d487",
+"world": "pati_patni",
+"lines": [
+"संजू : बाबा , किसी सुंदर लड़की का हाथ पाने के लिए क्या करूं?",
+"बाबा: किसी मॉल के बाहर मेहंदी लगाने का काम शुरू कर दे…"
+],
+"src": "/photo-gallery/humour/father-son-husband-wife-hilarious-comedy-hindi-jokes-goes-viral-on-internet-2026-12-18",
+"added": "2026-12-18",
+"used": false
+},
+{
+"id": "9b3a6b9ee87d",
+"world": "pati_patni",
+"lines": [
+"एक राहगीर ने पूछा : डर नहीं लगता ?",
+"औरत : क्यों ? इसमें डरने की क्या बात है ….. अंदर गर्मी लग रही थी तो बाहर आ गई ।"
+],
+"src": "/photo-gallery/humour/father-son-husband-wife-hilarious-comedy-hindi-jokes-goes-viral-on-internet-2026-12-18",
+"added": "2026-12-18",
+"used": false
+},
+{
+"id": "c598252881d8",
+"world": "family",
+"lines": [
+"सोनू- अरे भैया बस थोड़ी जल्दी चलाओ, मुझे टाइम से मंजिल पर पहुंचना है।",
+"ड्राइवर- भैया, बस तो इसी रफ्तार में चलेगी।",
+"सोनू- क्यों?",
+"ड्राइवर- अगर बस इससे तेज चलाई तो आप मंजिल तक पहुंचो न पहुंचो, स्वर्ग तक जरूर पहुंच जाओगे।"
+],
+"src": "/photo-gallery/humour/mother-son-driver-boy-saas-bahu-hilarious-comedy-jokes-goes-viral-on-internet-2026-12-18",
+"added": "2026-12-18",
+"used": false
+},
+{
+"id": "cea1cd870ba6",
+"world": "family",
+"lines": [
+"पिंकी- भैया, मैं यह सूट लेकर जा रही हूं, लेकिन अगर यह टाइट हुआ तो बदलने जरूर आऊंगी।",
+"दुकानदार- ठीक है मैम।",
+"पिंकी- क्या बात है भैया, आप बड़ी जल्दी मान गए।",
+"दुकानदार- क्योंकि करेंगी तो आप अपने मन का ही, मैं बहस करके अपना दिमाग क्यों खपाऊं।"
+],
+"src": "/photo-gallery/humour/mother-son-driver-boy-saas-bahu-hilarious-comedy-jokes-goes-viral-on-internet-2026-12-18",
+"added": "2026-12-18",
+"used": false
+},
+{
+"id": "fbb5feda9c17",
+"world": "family",
+"lines": [
+"सोनी- मुझे लगता है कि हमें कुछ गुण सीख लेने चाहिए, तभी हमारी शादी होगी।",
+"रिंकी- कोई कोर्स ज्वाइन कर लें क्या?",
+"सोनी- हां, मेरी दोस्त ने भी एक कोर्स किया था फिर उसकी तुरंत शादी हो गई।",
+"रिंकी- क्या नाम है कोर्स का?",
+"सोनी- 10 दिन में करो लड़का सेट।"
+],
+"src": "/photo-gallery/humour/mother-son-driver-boy-saas-bahu-hilarious-comedy-jokes-goes-viral-on-internet-2026-12-18",
+"added": "2026-12-18",
+"used": false
+},
+{
+"id": "2d18a07e2934",
+"world": "family",
+"lines": [
+"सास- बहू, आज घर में इतना सन्नाटा क्यों है?",
+"बहू- मम्मी जी, आज मैंने घर के सभी लोगों को छुट्टी दे दी है।",
+"सास- और तुम क्या कर रही हो?",
+"बहू- मैं भी छुट्टी पर जाने की तैयारी कर रही हूं।",
+"सास- कहां?",
+"बहू- आपके मायके!"
+],
+"src": "/photo-gallery/humour/mother-son-driver-boy-saas-bahu-hilarious-comedy-jokes-goes-viral-on-internet-2026-12-18",
+"added": "2026-12-18",
 "used": false
 }
 ]
