@@ -1,32 +1,32 @@
 {
  "confidence": "high",
- "evidence": "Runtimes strictly between 10.5–12.0s sustain reached_punch rates between 0.95 and 1.07 and watch-through above 0.65 (e.g., Exam Betrayal at 1.07, Wedding Envelope at 0.97). Exceeding 13s causes sharp retention drop-offs before the punchline lands (plummeting reached_punch to ~0.71).",
+ "evidence": "Runtimes strictly between 10.8s and 12.0s sustain reached_punch rates between 0.97 and 1.07 (e.g. Exam Betrayal hit 1.07 at 11.9s). Stretching scenes past 14s drops reached_punch down to 0.71 as retention declines before the dark payoff.",
  "lean_into": [
-  "Pace dialogue aggressively so the punchline completes before second 9.5.",
-  "Open mid-conflict within the first 1.5 seconds with an audacious accusation or unapologetic demand.",
-  "Deliver the dark twist with calm, deadpan pragmatism rather than defensive shouting.",
-  "Limit final punchlines to under 7 words to maximize instant replay loop retention.",
-  "Anchor character friction in relatable hypocrisy: one person assumes goodwill, the other operates purely on cold self-interest.",
-  "Trigger the laugh track or sound effect on the exact final syllable of the punchline without dead air."
+  "Maintain total video length between 10.8s and 12.0s to ensure punchlines complete before retention drops.",
+  "Start scenes mid-conflict within the first 1.5s with a shameless demand or blunt accusation.",
+  "Deliver dark punchlines using calm, deadpan pragmatism rather than emotional shouting.",
+  "Limit punchlines to 5-8 punchy words so viewers process the joke instantly during replays.",
+  "Base conflict on relatable Indian social hypocrisy where one person expects decency and the other acts purely out of self-interest.",
+  "Trigger the laugh track precisely on the final word and cut instantly to maximize replay loops."
  ],
  "avoid": [
-  "Runtimes stretching past 12.5 seconds that crush reached_punch below 0.80.",
-  "Over-relying on calculated rupee bills or financial UPI audits as the default punchline device.",
-  "Polite setup chatter or greetings that delay establishing the core conflict past 2 seconds.",
-  "Punchlines where the speaker feels guilty, hesitates, or explains their rationale.",
-  "Detached, extreme scenarios (hospitals, organ trades) that lack everyday relatable Indian friction."
+  "Runtimes over 13.5 seconds that reduce reached_punch below 0.80.",
+  "Polite greetings or narrative setup dialogue that delays the main conflict past 2 seconds.",
+  "Explaining the dark logic or having characters apologize/show guilt after the punchline.",
+  "Overusing financial bills or rupee audits as a repetitive punchline device.",
+  "Absurd or extreme medical/hospital tropes that lack everyday relatable friction."
  ],
  "trending_angles": [
-  "Colleague Leave Cover: Confronting a coworker for taking sick leave right before a project delivery because their work falls on you.",
-  "Relative's Unsolicited Advice: An elder criticizing career choices while quietly eyeing who will handle their errands.",
-  "Borrowed Clothes Damage: Returning a friend's stained jacket and gaslighting them for buying fragile fabric.",
-  "Society Lift Stand-off: Shamelessly letting the elevator doors close on a rushing neighbor to avoid polite small talk.",
-  "Flatmate Snack Hoarding: Hiding personal groceries behind communal supplies while actively consuming everyone else's snacks."
+  "Borrowed Laptop/Bike Gaslighting: Damaging a friend's item and blaming them for lending something so fragile.",
+  "Festive Gift Recycling: Passing a cheap or unwanted gift to a close relative while claiming deep emotional value.",
+  "WFH Household Chores: Demanding a remote-working roommate handle all house chores because they 'stay home all day'.",
+  "Office Secret Santa Cheapness: Gifting a colleague stationery secretly stolen from their own desk.",
+  "Group Trip Bill Splitting: Claiming to be completely broke during splits while quietly consuming everyone's orders."
  ],
- "hook_advice": "Start mid-sentence with an audacious accusation or blunt entitlement that instantly frames the unfair power struggle.",
- "cover_advice": "Display 3 to 4 high-contrast Hindi words naming an everyday betrayal, hypocrisy, or shameless excuse.",
+ "hook_advice": "State an outrageous demand or shameless accusation within the first 1.5 seconds alongside high-contrast Hindi text.",
+ "cover_advice": "Display 3-4 high-contrast Hindi words framing a relatable everyday betrayal or selfish excuse.",
  "ideal_seconds": 11.2,
- "caption_advice": "Tag that one friend who would pull this move and sleep like a baby 💀👇 #darkhumour #hindicomedy #relatable",
- "updated": "2026-12-18T01:31+00:00",
+ "caption_advice": "Tag that one person who would do this with a straight face 💀👇 #darkhumour #hindicomedy #relatable",
+ "updated": "2026-12-18T07:03+00:00",
  "reels_analysed": 37
 }
