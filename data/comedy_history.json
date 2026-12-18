@@ -1109,5 +1109,31 @@
   "end_sound": "sad_trombone",
   "seconds": 7.8,
   "date": "2026-12-18"
+ },
+ {
+  "id": "soan_papdi_expiry_scam_12180816",
+  "world": "saas_bahu",
+  "punch_at": 7.9,
+  "title": "सोनपापड़ी का मीठा धोखा",
+  "place": "kitchen",
+  "theme": "festival sweet recycling dark joke",
+  "joke_style": "savage reality check",
+  "names": [
+   "कांता",
+   "पारुल"
+  ],
+  "voices": [
+   "strict_teacher",
+   "news_anchor"
+  ],
+  "punchline": "तो कल ही खा लेती ना!",
+  "tts": "gemini",
+  "engine": "savage_reply",
+  "score": 8,
+  "hook_text": "सोनपापड़ी का बासी सच!",
+  "cover_text": "सोनपापड़ी का धोखा!",
+  "end_sound": "evil_crowd_laugh",
+  "seconds": 11.8,
+  "date": "2026-12-18"
  }
 ]
