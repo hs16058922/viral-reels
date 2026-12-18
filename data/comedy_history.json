@@ -1083,5 +1083,31 @@
   "end_sound": "evil_crowd_laugh",
   "seconds": 9.2,
   "date": "2026-12-17"
+ },
+ {
+  "id": "mummy_phone_talk_roast_12180146",
+  "world": "family",
+  "punch_at": 4.9,
+  "title": "मम्मी का दोगला प्यार",
+  "place": "living_room",
+  "theme": "mother son phone hypocrite",
+  "joke_style": "savage dark roast",
+  "names": [
+   "मम्मी",
+   "रोहित"
+  ],
+  "voices": [
+   "mummy",
+   "naughty_boy"
+  ],
+  "punchline": "दिमाग मत खा, जा काम कर!",
+  "tts": "gemini",
+  "engine": "no_win_trap",
+  "score": 8,
+  "hook_text": "मम्मी की बात सुन दंग रह जाओगे!",
+  "cover_text": "मम्मी का गजब फरमान",
+  "end_sound": "sad_trombone",
+  "seconds": 7.8,
+  "date": "2026-12-18"
  }
 ]
