@@ -1135,5 +1135,31 @@
   "end_sound": "evil_crowd_laugh",
   "seconds": 11.8,
   "date": "2026-12-18"
+ },
+ {
+  "id": "parking_ka_kalesh_12181349",
+  "world": "neighbours",
+  "punch_at": 25.2,
+  "title": "पार्किंग का महा-कलेश",
+  "place": "park",
+  "theme": "neighbour parking roast",
+  "joke_style": "savage twist",
+  "names": [
+   "तिवारी जी",
+   "अंकित"
+  ],
+  "voices": [
+   "desi_papa",
+   "cool_dude"
+  ],
+  "punchline": "हाँ, क्योंकि जलना तो तुम्हें ही चाहिए!",
+  "tts": "gemini",
+  "engine": "literal",
+  "score": 9,
+  "hook_text": "पड़ोसी की बेशर्मी तो देखो!",
+  "cover_text": "पड़ोसी की बेशर्मी!",
+  "end_sound": "evil_crowd_laugh",
+  "seconds": 29.1,
+  "date": "2026-12-18"
  }
 ]
