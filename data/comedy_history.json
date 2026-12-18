@@ -1161,5 +1161,51 @@
   "end_sound": "evil_crowd_laugh",
   "seconds": 29.1,
   "date": "2026-12-18"
+ },
+ {
+  "id": "dadi_verdict_1_12182221",
+  "series": "dadi_verdict",
+  "episode": 1,
+  "label": "दादी का वर्डिक्ट #1",
+  "game": "Bunty tries to justify paying ₹65 in delivery and surge fees on a 10-minute app to get a single ₹20 ginger root in the cold, so Dadi starts billing Bunty ₹50 every time she walks to the kitchen to fetch him hot water.",
+  "idea_family": "gemini",
+  "pair": [
+   "dadi",
+   "bunty"
+  ],
+  "summary": "When Bunty defends high instant-delivery fees in the freezing cold, Dadi starts charging him surge fees for serving hot water in bed.",
+  "title": "विंटर सर्ज चार्ज",
+  "place": "living_room",
+  "hook_text": "₹20 की अदरक, ₹65 डिलीवरी?",
+  "cover_text": "दादी का विंटर टैक्स",
+  "punchline": "हमारे ज़माने में प्यार था, अब ₹50 हैंडलिंग फीस है!",
+  "words": 40,
+  "tts": "gemini",
+  "punch_at": 12.0,
+  "seconds": 13.6,
+  "date": "2026-12-18"
+ },
+ {
+  "id": "ghar_ki_adalat_1_12182226",
+  "series": "ghar_ki_adalat",
+  "episode": 1,
+  "label": "घर की अदालत #1",
+  "game": "Bunty submits an RTI application to Mummy asking for 'Source of Funds' for the hidden stash of ₹2000 notes found in the rice dabba during winter cleaning.",
+  "idea_family": "openrouter",
+  "pair": [
+   "mummy",
+   "bunty"
+  ],
+  "summary": "Bunty files an RTI for ₹2000 found in the rice dabba; Mummy claims geyser savings, but Bunty exposes the geyser running 24/7; Mummy deflects to Papa; pressure cooker whistles, court adjourned.",
+  "title": "चावल का RTI",
+  "place": "living_room",
+  "hook_text": "RTI: डिब्बे में ₹2000?",
+  "cover_text": "घर की अदालत",
+  "punchline": "कुकर सीटी बजा, अदालत बर्खास्त।",
+  "words": 36,
+  "tts": "gemini",
+  "punch_at": 11.0,
+  "seconds": 12.6,
+  "date": "2026-12-18"
  }
 ]
