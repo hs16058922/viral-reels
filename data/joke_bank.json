@@ -111,7 +111,8 @@
 "/photo-gallery/humour/funny-jokes-when-the-lawyer-bought-40-beautiful-cards-7-days-before-valentine-s-day-best-jokes-2026-12-17",
 "/photo-gallery/humour/jokes-in-hindi-pintu-to-chintu-why-was-your-sister-in-law-hitting-you-so-much-yesterday-evening-funny-jokes-2026-12-17",
 "/photo-gallery/humour/father-son-husband-wife-hilarious-comedy-hindi-jokes-goes-viral-on-internet-2026-12-18",
-"/photo-gallery/humour/mother-son-driver-boy-saas-bahu-hilarious-comedy-jokes-goes-viral-on-internet-2026-12-18"
+"/photo-gallery/humour/mother-son-driver-boy-saas-bahu-hilarious-comedy-jokes-goes-viral-on-internet-2026-12-18",
+"/photo-gallery/humour/saas-bahu-chor-police-hilarious-comedy-hindi-jokes-goes-viral-on-internet-2026-12-18"
 ],
 "jokes": [
 {
@@ -5386,6 +5387,47 @@
 "बहू- आपके मायके!"
 ],
 "src": "/photo-gallery/humour/mother-son-driver-boy-saas-bahu-hilarious-comedy-jokes-goes-viral-on-internet-2026-12-18",
+"added": "2026-12-18",
+"used": false
+},
+{
+"id": "e1aec6017cac",
+"world": "saas_bahu",
+"lines": [
+"डॉक्टर - यह मरीज इतना खुश क्यों है?",
+"नर्स - सर, इसकी रिपोर्ट नॉर्मल आई है।",
+"डॉक्टर - बहुत अच्छी बात है।",
+"नर्स - जी सर, लेकिन रिपोर्ट देखकर इसकी पत्नी नाराज हो गई।",
+"डॉक्टर - क्यों?",
+"नर्स - वह कह रही हैं कि अब घर के काम से बचने का बहाना भी खत्म हो गया!"
+],
+"src": "/photo-gallery/humour/saas-bahu-chor-police-hilarious-comedy-hindi-jokes-goes-viral-on-internet-2026-12-18",
+"added": "2026-12-18",
+"used": false
+},
+{
+"id": "0146b817bb2a",
+"world": "saas_bahu",
+"lines": [
+"चोर - साहब, मुझे गिरफ्तार क्यों किया?",
+"पुलिसवाला - तुम चोरी कर रहे थे।",
+"चोर - लेकिन साहब, मैंने तो सिर्फ दरवाजा खोला था।",
+"पुलिसवाला - फिर अंदर क्यों गए?",
+"चोर - दरवाजा खुला था, सोचा किसी को बंद करना भूल गए होंगे!"
+],
+"src": "/photo-gallery/humour/saas-bahu-chor-police-hilarious-comedy-hindi-jokes-goes-viral-on-internet-2026-12-18",
+"added": "2026-12-18",
+"used": false
+},
+{
+"id": "1a09de486f74",
+"world": "saas_bahu",
+"lines": [
+"मरीज - डॉक्टर साहब, मुझे ऐसी दवा दीजिए जिससे मैं सब कुछ भूल जाऊं।",
+"डॉक्टर - क्यों?",
+"मरीज - घरवाली ने कल से मुझे बाजार से सामान लाने के लिए कहा है!"
+],
+"src": "/photo-gallery/humour/saas-bahu-chor-police-hilarious-comedy-hindi-jokes-goes-viral-on-internet-2026-12-18",
 "added": "2026-12-18",
 "used": false
 }
