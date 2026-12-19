@@ -1,29 +1,29 @@
 {
  "confidence": "low",
- "evidence": "Fewer than 3 tagged series episodes exist to establish trendlines, but baseline data proves reels with skip rates under 30% reliably breach the 1.2k-1.5k view test bracket. Vague clickbait hooks ('गजब फरमान', 'धोखा') trigger 40%+ skip rates, while hyper-specific household micro-friction (₹250 paneer deficit, AC degree tariff) drives peak completion.",
+ "evidence": "Sub-30% skip rates and breakouts past the 1.5k test ceiling (e.g., Dadi's delivery fee at 2.4k views, paneer deficit at 1.6k) are consistently triggered by tangible micro-rupee household frictions. Vague, generic curiosity hooks ('दंग रह जाओगे', 'सच्चाई') stall out with 40%+ swipe-away rates. With only one tagged series reel, baseline performance dictates craft focus.",
  "lean_into": [
-  "Hyper-specific domestic accounting: exact rupee amounts (₹11 shagun, ₹84 surcharge, ₹250 paneer) driving petty disputes",
-  "Mummy Logic: guilt-trip traps and emotional double standards where Bunty can never win",
-  "Dadi Ka Verdict: swift, deadpan rulings that penalize both bickering parties to maintain household authority",
-  "Ghar Ki Adalat cases: courtroom drama over tiny domestic crimes (remote hoarding, geyser timing) ending in hung juries",
-  "Pressure cooker and living room prop cues to punctuate comedic beats and maintain 12-15s rapid pacing",
-  "Warm, relatable family pettiness where every fight stems from affection, saving money, or food portions"
+  "Hyper-specific micro-rupee domestic auditing (delivery surges, shagun cuts, geyser units, missing kaju counts)",
+  "Mummy Logic: emotionally rigged no-win scenarios where Bunty is guilty whether he complies or rebels",
+  "Dadi Ka Verdict: ruthless, transactional rulings that penalize both bickering parties to maintain peace",
+  "Tangible Indian kitchen/living room props (whistling pressure cooker, Tupperware dabba, remote control) driving the stakes",
+  "Ghar Ki Adalat: full courtroom gravity applied to petty crimes like eating the top layer of malai",
+  "Warm family pettiness where every clash stems from frugality, domestic pride, or food portions"
  ],
  "avoid": [
-  "Vague, generic hook templates ('सुन दंग रह जाओगे', 'दोस्त का सच') that spike skip rates past 40%",
-  "Dark or morbid hospital/death scenarios that violate the cosy cartoon sitcom world",
-  "Straying outside the Bunty household universe into generic office or bachelor friendship tropes",
-  "Slow narrative introductions that withhold the central conflict past the 2.5-second mark",
-  "Abstract sibling bickering that lacks a tangible household object (snack, charger, blanket) at stake"
+  "Abstract or generic teaser hooks ('सुन दंग रह जाओगे', 'मासूमियत का ढोंग') that spike skip rates past 40%",
+  "Dark, hospital, or morbid themes from the old jokes that break the warm sitcom environment",
+  "Straying outside the Bunty household into generic office or bachelor friendship situations",
+  "Delayed setups that take longer than 2.5 seconds to establish what item or rule is being fought over",
+  "Malicious cruelty; all conflict must feel like affectionate, laugh-at-ourselves Indian family madness"
  ],
  "trending_angles": [
-  "Mummy launching an NIA-level forensic interrogation over an unreturned school Tupperware bottle",
-  "Papa treating the winter geyser switch like a nuclear launch code to prevent power bill surge",
-  "Dadi taxing Bunty's wedding shagun lifafa as 'maintenance charges' for his upbringing",
-  "Ghar Ki Adalat: Bunty on trial for leaving one sip of milk in the jug to avoid washing it",
-  "Khabri Aunty arriving uninvited the exact millisecond Mummy brings out festive dry fruits"
+  "Papa treating the winter geyser switch like a nuclear launch code to safeguard the electricity bill",
+  "Mummy penalizing Bunty an emotional fine for losing the cap of her good Tupperware bottle",
+  "Dadi auditing Bunty's winter wedding shagun lifafa as reimbursement for upbringing expenses",
+  "Ghar Ki Adalat: Bunty charged with switching off the TV while Papa was 'just resting his eyes'",
+  "Khabri Aunty staging an impromptu raid on the kitchen precisely when the special dry-fruit tin opens"
  ],
- "hook_advice": "State an absurdly specific domestic rule, rupee penalty, or household accusation in the visual text and first spoken word within 2 seconds.",
- "updated": "2026-12-19T08:08+00:00",
+ "hook_advice": "Show an absurdly specific domestic fine or tangible household crime in bold text and first spoken dialogue within 2 seconds.",
+ "updated": "2026-12-19T12:15+00:00",
  "reels_analysed": 40
 }

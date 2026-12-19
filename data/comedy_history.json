@@ -1207,5 +1207,28 @@
   "punch_at": 11.0,
   "seconds": 12.6,
   "date": "2026-12-18"
+ },
+ {
+  "id": "mummy_logic_1_12191226",
+  "series": "mummy_logic",
+  "episode": 1,
+  "label": "मम्मी लॉजिक #1",
+  "game": "To prevent Papa from turning on the power-hungry room heater, Mummy progressively layers three handmade wool sweaters, a muffler, and a monkey cap on him until he physically cannot reach the power switch.",
+  "idea_family": "gemini",
+  "pair": [
+   "mummy",
+   "papa"
+  ],
+  "summary": "Mummy bundles Papa in so many handmade woolens to prevent him from using the heater that he is physically unable to turn it on when she suddenly feels cold.",
+  "title": "हीटर और स्वेटर",
+  "place": "living_room",
+  "hook_text": "हीटर ऑन करने की सज़ा!",
+  "cover_text": "मम्मी का हीटर रूल",
+  "punchline": "परफेक्ट! अब ज़रा हीटर चलाओ, मुझे बड़ी ठंड लग रही!",
+  "words": 38,
+  "tts": "gemini",
+  "punch_at": 12.9,
+  "seconds": 14.5,
+  "date": "2026-12-19"
  }
 ]
