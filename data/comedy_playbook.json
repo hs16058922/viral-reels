@@ -1,29 +1,29 @@
 {
  "confidence": "low",
- "evidence": "Zero tagged series data exists yet; baseline reels show sub-30% skip rates consistently break into the 1.2k-1.5k test batch, while vague setups stall below 350 views. Reels built around hyper-specific household micro-friction (e.g., ₹250 paneer loss, AC temperature billing, wedding shagun audits) generate the strongest completion and engagement.",
+ "evidence": "Fewer than 3 tagged series episodes exist to establish trendlines, but baseline data proves reels with skip rates under 30% reliably breach the 1.2k-1.5k view test bracket. Vague clickbait hooks ('गजब फरमान', 'धोखा') trigger 40%+ skip rates, while hyper-specific household micro-friction (₹250 paneer deficit, AC degree tariff) drives peak completion.",
  "lean_into": [
-  "Bunty acting as the hyper-rational micro-auditor exposing household hypocrisy with specific numbers",
-  "Mummy Logic: unbeatable emotional blackmail traps that leave Papa and Bunty cornered",
-  "Dadi Ka Verdict: ruthless, deadpan common sense cutting through petty living room disputes",
-  "Desi social currency friction: shagun lifafa calculations, society group politics, guest hospitality double standards",
-  "Tightly edited 10-14 second pacing so viewers reach the punchline before second 10",
-  "Affectionate family dynamics where pettiness comes from love and saving ₹10"
+  "Hyper-specific domestic accounting: exact rupee amounts (₹11 shagun, ₹84 surcharge, ₹250 paneer) driving petty disputes",
+  "Mummy Logic: guilt-trip traps and emotional double standards where Bunty can never win",
+  "Dadi Ka Verdict: swift, deadpan rulings that penalize both bickering parties to maintain household authority",
+  "Ghar Ki Adalat cases: courtroom drama over tiny domestic crimes (remote hoarding, geyser timing) ending in hung juries",
+  "Pressure cooker and living room prop cues to punctuate comedic beats and maintain 12-15s rapid pacing",
+  "Warm, relatable family pettiness where every fight stems from affection, saving money, or food portions"
  ],
  "avoid": [
-  "Vague clickbait hooks ('Dost ka dhokha', 'Mummy ki baat suno') that suffer 40%+ skip rates",
-  "Morbid hospital or ventilator jokes that don't fit the warm 'बंटी का घर' family universe",
-  "Generic sibling bickering devoid of concrete household props or stakes",
-  "Drifting outside the family world into random office or vendor banter",
-  "Slow narrative setups that delay the conflict past the 3-second mark"
+  "Vague, generic hook templates ('सुन दंग रह जाओगे', 'दोस्त का सच') that spike skip rates past 40%",
+  "Dark or morbid hospital/death scenarios that violate the cosy cartoon sitcom world",
+  "Straying outside the Bunty household universe into generic office or bachelor friendship tropes",
+  "Slow narrative introductions that withhold the central conflict past the 2.5-second mark",
+  "Abstract sibling bickering that lacks a tangible household object (snack, charger, blanket) at stake"
  ],
  "trending_angles": [
-  "Mummy ordering 300-rupee paneer exclusively for guests while Bunty gets told to eat dal",
-  "The shagun lifafa forensic audit: Mummy matching the exact amount given at a 2019 wedding",
-  "The fan/AC temperature cold war between Papa's electricity anxiety and Bunty's survival",
-  "Family WhatsApp group etiquette: Dadi punishing members for missing daily 'Suprabhat' forwards",
-  "Bunty demanding a commission for touching relatives' feet based on the envelope size"
+  "Mummy launching an NIA-level forensic interrogation over an unreturned school Tupperware bottle",
+  "Papa treating the winter geyser switch like a nuclear launch code to prevent power bill surge",
+  "Dadi taxing Bunty's wedding shagun lifafa as 'maintenance charges' for his upbringing",
+  "Ghar Ki Adalat: Bunty on trial for leaving one sip of milk in the jug to avoid washing it",
+  "Khabri Aunty arriving uninvited the exact millisecond Mummy brings out festive dry fruits"
  ],
- "hook_advice": "Start in medias res within 2 seconds featuring an absurdly specific rupee amount, micro-rule, or family ultimatum in the text and opening line.",
- "updated": "2026-12-19T06:56+00:00",
- "reels_analysed": 39
+ "hook_advice": "State an absurdly specific domestic rule, rupee penalty, or household accusation in the visual text and first spoken word within 2 seconds.",
+ "updated": "2026-12-19T08:08+00:00",
+ "reels_analysed": 40
 }
