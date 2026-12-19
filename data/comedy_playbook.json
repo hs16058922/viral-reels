@@ -1,29 +1,29 @@
 {
  "confidence": "low",
- "evidence": "Sub-30% skip rates and breakouts past the 1.5k test ceiling (e.g., Dadi's delivery fee at 2.4k views, paneer deficit at 1.6k) are consistently triggered by tangible micro-rupee household frictions. Vague, generic curiosity hooks ('दंग रह जाओगे', 'सच्चाई') stall out with 40%+ swipe-away rates. With only one tagged series reel, baseline performance dictates craft focus.",
+ "evidence": "Sub-30% skip rates and highest viewer retention come from concrete micro-financial family conflicts (e.g., Dadi's ginger delivery audit at 26.3% skip rate, paneer deficit at 25.6%). Vague hooks ('दंग रह जाओगे') and dark morbid tropes (ICU bills, poison tea) stall under 500 views with 40%+ swipe-aways. With new series formatting under 24 hours old, baseline evidence heavily favors hyper-relatable desi household logic.",
  "lean_into": [
-  "Hyper-specific micro-rupee domestic auditing (delivery surges, shagun cuts, geyser units, missing kaju counts)",
-  "Mummy Logic: emotionally rigged no-win scenarios where Bunty is guilty whether he complies or rebels",
-  "Dadi Ka Verdict: ruthless, transactional rulings that penalize both bickering parties to maintain peace",
-  "Tangible Indian kitchen/living room props (whistling pressure cooker, Tupperware dabba, remote control) driving the stakes",
-  "Ghar Ki Adalat: full courtroom gravity applied to petty crimes like eating the top layer of malai",
-  "Warm family pettiness where every clash stems from frugality, domestic pride, or food portions"
+  "Hyper-specific micro-rupee domestic auditing (delivery surge fees, AC temperature surcharges, guest paneer calculations)",
+  "Dadi Ka Verdict: ruthless, transactional rulings penalizing modern spending and lazy habits",
+  "Mummy Logic: emotionally bulletproof, non-negotiable household rules where Bunty is always at fault",
+  "Concrete physical props (whistling pressure cooker, hidden Tupperware dabbas, winter geyser switches)",
+  "Ghar Ki Adalat: framing petty domestic crimes like remote hogging with full courtroom drama",
+  "Exact monetary numbers and specific everyday items stated immediately in the hook"
  ],
  "avoid": [
-  "Abstract or generic teaser hooks ('सुन दंग रह जाओगे', 'मासूमियत का ढोंग') that spike skip rates past 40%",
-  "Dark, hospital, or morbid themes from the old jokes that break the warm sitcom environment",
-  "Straying outside the Bunty household into generic office or bachelor friendship situations",
-  "Delayed setups that take longer than 2.5 seconds to establish what item or rule is being fought over",
-  "Malicious cruelty; all conflict must feel like affectionate, laugh-at-ourselves Indian family madness"
+  "Morbid, hospital, or dark humor (ICU discounts, poison tea, ventilators) that breaks the warm sitcom vibe",
+  "Generic teaser hooks ('मासूमियत का ढोंग', 'सच्चाई') driving skip rates above 40%",
+  "Out-of-household settings (office meetings, bachelor bus stops) distant from the central family dynamic",
+  "Slow narrative setups taking more than 2 seconds to define the main friction",
+  "Mean-spirited cruelty; clashes must remain affectionate, self-aware Indian family comedy"
  ],
  "trending_angles": [
-  "Papa treating the winter geyser switch like a nuclear launch code to safeguard the electricity bill",
-  "Mummy penalizing Bunty an emotional fine for losing the cap of her good Tupperware bottle",
-  "Dadi auditing Bunty's winter wedding shagun lifafa as reimbursement for upbringing expenses",
-  "Ghar Ki Adalat: Bunty charged with switching off the TV while Papa was 'just resting his eyes'",
-  "Khabri Aunty staging an impromptu raid on the kitchen precisely when the special dry-fruit tin opens"
+  "Papa treating the winter geyser switch like a nuclear launch code to control the electricity bill",
+  "Mummy fining Bunty for taking ice trays out of the freezer without refilling them",
+  "Dadi auditing Khabri Aunty's tea-to-gossip exchange rate in the living room",
+  "Ghar Ki Adalat: Bunty put on trial for changing the TV channel while Papa was 'just resting his eyes'",
+  "Mummy hiding premium festival dry fruits inside empty dahi containers to prevent Bunty from finding them"
  ],
- "hook_advice": "Show an absurdly specific domestic fine or tangible household crime in bold text and first spoken dialogue within 2 seconds.",
- "updated": "2026-12-19T12:15+00:00",
- "reels_analysed": 40
+ "hook_advice": "Show the exact numeric fine or absurd household crime in bold cover text and open spoken audio within the first 2 seconds.",
+ "updated": "2026-12-19T15:37+00:00",
+ "reels_analysed": 41
 }

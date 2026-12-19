@@ -1230,5 +1230,28 @@
   "punch_at": 12.9,
   "seconds": 14.5,
   "date": "2026-12-19"
+ },
+ {
+  "id": "rishta_1_12191551",
+  "series": "rishta",
+  "episode": 1,
+  "label": "रिश्ता आया है • पार्ट 1",
+  "game": "Mummy installs a coin-operated timer (₹5/min) on the living room AC vent where Aunty sits, claiming 'Gossip generates heat, cooling costs money'; Aunty pays via UPI mid-sentence to finish the 'Sharma Ji's son' story.",
+  "idea_family": "openrouter",
+  "pair": [
+   "aunty",
+   "mummy"
+  ],
+  "summary": "Mummy charges Aunty per minute on a QR-timer to listen to gossip, but Aunty pays up only to drop a cliffhanger about a rishta asking for Bunty's photo.",
+  "title": "रिश्ता आया है",
+  "place": "living_room",
+  "hook_text": "गॉसिप ₹5 पर मिनट!",
+  "cover_text": "गॉसिप का ₹5/मिनट टैक्स",
+  "punchline": "ये लो ₹20! लड़की ने क्यों माँगी बंटी की फोटो?",
+  "words": 40,
+  "tts": "gemini",
+  "punch_at": 12.0,
+  "seconds": 13.6,
+  "date": "2026-12-19"
  }
 ]
