@@ -1,29 +1,29 @@
 {
  "confidence": "low",
- "evidence": "Skip rates below 30% consistently correlate with breaking the 1k view barrier. Transactional humor involving specific rupee amounts (AC bills, pizza tax) outperforms generic 'savage' replies.",
+ "evidence": "Zero tagged series data exists yet; baseline reels show sub-30% skip rates consistently break into the 1.2k-1.5k test batch, while vague setups stall below 350 views. Reels built around hyper-specific household micro-friction (e.g., ₹250 paneer loss, AC temperature billing, wedding shagun audits) generate the strongest completion and engagement.",
  "lean_into": [
-  "Hyper-rational petty logic (e.g., charging family members for AC or Wi-Fi)",
-  "Bunty as the 'no-filter' truth-teller exposing household hypocrisy",
-  "Kamwali Bai behaving like a corporate HR manager with leave policies",
-  "Specific transactional friction (petrol math, delivery fees, split bills)",
-  "Clinical indifference in dark situations (hospital/tehravi) which showed high view potential",
-  "Tag-able moments where one character is 'that one friend' who is extremely stingy"
+  "Bunty acting as the hyper-rational micro-auditor exposing household hypocrisy with specific numbers",
+  "Mummy Logic: unbeatable emotional blackmail traps that leave Papa and Bunty cornered",
+  "Dadi Ka Verdict: ruthless, deadpan common sense cutting through petty living room disputes",
+  "Desi social currency friction: shagun lifafa calculations, society group politics, guest hospitality double standards",
+  "Tightly edited 10-14 second pacing so viewers reach the punchline before second 10",
+  "Affectionate family dynamics where pettiness comes from love and saving ₹10"
  ],
  "avoid": [
-  "Vague clickbait hooks like 'Mummy ki baat suno' which have 40%+ skip rates",
-  "Generic sibling 'deals' that lack a specific, relatable household item",
-  "One-off jokes without a clear series structure or recurring character motivation",
-  "Setups longer than 15 seconds that don't reach the punchline quickly",
-  "Generic 'savage' endings that don't subvert a specific social expectation"
+  "Vague clickbait hooks ('Dost ka dhokha', 'Mummy ki baat suno') that suffer 40%+ skip rates",
+  "Morbid hospital or ventilator jokes that don't fit the warm 'बंटी का घर' family universe",
+  "Generic sibling bickering devoid of concrete household props or stakes",
+  "Drifting outside the family world into random office or vendor banter",
+  "Slow narrative setups that delay the conflict past the 3-second mark"
  ],
  "trending_angles": [
-  "Mummy's 'Guest vs. Kid' double standards (the Paneer logic)",
-  "The 'Stingy Friend' who calculates petrol costs for the 2-minute goodbye",
-  "Society WhatsApp group politics and the fear of being 'removed'",
-  "Hospital bill anxiety and the absurdity of 'discounts' on health",
-  "The 'Transactional Breakup'—returning items or splitting old bills via UPI"
+  "Mummy ordering 300-rupee paneer exclusively for guests while Bunty gets told to eat dal",
+  "The shagun lifafa forensic audit: Mummy matching the exact amount given at a 2019 wedding",
+  "The fan/AC temperature cold war between Papa's electricity anxiety and Bunty's survival",
+  "Family WhatsApp group etiquette: Dadi punishing members for missing daily 'Suprabhat' forwards",
+  "Bunty demanding a commission for touching relatives' feet based on the envelope size"
  ],
- "hook_advice": "Feature specific numbers, bills, or 'threats' in the on-screen text (e.g., '₹84 Pizza Tax?' or 'Kamwali ki Warning') to trigger immediate curiosity and drop skip rates below 30%.",
- "updated": "2026-12-18T22:02+00:00",
+ "hook_advice": "Start in medias res within 2 seconds featuring an absurdly specific rupee amount, micro-rule, or family ultimatum in the text and opening line.",
+ "updated": "2026-12-19T06:56+00:00",
  "reels_analysed": 39
 }
