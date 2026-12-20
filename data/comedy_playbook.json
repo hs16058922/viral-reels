@@ -1,29 +1,29 @@
 {
  "confidence": "low",
- "evidence": "Series episodes ('विंटर सर्ज चार्ज' and 'चावल का RTI') outperform baselines with sub-29% skip rates and 70%+ punchline reach by focusing on concrete micro-household frictions. Generic clickbait hooks and dark/morbid tropes consistently suffer 40%+ skip rates and fail to break Instagram's initial 1,000-view test batch.",
+ "evidence": "Series reels consistently suppress skip rates to 24-28% (vs 35-45% baseline) and deliver 70-80% punchline reach, with 'Dadi Ka Verdict' breaking past 2,500 views. Sends remain near zero across the board, which keeps Instagram from pushing episodes beyond initial explore test pools.",
  "lean_into": [
-  "Concrete micro-domestic grievances (delivery surge fees, secret dabbas, geyser timers, mehman crockery)",
-  "Dadi Ka Verdict: transactional elder wisdom penalizing modern shortcuts with absurd domestic tariffs",
-  "Mummy Logic: airtight emotional reasoning where Bunty is undeniably at fault regardless of facts",
-  "Household tactile props (whistling pressure cooker, steel dabba lids, TV remotes, switchboards)",
-  "Snappy length under 14 seconds (35-40 words) with the punchline arriving before second 11",
-  "Ghar Ki Adalat: mock-formal courtroom drama applied to microscopic sibling or domestic crimes"
+  "Micro-transactional domestic tariffs (absurd family fines, utility surcharges, room usage fees)",
+  "Tactile desi household props in frame one (pressure cooker whistle, remote with cell taped, steel dabbas)",
+  "Dadi and Mummy wielding authoritative, unarguable elder logic that corners Bunty instantly",
+  "Compressed pacing under 14 seconds (35-40 words) with the setup complete by second 3 and punchline before second 11",
+  "Family group share-triggers: relatable everyday petty sins that siblings or parents blame each other for",
+  "Ghar Ki Adalat & Dadi Ka Verdict mock-trials over microscopic domestic crimes"
  ],
  "avoid": [
-  "Vague, melodramatic hooks ('दंग रह जाओगे', 'कातिल सच') that drive skips over 40%",
-  "Morbid, hospital, or fatalistic jokes (ICU, wills, ventilators) that ruin the warm family sitcom tone",
-  "Settings outside Bunty's home ecosystem (corporate offices, bachelor bus stops)",
-  "Slow opening dialogues that delay the central conflict past the 2-second mark",
-  "Mean-spirited cruelty; clashes must remain affectionate and universally relatable"
+  "Morbid or dark premises (hospital ICU bills, wills, inheritance) that clash with the family sitcom identity",
+  "Vague clickbait hook copy ('दंग रह जाओगे', 'खुलासा') which consistently triggers 40%+ swipe-aways",
+  "Venturing outside Bunty's home ecosystem into generic public spots like offices or bus stops",
+  "Delayed conflict where the main confrontation does not start speaking within the first 2 seconds",
+  "Mean or toxic banter; domestic disputes must remain warm, affectionate, and relatable"
  ],
  "trending_angles": [
-  "Papa guarding the geyser switch like a nuclear launch site against Bunty's 20-minute bath",
-  "Mummy prosecuting Bunty for eating late-night Maggi using the expensive 'mehman-only' bone china",
-  "Dadi instituting a ₹20 cash fine every time Bunty asks her to explain a WhatsApp forward",
-  "Ghar Ki Adalat: Bunty on trial for putting an empty ice tray back into the freezer",
-  "Mummy diagnosing Bunty's winter cold and cough as direct radiation damage from his phone screen"
+  "Dadi charging Bunty an hourly 'sunlight tariff' for standing in her warm balcony spot in winter",
+  "Mummy declaring late-night Swiggy delivery a direct personal insult to her morning daal",
+  "Papa auditing the geyser run-time with a stopwatch and deducting winter electricity from Bunty's pocket money",
+  "Ghar Ki Adalat: Bunty on trial for putting a 99% empty water bottle back inside the fridge",
+  "Khabri Aunty demanding tea and biscuits upfront as 'verification fee' before sharing rishta details"
  ],
- "hook_advice": "Flash the exact rupee figure or absurd household offense on screen and speak it in the first 2 seconds.",
- "updated": "2026-12-20T07:04+00:00",
- "reels_analysed": 41
+ "hook_advice": "Display the exact rupee penalty or household violation in bold Hindi text and vocalize it within the first 2 seconds.",
+ "updated": "2026-12-20T15:33+00:00",
+ "reels_analysed": 43
 }
