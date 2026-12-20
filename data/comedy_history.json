@@ -1253,5 +1253,28 @@
   "punch_at": 12.0,
   "seconds": 13.6,
   "date": "2026-12-19"
+ },
+ {
+  "id": "dadi_verdict_2_12200834",
+  "series": "dadi_verdict",
+  "episode": 2,
+  "label": "दादी का वर्डिक्ट #2",
+  "game": "Bunty shows Dadi his smartwatch sleep-tracking app showing 'poor sleep depth', so Dadi institutes a ₹50 'Razai Fine' for every 15 minutes he stays awake scrolling past 10 PM.",
+  "idea_family": "gemini",
+  "pair": [
+   "dadi",
+   "bunty"
+  ],
+  "summary": "Bunty tries to show Dadi his poor sleep stats on his smartwatch, but Dadi uses the watch's timer to double his late-night Razai Fine.",
+  "title": "रज़ाई का टैक्स",
+  "place": "living_room",
+  "hook_text": "₹50 रज़ाई फाइन चालू!",
+  "cover_text": "दादी का रज़ाई टैक्स",
+  "punchline": "बहस के ₹100 और दे, वरना रज़ाई कर लूँगी ज़ब्त!",
+  "words": 38,
+  "tts": "gemini",
+  "punch_at": 14.3,
+  "seconds": 15.9,
+  "date": "2026-12-20"
  }
 ]
