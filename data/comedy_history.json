@@ -1276,5 +1276,28 @@
   "punch_at": 14.3,
   "seconds": 15.9,
   "date": "2026-12-20"
+ },
+ {
+  "id": "ghar_ki_adalat_2_12201934",
+  "series": "ghar_ki_adalat",
+  "episode": 2,
+  "label": "घर की अदालत #2",
+  "game": "Papa drags Mummy to household court for domestic thermal piracy after she slides her freezing feet onto his pre-warmed side of the Jaipuri razai without written consent.",
+  "idea_family": "gemini",
+  "pair": [
+   "mummy",
+   "papa"
+  ],
+  "summary": "Papa charges Mummy a 50-rupee fine for sliding her freezing feet into his warm razai zone, but the pressure cooker whistle adjourns court before a verdict.",
+  "title": "रज़ाई की चोरी",
+  "place": "living_room",
+  "hook_text": "रज़ाई में ठंडे पैर: ₹50 जुर्माना!",
+  "cover_text": "थर्मल चोरी केस",
+  "punchline": "कुकर की सीटी बजी, कोर्ट स्थगित, फैसला जनता करेगी!",
+  "words": 38,
+  "tts": "gemini",
+  "punch_at": 13.4,
+  "seconds": 15.0,
+  "date": "2026-12-20"
  }
 ]
