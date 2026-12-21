@@ -1,29 +1,29 @@
 {
  "confidence": "low",
- "evidence": "Series episodes maintain excellent skip rates (24-28%) and strong completion (62-73%), with 'दादी का वर्डिक्ट' hitting 2,560 views. However, zero sends across all series episodes keeps videos trapped inside Instagram's 1.5k-2.5k algorithmic test tier.",
+ "evidence": "Series episodes consistently beat one-off baselines with skip rates under 27% and completion above 62%. However, zero-to-low 'sends' across all series keep the content plateaued in the 1.5k-2.5k view test bracket.",
  "lean_into": [
-  "WhatsApp family-group share triggers based on universal Indian home quirks (blanket theft, geyser rules, namkeen rationing)",
-  "Unchallengeable elder authority games where Mummy or Dadi outsmarts Bunty using absurd domestic logic",
-  "Tangible, culturally specific props right in frame 1 (razai, geyser switch, steel tiffin, boroline tube)",
-  "Punchy pacing kept under 14 seconds (under 40 words) so punchlines drop before second 11",
-  "Micro-auditing and petty household tariffs that playfully formalize routine domestic friction",
-  "Clear episodic title badge in the opening frame to train viewers to recognize the recurring series format"
+  "Winter-specific household friction (geyser timing, razai hoarding, cold-water bath dares)",
+  "Hyper-local 'Desi' props in frame 1 (steel katori, pressure cooker whistle, monkey cap, Boroline)",
+  "The 'Petty Tax' mechanic where Mummy or Dadi formalize domestic chores as financial or social fines",
+  "Ultra-fast dialogue delivery (under 14 seconds total) to force high completion rates",
+  "Series-specific title badges (e.g., 'Mummy Logic #2') to build viewer habit and recognition",
+  "Relatable 'Tag-a-Family-Member' moments where one character's absurdity is a universal Indian trait"
  ],
  "avoid": [
-  "Morbid hospital, death, or callous greed topics that dilute the warm domestic sitcom identity",
-  "Vague clickbait cover text ('ये क्या हुआ?') that previously drove skip rates above 40%",
-  "Generic external locations (offices, bus stops) that remove the distinct family living room dynamic",
-  "Dialogue lag where no one speaks or shows conflict within the first 1.5 seconds",
-  "Mean-spirited insults that lack underlying family affection"
+  "Morbid or clinical settings (hospitals, ICU, death) which clash with the warm sitcom identity",
+  "Generic 'Office' or 'Bus Stop' locations that lack the unique 'Bunty Ka Ghar' domestic charm",
+  "Vague clickbait hooks like 'ये क्या हुआ?' which drive higher skip rates than specific domestic rules",
+  "Mean-spirited greed; ensure the conflict feels like 'affectionate friction' rather than genuine malice",
+  "Dialogue-free intros; the first 1.5 seconds must contain both a visual hook and spoken conflict"
  ],
  "trending_angles": [
-  "Mummy issuing a ₹20 'heating surcharge' every time Bunty leaves the living room door open for two seconds",
-  "Dadi rationing geyser access by requiring Bunty to prove his yesterday's bath was actually taken",
-  "Papa locking the room heater behind a two-step math quiz that Bunty has to solve to get warmth",
-  "Ghar Ki Adalat: Bunty suing Mummy for storing leftover sewing kits inside the Danish butter cookies tin",
-  "Khabri Aunty demanding fresh samosas upfront before revealing why the neighborhood boy's rishta fell through"
+  "Mummy finding the 'lost' sweater that Bunty looked for for an hour in exactly 2 seconds",
+  "Dadi charging a 'Geyser Convenience Fee' for anyone who didn't turn it on themselves",
+  "Khabri Aunty refusing to reveal 'Sharma Ji's secret' until she is served the 'good' biscuits, not the Marie ones",
+  "Ghar Ki Adalat: Bunty suing Papa for 'False Advertising' regarding how much fun a morning walk is",
+  "Mummy using the pressure cooker whistle as a 'silence alarm' for Bunty's loud gaming"
  ],
- "hook_advice": "Show and state the exact petty household crime or fine within the first 2 seconds with immediate spoken dialogue.",
- "updated": "2026-12-21T07:45+00:00",
- "reels_analysed": 43
+ "hook_advice": "Open with a specific domestic 'Fine' or 'Rule' (e.g., '₹20 Geyser Tax!') and a character holding a relevant household prop.",
+ "updated": "2026-12-21T10:43+00:00",
+ "reels_analysed": 44
 }

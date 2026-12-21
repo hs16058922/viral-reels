@@ -1,11 +1,46 @@
 [
  {
+  "title": "रज़ाई का टैक्स",
+  "posted": "2026-12-21T07:59:38+0000",
+  "age_hours": 3,
+  "views": 1544,
+  "viewers": 1194,
+  "reach": 1147,
+  "likes": 13,
+  "comments": 0,
+  "shares": 0,
+  "saves": 0,
+  "reposts": 0,
+  "skip_rate": 26.7,
+  "avg_watch_s": 9.5,
+  "completion": 0.6,
+  "sends_per_1k": 0.0,
+  "reached_punch": 0.66,
+  "series": "dadi_verdict",
+  "label": "दादी का वर्डिक्ट #2",
+  "game": "Bunty shows Dadi his smartwatch sleep-tracking app showing 'poor sleep depth', so Dadi institutes a ₹50 'Razai Fine' for every 15 minutes he stays awake scrolling past 10 PM.",
+  "pair": [
+   "dadi",
+   "bunty"
+  ],
+  "idea_family": "gemini",
+  "place": "living_room",
+  "hook_text": "₹50 रज़ाई फाइन चालू!",
+  "cover_text": "दादी का रज़ाई टैक्स",
+  "punchline": "बहस के ₹100 और दे, वरना रज़ाई कर लूँगी ज़ब्त!",
+  "words": 38,
+  "seconds": 15.9,
+  "tts": "gemini",
+  "engine": null,
+  "world": null
+ },
+ {
   "title": "रिश्ता आया है",
   "posted": "2026-12-20T15:29:32+0000",
-  "age_hours": 16,
-  "views": 1895,
+  "age_hours": 19,
+  "views": 1896,
   "viewers": 1221,
-  "reach": 1275,
+  "reach": 1277,
   "likes": 3,
   "comments": 0,
   "shares": 0,
@@ -37,7 +72,7 @@
  {
   "title": "हीटर और स्वेटर",
   "posted": "2026-12-20T07:59:36+0000",
-  "age_hours": 24,
+  "age_hours": 27,
   "views": 1734,
   "viewers": 1182,
   "reach": 1177,
@@ -72,7 +107,7 @@
  {
   "title": "चावल का RTI",
   "posted": "2026-12-19T15:29:31+0000",
-  "age_hours": 40,
+  "age_hours": 43,
   "views": 1555,
   "viewers": 1157,
   "reach": 1160,
@@ -107,7 +142,7 @@
  {
   "title": "विंटर सर्ज चार्ज",
   "posted": "2026-12-19T07:59:34+0000",
-  "age_hours": 48,
+  "age_hours": 51,
   "views": 2560,
   "viewers": 1707,
   "reach": 1751,
@@ -142,7 +177,7 @@
  {
   "title": "मम्मी का दोगला प्यार",
   "posted": "2026-12-18T13:29:35+0000",
-  "age_hours": 66,
+  "age_hours": 69,
   "views": 485,
   "viewers": 367,
   "reach": 365,
@@ -174,7 +209,7 @@
  {
   "title": "कामवाली का फरमान",
   "posted": "2026-12-18T07:59:33+0000",
-  "age_hours": 72,
+  "age_hours": 75,
   "views": 1455,
   "viewers": 1114,
   "reach": 1068,
@@ -206,7 +241,7 @@
  {
   "title": "दोस्ती में जैकेट का चक्कर",
   "posted": "2026-12-18T01:29:36+0000",
-  "age_hours": 78,
+  "age_hours": 81,
   "views": 143,
   "viewers": 109,
   "reach": 231,
@@ -238,7 +273,7 @@
  {
   "title": "आख़िरी मोमो का सच",
   "posted": "2026-12-17T13:29:34+0000",
-  "age_hours": 90,
+  "age_hours": 93,
   "views": 163,
   "viewers": 122,
   "reach": 122,
@@ -270,7 +305,7 @@
  {
   "title": "रिश्तेदारी की चाय",
   "posted": "2026-12-17T07:59:33+0000",
-  "age_hours": 96,
+  "age_hours": 99,
   "views": 385,
   "viewers": 305,
   "reach": 301,
@@ -302,7 +337,7 @@
  {
   "title": "बाइक का अनोखा पिकअप",
   "posted": "2026-12-17T01:29:31+0000",
-  "age_hours": 102,
+  "age_hours": 105,
   "views": 218,
   "viewers": 158,
   "reach": 156,
@@ -334,7 +369,7 @@
  {
   "title": "कलेश की असली वजह",
   "posted": "2026-12-16T13:29:32+0000",
-  "age_hours": 114,
+  "age_hours": 117,
   "views": 339,
   "viewers": 242,
   "reach": 240,
@@ -366,7 +401,7 @@
  {
   "title": "सच्चा दोस्त या गद्दार?",
   "posted": "2026-12-16T07:59:34+0000",
-  "age_hours": 120,
+  "age_hours": 123,
   "views": 1489,
   "viewers": 1091,
   "reach": 1103,
@@ -398,7 +433,7 @@
  {
   "title": "पचास बीघा ज़मीन का चक्कर",
   "posted": "2026-12-16T01:29:34+0000",
-  "age_hours": 126,
+  "age_hours": 129,
   "views": 930,
   "viewers": 760,
   "reach": 754,
@@ -430,10 +465,10 @@
  {
   "title": "पाप धोने के बर्तन",
   "posted": "2026-12-15T13:29:33+0000",
-  "age_hours": 138,
+  "age_hours": 141,
   "views": 293,
   "viewers": 237,
-  "reach": 235,
+  "reach": 236,
   "likes": 4,
   "comments": 0,
   "shares": 0,
@@ -462,7 +497,7 @@
  {
   "title": "सोसाइटी ग्रुप का बवाल",
   "posted": "2026-12-15T07:59:36+0000",
-  "age_hours": 144,
+  "age_hours": 147,
   "views": 1269,
   "viewers": 1048,
   "reach": 1036,
@@ -494,7 +529,7 @@
  {
   "title": "भाई-बहन की डील",
   "posted": "2026-12-15T01:29:32+0000",
-  "age_hours": 150,
+  "age_hours": 153,
   "views": 161,
   "viewers": 122,
   "reach": 122,
@@ -526,7 +561,7 @@
  {
   "title": "दोस्त की नई कार",
   "posted": "2026-12-14T13:29:34+0000",
-  "age_hours": 162,
+  "age_hours": 165,
   "views": 200,
   "viewers": 139,
   "reach": 138,
@@ -558,7 +593,7 @@
  {
   "title": "गद्दे की अनोखी गारंटी",
   "posted": "2026-12-14T07:59:34+0000",
-  "age_hours": 168,
+  "age_hours": 171,
   "views": 219,
   "viewers": 171,
   "reach": 173,
@@ -590,7 +625,7 @@
  {
   "title": "मीटिंग का सच",
   "posted": "2026-12-14T01:29:31+0000",
-  "age_hours": 174,
+  "age_hours": 177,
   "views": 862,
   "viewers": 667,
   "reach": 685,
@@ -622,7 +657,7 @@
  {
   "title": "शादी का ख़ाली लिफ़ाफ़ा",
   "posted": "2026-12-13T13:35:52+0000",
-  "age_hours": 186,
+  "age_hours": 189,
   "views": 1384,
   "viewers": 1095,
   "reach": 1051,
@@ -654,7 +689,7 @@
  {
   "title": "AC का अनोखा किराया",
   "posted": "2026-12-13T07:20:32+0000",
-  "age_hours": 192,
+  "age_hours": 195,
   "views": 1356,
   "viewers": 1056,
   "reach": 1074,
@@ -686,7 +721,7 @@
  {
   "title": "पिज़्ज़ा स्लाइस का हिसाब",
   "posted": "2026-12-12T15:50:36+0000",
-  "age_hours": 208,
+  "age_hours": 211,
   "views": 1358,
   "viewers": 1133,
   "reach": 1122,
@@ -718,7 +753,7 @@
  {
   "title": "ब्रेकअप का नेटफ़्लिक्स बिल",
   "posted": "2026-12-12T13:50:33+0000",
-  "age_hours": 210,
+  "age_hours": 213,
   "views": 1222,
   "viewers": 1051,
   "reach": 1055,
@@ -750,7 +785,7 @@
  {
   "title": "रूफ़टॉप कैफ़े का बिल",
   "posted": "2026-12-12T07:20:36+0000",
-  "age_hours": 216,
+  "age_hours": 219,
   "views": 1262,
   "viewers": 1079,
   "reach": 1049,
@@ -782,7 +817,7 @@
  {
   "title": "इमरजेंसी डिलीवरी फ़ीस",
   "posted": "2026-12-11T15:50:30+0000",
-  "age_hours": 232,
+  "age_hours": 235,
   "views": 1460,
   "viewers": 1198,
   "reach": 1177,
@@ -814,7 +849,7 @@
  {
   "title": "जिम में शर्ट का किराया",
   "posted": "2026-12-11T13:50:30+0000",
-  "age_hours": 234,
+  "age_hours": 237,
   "views": 1215,
   "viewers": 1046,
   "reach": 1052,
@@ -846,7 +881,7 @@
  {
   "title": "40 हज़ार का रोस्टर",
   "posted": "2026-12-11T07:20:31+0000",
-  "age_hours": 240,
+  "age_hours": 243,
   "views": 1298,
   "viewers": 1054,
   "reach": 1024,
@@ -878,7 +913,7 @@
  {
   "title": "कामवाली का अनोखा लॉजिक",
   "posted": "2026-12-10T15:50:38+0000",
-  "age_hours": 256,
+  "age_hours": 259,
   "views": 1172,
   "viewers": 1013,
   "reach": 1038,
@@ -910,7 +945,7 @@
  {
   "title": "रात 2 बजे का राज़",
   "posted": "2026-12-10T13:50:34+0000",
-  "age_hours": 258,
+  "age_hours": 261,
   "views": 1247,
   "viewers": 1059,
   "reach": 1041,
@@ -942,7 +977,7 @@
  {
   "title": "पुराने प्यार का नया हिसाब",
   "posted": "2026-12-10T07:20:37+0000",
-  "age_hours": 264,
+  "age_hours": 267,
   "views": 1365,
   "viewers": 1155,
   "reach": 1166,
@@ -974,7 +1009,7 @@
  {
   "title": "पनीर का 250 रुपये घाटा",
   "posted": "2026-12-09T15:50:34+0000",
-  "age_hours": 280,
+  "age_hours": 283,
   "views": 1595,
   "viewers": 1242,
   "reach": 1290,
@@ -1006,7 +1041,7 @@
  {
   "title": "पेट्रोल का 8 रुपये का हिसाब",
   "posted": "2026-12-09T13:57:02+0000",
-  "age_hours": 282,
+  "age_hours": 285,
   "views": 1276,
   "viewers": 1105,
   "reach": 1109,
@@ -1038,7 +1073,7 @@
  {
   "title": "दादाजी का AC कमरा",
   "posted": "2026-12-09T07:20:30+0000",
-  "age_hours": 288,
+  "age_hours": 291,
   "views": 1344,
   "viewers": 1088,
   "reach": 1096,
@@ -1070,7 +1105,7 @@
  {
   "title": "मोमोज़ का आख़िरी हिसाब",
   "posted": "2026-12-08T17:05:25+0000",
-  "age_hours": 303,
+  "age_hours": 306,
   "views": 1320,
   "viewers": 1041,
   "reach": 1046,
@@ -1102,7 +1137,7 @@
  {
   "title": "दादाजी की भूत पार्किंग",
   "posted": "2026-12-08T13:50:36+0000",
-  "age_hours": 306,
+  "age_hours": 309,
   "views": 235,
   "viewers": 182,
   "reach": 184,
@@ -1134,7 +1169,7 @@
  {
   "title": "ताऊ जी की कन्फ़र्म टिकट",
   "posted": "2026-12-08T07:20:41+0000",
-  "age_hours": 312,
+  "age_hours": 315,
   "views": 1490,
   "viewers": 1169,
   "reach": 1148,
@@ -1166,7 +1201,7 @@
  {
   "title": "पेट्रोल का हिसाब",
   "posted": "2026-12-07T17:20:16+0000",
-  "age_hours": 326,
+  "age_hours": 329,
   "views": 1297,
   "viewers": 1054,
   "reach": 1034,
@@ -1198,7 +1233,7 @@
  {
   "title": "तेरहवीं पर वाई-फ़ाई",
   "posted": "2026-12-07T07:34:32+0000",
-  "age_hours": 336,
+  "age_hours": 339,
   "views": 1574,
   "viewers": 1147,
   "reach": 1124,
@@ -1230,7 +1265,7 @@
  {
   "title": "किडनी बचा ली!",
   "posted": "2026-12-06T16:03:57+0000",
-  "age_hours": 352,
+  "age_hours": 355,
   "views": 157,
   "viewers": 123,
   "reach": 119,
@@ -1262,7 +1297,7 @@
  {
   "title": "ICU का बंपर डिस्काउंट",
   "posted": "2026-12-06T14:12:47+0000",
-  "age_hours": 354,
+  "age_hours": 356,
   "views": 1463,
   "viewers": 1043,
   "reach": 1039,
@@ -1294,7 +1329,7 @@
  {
   "title": "वेंटिलेटर की बोली",
   "posted": "2026-12-06T12:44:43+0000",
-  "age_hours": 355,
+  "age_hours": 358,
   "views": 1566,
   "viewers": 1211,
   "reach": 1229,
@@ -1326,7 +1361,7 @@
  {
   "title": "ज़हर वाली चाय",
   "posted": "2026-12-06T11:38:47+0000",
-  "age_hours": 356,
+  "age_hours": 359,
   "views": 242,
   "viewers": 202,
   "reach": 202,
@@ -1358,7 +1393,7 @@
  {
   "title": "हलवाई का महा जुगाड़",
   "posted": "2026-12-06T07:40:56+0000",
-  "age_hours": 360,
+  "age_hours": 363,
   "views": 1130,
   "viewers": 893,
   "reach": 898,
