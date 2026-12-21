@@ -1,29 +1,29 @@
 {
  "confidence": "low",
- "evidence": "Series reels keep skip rates low at 24-28% and completion high (62-73%), with 'दादी का वर्डिक्ट' reaching 2,560 views. However, sends remain at zero across new episodes, leaving the channel stuck in the initial 1,500-2,500 view algorithm test tier.",
+ "evidence": "Series episodes maintain excellent skip rates (24-28%) and strong completion (62-73%), with 'दादी का वर्डिक्ट' hitting 2,560 views. However, zero sends across all series episodes keeps videos trapped inside Instagram's 1.5k-2.5k algorithmic test tier.",
  "lean_into": [
-  "Share-trigger domestic habits that viewers instantly forward to family WhatsApp groups (reusing dabbas, remote hoarding, tea timing)",
-  "Elder hyper-logic where Mummy or Dadi outsmarts Bunty using unchallengeable Indian parent authority",
-  "Concrete, tactile Indian props in the opening frame (monkey cap, steel dabba, pressure cooker, taped remote)",
-  "Ultra-compressed scripts under 14 seconds (under 40 words) with the punchline landing before second 11",
-  "Micro-auditing and fake household surcharges that gamify petty family disputes",
-  "Prominent top-banner series branding ('दादी का वर्डिक्ट', 'मम्मी लॉजिक') to build episodic familiarity"
+  "WhatsApp family-group share triggers based on universal Indian home quirks (blanket theft, geyser rules, namkeen rationing)",
+  "Unchallengeable elder authority games where Mummy or Dadi outsmarts Bunty using absurd domestic logic",
+  "Tangible, culturally specific props right in frame 1 (razai, geyser switch, steel tiffin, boroline tube)",
+  "Punchy pacing kept under 14 seconds (under 40 words) so punchlines drop before second 11",
+  "Micro-auditing and petty household tariffs that playfully formalize routine domestic friction",
+  "Clear episodic title badge in the opening frame to train viewers to recognize the recurring series format"
  ],
  "avoid": [
-  "Morbid or cynical premises (hospitals, wills, toxic greed) that spoil the warm sitcom tone",
-  "Vague clickbait hooks ('सुन दंग रह जाओगे') which consistently spike skip rates above 40%",
-  "Generic public settings (office cubicles, generic bus stops) instead of Bunty's household",
-  "Delayed dialogue where nobody speaks in the first 1.5 seconds",
-  "Mean-spirited conflict that lacks affection or wholesome family warmth"
+  "Morbid hospital, death, or callous greed topics that dilute the warm domestic sitcom identity",
+  "Vague clickbait cover text ('ये क्या हुआ?') that previously drove skip rates above 40%",
+  "Generic external locations (offices, bus stops) that remove the distinct family living room dynamic",
+  "Dialogue lag where no one speaks or shows conflict within the first 1.5 seconds",
+  "Mean-spirited insults that lack underlying family affection"
  ],
  "trending_angles": [
-  "Mummy charging Bunty a ₹10 'inspection penalty' every time he opens the fridge just to stare inside",
-  "Dadi auditing the winter geyser schedule and declaring bucket baths after 9 AM an unpardonable luxury crime",
-  "Papa locking the TV remote inside a steel tiffin box and making Bunty manually change channels as 'cardio'",
-  "Ghar Ki Adalat: Bunty suing Mummy for claiming 'adrak wali chai' cures exam stress and low battery",
-  "Khabri Aunty demanding fresh hot samosas upfront before revealing why the neighborhood rishta failed"
+  "Mummy issuing a ₹20 'heating surcharge' every time Bunty leaves the living room door open for two seconds",
+  "Dadi rationing geyser access by requiring Bunty to prove his yesterday's bath was actually taken",
+  "Papa locking the room heater behind a two-step math quiz that Bunty has to solve to get warmth",
+  "Ghar Ki Adalat: Bunty suing Mummy for storing leftover sewing kits inside the Danish butter cookies tin",
+  "Khabri Aunty demanding fresh samosas upfront before revealing why the neighborhood boy's rishta fell through"
  ],
- "hook_advice": "Vocalize and display the specific petty household violation or rupee fine within the first 2 seconds.",
- "updated": "2026-12-20T19:24+00:00",
+ "hook_advice": "Show and state the exact petty household crime or fine within the first 2 seconds with immediate spoken dialogue.",
+ "updated": "2026-12-21T07:45+00:00",
  "reels_analysed": 43
 }
