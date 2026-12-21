@@ -1,29 +1,29 @@
 {
  "confidence": "low",
- "evidence": "Series episodes consistently beat one-off baselines with skip rates under 27% and completion above 62%. However, zero-to-low 'sends' across all series keep the content plateaued in the 1.5k-2.5k view test bracket.",
+ "evidence": "Series-based episodes have successfully lowered skip rates to sub-27% (vs. 35-45% for one-offs), but the 'sends' metric remains at zero, preventing reels from breaking past the 2.5k view initial test bracket.",
  "lean_into": [
-  "Winter-specific household friction (geyser timing, razai hoarding, cold-water bath dares)",
-  "Hyper-local 'Desi' props in frame 1 (steel katori, pressure cooker whistle, monkey cap, Boroline)",
-  "The 'Petty Tax' mechanic where Mummy or Dadi formalize domestic chores as financial or social fines",
-  "Ultra-fast dialogue delivery (under 14 seconds total) to force high completion rates",
-  "Series-specific title badges (e.g., 'Mummy Logic #2') to build viewer habit and recognition",
-  "Relatable 'Tag-a-Family-Member' moments where one character's absurdity is a universal Indian trait"
+  "Winter-specific household friction (razai hoarding, geyser timing, monkey-cap mandates)",
+  "The 'Domestic Tax' mechanic where Mummy/Dadi formalize petty annoyances as financial fines",
+  "Hyper-local props in frame 1 (steel katori, UPI QR code for fines, Vicks jar, pressure cooker)",
+  "Transactional gossip: Khabri Aunty paying or being paid to reveal/withhold neighborhood secrets",
+  "Ultra-short durations (12-14 seconds) to force completion rates above 70%",
+  "Series badges (e.g., 'Mummy Logic #2') to build viewer recognition and habit"
  ],
  "avoid": [
-  "Morbid or clinical settings (hospitals, ICU, death) which clash with the warm sitcom identity",
-  "Generic 'Office' or 'Bus Stop' locations that lack the unique 'Bunty Ka Ghar' domestic charm",
-  "Vague clickbait hooks like 'ये क्या हुआ?' which drive higher skip rates than specific domestic rules",
-  "Mean-spirited greed; ensure the conflict feels like 'affectionate friction' rather than genuine malice",
-  "Dialogue-free intros; the first 1.5 seconds must contain both a visual hook and spoken conflict"
+  "Morbid or clinical settings (hospitals, ICU, death) which clash with the warm sitcom brand",
+  "Generic 'Office' or 'Bus Stop' locations that lack the 'Bunty Ka Ghar' domestic charm",
+  "Vague clickbait hooks like 'ये क्या हुआ?' which underperform compared to specific domestic rules",
+  "One-off jokes without a series framework; the series structure is clearly winning on retention",
+  "Mean-spirited conflict; ensure the 'friction' feels like affectionate family teasing"
  ],
  "trending_angles": [
-  "Mummy finding the 'lost' sweater that Bunty looked for for an hour in exactly 2 seconds",
-  "Dadi charging a 'Geyser Convenience Fee' for anyone who didn't turn it on themselves",
-  "Khabri Aunty refusing to reveal 'Sharma Ji's secret' until she is served the 'good' biscuits, not the Marie ones",
-  "Ghar Ki Adalat: Bunty suing Papa for 'False Advertising' regarding how much fun a morning walk is",
-  "Mummy using the pressure cooker whistle as a 'silence alarm' for Bunty's loud gaming"
+  "Mummy finding the 'lost' sweater in 2 seconds after Bunty searched for an hour",
+  "Dadi charging a 'Cold Water Surcharge' for anyone asking her to fetch things from the kitchen",
+  "Khabri Aunty refusing to finish a story until she is served 'premium' biscuits instead of Marie",
+  "Ghar Ki Adalat: Bunty suing Papa for 'False Advertising' regarding the temperature of 'hot' bath water",
+  "Mummy using the pressure cooker whistle as a 'silence alarm' for Bunty's loud gaming/reels"
  ],
- "hook_advice": "Open with a specific domestic 'Fine' or 'Rule' (e.g., '₹20 Geyser Tax!') and a character holding a relevant household prop.",
- "updated": "2026-12-21T10:43+00:00",
+ "hook_advice": "Open with a high-contrast visual prop and a specific domestic 'Fine' or 'Rule' on-screen (e.g., '₹50 रज़ाई टैक्स!') to stop the scroll.",
+ "updated": "2026-12-21T12:35+00:00",
  "reels_analysed": 44
 }

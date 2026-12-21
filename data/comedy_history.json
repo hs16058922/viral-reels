@@ -1299,5 +1299,28 @@
   "punch_at": 13.4,
   "seconds": 15.0,
   "date": "2026-12-20"
+ },
+ {
+  "id": "mummy_logic_2_12211244",
+  "series": "mummy_logic",
+  "episode": 2,
+  "label": "मम्मी लॉजिक #2",
+  "game": "Mummy institutes a 'Thermal Leakage Fine' (₹20) for every second the bathroom door remains open after a hot shower, claiming the expensive steam belongs to the house.",
+  "idea_family": "gemini",
+  "pair": [
+   "mummy",
+   "bunty"
+  ],
+  "summary": "Mummy imposes a fine for letting bath steam escape, but Bunty turns the logic around by demanding a tax for kitchen heat.",
+  "title": "स्टीम टैक्स",
+  "place": "living_room",
+  "hook_text": "₹20 बाथरूम 'स्टीम टैक्स' लागू!",
+  "cover_text": "मम्मी का नया टैक्स",
+  "punchline": "ठीक है, फिर किचन की गर्मी का 'कुकर टैक्स' मैं लूंगा!",
+  "words": 40,
+  "tts": "gemini",
+  "punch_at": 11.6,
+  "seconds": 13.2,
+  "date": "2026-12-21"
  }
 ]
