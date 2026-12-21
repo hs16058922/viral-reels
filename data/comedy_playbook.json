@@ -1,29 +1,29 @@
 {
  "confidence": "low",
- "evidence": "Series episodes consistently outperform old one-offs with sub-28% skip rates and 60-73% completion rates. However, sends remain at zero across recent drops, keeping reach capped at the algorithm's ~1.5k initial test bracket.",
+ "evidence": "Series reels consistently maintain low skip rates (23-28%) and high completion (60-73%), far outperforming the old one-off jokes. However, zero sends keep episodes trapped in Instagram's 1.2k-1.7k initial test bracket, with only Dadi's delivery app clash breaking past 2.5k reach.",
  "lean_into": [
-  "Hyper-relatable Indian family habits engineered specifically for WhatsApp family group sharing",
-  "Branching comic games into psychological warfare (guilt trips, secret tracking, emotional blackmail) rather than just monetary fines",
-  "High-contrast visual conflict right at frame 1 (e.g., steel tiffin inspection, missing remote hunt, geyser button vigil)",
-  "Pacing scripts tightly under 40 words (12-14 seconds) so the punch hits before retention drops off",
-  "Bunty's Gen-Z hacks clashing against Mummy or Dadi's invincible desi logic",
-  "Distinct audio-visual stamps like the cooker whistle or judge gavel to cement episodic identity"
+  "Clashes between Gen-Z modern tech/convenience habits and stubborn desi elder practicality",
+  "Specific domestic crimes designed for sibling-tagging and WhatsApp family group forwarding",
+  "Tight 12-14 second scripts (under 40 words) to ensure over 75% viewer retention at the punchline",
+  "Varied comedic leverage beyond cash fines (e.g., social embarrassment, chore duty, confiscated snacks)",
+  "Frame 1 visual anchors (steel dabba lid snap, geyser light flick, remote snatch)",
+  "Affectionate domestic banter where family logic is hilarious but never mean-spirited"
  ],
  "avoid": [
-  "Over-relying on fine/tax mechanisms (₹50 fine, ₹5/min) across every episode",
-  "Winter razai/blanket topics back-to-back; rotate through other domestic rituals",
-  "Leaving the core household setting; stay strictly inside 'बंटी का घर'",
-  "Abstract setups that take more than 2 seconds to understand",
-  "Cynical or bitter endings that hurt warmth and family re-watchability"
+  "Overusing ₹50 fine or ₹5/min fee mechanisms in consecutive episodes",
+  "Back-to-back razai and blanket setups; rotate into other everyday domestic rituals",
+  "Scripts longer than 15 seconds that dilute the punchline pacing",
+  "Abstract setups requiring audio explanation before the visual joke registers",
+  "Leaving the core household setting; stay strictly inside 'बंटी का घर'"
  ],
  "trending_angles": [
-  "Mummy finding an item in 2 seconds in the exact drawer Bunty searched for 10 minutes",
-  "Ghar Ki Adalat: Who left exactly half an inch of milk in the bhagona instead of finishing it",
-  "Dadi monitoring geyser usage and accusing Bunty of taking a 'hotel-style luxurious' bath",
-  "Mummy intercepting Bunty with a steel dabba of dry fruits before he leaves the house",
-  "Khabri Aunty rejecting tea until the cup matches the exact porcelain standard of her gossip"
+  "Ghar Ki Adalat: Bunty on trial for leaving the geyser on for 45 minutes for a two-mug bath",
+  "Mummy Logic: Bunty searches the cupboard for 20 minutes; Mummy produces the lost sweater in 1.5 seconds",
+  "Dadi Ka Verdict: Banning food delivery until Bunty washes and repurposes every empty plastic container for masalas",
+  "Rishta Aaya Hai: Khabri Aunty holding critical groom gossip hostage until the special bone-china tea set is used",
+  "Bunty stealthily slicing the crisp corner off the freshly made paratha before guests arrive"
  ],
- "hook_advice": "Open mid-accusation within the first second with an unmistakable domestic visual and a punchy bold question (e.g., 'भगोने में एक घूंट दूध किसने छोड़ा?').",
- "updated": "2026-12-21T19:59+00:00",
+ "hook_advice": "Open mid-confrontation with the incriminating household object in focus and an urgent, 4-word question stamped on screen.",
+ "updated": "2026-12-21T21:08+00:00",
  "reels_analysed": 45
 }
