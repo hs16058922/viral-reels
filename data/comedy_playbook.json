@@ -1,29 +1,29 @@
 {
  "confidence": "low",
- "evidence": "Series-based episodes have successfully lowered skip rates to sub-27% (vs. 35-45% for one-offs), but the 'sends' metric remains at zero, preventing reels from breaking past the 2.5k view initial test bracket.",
+ "evidence": "Series episodes maintain healthy hook retention (skip rates down to 24-28%) and solid completion (62-73%), beating old one-offs. However, sends remain at zero, keeping reels capped at the 1.5k-2.5k initial test bracket.",
  "lean_into": [
-  "Winter-specific household friction (razai hoarding, geyser timing, monkey-cap mandates)",
-  "The 'Domestic Tax' mechanic where Mummy/Dadi formalize petty annoyances as financial fines",
-  "Hyper-local props in frame 1 (steel katori, UPI QR code for fines, Vicks jar, pressure cooker)",
-  "Transactional gossip: Khabri Aunty paying or being paid to reveal/withhold neighborhood secrets",
-  "Ultra-short durations (12-14 seconds) to force completion rates above 70%",
-  "Series badges (e.g., 'Mummy Logic #2') to build viewer recognition and habit"
+  "Everyday family quirks so universally accurate people share them to WhatsApp family groups",
+  "Varying the comic game beyond financial fines (e.g., emotional blackmail, fake rules, petty chores)",
+  "Distinct frame-1 household props (geyser switch, Chyawanprash spoon, steel dabba, monkey cap)",
+  "Keeping scripts tight at 35-40 words to deliver the punchline cleanly within 12-14 seconds",
+  "Affectionate character clashes (Bunty's modern shortcuts vs Mummy/Dadi's traditional wisdom)",
+  "Strong series badge recognition so viewers immediately anticipate the format"
  ],
  "avoid": [
-  "Morbid or clinical settings (hospitals, ICU, death) which clash with the warm sitcom brand",
-  "Generic 'Office' or 'Bus Stop' locations that lack the 'Bunty Ka Ghar' domestic charm",
-  "Vague clickbait hooks like 'ये क्या हुआ?' which underperform compared to specific domestic rules",
-  "One-off jokes without a series framework; the series structure is clearly winning on retention",
-  "Mean-spirited conflict; ensure the 'friction' feels like affectionate family teasing"
+  "Repeating the same setup back-to-back (rotate off razai/bedding themes to keep the feed fresh)",
+  "Complex mechanics that take longer than 3 seconds to understand",
+  "External/office environments that dilute the 'Bunty Ka Ghar' domestic sitcom universe",
+  "Cynical or mean-spirited resolutions; resolution must feel warm and familial",
+  "One-off joke structures without an episodic series anchor"
  ],
  "trending_angles": [
-  "Mummy finding the 'lost' sweater in 2 seconds after Bunty searched for an hour",
-  "Dadi charging a 'Cold Water Surcharge' for anyone asking her to fetch things from the kitchen",
-  "Khabri Aunty refusing to finish a story until she is served 'premium' biscuits instead of Marie",
-  "Ghar Ki Adalat: Bunty suing Papa for 'False Advertising' regarding the temperature of 'hot' bath water",
-  "Mummy using the pressure cooker whistle as a 'silence alarm' for Bunty's loud gaming/reels"
+  "Mummy miraculously finding a lost sweater in the exact spot Bunty searched for 20 minutes",
+  "The winter morning standoff over who turned off the geyser before the next person bathed",
+  "Dadi intercepting Bunty at the door to force a monkey cap onto his head before he leaves",
+  "Khabri Aunty stalling hot neighborhood gossip until she gets a fresh cup of ginger tea",
+  "Ghar Ki Adalat: Bunty accused of standing in front of the open fridge door for five minutes straight"
  ],
- "hook_advice": "Open with a high-contrast visual prop and a specific domestic 'Fine' or 'Rule' on-screen (e.g., '₹50 रज़ाई टैक्स!') to stop the scroll.",
- "updated": "2026-12-21T12:35+00:00",
- "reels_analysed": 44
+ "hook_advice": "Start frame 1 mid-conflict with an instant visual trigger and a specific domestic dilemma on-screen (e.g., 'गीज़र किसने बंद किया?').",
+ "updated": "2026-12-21T15:34+00:00",
+ "reels_analysed": 45
 }
