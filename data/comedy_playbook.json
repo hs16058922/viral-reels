@@ -1,29 +1,29 @@
 {
  "confidence": "low",
- "evidence": "Series episodes maintain healthy hook retention (skip rates down to 24-28%) and solid completion (62-73%), beating old one-offs. However, sends remain at zero, keeping reels capped at the 1.5k-2.5k initial test bracket.",
+ "evidence": "Series episodes consistently outperform old one-offs with sub-28% skip rates and 60-73% completion rates. However, sends remain at zero across recent drops, keeping reach capped at the algorithm's ~1.5k initial test bracket.",
  "lean_into": [
-  "Everyday family quirks so universally accurate people share them to WhatsApp family groups",
-  "Varying the comic game beyond financial fines (e.g., emotional blackmail, fake rules, petty chores)",
-  "Distinct frame-1 household props (geyser switch, Chyawanprash spoon, steel dabba, monkey cap)",
-  "Keeping scripts tight at 35-40 words to deliver the punchline cleanly within 12-14 seconds",
-  "Affectionate character clashes (Bunty's modern shortcuts vs Mummy/Dadi's traditional wisdom)",
-  "Strong series badge recognition so viewers immediately anticipate the format"
+  "Hyper-relatable Indian family habits engineered specifically for WhatsApp family group sharing",
+  "Branching comic games into psychological warfare (guilt trips, secret tracking, emotional blackmail) rather than just monetary fines",
+  "High-contrast visual conflict right at frame 1 (e.g., steel tiffin inspection, missing remote hunt, geyser button vigil)",
+  "Pacing scripts tightly under 40 words (12-14 seconds) so the punch hits before retention drops off",
+  "Bunty's Gen-Z hacks clashing against Mummy or Dadi's invincible desi logic",
+  "Distinct audio-visual stamps like the cooker whistle or judge gavel to cement episodic identity"
  ],
  "avoid": [
-  "Repeating the same setup back-to-back (rotate off razai/bedding themes to keep the feed fresh)",
-  "Complex mechanics that take longer than 3 seconds to understand",
-  "External/office environments that dilute the 'Bunty Ka Ghar' domestic sitcom universe",
-  "Cynical or mean-spirited resolutions; resolution must feel warm and familial",
-  "One-off joke structures without an episodic series anchor"
+  "Over-relying on fine/tax mechanisms (₹50 fine, ₹5/min) across every episode",
+  "Winter razai/blanket topics back-to-back; rotate through other domestic rituals",
+  "Leaving the core household setting; stay strictly inside 'बंटी का घर'",
+  "Abstract setups that take more than 2 seconds to understand",
+  "Cynical or bitter endings that hurt warmth and family re-watchability"
  ],
  "trending_angles": [
-  "Mummy miraculously finding a lost sweater in the exact spot Bunty searched for 20 minutes",
-  "The winter morning standoff over who turned off the geyser before the next person bathed",
-  "Dadi intercepting Bunty at the door to force a monkey cap onto his head before he leaves",
-  "Khabri Aunty stalling hot neighborhood gossip until she gets a fresh cup of ginger tea",
-  "Ghar Ki Adalat: Bunty accused of standing in front of the open fridge door for five minutes straight"
+  "Mummy finding an item in 2 seconds in the exact drawer Bunty searched for 10 minutes",
+  "Ghar Ki Adalat: Who left exactly half an inch of milk in the bhagona instead of finishing it",
+  "Dadi monitoring geyser usage and accusing Bunty of taking a 'hotel-style luxurious' bath",
+  "Mummy intercepting Bunty with a steel dabba of dry fruits before he leaves the house",
+  "Khabri Aunty rejecting tea until the cup matches the exact porcelain standard of her gossip"
  ],
- "hook_advice": "Start frame 1 mid-conflict with an instant visual trigger and a specific domestic dilemma on-screen (e.g., 'गीज़र किसने बंद किया?').",
- "updated": "2026-12-21T15:34+00:00",
+ "hook_advice": "Open mid-accusation within the first second with an unmistakable domestic visual and a punchy bold question (e.g., 'भगोने में एक घूंट दूध किसने छोड़ा?').",
+ "updated": "2026-12-21T19:59+00:00",
  "reels_analysed": 45
 }
