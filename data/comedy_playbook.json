@@ -1,29 +1,29 @@
 {
  "confidence": "low",
- "evidence": "Series reels consistently hold skip rates below 28% and completion between 60-73%, proving the sitcom format works. However, sends remain near zero, keeping episodes bottled in the 1.2k-1.9k test tier.",
+ "evidence": "Series format has successfully stabilized skip rates to 23-28% (down from 40%+), but 'Sends' have flatlined at zero. The content is engaging enough to watch but lacks the 'relatability trigger' that forces a share to a family WhatsApp group.",
  "lean_into": [
-  "Tag-worthy domestic micro-crimes made specifically to share in family WhatsApp groups",
-  "Non-monetary comedic stakes like chore-punishments, food confiscation, or lost privileges",
-  "Tight 11-14 second scripts (under 38 words) to push punchline retention past 80%",
-  "Tangible visual props in frame 1 (steel dabba, lone damp sock, geyser switch)",
-  "Frugal elder instincts clashing head-on with Bunty's lazy digital convenience",
-  "Affectionate, warm resolutions where the family's absurdity remains endearing"
+  "Hyper-specific sibling sabotage (e.g., eating the last hidden chocolate, 'borrowing' a charger)",
+  "The 'Mummy Magic' trope: Mummy finding a 'lost' item in 2 seconds that Bunty searched for an hour",
+  "Incriminating visual evidence in frame 1: 16 missed calls, a wet towel on the bed, or an empty milk carton",
+  "Winter-specific domestic friction: geyser timing wars and the 'dhoop' (sunlight) spot hierarchy",
+  "Tag-worthy 'Ghar Ki Adalat' cases: Bunty losing a Tupperware dabba or Papa leaving the fan on",
+  "Khabri Aunty's transactional gossip: withholding news until the 'good' biscuits are served"
  ],
  "avoid": [
-  "Over-relying on cash fines, taxes, or UPI payment punchlines across multiple episodes",
-  "Back-to-back razai and cold-feet premises; diversify everyday domestic triggers",
-  "Scripts exceeding 15 seconds that delay the setup escalation",
-  "Abstract dialogue-only openings lacking an immediate visual household conflict",
-  "Mean-spirited insults or cynicism that breaks the cozy family tone"
+  "Over-reliance on cash fines/UPI taxes; the 'monetary penalty' gag is becoming repetitive",
+  "Generic 'Mummy is angry' hooks; replace with specific triggers like 'Geyser off kyun kiya?'",
+  "Scripts exceeding 14 seconds; completion drops significantly after the 15-second mark",
+  "Abstract dialogue-only setups; every reel must start with a physical household object",
+  "Morbid or hospital-based humor; stay within the 'cozy sitcom' warmth of the family home"
  ],
  "trending_angles": [
-  "Mummy Logic: Bunty can't find his blue socks after 15 minutes; Mummy spots them in 1.2 seconds in plain sight",
-  "Ghar Ki Adalat: Papa on trial for abandoning half a cold cup of tea on the TV unit instead of the sink",
-  "Dadi Ka Verdict: Bunty caught throwing away an empty ice cream tub instead of washing it for frozen peas",
-  "Rishta Aaya Hai: Khabri Aunty holding back the bride's bio-data until Mummy brings out the 'mehmaan wale' kaju",
-  "Mummy Logic: Switching the geyser off 15 minutes early claiming 'geyser ka paani shaam tak garam rehta hai'"
+  "Mummy Logic: Turning off the geyser 10 minutes early because 'paani shaam tak garam rahega'",
+  "Ghar Ki Adalat: Papa on trial for 'thermal piracy' (stealing the warm spot on the sofa)",
+  "Dadi Ka Verdict: Bunty caught using a fresh towel when the 'semi-dry' one was still on the rack",
+  "Rishta Aaya Hai: Aunty judging the family's status based on the brand of tea being served",
+  "Mummy Logic: The '16 Missed Calls' panic when Bunty's phone was on silent for 5 minutes"
  ],
- "hook_advice": "Start mid-accusation with the incriminating household object zoomed in and a punchy 3-4 word text overlay.",
- "updated": "2026-12-22T00:26+00:00",
+ "hook_advice": "Start mid-conflict with a 3-word incriminating text overlay (e.g., 'Dabba Kahan Hai?') and a close-up of the 'crime scene'.",
+ "updated": "2026-12-22T02:43+00:00",
  "reels_analysed": 45
 }

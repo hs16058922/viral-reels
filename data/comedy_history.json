@@ -1322,5 +1322,28 @@
   "punch_at": 11.6,
   "seconds": 13.2,
   "date": "2026-12-21"
+ },
+ {
+  "id": "dadi_verdict_3_12220245",
+  "series": "dadi_verdict",
+  "episode": 3,
+  "label": "दादी का वर्डिक्ट #3",
+  "game": "Papa installs a 'smart geyser' app to schedule hot water, but Dadi unplugs the router every night at 10 PM saying 'WiFi bhi to sota hai, beta.'",
+  "idea_family": "openrouter",
+  "pair": [
+   "dadi",
+   "papa"
+  ],
+  "summary": "Papa's smart geyser app fails because Dadi unplugs the router nightly claiming 'WiFi sleeps'; she delivers the final verdict that his 'smart thinking' is offline too.",
+  "title": "स्मार्ट गीज़र, सोता वाईफाई",
+  "place": "living_room",
+  "hook_text": "गीज़र ऑफलाइन क्यों?",
+  "cover_text": "स्मार्ट गीज़र फेल",
+  "punchline": "बेटा, तुम्हारी स्मार्ट सोच भी ऑफलाइन है।",
+  "words": 33,
+  "tts": "gemini",
+  "punch_at": 12.2,
+  "seconds": 13.8,
+  "date": "2026-12-22"
  }
 ]
