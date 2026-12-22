@@ -1,28 +1,29 @@
 {
  "confidence": "low",
- "evidence": "Series reboot keeps skip rates healthy (23–28%) and completion strong (up to 73%), proving viewers stay to the end, but sends remain stalled at 0.0. The repetitive '₹50 fine/UPI tax' gimmick has outlived its novelty and fails to trigger family WhatsApp shares.",
+ "evidence": "Series reels maintain healthy skip rates (23–28%) and strong completion (up to 73%), outperforming old baseline one-offs. However, sends remain at 0.0 across new episodes because abstract 'fine/fee' mechanics lack shareable emotional comedy.",
  "lean_into": [
-  "Start with an incriminating physical household crime in frame 1 (wet towel on quilt, empty ice tray in freezer, 14 missed calls).",
-  "Mummy's unexplainable superpower: instantly spotting the lost item Bunty searched an hour for in plain sight.",
-  "Winter domestic friction: geyser power-switch standoffs, sock shortages, and terrace 'dhoop' chair territorial wars.",
-  "Papa's instant betrayal: secretly backing Bunty until Mummy enters, then immediately switching sides to save himself.",
-  "Khabri Aunty inspecting tea snacks and silently calculating the family's net worth based on biscuit quality.",
-  "Punchlines rooted in savage family reality that make viewers say 'Yeh toh humare ghar mein hota hai' and share."
+  "Ground games in true-to-life household friction like terrace dhoop ownership and misplaced Tupperware lids.",
+  "Feature character betrayals, such as Papa backing Bunty until Mummy enters and he instantly flips.",
+  "Open frame 1 with an immediate physical household crime (unmade bed, wet towel on sofa, empty ice tray).",
+  "Target relatable absurdities that prompt viewers to share directly to family WhatsApp groups.",
+  "Keep dialogue concise under 38 words to maintain completion rates above 70%.",
+  "Use Dadi's ultimate authority to deliver sharp, non-financial verdicts on modern habits."
  ],
  "avoid": [
-  "Monetary penalties, UPI scanner jokes, and fee calculations—the billing trope is stale and kills shareability.",
-  "Ending Ghar Ki Adalat on just a cooker whistle without an actual verbal punchline.",
-  "Scripts exceeding 38 words or 14 seconds where completion drops off.",
-  "Pure dialogue setups lacking an immediate physical prop (katori, remote, geyser switch) in the first second."
+  "Monetary fines, UPI scanner tropes, and transactional billing gimmicks that kill shareability.",
+  "Dialogue-heavy setups that delay the core household visual conflict past the 3-second mark.",
+  "Ending Ghar Ki Adalat on just a cooker whistle without a sharp verbal punchline.",
+  "Abstract corporate or legal concepts disconnected from daily desi family living.",
+  "Releasing clips longer than 15 seconds where watch retention drops off."
  ],
  "trending_angles": [
-  "Mummy Logic: Switching off the geyser after 4 minutes because 'shaam tak paani garam rahega'.",
-  "Ghar Ki Adalat: Bunty brought to court for losing the blue lid of Mummy's prized Tupperware dabba.",
-  "Dadi Ka Verdict: Evicting Bunty from the only sunny terrace chair because 'buzurgon ki haddiyan priority hain'.",
-  "Rishta Aaya Hai: Khabri Aunty judging Bunty's biodata by noticing local bakery biscuits instead of imported cookies.",
-  "Mummy Logic: Phone silent for 6 minutes leads Mummy to assume Bunty has been kidnapped."
+  "Mummy claiming exclusive ownership of terrace sunlight during peak winter afternoons.",
+  "Bunty searching for missing socks for 20 minutes, only for Mummy to find them instantly in plain sight.",
+  "Papa secretly aiding Bunty's late-night snack run until Mummy walks into the kitchen.",
+  "Dadi seizing the TV remote at 9 PM by invoking elder priority status.",
+  "Khabri Aunty silently judging the family's financial standing based on biscuit brands served with tea."
  ],
- "hook_advice": "Open cold on the physical crime scene with a bold 3-word accusation title (e.g., 'टिफ़िन का ढक्कन कहाँ?') before the first line is spoken.",
- "updated": "2026-12-22T07:54+00:00",
- "reels_analysed": 45
+ "hook_advice": "Show the visual household crime scene immediately in frame 1 paired with an urgent 3-4 word on-screen question.",
+ "updated": "2026-12-22T15:40+00:00",
+ "reels_analysed": 47
 }

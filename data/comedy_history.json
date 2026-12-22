@@ -1368,5 +1368,28 @@
   "punch_at": 11.6,
   "seconds": 13.2,
   "date": "2026-12-22"
+ },
+ {
+  "id": "ghar_ki_adalat_3_12221552",
+  "series": "ghar_ki_adalat",
+  "episode": 3,
+  "label": "घर की अदालत #3",
+  "game": "Bunty takes Mummy to household court for light interference after she hangs a heavy wet razai cover directly in front of his terrace sunbathing spot, claiming solar rights.",
+  "idea_family": "gemini",
+  "pair": [
+   "mummy",
+   "bunty"
+  ],
+  "summary": "Bunty takes Mummy to household court over a wet quilt blocking his sunbathing spot, but Mummy dismisses the case with winter sweater logic.",
+  "title": "रजाई बनाम धूप",
+  "place": "living_room",
+  "hook_text": "छत की धूप पे किसका हक?",
+  "cover_text": "रजाई vs धूप",
+  "punchline": "बिना स्वेटर धूप सेकेगा तो बीमार होगा, केस ख़ारिज!",
+  "words": 36,
+  "tts": "gemini",
+  "punch_at": 10.8,
+  "seconds": 12.4,
+  "date": "2026-12-22"
  }
 ]
