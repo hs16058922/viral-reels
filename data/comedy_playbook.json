@@ -1,29 +1,29 @@
 {
  "confidence": "low",
- "evidence": "Series reels consistently maintain low skip rates (23-28%) and high completion (60-73%), far outperforming the old one-off jokes. However, zero sends keep episodes trapped in Instagram's 1.2k-1.7k initial test bracket, with only Dadi's delivery app clash breaking past 2.5k reach.",
+ "evidence": "Series reels consistently hold skip rates below 28% and completion between 60-73%, proving the sitcom format works. However, sends remain near zero, keeping episodes bottled in the 1.2k-1.9k test tier.",
  "lean_into": [
-  "Clashes between Gen-Z modern tech/convenience habits and stubborn desi elder practicality",
-  "Specific domestic crimes designed for sibling-tagging and WhatsApp family group forwarding",
-  "Tight 12-14 second scripts (under 40 words) to ensure over 75% viewer retention at the punchline",
-  "Varied comedic leverage beyond cash fines (e.g., social embarrassment, chore duty, confiscated snacks)",
-  "Frame 1 visual anchors (steel dabba lid snap, geyser light flick, remote snatch)",
-  "Affectionate domestic banter where family logic is hilarious but never mean-spirited"
+  "Tag-worthy domestic micro-crimes made specifically to share in family WhatsApp groups",
+  "Non-monetary comedic stakes like chore-punishments, food confiscation, or lost privileges",
+  "Tight 11-14 second scripts (under 38 words) to push punchline retention past 80%",
+  "Tangible visual props in frame 1 (steel dabba, lone damp sock, geyser switch)",
+  "Frugal elder instincts clashing head-on with Bunty's lazy digital convenience",
+  "Affectionate, warm resolutions where the family's absurdity remains endearing"
  ],
  "avoid": [
-  "Overusing ₹50 fine or ₹5/min fee mechanisms in consecutive episodes",
-  "Back-to-back razai and blanket setups; rotate into other everyday domestic rituals",
-  "Scripts longer than 15 seconds that dilute the punchline pacing",
-  "Abstract setups requiring audio explanation before the visual joke registers",
-  "Leaving the core household setting; stay strictly inside 'बंटी का घर'"
+  "Over-relying on cash fines, taxes, or UPI payment punchlines across multiple episodes",
+  "Back-to-back razai and cold-feet premises; diversify everyday domestic triggers",
+  "Scripts exceeding 15 seconds that delay the setup escalation",
+  "Abstract dialogue-only openings lacking an immediate visual household conflict",
+  "Mean-spirited insults or cynicism that breaks the cozy family tone"
  ],
  "trending_angles": [
-  "Ghar Ki Adalat: Bunty on trial for leaving the geyser on for 45 minutes for a two-mug bath",
-  "Mummy Logic: Bunty searches the cupboard for 20 minutes; Mummy produces the lost sweater in 1.5 seconds",
-  "Dadi Ka Verdict: Banning food delivery until Bunty washes and repurposes every empty plastic container for masalas",
-  "Rishta Aaya Hai: Khabri Aunty holding critical groom gossip hostage until the special bone-china tea set is used",
-  "Bunty stealthily slicing the crisp corner off the freshly made paratha before guests arrive"
+  "Mummy Logic: Bunty can't find his blue socks after 15 minutes; Mummy spots them in 1.2 seconds in plain sight",
+  "Ghar Ki Adalat: Papa on trial for abandoning half a cold cup of tea on the TV unit instead of the sink",
+  "Dadi Ka Verdict: Bunty caught throwing away an empty ice cream tub instead of washing it for frozen peas",
+  "Rishta Aaya Hai: Khabri Aunty holding back the bride's bio-data until Mummy brings out the 'mehmaan wale' kaju",
+  "Mummy Logic: Switching the geyser off 15 minutes early claiming 'geyser ka paani shaam tak garam rehta hai'"
  ],
- "hook_advice": "Open mid-confrontation with the incriminating household object in focus and an urgent, 4-word question stamped on screen.",
- "updated": "2026-12-21T21:08+00:00",
+ "hook_advice": "Start mid-accusation with the incriminating household object zoomed in and a punchy 3-4 word text overlay.",
+ "updated": "2026-12-22T00:26+00:00",
  "reels_analysed": 45
 }
