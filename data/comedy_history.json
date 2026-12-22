@@ -1345,5 +1345,28 @@
   "punch_at": 12.2,
   "seconds": 13.8,
   "date": "2026-12-22"
+ },
+ {
+  "id": "rishta_2_12220828",
+  "series": "rishta",
+  "episode": 2,
+  "label": "रिश्ता आया है • पार्ट 2",
+  "game": "To stop Khabri Aunty from showing a photo of Bunty wearing an unironed graphic tee to the prospective bride's mother on video call, Mummy forcefully layers three oversized hand-knitted cardigans over his head mid-ring.",
+  "idea_family": "gemini",
+  "pair": [
+   "aunty",
+   "mummy"
+  ],
+  "summary": "To hide Bunty's unironed T-shirt on a sudden rishta video call, Mummy bundles him in three heavy sweaters mid-ring, burying his face right as the bride's mother connects.",
+  "title": "तीन स्वेटर का रिश्ता",
+  "place": "living_room",
+  "hook_text": "मुड़ी टी-शर्ट में वीडियो कॉल?!",
+  "cover_text": "रिश्ता और स्वेटर",
+  "punchline": "मुँह छोड़, लड़की की माँ ने हाँ बोला या ना?!",
+  "words": 40,
+  "tts": "gemini",
+  "punch_at": 11.6,
+  "seconds": 13.2,
+  "date": "2026-12-22"
  }
 ]
