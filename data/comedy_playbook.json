@@ -1,29 +1,28 @@
 {
  "confidence": "low",
- "evidence": "Series format has successfully stabilized skip rates to 23-28% (down from 40%+), but 'Sends' have flatlined at zero. The content is engaging enough to watch but lacks the 'relatability trigger' that forces a share to a family WhatsApp group.",
+ "evidence": "Series reboot keeps skip rates healthy (23–28%) and completion strong (up to 73%), proving viewers stay to the end, but sends remain stalled at 0.0. The repetitive '₹50 fine/UPI tax' gimmick has outlived its novelty and fails to trigger family WhatsApp shares.",
  "lean_into": [
-  "Hyper-specific sibling sabotage (e.g., eating the last hidden chocolate, 'borrowing' a charger)",
-  "The 'Mummy Magic' trope: Mummy finding a 'lost' item in 2 seconds that Bunty searched for an hour",
-  "Incriminating visual evidence in frame 1: 16 missed calls, a wet towel on the bed, or an empty milk carton",
-  "Winter-specific domestic friction: geyser timing wars and the 'dhoop' (sunlight) spot hierarchy",
-  "Tag-worthy 'Ghar Ki Adalat' cases: Bunty losing a Tupperware dabba or Papa leaving the fan on",
-  "Khabri Aunty's transactional gossip: withholding news until the 'good' biscuits are served"
+  "Start with an incriminating physical household crime in frame 1 (wet towel on quilt, empty ice tray in freezer, 14 missed calls).",
+  "Mummy's unexplainable superpower: instantly spotting the lost item Bunty searched an hour for in plain sight.",
+  "Winter domestic friction: geyser power-switch standoffs, sock shortages, and terrace 'dhoop' chair territorial wars.",
+  "Papa's instant betrayal: secretly backing Bunty until Mummy enters, then immediately switching sides to save himself.",
+  "Khabri Aunty inspecting tea snacks and silently calculating the family's net worth based on biscuit quality.",
+  "Punchlines rooted in savage family reality that make viewers say 'Yeh toh humare ghar mein hota hai' and share."
  ],
  "avoid": [
-  "Over-reliance on cash fines/UPI taxes; the 'monetary penalty' gag is becoming repetitive",
-  "Generic 'Mummy is angry' hooks; replace with specific triggers like 'Geyser off kyun kiya?'",
-  "Scripts exceeding 14 seconds; completion drops significantly after the 15-second mark",
-  "Abstract dialogue-only setups; every reel must start with a physical household object",
-  "Morbid or hospital-based humor; stay within the 'cozy sitcom' warmth of the family home"
+  "Monetary penalties, UPI scanner jokes, and fee calculations—the billing trope is stale and kills shareability.",
+  "Ending Ghar Ki Adalat on just a cooker whistle without an actual verbal punchline.",
+  "Scripts exceeding 38 words or 14 seconds where completion drops off.",
+  "Pure dialogue setups lacking an immediate physical prop (katori, remote, geyser switch) in the first second."
  ],
  "trending_angles": [
-  "Mummy Logic: Turning off the geyser 10 minutes early because 'paani shaam tak garam rahega'",
-  "Ghar Ki Adalat: Papa on trial for 'thermal piracy' (stealing the warm spot on the sofa)",
-  "Dadi Ka Verdict: Bunty caught using a fresh towel when the 'semi-dry' one was still on the rack",
-  "Rishta Aaya Hai: Aunty judging the family's status based on the brand of tea being served",
-  "Mummy Logic: The '16 Missed Calls' panic when Bunty's phone was on silent for 5 minutes"
+  "Mummy Logic: Switching off the geyser after 4 minutes because 'shaam tak paani garam rahega'.",
+  "Ghar Ki Adalat: Bunty brought to court for losing the blue lid of Mummy's prized Tupperware dabba.",
+  "Dadi Ka Verdict: Evicting Bunty from the only sunny terrace chair because 'buzurgon ki haddiyan priority hain'.",
+  "Rishta Aaya Hai: Khabri Aunty judging Bunty's biodata by noticing local bakery biscuits instead of imported cookies.",
+  "Mummy Logic: Phone silent for 6 minutes leads Mummy to assume Bunty has been kidnapped."
  ],
- "hook_advice": "Start mid-conflict with a 3-word incriminating text overlay (e.g., 'Dabba Kahan Hai?') and a close-up of the 'crime scene'.",
- "updated": "2026-12-22T02:43+00:00",
+ "hook_advice": "Open cold on the physical crime scene with a bold 3-word accusation title (e.g., 'टिफ़िन का ढक्कन कहाँ?') before the first line is spoken.",
+ "updated": "2026-12-22T07:54+00:00",
  "reels_analysed": 45
 }
