@@ -1391,5 +1391,28 @@
   "punch_at": 10.8,
   "seconds": 12.4,
   "date": "2026-12-22"
+ },
+ {
+  "id": "mummy_logic_3_12230833",
+  "series": "mummy_logic",
+  "episode": 3,
+  "label": "मम्मी लॉजिक #3",
+  "game": "Mummy stands outside bathroom with kitchen timer synced to geyser indicator light, yelling \"Doosra whistle bajne se pehle nikal\"",
+  "idea_family": "openrouter",
+  "pair": [
+   "mummy",
+   "bunty"
+  ],
+  "summary": "Mummy uses a kitchen timer to force Bunty out of the shower to save electricity, only to reveal she kept the geyser on for her own bath.",
+  "title": "मम्मी का गीज़र टाइमर",
+  "place": "living_room",
+  "hook_text": "गीज़र की दूसरी सीटी बजी!",
+  "cover_text": "गीज़र वाली जंग",
+  "punchline": "मेरा पानी गरम हो रहा है! बाहर आ!",
+  "words": 37,
+  "tts": "gemini",
+  "punch_at": 9.4,
+  "seconds": 11.0,
+  "date": "2026-12-23"
  }
 ]
