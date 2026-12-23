@@ -1414,5 +1414,28 @@
   "punch_at": 9.4,
   "seconds": 11.0,
   "date": "2026-12-23"
+ },
+ {
+  "id": "rishta_3_12231628",
+  "series": "rishta",
+  "episode": 3,
+  "label": "रिश्ता आया है • पार्ट 3",
+  "game": "Aunty announces the bride's side wants an unannounced kitchen hygiene tour on video call, prompting Mummy to barricade the sink with the showcase dinner set and claim the family survives entirely on dry fruits.",
+  "idea_family": "gemini",
+  "pair": [
+   "aunty",
+   "mummy"
+  ],
+  "summary": "Mummy tries to hide the unwashed dishes with the showcase set during a rishta kitchen tour video call, but Aunty reveals the bride's family just asked to see inside the sink cabinet.",
+  "title": "किचन का लाइव टेस्ट",
+  "place": "living_room",
+  "hook_text": "किचन चेकिंग का वीडियो कॉल!",
+  "cover_text": "किचन का लाइव टेस्ट",
+  "punchline": "अरे, उन्होंने कॉल पर नीचे का कैबिनेट खुलवा दिया!",
+  "words": 38,
+  "tts": "gemini",
+  "punch_at": 12.2,
+  "seconds": 13.8,
+  "date": "2026-12-23"
  }
 ]
