@@ -1,29 +1,29 @@
 {
  "confidence": "low",
- "evidence": "Series reels consistently outperform old baseline formats, driving skip rates down to 23–26% and completion up to 73%. However, sends remain at 0.0 across all new series episodes because abstract fine/tax mechanics lack shareable emotional resonance.",
+ "evidence": "Structured series formats keep skip rates low (23–27%) and completion high (65–73%), easily beating the old baseline. However, sends remain at 0.0 across all new episodes because transactional fine/tax mechanics lack shareable, emotional family resonance.",
  "lean_into": [
-  "Keep total video length under 14 seconds (38 words max) to maintain completion rates above 70%.",
-  "Ground conflicts in universal household friction (terrace sun spots, missing Tupperware lids, winter morning bath delays).",
-  "Highlight instant character betrayals, such as Papa agreeing with Bunty until Mummy walks into the room.",
-  "Prioritize Mummy Logic and Rishta Aaya Hai series, which deliver the highest retention (71-73% completion).",
-  "Show immediate visual household action in frame 1 to keep 3-second skip rates below 25%.",
-  "Give Dadi non-monetary, authoritative verdicts on modern youth shortcuts."
+  "Keep scripts strictly under 13.5 seconds (38 words max) to guarantee completion rates above 70%.",
+  "Ground conflicts in authentic, highly shareable desi family behavior rather than artificial monetary fine gimmicks.",
+  "Highlight sudden household loyalty flips, such as Papa instantly blaming Bunty the second Mummy enters.",
+  "Prioritize Mummy Logic and Rishta Aaya Hai series which drive the highest retention and viewer completion.",
+  "Feature visual household movement/commotion in the first 2 seconds to keep early skip rates below 25%.",
+  "Ensure every episode delivers a sharp verbal payoff right after the central conflict peaks."
  ],
  "avoid": [
-  "Monetary fines, UPI payments, and transactional tax gimmicks that destroy shareability.",
-  "Reels exceeding 15 seconds where viewer retention drops below 60%.",
-  "Ending Ghar Ki Adalat without a punchy verbal payoff following the cooker whistle.",
-  "Dialogue-heavy setups that take more than 3 seconds to reveal the central conflict.",
-  "Abstract corporate or legal metaphors detached from everyday desi home life."
+  "Monetary fines, UPI payments, and transactional tax metaphors that destroy sendable emotional warmth.",
+  "Dialogue setups exceeding 3 seconds before establishing the household confrontation.",
+  "Videos longer than 15 seconds where completion drops below 60%.",
+  "Ending court or series setups abruptly without a punchy visual/dialogue resolution.",
+  "Morbid or dark hospital tropes that detach from warm desi family sitcom vibes."
  ],
  "trending_angles": [
-  "Mummy hiding premium bakery biscuits until high-status guests or Khabri Aunty visit.",
-  "Winter bath negotiations where Bunty claims warm water is a fundamental right.",
-  "Papa secretly aiding Bunty's late-night kitchen raid until Mummy turns on the light.",
-  "Dadi commandeering the main TV remote right before peak news hour using elder authority.",
-  "Mummy treating a missing Tupperware lid as a full-family crime investigation."
+  "Mummy strictly guarding the premium guest biscuit box during casual family tea time.",
+  "The silent war over the living room heater or main blanket during morning news.",
+  "Papa secretly granting Bunty permission until Mummy demands to know who allowed it.",
+  "Dadi forcefully applying traditional remedies to debunk Bunty's smart gadgets.",
+  "Sibling sabotage and cover-ups over eating the last piece of seasonal mithai."
  ],
- "hook_advice": "Show the visual household crime scene in frame 1 paired with an urgent 3-5 word Hindi text hook questioning everyday family behavior.",
- "updated": "2026-12-23T07:45+00:00",
- "reels_analysed": 47
+ "hook_advice": "Display high-friction visual household action in frame 1 paired with a 3-5 word urgent Hindi text hook calling out relatable family habits.",
+ "updated": "2026-12-23T15:37+00:00",
+ "reels_analysed": 49
 }
