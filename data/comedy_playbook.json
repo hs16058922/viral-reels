@@ -1,29 +1,29 @@
 {
  "confidence": "low",
- "evidence": "Series reels maintain healthy skip rates (23–28%) and strong completion (up to 73%), outperforming old baseline one-offs. However, sends remain at 0.0 across new episodes because abstract 'fine/fee' mechanics lack shareable emotional comedy.",
+ "evidence": "Series reels consistently outperform old baseline formats, driving skip rates down to 23–26% and completion up to 73%. However, sends remain at 0.0 across all new series episodes because abstract fine/tax mechanics lack shareable emotional resonance.",
  "lean_into": [
-  "Ground games in true-to-life household friction like terrace dhoop ownership and misplaced Tupperware lids.",
-  "Feature character betrayals, such as Papa backing Bunty until Mummy enters and he instantly flips.",
-  "Open frame 1 with an immediate physical household crime (unmade bed, wet towel on sofa, empty ice tray).",
-  "Target relatable absurdities that prompt viewers to share directly to family WhatsApp groups.",
-  "Keep dialogue concise under 38 words to maintain completion rates above 70%.",
-  "Use Dadi's ultimate authority to deliver sharp, non-financial verdicts on modern habits."
+  "Keep total video length under 14 seconds (38 words max) to maintain completion rates above 70%.",
+  "Ground conflicts in universal household friction (terrace sun spots, missing Tupperware lids, winter morning bath delays).",
+  "Highlight instant character betrayals, such as Papa agreeing with Bunty until Mummy walks into the room.",
+  "Prioritize Mummy Logic and Rishta Aaya Hai series, which deliver the highest retention (71-73% completion).",
+  "Show immediate visual household action in frame 1 to keep 3-second skip rates below 25%.",
+  "Give Dadi non-monetary, authoritative verdicts on modern youth shortcuts."
  ],
  "avoid": [
-  "Monetary fines, UPI scanner tropes, and transactional billing gimmicks that kill shareability.",
-  "Dialogue-heavy setups that delay the core household visual conflict past the 3-second mark.",
-  "Ending Ghar Ki Adalat on just a cooker whistle without a sharp verbal punchline.",
-  "Abstract corporate or legal concepts disconnected from daily desi family living.",
-  "Releasing clips longer than 15 seconds where watch retention drops off."
+  "Monetary fines, UPI payments, and transactional tax gimmicks that destroy shareability.",
+  "Reels exceeding 15 seconds where viewer retention drops below 60%.",
+  "Ending Ghar Ki Adalat without a punchy verbal payoff following the cooker whistle.",
+  "Dialogue-heavy setups that take more than 3 seconds to reveal the central conflict.",
+  "Abstract corporate or legal metaphors detached from everyday desi home life."
  ],
  "trending_angles": [
-  "Mummy claiming exclusive ownership of terrace sunlight during peak winter afternoons.",
-  "Bunty searching for missing socks for 20 minutes, only for Mummy to find them instantly in plain sight.",
-  "Papa secretly aiding Bunty's late-night snack run until Mummy walks into the kitchen.",
-  "Dadi seizing the TV remote at 9 PM by invoking elder priority status.",
-  "Khabri Aunty silently judging the family's financial standing based on biscuit brands served with tea."
+  "Mummy hiding premium bakery biscuits until high-status guests or Khabri Aunty visit.",
+  "Winter bath negotiations where Bunty claims warm water is a fundamental right.",
+  "Papa secretly aiding Bunty's late-night kitchen raid until Mummy turns on the light.",
+  "Dadi commandeering the main TV remote right before peak news hour using elder authority.",
+  "Mummy treating a missing Tupperware lid as a full-family crime investigation."
  ],
- "hook_advice": "Show the visual household crime scene immediately in frame 1 paired with an urgent 3-4 word on-screen question.",
- "updated": "2026-12-22T15:40+00:00",
+ "hook_advice": "Show the visual household crime scene in frame 1 paired with an urgent 3-5 word Hindi text hook questioning everyday family behavior.",
+ "updated": "2026-12-23T07:45+00:00",
  "reels_analysed": 47
 }
