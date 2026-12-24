@@ -1437,5 +1437,28 @@
   "punch_at": 12.2,
   "seconds": 13.8,
   "date": "2026-12-23"
+ },
+ {
+  "id": "dadi_verdict_4_12240820",
+  "series": "dadi_verdict",
+  "episode": 4,
+  "label": "दादी का वर्डिक्ट #4",
+  "game": "Bunty tries to explain his 16-hour intermittent fasting app to skip morning parathas, prompting Dadi to forcibly stuff a hot ghee-dripping gond pinni into his mouth claiming empty stomachs attract winter chills.",
+  "idea_family": "gemini",
+  "pair": [
+   "dadi",
+   "bunty"
+  ],
+  "summary": "Bunty tries to skip winter parathas using his fasting app, but Dadi dismisses his diet as starvation and forces a ghee pinni into his mouth.",
+  "title": "16 घंटे की Diet",
+  "place": "living_room",
+  "hook_text": "सर्दियों में Dieting का अंजाम!",
+  "cover_text": "दादी vs गोंद पिन्नी",
+  "punchline": "मुँह खोल, हमारे ज़माने में इसे कहते थे भुखमरी!",
+  "words": 39,
+  "tts": "gemini",
+  "punch_at": 12.7,
+  "seconds": 14.3,
+  "date": "2026-12-24"
  }
 ]
