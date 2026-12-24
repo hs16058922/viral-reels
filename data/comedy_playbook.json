@@ -1,29 +1,29 @@
 {
  "confidence": "low",
- "evidence": "Structured series maintain strong retention (65-71% completion) and low skip rates (24-28%), outperforming old baseline one-offs. However, sends remain at 0.0 across all new episodes because abstract fine/tax mechanics lack shareable, warm family resonance.",
+ "evidence": "Structured series (Mummy Logic, Dadi Verdict, Rishta) maintain high completion (65-71%) and low skip rates (24-28%) compared to old one-offs. However, sends remain at 0.0 because transactional fine/tax mechanics lack the emotional warmth viewers forward to family WhatsApp groups.",
  "lean_into": [
-  "Replace transactional fine/tax mechanics with organic family power struggles to drive WhatsApp group sends.",
-  "Keep scripts strictly under 13.5 seconds (38 words max) to guarantee completion rates above 70%.",
-  "Double down on Mummy Logic and Rishta Aaya Hai, which drive the highest retention and lowest skip rates.",
-  "Feature physical household commotion or visual interference in the first 2 seconds to drop skip rates under 25%.",
-  "Focus conflict games on universal desi habits like guest snack hoarding, winter routines, and parent hypocrisy.",
-  "Deliver a sharp verbal counter-punch immediately after the core conflict reaches its peak."
+  "Ground conflict games in hyper-relatable, organic desi family habits rather than financial fines or tax metaphors.",
+  "Keep scripts tightly paced between 11-13 seconds (under 38 words) to sustain completion rates above 70%.",
+  "Prioritize Mummy Logic and Dadi Ka Verdict, which consistently achieve the lowest skip rates and highest watch time.",
+  "Feature immediate physical motion or absurd household visual visual props in frame 1 to drop skip rates below 25%.",
+  "End videos with punchlines highlighting affectionate parental hypocrisy or relatable sibling dynamic truths.",
+  "Design specific moments engineered for family WhatsApp forwards (e.g., mother-son winter arguments)."
  ],
  "avoid": [
-  "Monetary fines, UPI payments, and legal/RTI metaphors that destroy shareable emotional warmth.",
-  "Videos longer than 14 seconds where viewer completion drops below 60%.",
-  "Static dialogue setups taking longer than 2 seconds to introduce the core argument.",
-  "Morbid, hospital, or dark humor tropes that clash with affectionate desi sitcom vibes.",
-  "Repeating identical episode games consecutively to keep the series varied."
+  "Monetary fines, UPI transfers, and legal/tax gimmicks that suppress shareability and emotional resonance.",
+  "Reels longer than 14 seconds where completion rates consistently fall below 65%.",
+  "Static setups that take more than 2 seconds to establish the core argument or visual conflict.",
+  "Dark, morbid, hospital, or corporate themes that clash with warm desi sitcom dynamics.",
+  "Repeating identical situational tropes back-to-back across consecutive episodes."
  ],
  "trending_angles": [
-  "Mummy strictly guarding the premium guest snacks while serving plain biscuits to the family.",
-  "Papa secretly agreeing with Bunty until Mummy enters, causing Papa to instantly flip loyalties.",
-  "Dadi aggressively debunking Bunty's smart gadgets with harsh traditional winter remedies.",
-  "Khabri Aunty making subtle inspection rounds under the pretense of bringing a marriage proposal.",
-  "Mummy turning off the fan and claiming 7 AM is actually mid-afternoon to wake Bunty up."
+  "Mummy strictly hoarding premium guest snacks while offering basic mathri to the family.",
+  "Papa secretly agreeing with Bunty until Mummy steps into the room, causing him to instantly flip sides.",
+  "Dadi aggressively overriding modern weather apps with her traditional joint-ache predictions.",
+  "Mummy turning off the fan at 6:00 AM while shouting that it is already mid-afternoon.",
+  "Bunty frantically cleaning his room in seconds after Khabri Aunty calls from the front gate."
  ],
- "hook_advice": "Start with immediate character motion in frame 1 paired with a high-contrast 3-5 word Hindi text hook calling out an everyday Indian family habit.",
- "updated": "2026-12-24T07:48+00:00",
+ "hook_advice": "Combine immediate visual movement in the first frame with a high-contrast 3-5 word Hindi on-screen text calling out an everyday Indian family habit.",
+ "updated": "2026-12-24T15:37+00:00",
  "reels_analysed": 49
 }

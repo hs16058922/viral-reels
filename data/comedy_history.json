@@ -1460,5 +1460,28 @@
   "punch_at": 12.7,
   "seconds": 14.3,
   "date": "2026-12-24"
+ },
+ {
+  "id": "ghar_ki_adalat_4_12241559",
+  "series": "ghar_ki_adalat",
+  "episode": 4,
+  "label": "घर की अदालत #4",
+  "game": "Mummy puts Bunty on trial for domestic treason for wearing a heavy fleece hoodie with bare legs and no socks, arguing that winter cold enters strictly through exposed ankles.",
+  "idea_family": "gemini",
+  "pair": [
+   "mummy",
+   "bunty"
+  ],
+  "summary": "Mummy puts Bunty on trial for wearing a heavy fleece hoodie with bare legs and no socks in peak winter.",
+  "title": "ठंड और नंगे पैर",
+  "place": "living_room",
+  "hook_text": "हुडी के साथ नंगे पैर?",
+  "cover_text": "ठंड और नंगे पैर",
+  "punchline": "बिना मोज़ों के इस घर में मत लेना सांस!",
+  "words": 40,
+  "tts": "gemini",
+  "punch_at": 13.3,
+  "seconds": 14.9,
+  "date": "2026-12-24"
  }
 ]
