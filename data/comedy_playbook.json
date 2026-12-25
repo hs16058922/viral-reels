@@ -1,29 +1,29 @@
 {
  "confidence": "low",
- "evidence": "Mummy Logic leads retention at 74% completion and a niche-best 25% skip rate, with sub-12s reels (e.g. Geyser Timer) peaking at 81% completion. Series views consistently beat the old one-off baseline (1,800+ vs ~400), but sends remain flat at zero because conflicts rely on artificial fines rather than emotional, shareable family quirks.",
+ "evidence": "Mummy Logic leads overall performance with 1,912 average views, 74% completion, and a low 25% skip rate. Sub-12 second reels like 'मम्मी का गीज़र टाइमर' achieve peak completion (81%), but sends remain zero across series due to overly procedural fine/tax mechanics instead of shareable family behavior.",
  "lean_into": [
-  "Keep runtime strictly to 11–12.5 seconds (34–37 words) to keep completion above 75% and reached_punch near 90%.",
-  "Anchor conflicts in affectionate, universal Desi family hypocrisies that drive viewers to tag siblings or send to family WhatsApp groups.",
-  "Double down on Mummy Logic and Dadi Ka Verdict, alternating Mummy-Bunty and Dadi-Bunty generational clashes.",
-  "Frame the visual punchline around an authentic household prop (steel dabba, guest crockery, half-squeezed toothpaste) in frame 1.",
-  "Give Bunty hyper-relatable modern logic that crumbles instantly against maternal authority.",
-  "Write punchlines that end on a funny behavioral truth rather than an abrupt cutoff or procedural dismissal."
+  "Keep script duration tight at 11–12.5 seconds (34–37 words) to consistently push completion past 75%.",
+  "Focus on Mummy Logic and Dadi Ka Verdict, centering core conflicts on Bunty vs maternal authority.",
+  "Anchor games in universal Desi household hypocrisies that drive shares to family WhatsApp groups.",
+  "Feature recognizable visual props (ice cream dabba with leftover daal, steel glass, razai) in frame 1.",
+  "Contrast Bunty's tech-savvy modern logic (apps, gadgets) with Dadi/Mummy's unyielding traditional reasoning.",
+  "Land punchlines precisely at the 85-90% mark of video duration with strong character behavior rather than procedural cutoffs."
  ],
  "avoid": [
-  "Fine, tax, and monetary billing gimmicks that turn affectionate domestic friction into cold accounting.",
-  "Reels exceeding 14 seconds, which reliably drag completion down to the 50–60% range.",
-  "Overusing the pressure cooker whistle as an easy cop-out to end Ghar Ki Adalat.",
-  "Slow narrative setups where character dialogue doesn't start within the first 1.5 seconds.",
-  "Reverting to non-series standalone sketches outside the core Bunty household."
+  "Monetary fine, tax, and billing tropes that feel transactional rather than warm and relatable.",
+  "Reel length exceeding 14 seconds, which drops completion rates to 50-60%.",
+  "Over-relying on the pressure cooker whistle as an abrupt resolution to Ghar Ki Adalat.",
+  "Delayed dialogue starts past 1.5 seconds into the reel.",
+  "Reverting to non-series standalone sketches outside the main family household."
  ],
  "trending_angles": [
-  "Mummy hiding premium dry fruits and cashews in old Horlicks jars to save them exclusively for guests.",
-  "Dadi diagnosing every modern ailment (headache, insomnia, back pain) as 'pet saaf na hona' or phone addiction.",
-  "Mummy violently switching off the ceiling fan and ripping blankets off at 6:30 AM claiming it is already 10 AM.",
-  "Bunty being forced to wear an oversized itchy sweater knitted by a distant relative just because they're on a video call.",
-  "Papa turning down the room heater to minimum because 'sweater pehenne ka fayda kya agar heater chalana hai'."
+  "Mummy saving premium cashew-badam in old Horlicks jars strictly reserved for future unexpected guests.",
+  "Dadi blaming Bunty's winter headache and laziness entirely on 'din bhar phone dekhna'.",
+  "Mummy forcibly pulling off the razai at 6:30 AM while declaring 'dopahar ke 10 baj gaye hain'.",
+  "Papa turning the room heater off, arguing that wearing three sweater layers makes heating redundant.",
+  "Mummy storing leftover sabzi in old Kwality Walls ice cream containers to Bunty's disappointment."
  ],
- "hook_advice": "Start mid-argument with active physical commotion and an on-screen question exposing an undeniable Desi household rule.",
- "updated": "2026-12-25T18:46+00:00",
+ "hook_advice": "Start mid-commotion within the first 1.5 seconds with clear on-screen Hindi text exposing an undeniable, absurd Desi household rule.",
+ "updated": "2026-12-25T20:11+00:00",
  "reels_analysed": 49
 }
