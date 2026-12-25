@@ -1,29 +1,29 @@
 {
  "confidence": "low",
- "evidence": "Structured series significantly beat old one-offs, with Mummy Logic reaching peak completion (74%) and the lowest skip rate (25.0%). However, sends stay locked at 0.0 because monetary fine mechanics lack the warm, organic relatability people share in family WhatsApp groups.",
+ "evidence": "Structured series significantly outperform old one-offs, led by Mummy Logic (74% avg completion, 25.0% skip rate) and Dadi Verdict (reaching a peak of 2,571 views). Scripts kept under 13 seconds consistently achieve >70% completion, though sends remain at 0.0 due to a reliance on transactional fine mechanics over warm family relatability.",
  "lean_into": [
-  "Prioritize Mummy Logic and Dadi Ka Verdict, which consistently drive higher view baselines and retention.",
-  "Ground comedic games in universal Indian household habits rather than monetary fines or tax gimmicks.",
-  "Keep scripts tightly edited around 11-13 seconds (35-38 words) to sustain completion rates above 70%.",
-  "Hook viewers instantly by revealing the central household conflict within the first 2 seconds.",
-  "Feature prominent visual household props (sweaters, pressure cookers, razais) in frame 1 to reduce skip rates.",
-  "End videos with affectionate parental hypocrisy or sharp sibling truths to encourage WhatsApp sharing."
+  "Prioritize Mummy Logic and Dadi Ka Verdict, which drive the highest view baselines and best retention.",
+  "Cap video length strictly at 11–13 seconds (35–38 words) to maintain completion rates above 70%.",
+  "Ground comedic conflicts in warm, true-to-life Indian family habits to encourage WhatsApp shares.",
+  "Feature recognizable winter household props (geyser lights, hand-knitted cardigans, razai covers) in frame 1.",
+  "Pair Mummy and Bunty or Dadi and Bunty to maximize character contrast and lower initial skip rates.",
+  "End episodes with affectionate parental hypocrisy or sharp sibling truths instead of abrupt cutoffs."
  ],
  "avoid": [
-  "Monetary fines, UPI payments, and transactional auditing games that kill emotional warmth.",
+  "Monetary fine and tax gimmicks that turn warm family dynamics into cold transactional accounting.",
+  "Reels longer than 14 seconds, which consistently see completion drop below 65%.",
   "Ghar Ki Adalat court dismissals relying repeatedly on the pressure cooker whistle cop-out.",
-  "Videos exceeding 14 seconds, where completion rates drop below 65%.",
-  "Unstructured one-off joke reels outside of the established four main series formats.",
-  "Static opening frames without immediate visual or verbal tension."
+  "Unstructured one-off joke reels outside of the core four series formats.",
+  "Opening frames without immediate physical movement or dialogue tension."
  ],
  "trending_angles": [
-  "Mummy forcibly switching off the fan at 6:00 AM claiming it is already mid-afternoon.",
-  "Dadi overriding smartphone weather forecasts using joint-ache predictions.",
-  "Mummy pulling out premium snacks for guests while Bunty gets basic mathri.",
-  "Papa secretly supporting Bunty until Mummy enters the room and he instantly flips sides.",
-  "Khabri Aunty spotting Bunty at a street food stall and calling Mummy before he gets home."
+  "Mummy serving dry fruits to guests while offering Bunty leftover soggy mathri.",
+  "Dadi overriding phone weather apps with joint-pain predictions to force extra thermals.",
+  "Mummy violently switching off the ceiling fan at 6 AM claiming it is already noon.",
+  "Papa acting tough about cold water until Mummy threatens to turn off the geyser entirely.",
+  "Khabri Aunty spotting Bunty eating street food and calling Mummy before he reaches home."
  ],
- "hook_advice": "Pair immediate physical motion in the first frame with high-contrast Hindi hook text highlighting an undeniable household truth.",
- "updated": "2026-12-25T07:59+00:00",
+ "hook_advice": "Show immediate physical household chaos in frame one alongside high-contrast Hindi text exposing an undeniable family habit.",
+ "updated": "2026-12-25T15:41+00:00",
  "reels_analysed": 49
 }
