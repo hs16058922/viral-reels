@@ -1,29 +1,29 @@
 {
  "confidence": "low",
- "evidence": "Structured series significantly outperform old one-offs, led by Mummy Logic (74% avg completion, 25.0% skip rate) and Dadi Verdict (reaching a peak of 2,571 views). Scripts kept under 13 seconds consistently achieve >70% completion, though sends remain at 0.0 due to a reliance on transactional fine mechanics over warm family relatability.",
+ "evidence": "Mummy Logic leads retention at 74% completion and a niche-best 25% skip rate, with sub-12s reels (e.g. Geyser Timer) peaking at 81% completion. Series views consistently beat the old one-off baseline (1,800+ vs ~400), but sends remain flat at zero because conflicts rely on artificial fines rather than emotional, shareable family quirks.",
  "lean_into": [
-  "Prioritize Mummy Logic and Dadi Ka Verdict, which drive the highest view baselines and best retention.",
-  "Cap video length strictly at 11–13 seconds (35–38 words) to maintain completion rates above 70%.",
-  "Ground comedic conflicts in warm, true-to-life Indian family habits to encourage WhatsApp shares.",
-  "Feature recognizable winter household props (geyser lights, hand-knitted cardigans, razai covers) in frame 1.",
-  "Pair Mummy and Bunty or Dadi and Bunty to maximize character contrast and lower initial skip rates.",
-  "End episodes with affectionate parental hypocrisy or sharp sibling truths instead of abrupt cutoffs."
+  "Keep runtime strictly to 11–12.5 seconds (34–37 words) to keep completion above 75% and reached_punch near 90%.",
+  "Anchor conflicts in affectionate, universal Desi family hypocrisies that drive viewers to tag siblings or send to family WhatsApp groups.",
+  "Double down on Mummy Logic and Dadi Ka Verdict, alternating Mummy-Bunty and Dadi-Bunty generational clashes.",
+  "Frame the visual punchline around an authentic household prop (steel dabba, guest crockery, half-squeezed toothpaste) in frame 1.",
+  "Give Bunty hyper-relatable modern logic that crumbles instantly against maternal authority.",
+  "Write punchlines that end on a funny behavioral truth rather than an abrupt cutoff or procedural dismissal."
  ],
  "avoid": [
-  "Monetary fine and tax gimmicks that turn warm family dynamics into cold transactional accounting.",
-  "Reels longer than 14 seconds, which consistently see completion drop below 65%.",
-  "Ghar Ki Adalat court dismissals relying repeatedly on the pressure cooker whistle cop-out.",
-  "Unstructured one-off joke reels outside of the core four series formats.",
-  "Opening frames without immediate physical movement or dialogue tension."
+  "Fine, tax, and monetary billing gimmicks that turn affectionate domestic friction into cold accounting.",
+  "Reels exceeding 14 seconds, which reliably drag completion down to the 50–60% range.",
+  "Overusing the pressure cooker whistle as an easy cop-out to end Ghar Ki Adalat.",
+  "Slow narrative setups where character dialogue doesn't start within the first 1.5 seconds.",
+  "Reverting to non-series standalone sketches outside the core Bunty household."
  ],
  "trending_angles": [
-  "Mummy serving dry fruits to guests while offering Bunty leftover soggy mathri.",
-  "Dadi overriding phone weather apps with joint-pain predictions to force extra thermals.",
-  "Mummy violently switching off the ceiling fan at 6 AM claiming it is already noon.",
-  "Papa acting tough about cold water until Mummy threatens to turn off the geyser entirely.",
-  "Khabri Aunty spotting Bunty eating street food and calling Mummy before he reaches home."
+  "Mummy hiding premium dry fruits and cashews in old Horlicks jars to save them exclusively for guests.",
+  "Dadi diagnosing every modern ailment (headache, insomnia, back pain) as 'pet saaf na hona' or phone addiction.",
+  "Mummy violently switching off the ceiling fan and ripping blankets off at 6:30 AM claiming it is already 10 AM.",
+  "Bunty being forced to wear an oversized itchy sweater knitted by a distant relative just because they're on a video call.",
+  "Papa turning down the room heater to minimum because 'sweater pehenne ka fayda kya agar heater chalana hai'."
  ],
- "hook_advice": "Show immediate physical household chaos in frame one alongside high-contrast Hindi text exposing an undeniable family habit.",
- "updated": "2026-12-25T15:41+00:00",
+ "hook_advice": "Start mid-argument with active physical commotion and an on-screen question exposing an undeniable Desi household rule.",
+ "updated": "2026-12-25T18:46+00:00",
  "reels_analysed": 49
 }
