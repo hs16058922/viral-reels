@@ -77,12 +77,15 @@ class TestFormats(unittest.TestCase):
         self.assertEqual([p["file"] for p in got], ["File:Old bus interior.jpg"])
         self.assertIn("old bus foggy filemime", api.call_args_list[1].kwargs["gsrsearch"])
 
-    def test_ai_image_is_a_stable_url_for_the_scene_and_nothing_without_one(self):
-        a, b = formats.ai_image("old bus on a foggy road", "horror"), formats.ai_image("old bus on a foggy road", "horror")
-        self.assertEqual(a, b)  # same scene, same picture: a retry doesn't redraw it
+    def test_ai_image_is_drawn_up_front_and_a_refusal_gives_nothing(self):
+        ok = mock.Mock(status_code=200, headers={"content-type": "image/jpeg"}, content=b"jpg", raise_for_status=mock.Mock())
+        refused = mock.Mock(status_code=402, headers={}, raise_for_status=mock.Mock(side_effect=formats.requests.HTTPError("402")))
+        with mock.patch.object(formats, "_ai_fails", 0), mock.patch.object(formats.requests, "get", side_effect=[ok, ok, refused]):
+            a, b = formats.ai_image("old bus on a foggy road", "horror"), formats.ai_image("old bus on a foggy road", "horror")
+            self.assertEqual(a, b)  # same scene, same picture
+            self.assertEqual(formats.ai_image("a dark well", "horror"), [])  # refused: illustrate moves on to Commons
         self.assertTrue(a[0]["url"].startswith("https://image.pollinations.ai/prompt/old%20bus%20on%20a%20foggy%20road%2C%20cinematic%20night"))
-        self.assertIn("seed=", a[0]["url"])
-        self.assertEqual(a[0]["credit"], "AI-generated (Pollinations)")
+        self.assertEqual(build.download(a[0]["url"]), b"jpg")  # build takes the drawn picture, no second request
         self.assertEqual(formats.ai_image("", "money"), [])
 
     def test_horror_and_money_take_stock_clips_first_true_stories_take_the_real_place_first(self):

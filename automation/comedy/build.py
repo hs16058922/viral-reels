@@ -100,6 +100,8 @@ def mix(beats: list[dict], total: float, fmt: str, out: Path) -> Path:
 
 def download(url: str, tries: int = 4) -> bytes:
     """Wikimedia rate-limits bursts (429): wait as told (or longer each time) and try again."""
+    if url in formats.FETCHED:  # an AI picture drawn while illustrating
+        return formats.FETCHED.pop(url)
     for i in range(tries):
         r = requests.get(url, headers=formats.UA, timeout=60)
         if r.status_code not in (429, 503) or i == tries - 1:

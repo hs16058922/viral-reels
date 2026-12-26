@@ -234,15 +234,38 @@ AI_STYLE = {"horror": "cinematic night photo, dark and eerie, mist, film grain, 
             "story": "realistic documentary photo, natural light"}
 
 
+FETCHED: dict[str, bytes] = {}  # AI pictures already drawn; build.download takes them from here
+_ai_fails = 0
+
+
 def ai_image(scene: str, fmt: str) -> list[dict]:
-    """A free AI picture of the beat's scene (Pollinations, no key): the URL is the picture, drawn when build
-    downloads it. The free tier returns 576x1024 with a small mark; a token could lift both if we ever have one."""
-    if not scene:
+    """A free AI picture of the beat's scene (Pollinations, no key), drawn right away so a refusal falls through
+    to Commons instead of repeating a neighbour's picture. The free tier returns 576x1024 with a small mark and
+    is often at capacity: after 3 failures this run stops asking."""
+    global _ai_fails
+    if not scene or _ai_fails >= 3:  # ponytail: per-process give-up; a key (enter.pollinations.ai) lifts the limit
         return []
     prompt = f"{scene}, {AI_STYLE[fmt]}, vertical 9:16, no text, no logos, no famous people"
     seed = zlib.crc32(prompt.encode()) % 1_000_000
-    return [{"url": f"https://image.pollinations.ai/prompt/{quote(prompt)}?width=1080&height=1920&nologo=true&seed={seed}",
-             "w": 1080, "h": 1920, "desc": scene[:120], "credit": "AI-generated (Pollinations)", "file": f"ai-{seed}"}]
+    url = f"https://image.pollinations.ai/prompt/{quote(prompt)}?width=1080&height=1920&nologo=true&seed={seed}"
+    for i in range(3):
+        try:
+            r = requests.get(url, headers=UA, timeout=120)
+            if r.status_code in (429, 503) and i < 2:
+                time.sleep(12 * (i + 1))
+                continue
+            r.raise_for_status()
+            if not r.headers.get("content-type", "").startswith("image/"):
+                raise ValueError(f"not an image: {r.headers.get('content-type')}")
+            FETCHED[url] = r.content
+            _ai_fails = 0
+            return [{"url": url, "w": 1080, "h": 1920, "desc": scene[:120], "credit": "AI-generated (Pollinations)",
+                     "file": f"ai-{seed}"}]
+        except (requests.RequestException, ValueError) as e:
+            log.warning("AI picture for %r failed: %s", scene[:40], str(e)[:100])
+            break
+    _ai_fails += 1
+    return []
 
 
 def illustrate(beats: list[dict], photos: list[dict], topic: str = "", fmt: str = "story") -> None:
