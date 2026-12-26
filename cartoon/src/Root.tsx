@@ -13,9 +13,9 @@ const sample: ReelProps = {
   label: "दिमाग़ लगाओ #1",
   hook_text: "तीसरा सवाल 90% गलत करते हैं",
   beats: [
-    { start: 0, end: 75, talk_end: 70, text: "तीन सवाल, तीन सेकंड, चलो देखते हैं!", kind: "say", img: "", bg: "", fill: false, stat: "", scare: false },
-    { start: 75, end: 225, talk_end: 135, text: quiz.q, kind: "question", img: "", bg: "", fill: false, stat: "", scare: false, quiz },
-    { start: 225, end: 330, talk_end: 300, text: "जवाब है: अँधेरा. जितना बढ़े, उतना कम दिखे.", kind: "answer", img: "", bg: "", fill: false, stat: "", scare: false, quiz },
+    { start: 0, end: 75, talk_end: 70, text: "तीन सवाल, तीन सेकंड, चलो देखते हैं!", kind: "say", video: "", img: "", bg: "", fill: false, stat: "", scare: false },
+    { start: 75, end: 225, talk_end: 135, text: quiz.q, kind: "question", video: "", img: "", bg: "", fill: false, stat: "", scare: false, quiz },
+    { start: 225, end: 330, talk_end: 300, text: "जवाब है: अँधेरा. जितना बढ़े, उतना कम दिखे.", kind: "answer", video: "", img: "", bg: "", fill: false, stat: "", scare: false, quiz },
   ],
   handle: "@ulti__hasi",
 };

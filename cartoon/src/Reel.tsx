@@ -1,5 +1,5 @@
 import React from "react";
-import { AbsoluteFill, Audio, Img, interpolate, random, spring, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
+import { AbsoluteFill, Audio, Img, OffthreadVideo, Sequence, interpolate, random, spring, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { loadFont } from "@remotion/google-fonts/Mukta";
 import type { Beat, Format, ReelProps } from "./types";
 
@@ -33,24 +33,28 @@ const chunkAt = (b: Beat, f: number) => {
   return f < b.talk_end + 6 ? { text: chunks[chunks.length - 1] ?? "", since: 99 } : null;
 };
 
-// One beat's photo: slow zoom (Ken Burns), alternating drift, fading in over the previous beat.
-const Photo: React.FC<{ b: Beat; i: number; f: number; format: Format }> = ({ b, i, f, format }) => {
-  const t = f - b.start;
+// One beat's picture, inside its own <Sequence> (so a clip plays from its start): a slow zoom (and drift for
+// photos), fading in over the previous beat.
+const Media: React.FC<{ b: Beat; i: number; format: Format }> = ({ b, i, format }) => {
+  const t = useCurrentFrame();
   const len = Math.max(1, b.end - b.start);
-  const zoom = interpolate(t, [0, len], [1.0, 1.12], clamp);
-  const drift = interpolate(t, [0, len], [0, i % 2 ? 30 : -30], clamp);
-  const fade = interpolate(t, [0, 8], [i === 0 ? 1 : 0, 1], clamp);
-  const flicker = format === "horror" && random(`fl${Math.floor(f / 2)}`) > 0.93 ? 0.55 : 1;
+  const zoom = interpolate(t, [0, len], [1.0, b.video ? 1.06 : 1.12], clamp);
+  const drift = b.video ? 0 : interpolate(t, [0, len], [0, i % 2 ? 30 : -30], clamp);
+  const fade = i === 0 ? 1 : interpolate(t, [0, 8], [0, 1], clamp);
+  const flicker = format === "horror" && random(`fl${Math.floor((b.start + t) / 2)}`) > 0.93 ? 0.55 : 1;
   const filter = THEME[format].filter;
+  const full: React.CSSProperties = { width: "100%", height: "100%", objectFit: "cover", filter, transform: `scale(${zoom}) translateX(${drift}px)` };
   return (
     <AbsoluteFill style={{ opacity: fade * flicker }}>
-      {b.fill ? (
-        <Img src={staticFile(b.img)} style={{ width: "100%", height: "100%", objectFit: "cover", filter, transform: `scale(${zoom}) translateX(${drift}px)` }} />
+      {b.video ? (
+        <OffthreadVideo src={staticFile(b.video)} muted style={full} />
+      ) : b.fill ? (
+        <Img src={staticFile(b.img)} style={full} />
       ) : (
         <>
-          <Img src={staticFile(b.bg)} style={{ width: "100%", height: "100%", objectFit: "cover", filter, transform: `scale(${1.05 + (zoom - 1) / 2})` }} />
+          <Img src={staticFile(b.bg)} style={{ ...full, transform: `scale(${1.05 + (zoom - 1) / 2})` }} />
           <div style={{ position: "absolute", top: 330, left: 0, width: W, height: 900, overflow: "hidden", boxShadow: "0 20px 60px rgba(0,0,0,0.6)" }}>
-            <Img src={staticFile(b.img)} style={{ width: "100%", height: "100%", objectFit: "cover", filter, transform: `scale(${zoom}) translateX(${drift}px)` }} />
+            <Img src={staticFile(b.img)} style={full} />
           </div>
         </>
       )}
@@ -168,8 +172,6 @@ export const Reel: React.FC<ReelProps> = (p) => {
   const { fps } = useVideoConfig();
   const th = THEME[p.format];
   const b = beatAt(p.beats, f);
-  const i = p.beats.indexOf(b);
-  const prev = i > 0 ? p.beats[i - 1] : null;
   const quiz = p.format === "quiz";
   const cover = Boolean(p.cover_text);
   const hookUntil = Math.min(p.beats[0]?.talk_end ?? 75, Math.round(2.6 * fps));
@@ -180,8 +182,11 @@ export const Reel: React.FC<ReelProps> = (p) => {
     <AbsoluteFill style={{ background: quiz ? "linear-gradient(160deg, #3a1c71 0%, #2b5876 100%)" : INK, overflow: "hidden" }}>
       {p.audio && !cover ? <Audio src={staticFile(p.audio)} /> : null}
       <AbsoluteFill style={{ transform: `translateX(${shake}px)` }}>
-        {prev?.img && f - b.start < 8 ? <Photo b={prev} i={i - 1} f={f} format={p.format} /> : null}
-        {b.img ? <Photo b={b} i={i} f={f} format={p.format} /> : null}
+        {p.beats.map((x, k) => (x.img || x.video ? (
+          <Sequence key={k} from={x.start} durationInFrames={x.end - x.start + (k + 1 < p.beats.length ? 8 : 0)} layout="none">
+            <Media b={x} i={k} format={p.format} />
+          </Sequence>
+        ) : null))}
       </AbsoluteFill>
       {!quiz ? <Vignette strong={p.format === "horror"} /> : null}
       {!quiz ? <AbsoluteFill style={{ background: "linear-gradient(to bottom, rgba(0,0,0,0.55) 0%, transparent 22%, transparent 55%, rgba(0,0,0,0.75) 100%)" }} /> : null}

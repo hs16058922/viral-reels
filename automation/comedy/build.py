@@ -110,23 +110,36 @@ def download(url: str, tries: int = 4) -> bytes:
     raise RuntimeError("unreachable")
 
 
-def photos(beats: list[dict], pub: Path, rel: str) -> None:
-    """Download each beat's photo once and prepare it for 9:16: a tall photo fills the frame; a wide one sits
-    sharp in the middle over a blurred, darkened copy of itself."""
+COVER = "scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920"
+
+
+def photos(beats: list[dict], total: float, pub: Path, rel: str) -> None:
+    """Download each beat's picture and prepare it for 9:16. A video clip is looped or cut to its beat's length
+    (+ the crossfade), cropped and silenced; a tall photo fills the frame; a wide one sits sharp in the middle
+    over a blurred, darkened copy of itself. A photo used by several beats is fetched once."""
     done: dict[str, dict] = {}
-    for b in beats:
+    for i, b in enumerate(beats):
         p = b.pop("photo", None)
         if not p:
             continue
+        k = len(done)
+        if p.get("video"):
+            seconds = (beats[i + 1]["t"] if i + 1 < len(beats) else total) - b["t"] + 0.4
+            raw = pub / f"src{k}.mp4"
+            raw.write_bytes(download(p["url"]))
+            _ffmpeg("-stream_loop", "-1", "-i", str(raw), "-t", f"{seconds:.2f}", "-vf", f"{COVER},fps={FPS}", "-an",
+                    "-c:v", "libx264", "-preset", "veryfast", "-crf", "22", "-pix_fmt", "yuv420p", str(pub / f"vid{k}.mp4"))
+            raw.unlink()
+            done[f"{p['file']}#{i}"] = {"video": f"{rel}/vid{k}.mp4", "img": "", "bg": "", "fill": True}
+            b.update(done[f"{p['file']}#{i}"])
+            continue
         if p["file"] not in done:
-            k = len(done)
             raw = pub / f"src{k}"
             raw.write_bytes(download(p["url"]))
             fill = p["h"] / p["w"] >= 1.2
-            cover = "scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920"
-            _ffmpeg("-i", str(raw), "-vf", cover if fill else "scale=1080:-2", "-q:v", "3", str(pub / f"img{k}.jpg"))
+            _ffmpeg("-i", str(raw), "-vf", COVER if fill else "scale=1080:-2", "-q:v", "3", str(pub / f"img{k}.jpg"))
             if not fill:
-                _ffmpeg("-i", str(raw), "-vf", f"{cover},gblur=sigma=40,eq=brightness=-0.18", "-q:v", "4", str(pub / f"bg{k}.jpg"))
+                _ffmpeg("-i", str(raw), "-vf", f"{COVER},gblur=sigma=40,eq=brightness=-0.18", "-q:v", "4", str(pub / f"bg{k}.jpg"))
             raw.unlink()
             done[p["file"]] = {"img": f"{rel}/img{k}.jpg", "bg": "" if fill else f"{rel}/bg{k}.jpg", "fill": fill}
         b.update(done[p["file"]])
@@ -138,7 +151,7 @@ def props(s: dict, beats: list[dict], total: float, audio_rel: str) -> dict:
         start = round(b["t"] * FPS)
         end = round(beats[i + 1]["t"] * FPS) if i + 1 < len(beats) else round(total * FPS)
         x = {"start": start, "end": end, "talk_end": round((b["t"] + b["d"]) * FPS), "text": b["text"],
-             "kind": b.get("kind", "say"), "img": b.get("img", ""), "bg": b.get("bg", ""), "fill": b.get("fill", False),
+             "kind": b.get("kind", "say"), "video": b.get("video", ""), "img": b.get("img", ""), "bg": b.get("bg", ""), "fill": b.get("fill", False),
              "stat": b.get("stat", ""), "scare": b.get("scare", False)}
         if b.get("quiz"):
             x["quiz"] = {k: b["quiz"][k] for k in ("q", "options", "answer", "level")}
@@ -171,7 +184,7 @@ def build(s: dict | None = None, strict: bool = False) -> dict:
     total = timeline(beats, wavs, s["format"])
     pub = CARTOON / "public" / "run" / s["id"]
     pub.mkdir(parents=True, exist_ok=True)
-    photos(beats, pub, f"run/{s['id']}")
+    photos(beats, total, pub, f"run/{s['id']}")
     mix(beats, total, s["format"], pub / "mix.wav")
     p = props(s, beats, total, f"run/{s['id']}/mix.wav")
     (work / "props.json").write_text(json.dumps(p, ensure_ascii=False))

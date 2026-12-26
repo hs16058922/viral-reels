@@ -27,15 +27,12 @@ MAX_PAUSE = 0.35  # seconds of silence kept inside a beat
 PAUSE_WORDS = 2  # a sentence break takes about as long as two spoken words
 
 # format -> (gemini voice, direction, edge voice, edge pitch Hz, edge rate %, final tempo)
+# Directions stay a few words: long ones get read aloud or garble the take.
 NARRATORS = {
-    "story": ("Charon", "Narrate this true story in Hindi like a gripping YouTube storyteller: curious, confident, "
-              "building suspense, a clear pause between paragraphs", MADHUR, -4, 6, 1.12),
-    "money": ("Sadaltager", "Narrate this business story in Hindi like a sharp, energetic business YouTuber: punchy, "
-              "stressing the numbers, a clear pause between paragraphs", MADHUR, 0, 8, 1.12),
-    "horror": ("Enceladus", "Narrate this horror story in Hindi slowly, in a low, hushed, suspenseful voice, like a "
-               "late-night storyteller; a long pause between paragraphs", MADHUR, -14, -6, 1.04),
-    "quiz": ("Puck", "Read these quiz lines in Hindi like an upbeat game-show host: lively and clear, a clear pause "
-             "between paragraphs", SWARA, 4, 8, 1.12),
+    "story": ("Charon", "Narrate in Hindi like a gripping storyteller", MADHUR, -4, 6, 1.12),
+    "money": ("Sadaltager", "Narrate in Hindi like an energetic business YouTuber", MADHUR, 0, 8, 1.12),
+    "horror": ("Enceladus", "Narrate in Hindi slowly, in a low, suspenseful voice", MADHUR, -14, -6, 1.04),
+    "quiz": ("Puck", "Read in Hindi like an upbeat quiz host", SWARA, 4, 8, 1.12),
 }
 
 
@@ -131,7 +128,8 @@ def verify(clips: list[Path], texts: list[str]) -> list[bool]:
                 return [bool(x) for x in ok]
         except Exception as e:  # noqa: BLE001
             log.warning("verify with %s failed: %s", model, str(e)[:120])
-    return [True] * len(clips)
+    log.warning("nobody could listen to the take: not trusting it")
+    return [False] * len(clips)  # a garbled take must never be posted unheard
 
 
 def _best_cuts(gaps: list[tuple[int, int]], words: list[int], total: int) -> list[int] | None:
@@ -236,11 +234,16 @@ def narrate(texts: list[str], fmt: str, work: Path) -> tuple[list[Path], str]:
             log.warning("narration take %d doesn't cut into its %d sentences", take + 1, sum(map(len, sents)))
             continue
         heard = verify(raws, texts)
-        if all(heard):
+        bad = [i for i, ok in enumerate(heard) if not ok]
+        if bad:
+            log.warning("narration take %d: beats %s failed the listening check", take + 1, bad)
+        if 0 < len(bad) <= 3:  # re-voice only the broken beats, one request each
+            redo = [i for i in bad if _gemini_tts(texts[i], gv, direction, raws[i])]
+            if len(redo) == len(bad) and all(verify([raws[i] for i in bad], [texts[i] for i in bad])):
+                bad = []
+        if not bad:
             engine = "gemini"
             break
-        log.warning("narration take %d: beats %s failed the listening check", take + 1,
-                    [i for i, ok in enumerate(heard) if not ok])
     if not engine:
         log.warning("Gemini narration unavailable: using the Edge voice")
         engine = "edge"

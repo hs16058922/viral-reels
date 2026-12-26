@@ -10,7 +10,8 @@ export type Beat = {
   talk_end: number; // frame the narration of this beat ends (a quiz timer runs from here to `end`)
   text: string; // narration, also the subtitles
   kind: "say" | "question" | "answer";
-  img: string; // staticFile path ("" for quiz beats)
+  video: string; // staticFile path of a 9:16 clip cut to this beat ("" for a photo)
+  img: string; // staticFile path ("" for quiz and video beats)
   bg: string; // blurred backdrop for a wide photo ("" when the photo fills the frame)
   fill: boolean;
   stat: string; // big number on screen ("" for none)

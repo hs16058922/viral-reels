@@ -61,6 +61,37 @@ class TestFormats(unittest.TestCase):
         self.assertEqual([p["file"] for p in got], ["File:Old bus interior.jpg"])
         self.assertIn("old bus foggy filemime", api.call_args_list[1].kwargs["gsrsearch"])
 
+    def test_pexels_gives_vertical_hd_clips_and_9x16_photos_and_nothing_without_a_key(self):
+        vids = {"videos": [
+            {"id": 1, "duration": 12, "user": {"name": "Asha"}, "video_files": [
+                {"file_type": "video/mp4", "width": 1080, "height": 1920, "link": "https://v/1-hd.mp4"},
+                {"file_type": "video/mp4", "width": 2160, "height": 3840, "link": "https://v/1-4k.mp4"},
+                {"file_type": "video/mp4", "width": 540, "height": 960, "link": "https://v/1-sd.mp4"}]},
+            {"id": 2, "duration": 2, "user": {}, "video_files": [  # too short
+                {"file_type": "video/mp4", "width": 1080, "height": 1920, "link": "https://v/2.mp4"}]},
+            {"id": 3, "duration": 9, "user": {}, "video_files": [  # landscape only
+                {"file_type": "video/mp4", "width": 1920, "height": 1080, "link": "https://v/3.mp4"}]}]}
+        photos = {"photos": [{"id": 7, "alt": "foggy road", "photographer": "Ravi",
+                              "src": {"original": "https://p/7.jpeg"}}]}
+        reply = lambda data: mock.Mock(json=mock.Mock(return_value=data), raise_for_status=mock.Mock())  # noqa: E731
+        with mock.patch.dict("os.environ", {"PEXELS_API_KEY": "k"}), \
+                mock.patch.object(formats.requests, "get", side_effect=[reply(vids), reply(photos)]) as get:
+            clips, stills = formats.pexels("foggy road", True), formats.pexels("foggy road", False)
+        self.assertEqual([(c["url"], c["video"], c["credit"]) for c in clips], [("https://v/1-hd.mp4", True, "Asha (Pexels)")])
+        self.assertEqual(stills[0]["url"], "https://p/7.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=1080&h=1920")
+        self.assertEqual(get.call_args_list[0].kwargs["params"]["orientation"], "portrait")
+        with mock.patch.dict("os.environ", {"PEXELS_API_KEY": ""}):
+            self.assertEqual(formats.pexels("foggy road", True), [])
+
+    def test_horror_and_money_take_stock_clips_first_true_stories_take_the_real_place_first(self):
+        clip, real = {**PHOTO("clip"), "video": True}, PHOTO("Roopkund lake")
+        with mock.patch.object(formats, "pexels", side_effect=lambda q, video: [clip] if video else []), \
+                mock.patch.object(formats, "commons", return_value=[real]):
+            horror, story = [{"text": "x", "image_query": "foggy road"}], [{"text": "x", "image_query": "lake"}]
+            formats.illustrate(horror, [], stock_first=True)
+            formats.illustrate(story, [], "Roopkund")
+        self.assertEqual((horror[0]["photo"]["file"], story[0]["photo"]["file"]), ("File:clip.jpg", "File:Roopkund lake.jpg"))
+
     def test_quiz_keeps_only_answers_a_second_model_agrees_with(self):
         q = {"q": "2, 4, 8, ?", "options": ["10", "16", "12"], "answer": 1, "why": "हर बार दोगुना"}
         good = json.dumps({"title": "t", "hook_text": "h", "intro": "चलो", "questions": [q, q, q], "caption": "c?"})
@@ -93,6 +124,20 @@ class TestBuild(unittest.TestCase):
         self.assertIn("wikipedia.org/wiki/X", text)
         for ask in ("भेजो", "फॉलो", "टैग", "कमेंट", "शेयर"):
             self.assertNotIn(ask, text)
+
+
+class TestVoice(unittest.TestCase):
+    def test_a_take_nobody_could_listen_to_is_not_trusted(self):
+        from automation.comedy import voice
+        with mock.patch.dict("os.environ", {"GEMINI_API_KEY": "k"}), \
+                mock.patch.object(voice.requests, "post", side_effect=voice.requests.RequestException("quota")), \
+                mock.patch("pathlib.Path.read_bytes", return_value=b"RIFF"):
+            self.assertEqual(voice.verify([voice.Path("a.wav"), voice.Path("b.wav")], ["एक", "दो"]), [False, False])
+
+    def test_numbers_count_as_the_words_they_are_spoken_as(self):
+        from automation.comedy import voice
+        self.assertEqual(voice.spoken_words("16,470 ft की ऊंचाई"), 7)  # सोलह हज़ार चार सौ सत्तर ≈ 4 + 3
+        self.assertEqual(voice.sentences("1942 में मिली। पर कैसे? ये रहस्य है"), ["1942 में मिली।", "पर कैसे?", "ये रहस्य है"])
 
 
 class TestQueue(unittest.TestCase):

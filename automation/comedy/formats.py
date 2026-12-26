@@ -8,6 +8,7 @@ import datetime as dt
 import html
 import json
 import logging
+import os
 import random
 import re
 import time
@@ -200,29 +201,68 @@ def relevant(photo: dict, words: list[str]) -> bool:
     return hits >= min(len(keys), 2)
 
 
-def illustrate(beats: list[dict], photos: list[dict], topic: str = "") -> None:
-    """Give every beat its own photo: its chosen article photo, else a Commons search for the beat, else a
-    Commons search for the topic, else an unused article photo; only then the nearest photo again."""
+def pexels(query: str, video: bool) -> list[dict]:
+    """Free Pexels stock for a search (needs PEXELS_API_KEY; [] without it): vertical video clips (HD, at least
+    4 s) or photos cropped to 9:16. No credit is required; we still credit the creator."""
+    key = os.getenv("PEXELS_API_KEY")
+    if not (key and query):
+        return []
+    try:
+        r = requests.get(f"https://api.pexels.com/{'videos/search' if video else 'v1/search'}",
+                         headers={"Authorization": key}, timeout=30,
+                         params={"query": query, "orientation": "portrait", "per_page": 8, "size": "medium"})
+        r.raise_for_status()
+        data = r.json()
+    except (requests.RequestException, ValueError) as e:
+        log.warning("pexels %r failed: %s", query, str(e)[:120])
+        return []
+    out = []
+    for v in data.get("videos", []) if video else []:
+        files = [f for f in v.get("video_files", []) if f.get("file_type") == "video/mp4"
+                 and (f.get("height") or 0) >= 1280 and (f.get("height") or 0) > (f.get("width") or 0)]
+        if files and (v.get("duration") or 0) >= 4:
+            f = min(files, key=lambda f: abs(f["height"] - 1920))
+            out.append({"url": f["link"], "w": f["width"], "h": f["height"], "video": True, "desc": query,
+                        "credit": f"{(v.get('user') or {}).get('name') or 'Pexels'} (Pexels)", "file": f"pexels-v{v['id']}"})
+    for ph in [] if video else data.get("photos", []):
+        out.append({"url": f"{ph['src']['original']}?auto=compress&cs=tinysrgb&fit=crop&w=1080&h=1920", "w": 1080,
+                    "h": 1920, "desc": ph.get("alt") or query, "credit": f"{ph.get('photographer') or 'Pexels'} (Pexels)",
+                    "file": f"pexels-p{ph['id']}"})
+    return out
+
+
+def illustrate(beats: list[dict], photos: list[dict], topic: str = "", stock_first: bool = False) -> None:
+    """Give every beat its own picture. After the beat's chosen article photo:
+    true stories look for the real thing first (Commons photos of the topic, then of the beat), then Pexels stock;
+    stock_first (horror, money): a Pexels video clip for the beat, else a Pexels photo, then Commons.
+    Then an unused article photo; only then the nearest picture again."""
     used: set[str] = set()
     pool: list[dict] = []  # Commons results for the topic, fetched once
+
+    def topic_photos() -> list[dict]:
+        nonlocal pool
+        pool = pool or (commons(topic, 12) if topic else [])
+        return pool
+
     fresh = lambda ps: next((p for p in ps if p["file"] not in used), None)  # noqa: E731
     for b in beats:
         i = b.pop("image", None)
+        q = b.get("image_query") or ""
         pick = photos[i] if isinstance(i, int) and 0 <= i < len(photos) and photos[i]["file"] not in used else None
-        if not pick and b.get("image_query"):
-            pick = fresh(commons(b["image_query"]))
-        if not pick and topic:
-            pool = pool or commons(topic, 12)
-            pick = fresh(pool)
-        if not pick:
-            pick = fresh(photos)
+        stock = [lambda: pexels(q, True), lambda: pexels(q, False)]
+        wiki = [topic_photos, lambda: commons(q) if q else []]
+        for find in stock + wiki if stock_first else wiki + stock:
+            if pick:
+                break
+            pick = fresh(find())
+        pick = pick or fresh(photos)
         if pick:
             used.add(pick["file"])
             b["photo"] = pick
     have = [b.get("photo") for b in beats]
     if not any(have):
         raise ValueError("no usable photos")
-    for k, b in enumerate(beats):  # gaps reuse the nearest photo
+    for k, b in enumerate(beats):  # gaps reuse the nearest picture
         b["photo"] = b.get("photo") or next(p for p in have[k::-1] + have[k:] if p)
 
 
@@ -308,7 +348,7 @@ def true_story(fmt: str, recent: list[dict], playbook: str) -> dict:
     if fmt != "money":
         for b in s["beats"]:
             b["stat"] = ""
-    illustrate(s["beats"], art["photos"], art["title"])
+    illustrate(s["beats"], art["photos"], art["title"], stock_first=fmt == "money")
     s["topic"] = art["title"]
     s["source"] = f"https://en.wikipedia.org/wiki/{art['title'].replace(' ', '_')}"
     return s
@@ -325,7 +365,7 @@ def horror(recent: list[dict], playbook: str) -> dict:
 
     s = _ask(HORROR.format(recent="; ".join(done) or "none", today=f"{dt.date.today():%d %B %Y}", playbook=playbook),
              check, temperature=0.95)
-    illustrate(s["beats"], [])
+    illustrate(s["beats"], [], stock_first=True)
     return s
 
 
