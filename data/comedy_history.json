@@ -1483,5 +1483,28 @@
   "punch_at": 13.3,
   "seconds": 14.9,
   "date": "2026-12-24"
+ },
+ {
+  "id": "mummy_logic_4_12260036",
+  "series": "mummy_logic",
+  "episode": 4,
+  "label": "मम्मी लॉजिक #4",
+  "game": "Mummy forces Bunty to wear three layered sweaters inside the warm blanket while studying, arguing that reading under cold room air drains body heat straight through his eyes.",
+  "idea_family": "gemini",
+  "pair": [
+   "mummy",
+   "bunty"
+  ],
+  "summary": "Mummy forces Bunty to wear three sweaters inside a blanket claiming heat leaks through eyes while studying, but Bunty points out she's watching reels without any sweaters.",
+  "title": "आँखों वाली गर्मी",
+  "place": "living_room",
+  "hook_text": "पढ़ाई और आँखों का विंटर लॉजिक",
+  "cover_text": "मम्मी का विंटर लॉजिक",
+  "punchline": "बिना स्वेटर रील देखते हुए आपकी आँखें क्यों नहीं जमीं?",
+  "words": 35,
+  "tts": "gemini",
+  "punch_at": 8.2,
+  "seconds": 9.8,
+  "date": "2026-12-26"
  }
 ]
