@@ -1552,5 +1552,21 @@
   "punch_at": 11.5,
   "seconds": 13.1,
   "date": "2026-12-26"
+ },
+ {
+  "id": "horror_1_12261157",
+  "series": "horror",
+  "episode": 1,
+  "label": "डरावनी कहानी #1",
+  "title": "आखिरी बोगी का सच",
+  "topic": "An eerie, dimly lit sleeper compartment on a midnight train cutting through deep forest tracks.",
+  "source": null,
+  "hook_text": "मुझे लगा बोगी खाली थी",
+  "cover_text": "ट्रेन की आखिरी बोगी",
+  "words": 129,
+  "tts": "edge",
+  "punch_at": 43.4,
+  "seconds": 52.0,
+  "date": "2026-12-26"
  }
 ]
