@@ -120,7 +120,7 @@ def niche() -> list[dict]:
     return out[:60]
 
 
-PROMPT = """You are the growth strategist for @ulti__hasi, a Hindi Instagram + YouTube Shorts channel that posts a
+PROMPT = """You are the growth strategist for @hairat_hindi, a Hindi Instagram + YouTube Shorts channel that posts a
 random mix of four formats (the "series" field): story (true stories and mysteries from Wikipedia, narrated over real
 photos), money (business stories: rises, crashes, scams, numbers), horror (fictional Hindi horror stories over dark
 photos) and quiz (three brain-teasers with a 3-second timer each).

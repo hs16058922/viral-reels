@@ -1,5 +1,5 @@
 import React from "react";
-import { AbsoluteFill, Audio, Img, OffthreadVideo, Sequence, interpolate, random, spring, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
+import { AbsoluteFill, Audio, Easing, Img, OffthreadVideo, Sequence, interpolate, random, spring, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { loadFont } from "@remotion/google-fonts/Mukta";
 import type { Beat, Format, ReelProps } from "./types";
 
@@ -35,15 +35,34 @@ const chunkAt = (b: Beat, f: number) => {
 
 // One beat's picture, inside its own <Sequence> (so a clip plays from its start): a slow zoom (and drift for
 // photos), fading in over the previous beat.
+// Every picture gets its own soft camera move (eased, so it glides in and settles), never the same as the beat
+// before: push in, pull out, pan, tilt, diagonal. Zoom always leaves room for the pan.
+const MOVES = [
+  { z: [1.18, 1.05], x: [0, 0], y: [0, 0] },
+  { z: [1.05, 1.2], x: [0, 0], y: [0, 0] },
+  { z: [1.16, 1.16], x: [-70, 70], y: [0, 0] },
+  { z: [1.16, 1.16], x: [70, -70], y: [0, 0] },
+  { z: [1.12, 1.2], x: [0, 0], y: [60, -60] },
+  { z: [1.2, 1.12], x: [-45, 45], y: [-40, 40] },
+];
+
 const Media: React.FC<{ b: Beat; i: number; format: Format }> = ({ b, i, format }) => {
   const t = useCurrentFrame();
-  const len = Math.max(1, b.end - b.start);
-  const zoom = interpolate(t, [0, len], [1.0, b.video ? 1.06 : 1.12], clamp);
-  const drift = b.video ? 0 : interpolate(t, [0, len], [0, i % 2 ? 30 : -30], clamp);
-  const fade = i === 0 ? 1 : interpolate(t, [0, 8], [0, 1], clamp);
+  const { fps } = useVideoConfig();
+  const len = Math.max(1, b.end - b.start + 8);
+  const m = MOVES[(i * 5 + 1) % MOVES.length];
+  const p = interpolate(t, [0, len], [0, 1], { ...clamp, easing: Easing.inOut(Easing.sin) });
+  const calm = b.video ? 0.35 : 1; // a clip already moves
+  const zoom = 1 + (interpolate(p, [0, 1], m.z) - 1) * calm;
+  const x = interpolate(p, [0, 1], m.x) * calm;
+  const y = interpolate(p, [0, 1], m.y) * calm;
+  const sway = format === "quiz" ? 0 : Math.sin((b.start + t) / fps * 0.9) * 0.4;
+  const fade = i === 0 ? 1 : interpolate(t, [0, 10], [0, 1], clamp);
+  const settle = i === 0 ? 1 : interpolate(t, [0, 10], [1.04, 1], { ...clamp, easing: Easing.out(Easing.quad) });
   const flicker = format === "horror" && random(`fl${Math.floor((b.start + t) / 2)}`) > 0.93 ? 0.55 : 1;
   const filter = THEME[format].filter;
-  const full: React.CSSProperties = { width: "100%", height: "100%", objectFit: "cover", filter, transform: `scale(${zoom}) translateX(${drift}px)` };
+  const move = `scale(${zoom * settle}) translate(${x}px, ${y}px) rotate(${sway}deg)`;
+  const full: React.CSSProperties = { width: "100%", height: "100%", objectFit: "cover", filter, transform: move };
   return (
     <AbsoluteFill style={{ opacity: fade * flicker }}>
       {b.video ? (
@@ -58,9 +77,49 @@ const Media: React.FC<{ b: Beat; i: number; format: Format }> = ({ b, i, format 
           </div>
         </>
       )}
+      {format === "money" ? <Sweep t={t} /> : null}
     </AbsoluteFill>
   );
 };
+
+// money: a soft light sweep across each new picture
+const Sweep: React.FC<{ t: number }> = ({ t }) => {
+  const x = interpolate(t, [4, 34], [-700, 1300], clamp);
+  if (t > 34) return null;
+  return <AbsoluteFill style={{ background: `linear-gradient(105deg, transparent ${x - 260}px, rgba(255,255,255,0.22) ${x}px, transparent ${x + 260}px)`, mixBlendMode: "screen" }} />;
+};
+
+// Floating specks: gold bokeh rising for money, slow dust for horror. Seeded, so every render is the same.
+const Specks: React.FC<{ f: number; kind: "money" | "horror" }> = ({ f, kind }) => {
+  const H = 1920;
+  const n = kind === "money" ? 26 : 40;
+  return (
+    <AbsoluteFill style={{ pointerEvents: "none" }}>
+      {Array.from({ length: n }, (_, k) => {
+        const r = (s: string) => random(`${kind}${k}${s}`);
+        const size = kind === "money" ? 10 + r("s") * 34 : 2 + r("s") * 5;
+        const speed = kind === "money" ? 0.6 + r("v") * 1.4 : 0.15 + r("v") * 0.35;
+        const y = (((r("y") * H - f * speed) % H) + H) % H;
+        const x = r("x") * W + Math.sin(f / (40 + r("w") * 60) + k) * (kind === "money" ? 30 : 18);
+        const glow = kind === "money"
+          ? `radial-gradient(circle, rgba(255,214,102,${0.35 + r("a") * 0.35}) 0%, rgba(54,217,127,0.12) 55%, transparent 70%)`
+          : `rgba(235,230,220,${0.25 + r("a") * 0.4})`;
+        return <div key={k} style={{ position: "absolute", left: x, top: y, width: size, height: size, borderRadius: "50%", background: glow, filter: kind === "money" ? "blur(2px)" : "blur(0.6px)" }} />;
+      })}
+    </AbsoluteFill>
+  );
+};
+
+// horror: banks of mist drifting slowly across the frame
+const Fog: React.FC<{ f: number }> = ({ f }) => (
+  <AbsoluteFill style={{ pointerEvents: "none", mixBlendMode: "screen" }}>
+    {[0, 1, 2, 3].map((k) => {
+      const x = ((f * (0.6 + k * 0.25) + k * 700) % 2400) - 900;
+      return <div key={k} style={{ position: "absolute", left: x, top: 500 + k * 330, width: 1300, height: 520, borderRadius: "50%",
+        background: "radial-gradient(ellipse, rgba(200,205,215,0.16) 0%, transparent 70%)", filter: "blur(40px)" }} />;
+    })}
+  </AbsoluteFill>
+);
 
 const Grain: React.FC<{ f: number }> = ({ f }) => (
   <AbsoluteFill style={{ mixBlendMode: "overlay", opacity: 0.35 }}>
@@ -140,17 +199,18 @@ const QuizCard: React.FC<{ b: Beat; f: number; fps: number }> = ({ b, f, fps }) 
       <div style={{ marginTop: 34, width: 960, background: "#fff", color: INK, borderRadius: 34, padding: "34px 40px", fontFamily, fontWeight: 800, fontSize: 68, lineHeight: 1.25, textAlign: "center", boxShadow: "0 16px 0 #00000055" }}>
         {q.q}
       </div>
-      <div style={{ marginTop: 40, display: "flex", flexDirection: "column", gap: 26 }}>
-        {q.options.map((o, i) => {
-          const right = reveal && i === q.answer;
-          const wrong = reveal && i !== q.answer;
-          return (
-            <div key={i} style={{ width: 900, display: "flex", alignItems: "center", gap: 26, background: right ? "#2ecc71" : "#ffffff1f", border: `5px solid ${right ? "#fff" : "#ffffff55"}`, borderRadius: 26, padding: "14px 30px", opacity: wrong ? 0.35 : 1, transform: right ? `scale(${1 + 0.06 * spring({ frame: f - b.start, fps, config: { damping: 8 } })})` : undefined }}>
-              <div style={{ width: 72, height: 72, borderRadius: 36, background: right ? "#fff" : "#ffd23f", color: INK, fontFamily, fontWeight: 800, fontSize: 46, display: "flex", alignItems: "center", justifyContent: "center" }}>{right ? "✓" : "ABC"[i]}</div>
-              <div style={{ color: "#fff", fontFamily, fontWeight: 800, fontSize: 60 }}>{o}</div>
-            </div>
-          );
-        })}
+      {/* no options on screen: viewers must come up with the answer themselves */}
+      <div style={{ marginTop: 40, width: 900, height: 150, display: "flex", alignItems: "center", justifyContent: "center", gap: 24, borderRadius: 30,
+        background: reveal ? "#2ecc71" : "#ffffff14", border: `5px ${reveal ? "solid #fff" : "dashed #ffffff66"}`,
+        transform: `scale(${reveal ? 1 + 0.06 * spring({ frame: f - b.start, fps, config: { damping: 8 } }) : 1 + 0.03 * Math.sin(f / 5)})` }}>
+        {reveal ? (
+          <>
+            <div style={{ width: 84, height: 84, borderRadius: 42, background: "#fff", color: "#2ecc71", fontFamily, fontWeight: 800, fontSize: 56, display: "flex", alignItems: "center", justifyContent: "center" }}>✓</div>
+            <div style={{ color: "#fff", fontFamily, fontWeight: 800, fontSize: 72 }}>{q.options[q.answer]}</div>
+          </>
+        ) : (
+          <div style={{ color: "#ffd23f", fontFamily, fontWeight: 800, fontSize: 96 }}>?</div>
+        )}
       </div>
       <div style={{ marginTop: 50, position: "relative", width: 190, height: 190 }}>
       {b.kind === "question" && f >= b.talk_end ? (
@@ -190,6 +250,8 @@ export const Reel: React.FC<ReelProps> = (p) => {
       </AbsoluteFill>
       {!quiz ? <Vignette strong={p.format === "horror"} /> : null}
       {!quiz ? <AbsoluteFill style={{ background: "linear-gradient(to bottom, rgba(0,0,0,0.55) 0%, transparent 22%, transparent 55%, rgba(0,0,0,0.75) 100%)" }} /> : null}
+      {p.format === "horror" && !cover ? <Fog f={f} /> : null}
+      {(p.format === "money" || p.format === "horror") && !cover ? <Specks f={f} kind={p.format} /> : null}
       {p.format === "horror" ? <Grain f={f} /> : null}
       {scare && f - scare.start < 3 ? <AbsoluteFill style={{ background: "#fff", opacity: 0.85 }} /> : null}
       {quiz && b.quiz ? <QuizCard b={b} f={f} fps={fps} /> : null}

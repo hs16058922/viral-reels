@@ -30,7 +30,7 @@ SFX = ROOT / "assets" / "sfx"
 FPS = 30
 THINK = 3.0  # seconds on the quiz timer
 TAIL = 1.2
-HANDLE = os.getenv("CHANNEL_HANDLE", "@ulti__hasi")  # shown on every reel and in captions
+HANDLE = os.getenv("CHANNEL_HANDLE", "@hairat_hindi")  # shown on every reel and in captions
 MAC_CHROME = Path("/Applications/Google Chrome.app/Contents/MacOS/Google Chrome")
 
 

@@ -111,8 +111,10 @@ comments", "hashtags": ["#...", ... 6 in total]}}"""
 
 QUIZ = """You write a 3-question Hindi brain-teaser Reel for Instagram. Viewers try to answer before a 3-second timer.
 Question 1 easy, question 2 medium, question 3 hard (most people get it wrong). Mix types: a Hindi paheli, a logic
-puzzle, a maths trick, an odd one out, a "what comes next" sequence. Every question has exactly ONE correct answer
-that anyone can check; no trivia that can go out of date. Family-friendly: no smoking, alcohol, drugs, weapons
+puzzle, a maths trick, a "what comes next" sequence. NO OPTIONS ARE SHOWN: the viewer must think of the answer
+alone, so every question must make sense with no choices (never "इनमें से", "which of these", odd one out or
+true/false). Every question has exactly ONE correct answer, a single word or number anyone can check; no trivia
+that can go out of date. Family-friendly: no smoking, alcohol, drugs, weapons
 or violence in questions or answers. Not these (already done): {recent}.
 The intro and hook_text open like one of these, said in Hindi:
 {hooks}
@@ -121,7 +123,8 @@ Hindi in Devanagari, casual and clear; each question 20 words at most, each opti
 Return ONLY JSON: {{"title": "2-5 word Hindi title", "hook_text": "max 6 Hindi words on the first frame (a challenge,
 e.g. 'तीसरा सवाल 90% गलत करते हैं')", "cover_text": "2-4 big Hindi words for the cover",
 "intro": "one short spoken line that throws the challenge (max 12 words)",
-"questions": [{{"q": "question", "options": ["A", "B", "C"], "answer": index of the correct option,
+"questions": [{{"q": "question", "options": ["the answer and 2 tempting wrong answers, only for our answer check;
+never shown"], "answer": index of the correct option,
 "why": "the reason in max 12 words"}}, ...3], "caption": "one Hindi line ending in an open question; never ask for
 likes, shares, follows or comments", "hashtags": ["#...", ... 6 in total]}}"""
 
@@ -220,13 +223,18 @@ def commons(query: str, n: int = 6) -> list[dict]:
     return []
 
 
+GENERIC = {"india", "indian", "old", "new", "the", "and", "with", "city", "photo", "image", "view", "night", "dark",
+           "big", "small", "modern", "ancient", "vintage", "empty", "people", "man", "woman"}
+
+
 def relevant(photo: dict, words: list[str]) -> bool:
     """Commons full-text search is loose ("banking ledger" finds a Soviet passbook): keep a photo only if its
-    title or description has the search's words (all of a 1-2 word search, else at least two)."""
+    title or description has the search's words (all of a 1-2 word search, else at least two). Years and words
+    like "Indian" don't count: "Indian stock market 1992" once matched "1992 Indian Ocean cyclone"."""
     text = f"{photo['file']} {photo['desc']}".lower()
-    keys = [w.lower() for w in words if len(w) > 2]
+    keys = [w.lower() for w in words if len(w) > 2 and not w.isdigit() and w.lower() not in GENERIC]
     hits = sum(w in text for w in keys)
-    return hits >= min(len(keys), 2)
+    return bool(keys) and hits >= min(len(keys), 2)
 
 
 AI_STYLE = {"horror": "cinematic night photo, dark and eerie, mist, film grain, realistic",
@@ -420,6 +428,9 @@ def solved(qs: list[dict]) -> list[bool]:
         return [False] * len(qs)
 
 
+NEEDS_OPTIONS = re.compile(r"इनमें से|इन में से|कौन सा विकल्प|कौनसा विकल्प|विकल्प|which of these|odd one|सही या गलत|true or false", re.I)
+
+
 def quiz(recent: list[dict], playbook: str) -> dict:
     done = [r.get("topic") for r in recent if r.get("series") == "quiz" and r.get("topic")][-20:]
 
@@ -431,6 +442,8 @@ def quiz(recent: list[dict], playbook: str) -> dict:
                 qs.append({"q": _clip(q["q"], 200), "options": opts, "answer": q["answer"], "why": _clip(q.get("why"), 120)})
         if len(qs) != 3:
             raise ValueError(f"need exactly 3 valid questions with 3 options each, got {len(qs)}")
+        if bad := [i + 1 for i, q in enumerate(qs) if NEEDS_OPTIONS.search(q["q"])]:
+            raise ValueError(f"questions {bad} only make sense with choices, which viewers never see; ask them openly")
         if not all(ok := solved(qs)):
             raise ValueError(f"questions {[i + 1 for i, x in enumerate(ok) if not x]} have a disputed answer; "
                              "write questions with one clearly correct answer")

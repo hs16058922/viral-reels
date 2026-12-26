@@ -173,7 +173,7 @@ def run(force: bool = False) -> int:
         remember(r["made"])
     permalink = post_instagram(r)
     entry = {"id": r["id"], "title": r["title"], "permalink": permalink, "published_at": dt.datetime.utcnow().isoformat(),
-             "account": "ulti__hasi", "kind": "hindi_mix"}
+             "account": HANDLE.lstrip("@"), "kind": "hindi_mix"}
     history.append(entry)
     HISTORY.write_text(json.dumps(history, indent=2, ensure_ascii=False))  # saved before YouTube: IG is the record
     try:

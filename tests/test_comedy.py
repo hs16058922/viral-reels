@@ -74,14 +74,16 @@ class TestFormats(unittest.TestCase):
         bus, passbook = {**PHOTO("Old bus interior"), "desc": "an old bus"}, {**PHOTO("USSR passbook"), "desc": "savings"}
         self.assertTrue(formats.relevant(bus, ["old", "bus", "interior"]))
         self.assertFalse(formats.relevant(passbook, ["banking", "transaction", "ledger"]))
+        cyclone = {**PHOTO("1992 South-West Indian Ocean cyclone season"), "desc": "storm tracks"}
+        self.assertFalse(formats.relevant(cyclone, ["Indian", "stock", "market", "1992"]))  # years and "Indian" don't count
         pages = lambda ps: {"query": {"pages": {str(i): {"title": p["file"], "imageinfo": [{  # noqa: E731
             "mime": "image/jpeg", "width": 1200, "height": 800, "url": p["url"],
             "extmetadata": {"LicenseShortName": {"value": "CC0"}, "ImageDescription": {"value": p["desc"]}}}]}
             for i, p in enumerate(ps)}}}
-        with mock.patch.object(formats, "_api", side_effect=[{}, pages([passbook, bus])]) as api:
-            got = formats.commons("old bus foggy night")
+        with mock.patch.object(formats, "_api", side_effect=[{}, pages([passbook, bus]), pages([passbook, bus])]) as api:
+            got = formats.commons("old bus foggy night")  # "old" doesn't count, so "old bus foggy" needs "foggy" too
         self.assertEqual([p["file"] for p in got], ["File:Old bus interior.jpg"])
-        self.assertIn("old bus foggy filemime", api.call_args_list[1].kwargs["gsrsearch"])
+        self.assertIn("old bus filemime", api.call_args_list[2].kwargs["gsrsearch"])
 
     def test_ai_image_is_drawn_up_front_and_a_refusal_gives_nothing(self):
         ok = mock.Mock(status_code=200, headers={"content-type": "image/jpeg"}, content=b"jpg", raise_for_status=mock.Mock())
@@ -111,6 +113,15 @@ class TestFormats(unittest.TestCase):
             s = formats.quiz([], "")
         self.assertEqual(len(s["questions"]), 3)
         self.assertIn("disputed", ask.call_args_list[2].args[0])  # the retry says why
+
+    def test_quiz_questions_must_work_without_choices(self):
+        q = {"q": "2, 4, 8, ?", "options": ["10", "16", "12"], "answer": 1, "why": "हर बार दोगुना"}
+        mcq = {**q, "q": "इनमें से कौन सा फल नहीं है?"}
+        reply = lambda qs: json.dumps({"title": "t", "hook_text": "h", "intro": "चलो", "questions": qs, "caption": "c?"})  # noqa: E731
+        with mock.patch.object(formats.llm, "ask", side_effect=[reply([q, mcq, q]), reply([q, q, q]),
+                                                                json.dumps({"answers": [1, 1, 1]})]) as ask:
+            formats.quiz([], "")
+        self.assertIn("questions [2] only make sense with choices", ask.call_args_list[1].args[0])
 
 
 class TestBuild(unittest.TestCase):

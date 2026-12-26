@@ -17,7 +17,7 @@ const sample: ReelProps = {
     { start: 75, end: 225, talk_end: 135, text: quiz.q, kind: "question", video: "", img: "", bg: "", fill: false, stat: "", scare: false, quiz },
     { start: 225, end: 330, talk_end: 300, text: "जवाब है: अँधेरा. जितना बढ़े, उतना कम दिखे.", kind: "answer", video: "", img: "", bg: "", fill: false, stat: "", scare: false, quiz },
   ],
-  handle: "@ulti__hasi",
+  handle: "@hairat_hindi",
 };
 
 export const Root: React.FC = () => (
