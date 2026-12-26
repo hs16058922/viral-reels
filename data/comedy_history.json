@@ -1584,5 +1584,21 @@
   "punch_at": 41.7,
   "seconds": 48.5,
   "date": "2026-12-26"
+ },
+ {
+  "id": "story_1_12261252",
+  "series": "story",
+  "episode": 1,
+  "label": "सच्ची कहानी #1",
+  "title": "रूपकुंड की सच्ची कहानी",
+  "topic": "Roopkund",
+  "source": "https://en.wikipedia.org/wiki/Roopkund",
+  "hook_text": "बर्फ पिघलते दिखे सैकड़ों कंकाल",
+  "cover_text": "रूपकुंड कंकाल रहस्य",
+  "words": 111,
+  "tts": "gemini",
+  "punch_at": 34.7,
+  "seconds": 39.2,
+  "date": "2026-12-26"
  }
 ]
