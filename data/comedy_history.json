@@ -1568,5 +1568,21 @@
   "punch_at": 43.4,
   "seconds": 52.0,
   "date": "2026-12-26"
+ },
+ {
+  "id": "story_1_12261234",
+  "series": "story",
+  "episode": 1,
+  "label": "सच्ची कहानी #1",
+  "title": "रूपकुंड झील का खौफनाक रहस्य",
+  "topic": "Roopkund",
+  "source": "https://en.wikipedia.org/wiki/Roopkund",
+  "hook_text": "5,020m पर कंकालों की झील!",
+  "cover_text": "रूपकुंड का अनसुलझा रहस्य",
+  "words": 136,
+  "tts": "gemini",
+  "punch_at": 41.7,
+  "seconds": 48.5,
+  "date": "2026-12-26"
  }
 ]
