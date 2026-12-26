@@ -1529,5 +1529,28 @@
   "punch_at": 10.0,
   "seconds": 11.6,
   "date": "2026-12-25"
+ },
+ {
+  "id": "dadi_verdict_5_12261018",
+  "series": "dadi_verdict",
+  "episode": 5,
+  "label": "दादी का वर्डिक्ट #5",
+  "game": "Bunty proudly shows Dadi his ₹25,000 noise-cancelling headphones to explain modern peace, but Dadi delivers escalating verdicts that he has gone prematurely deaf from reels and starts screaming family gossip straight into his ear.",
+  "idea_family": "gemini",
+  "pair": [
+   "dadi",
+   "bunty"
+  ],
+  "summary": "Bunty tries to explain noise-cancelling headphones to Dadi, but she assumes he paid twenty-five thousand rupees just to go deaf in peak winter.",
+  "title": "दादी का वर्डिक्ट #5",
+  "place": "living_room",
+  "hook_text": "25 हज़ार का हेडफोन = बहरा बेटा",
+  "cover_text": "25 हज़ार में बहरा?",
+  "punchline": "ले फिर शांति... ज़ोर से सुन, गीज़र खराब हो गया!",
+  "words": 36,
+  "tts": "gemini",
+  "punch_at": 11.5,
+  "seconds": 13.1,
+  "date": "2026-12-26"
  }
 ]
