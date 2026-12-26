@@ -1506,5 +1506,28 @@
   "punch_at": 8.2,
   "seconds": 9.8,
   "date": "2026-12-26"
+ },
+ {
+  "id": "mummy_logic_4_12250820",
+  "series": "mummy_logic",
+  "episode": 4,
+  "label": "मम्मी लॉजिक #4",
+  "game": "Mummy switches off the geyser main switch from outside the bathroom 90 seconds after Papa enters, claiming any shower longer than two minutes turns hot water into pure electricity bill debt.",
+  "idea_family": "gemini",
+  "pair": [
+   "mummy",
+   "papa"
+  ],
+  "summary": "Mummy turns off Papa's geyser within two minutes to save electricity, only to immediately switch it back on for her own bath.",
+  "title": "दो मिनट गीज़र",
+  "place": "living_room",
+  "hook_text": "दो मिनट में गीज़र बंद?!",
+  "cover_text": "मम्मी का गीज़र रूल",
+  "punchline": "मेरा अलग है, मुझे ठंडे पानी से एलर्जी है!",
+  "words": 37,
+  "tts": "gemini",
+  "punch_at": 10.0,
+  "seconds": 11.6,
+  "date": "2026-12-25"
  }
 ]
