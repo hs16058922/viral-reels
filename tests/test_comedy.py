@@ -77,35 +77,20 @@ class TestFormats(unittest.TestCase):
         self.assertEqual([p["file"] for p in got], ["File:Old bus interior.jpg"])
         self.assertIn("old bus foggy filemime", api.call_args_list[1].kwargs["gsrsearch"])
 
-    def test_pixabay_gives_hd_clips_vertical_first_and_photos_and_nothing_without_a_key(self):
-        vids = {"hits": [
-            {"id": 1, "duration": 12, "user": "Asha", "videos": {  # landscape
-                "large": {"url": "https://v/1-4k.mp4", "width": 3840, "height": 2160},
-                "medium": {"url": "https://v/1-hd.mp4", "width": 1920, "height": 1080},
-                "small": {"url": "https://v/1-sd.mp4", "width": 1280, "height": 720}}},
-            {"id": 2, "duration": 2, "user": "x", "videos": {  # too short
-                "medium": {"url": "https://v/2.mp4", "width": 1080, "height": 1920}}},
-            {"id": 3, "duration": 9, "user": "Ravi", "videos": {  # vertical
-                "large": {"url": "", "width": 0, "height": 0},
-                "medium": {"url": "https://v/3.mp4", "width": 1080, "height": 1920}}}]}
-        photos = {"hits": [{"id": 7, "tags": "fog, road", "user": "Ravi", "largeImageURL": "https://p/7.jpg",
-                            "imageWidth": 3000, "imageHeight": 4500}]}
-        reply = lambda data: mock.Mock(json=mock.Mock(return_value=data), raise_for_status=mock.Mock())  # noqa: E731
-        with mock.patch.dict("os.environ", {"PIXABAY_API_KEY": "k"}), \
-                mock.patch.object(formats.requests, "get", side_effect=[reply(vids), reply(photos)]) as get:
-            clips, stills = formats.pixabay("foggy road", True), formats.pixabay("foggy road", False)
-        self.assertEqual([(c["url"], c["credit"]) for c in clips], [("https://v/3.mp4", "Ravi (Pixabay)"), ("https://v/1-hd.mp4", "Asha (Pixabay)")])
-        self.assertEqual((stills[0]["url"], stills[0]["file"]), ("https://p/7.jpg", "pixabay-p7"))
-        self.assertEqual(get.call_args_list[1].kwargs["params"]["orientation"], "vertical")
-        with mock.patch.dict("os.environ", {"PIXABAY_API_KEY": ""}):
-            self.assertEqual(formats.pixabay("foggy road", True), [])
+    def test_ai_image_is_a_stable_url_for_the_scene_and_nothing_without_one(self):
+        a, b = formats.ai_image("old bus on a foggy road", "horror"), formats.ai_image("old bus on a foggy road", "horror")
+        self.assertEqual(a, b)  # same scene, same picture: a retry doesn't redraw it
+        self.assertTrue(a[0]["url"].startswith("https://image.pollinations.ai/prompt/old%20bus%20on%20a%20foggy%20road%2C%20cinematic%20night"))
+        self.assertIn("seed=", a[0]["url"])
+        self.assertEqual(a[0]["credit"], "AI-generated (Pollinations)")
+        self.assertEqual(formats.ai_image("", "money"), [])
 
     def test_horror_and_money_take_stock_clips_first_true_stories_take_the_real_place_first(self):
         clip, real = {**PHOTO("clip"), "video": True}, PHOTO("Roopkund lake")
-        with mock.patch.object(formats, "pixabay", side_effect=lambda q, video: [clip] if video else []), \
+        with mock.patch.object(formats, "ai_image", side_effect=lambda scene, fmt: [clip]), \
                 mock.patch.object(formats, "commons", return_value=[real]):
             horror, story = [{"text": "x", "image_query": "foggy road"}], [{"text": "x", "image_query": "lake"}]
-            formats.illustrate(horror, [], stock_first=True)
+            formats.illustrate(horror, [], fmt="horror")
             formats.illustrate(story, [], "Roopkund")
         self.assertEqual((horror[0]["photo"]["file"], story[0]["photo"]["file"]), ("File:clip.jpg", "File:Roopkund lake.jpg"))
 

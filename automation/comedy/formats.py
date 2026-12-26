@@ -12,6 +12,8 @@ import os
 import random
 import re
 import time
+import zlib
+from urllib.parse import quote
 
 import requests
 
@@ -75,6 +77,8 @@ Per beat: "text" (narration), "image" (an index from PHOTOS that fits and is not
 "image_query" (always: 2-3 plain English words to search Wikimedia Commons for a real photo that fits this beat:
 a concrete place, building or object, with the city or country when it matters, e.g. "Bombay Stock Exchange",
 "Indian rupee notes", "Roopkund lake"; used when the photo is taken or missing),
+"scene" (always: one English sentence describing a realistic photo of this beat for an AI image generator: place,
+objects, light, mood; no real or famous person, people only as silhouettes or from behind; no text or logos),
 {stat}
 Return ONLY JSON: {{"title": "2-5 word Hindi title", "hook_text": "max 6 Hindi words on the first frame: the hook as a
 teaser", "cover_text": "2-4 big Hindi words for the cover", "beats": [...], "caption": "one Hindi line ending in an open
@@ -97,7 +101,9 @@ SHAPE:
 LANGUAGE: casual spoken Hindi in Devanagari, like telling a friend at night. No gore, no religion, no real people.
 Per beat: "text" (narration), "image_query" (2-3 plain English words to search Wikimedia Commons for a moody real
 photo of the place or an object, e.g. "foggy mountain road", "old bus interior", "abandoned haveli": never people,
-faces or ghosts; vary them so every beat gets a different photo), "scare" (true on one beat only).
+faces or ghosts; vary them so every beat gets a different photo), "scene" (one English sentence describing a
+dark, realistic photo of this beat's moment for an AI image generator: place, objects, light; people only as
+silhouettes or from behind, never faces, gore or ghosts; no text), "scare" (true on one beat only).
 Return ONLY JSON: {{"title": "2-5 word Hindi title", "hook_text": "max 6 Hindi words on the first frame",
 "cover_text": "2-4 big Hindi words for the cover", "setting": "one English line: the setting and idea",
 "beats": [...], "caption": "one Hindi line ending in an open question; never ask for likes, shares, follows or
@@ -223,40 +229,26 @@ def relevant(photo: dict, words: list[str]) -> bool:
     return hits >= min(len(keys), 2)
 
 
-def pixabay(query: str, video: bool) -> list[dict]:
-    """Free Pixabay stock for a search (needs PIXABAY_API_KEY; [] without it): HD video clips of at least 4 s,
-    vertical ones first (a landscape clip is centre-cropped), or vertical photos. We credit the creator."""
-    key = os.getenv("PIXABAY_API_KEY")
-    if not (key and query):
-        return []
-    try:
-        r = requests.get(f"https://pixabay.com/api/{'videos/' if video else ''}", headers=UA, timeout=30,
-                         params={"key": key, "q": query[:100], "per_page": 10, "safesearch": "true",
-                                 **({} if video else {"image_type": "photo", "orientation": "vertical"})})
-        r.raise_for_status()
-        hits = r.json().get("hits", [])
-    except (requests.RequestException, ValueError) as e:
-        log.warning("pixabay %r failed: %s", query, str(e)[:120])
-        return []
-    out = []
-    for h in hits:
-        credit = f"{h.get('user') or 'Pixabay'} (Pixabay)"
-        if video:
-            files = [f for f in (h.get("videos") or {}).values() if f.get("url") and min(f.get("width") or 0, f.get("height") or 0) >= 1080]
-            if files and (h.get("duration") or 0) >= 4:
-                f = min(files, key=lambda f: f["width"] * f["height"])  # the smallest HD file: enough for 1080x1920
-                out.append({"url": f["url"], "w": f["width"], "h": f["height"], "video": True, "desc": query,
-                            "credit": credit, "file": f"pixabay-v{h['id']}"})
-        elif h.get("largeImageURL"):
-            out.append({"url": h["largeImageURL"], "w": h.get("imageWidth") or 720, "h": h.get("imageHeight") or 1280,
-                        "desc": h.get("tags") or query, "credit": credit, "file": f"pixabay-p{h['id']}"})
-    return sorted(out, key=lambda x: x["h"] <= x["w"])  # vertical first
+AI_STYLE = {"horror": "cinematic night photo, dark and eerie, mist, film grain, realistic",
+            "money": "cinematic photo, realistic, dramatic light, shallow depth of field",
+            "story": "realistic documentary photo, natural light"}
 
 
-def illustrate(beats: list[dict], photos: list[dict], topic: str = "", stock_first: bool = False) -> None:
+def ai_image(scene: str, fmt: str) -> list[dict]:
+    """A free AI picture of the beat's scene (Pollinations, no key): the URL is the picture, drawn when build
+    downloads it. The free tier returns 576x1024 with a small mark; a token could lift both if we ever have one."""
+    if not scene:
+        return []
+    prompt = f"{scene}, {AI_STYLE[fmt]}, vertical 9:16, no text, no logos, no famous people"
+    seed = zlib.crc32(prompt.encode()) % 1_000_000
+    return [{"url": f"https://image.pollinations.ai/prompt/{quote(prompt)}?width=1080&height=1920&nologo=true&seed={seed}",
+             "w": 1080, "h": 1920, "desc": scene[:120], "credit": "AI-generated (Pollinations)", "file": f"ai-{seed}"}]
+
+
+def illustrate(beats: list[dict], photos: list[dict], topic: str = "", fmt: str = "story") -> None:
     """Give every beat its own picture. After the beat's chosen article photo:
-    true stories look for the real thing first (Commons photos of the beat, then of the topic), then Pixabay stock;
-    stock_first (horror, money): a Pixabay video clip for the beat, else a Pixabay photo, then Commons.
+    true stories look for the real thing first (Commons photos of the beat, then of the topic), then an AI picture;
+    horror and money get an AI picture of the beat's scene first, Commons only if that's missing.
     Then an unused article photo; only then the nearest picture again."""
     used: set[str] = set()
     pool: list[dict] = []  # Commons results for the topic, fetched once
@@ -271,9 +263,9 @@ def illustrate(beats: list[dict], photos: list[dict], topic: str = "", stock_fir
         i = b.pop("image", None)
         q = b.get("image_query") or ""
         pick = photos[i] if isinstance(i, int) and 0 <= i < len(photos) and photos[i]["file"] not in used else None
-        stock = [lambda: pixabay(q, True), lambda: pixabay(q, False)]
+        stock = [lambda: ai_image(b.get("scene") or q, fmt)]
         wiki = [lambda: commons(q) if q else [], topic_photos]  # the beat's own search, then the topic
-        for find in stock + wiki if stock_first else wiki + stock:
+        for find in wiki + stock if fmt == "story" else stock + wiki:
             if pick:
                 break
             pick = fresh(find())
@@ -371,7 +363,7 @@ def true_story(fmt: str, recent: list[dict], playbook: str) -> dict:
     if fmt != "money":
         for b in s["beats"]:
             b["stat"] = ""
-    illustrate(s["beats"], art["photos"], art["title"], stock_first=fmt == "money")
+    illustrate(s["beats"], art["photos"], art["title"], fmt)
     s["topic"] = art["title"]
     s["source"] = f"https://en.wikipedia.org/wiki/{art['title'].replace(' ', '_')}"
     return s
@@ -388,7 +380,7 @@ def horror(recent: list[dict], playbook: str) -> dict:
 
     s = _ask(HORROR.format(recent="; ".join(done) or "none", today=f"{dt.date.today():%d %B %Y}", playbook=playbook,
                            hooks=hooks("horror")), check, temperature=0.95)
-    illustrate(s["beats"], [], stock_first=True)
+    illustrate(s["beats"], [], fmt="horror")
     return s
 
 
