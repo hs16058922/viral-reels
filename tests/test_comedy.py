@@ -12,6 +12,22 @@ PHOTO = lambda n: {"file": f"File:{n}.jpg", "url": f"https://x/{n}.jpg", "w": 16
 
 
 class TestFormats(unittest.TestCase):
+    def test_maps_and_logos_are_not_photos(self):
+        bad = ["File:India relief location map.jpg", "File:Flag of India.png", "File:Tata logo.jpg", "File:Maps of Asia.jpg"]
+        self.assertTrue(all(formats.NOT_A_PHOTO.search(t) for t in bad))
+        self.assertFalse(any(formats.NOT_A_PHOTO.search(t) for t in ["File:Roopkund Lake.jpg", "File:Mapusa market.jpg"]))
+
+    def test_every_prompt_gets_hook_openings(self):
+        self.assertEqual(sum(len(formats.HOOKS[k]) for k in ("instant", "tips", "beginners", "storytelling")), 80)
+        self.assertEqual(set(formats.POOLS), set(formats.FORMATS))
+        story = formats.TRUE_STORY.format(label="x", title="x", text="x", today="x", images="x", playbook="",
+                                          stat="", hooks=formats.hooks("money"), payoff=formats.FORMATS["money"]["payoff"])
+        horror = formats.HORROR.format(recent="none", today="x", playbook="", hooks=formats.hooks("horror"))
+        quiz = formats.QUIZ.format(recent="none", playbook="", hooks=formats.hooks("quiz"))
+        for prompt in (story, horror, quiz):
+            self.assertIn(prompt.count("\n  - "), (4, 6))
+        self.assertIn("save and send to a friend", story)
+
     def test_format_is_random_but_never_twice_in_a_row(self):
         recent = [{"series": "mummy_logic"}, {"series": "horror"}, {"series": "dadi_verdict"}]
         with mock.patch("automation.comedy.learn.series_weights", return_value={}):
@@ -61,31 +77,32 @@ class TestFormats(unittest.TestCase):
         self.assertEqual([p["file"] for p in got], ["File:Old bus interior.jpg"])
         self.assertIn("old bus foggy filemime", api.call_args_list[1].kwargs["gsrsearch"])
 
-    def test_pexels_gives_vertical_hd_clips_and_9x16_photos_and_nothing_without_a_key(self):
-        vids = {"videos": [
-            {"id": 1, "duration": 12, "user": {"name": "Asha"}, "video_files": [
-                {"file_type": "video/mp4", "width": 1080, "height": 1920, "link": "https://v/1-hd.mp4"},
-                {"file_type": "video/mp4", "width": 2160, "height": 3840, "link": "https://v/1-4k.mp4"},
-                {"file_type": "video/mp4", "width": 540, "height": 960, "link": "https://v/1-sd.mp4"}]},
-            {"id": 2, "duration": 2, "user": {}, "video_files": [  # too short
-                {"file_type": "video/mp4", "width": 1080, "height": 1920, "link": "https://v/2.mp4"}]},
-            {"id": 3, "duration": 9, "user": {}, "video_files": [  # landscape only
-                {"file_type": "video/mp4", "width": 1920, "height": 1080, "link": "https://v/3.mp4"}]}]}
-        photos = {"photos": [{"id": 7, "alt": "foggy road", "photographer": "Ravi",
-                              "src": {"original": "https://p/7.jpeg"}}]}
+    def test_pixabay_gives_hd_clips_vertical_first_and_photos_and_nothing_without_a_key(self):
+        vids = {"hits": [
+            {"id": 1, "duration": 12, "user": "Asha", "videos": {  # landscape
+                "large": {"url": "https://v/1-4k.mp4", "width": 3840, "height": 2160},
+                "medium": {"url": "https://v/1-hd.mp4", "width": 1920, "height": 1080},
+                "small": {"url": "https://v/1-sd.mp4", "width": 1280, "height": 720}}},
+            {"id": 2, "duration": 2, "user": "x", "videos": {  # too short
+                "medium": {"url": "https://v/2.mp4", "width": 1080, "height": 1920}}},
+            {"id": 3, "duration": 9, "user": "Ravi", "videos": {  # vertical
+                "large": {"url": "", "width": 0, "height": 0},
+                "medium": {"url": "https://v/3.mp4", "width": 1080, "height": 1920}}}]}
+        photos = {"hits": [{"id": 7, "tags": "fog, road", "user": "Ravi", "largeImageURL": "https://p/7.jpg",
+                            "imageWidth": 3000, "imageHeight": 4500}]}
         reply = lambda data: mock.Mock(json=mock.Mock(return_value=data), raise_for_status=mock.Mock())  # noqa: E731
-        with mock.patch.dict("os.environ", {"PEXELS_API_KEY": "k"}), \
+        with mock.patch.dict("os.environ", {"PIXABAY_API_KEY": "k"}), \
                 mock.patch.object(formats.requests, "get", side_effect=[reply(vids), reply(photos)]) as get:
-            clips, stills = formats.pexels("foggy road", True), formats.pexels("foggy road", False)
-        self.assertEqual([(c["url"], c["video"], c["credit"]) for c in clips], [("https://v/1-hd.mp4", True, "Asha (Pexels)")])
-        self.assertEqual(stills[0]["url"], "https://p/7.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=1080&h=1920")
-        self.assertEqual(get.call_args_list[0].kwargs["params"]["orientation"], "portrait")
-        with mock.patch.dict("os.environ", {"PEXELS_API_KEY": ""}):
-            self.assertEqual(formats.pexels("foggy road", True), [])
+            clips, stills = formats.pixabay("foggy road", True), formats.pixabay("foggy road", False)
+        self.assertEqual([(c["url"], c["credit"]) for c in clips], [("https://v/3.mp4", "Ravi (Pixabay)"), ("https://v/1-hd.mp4", "Asha (Pixabay)")])
+        self.assertEqual((stills[0]["url"], stills[0]["file"]), ("https://p/7.jpg", "pixabay-p7"))
+        self.assertEqual(get.call_args_list[1].kwargs["params"]["orientation"], "vertical")
+        with mock.patch.dict("os.environ", {"PIXABAY_API_KEY": ""}):
+            self.assertEqual(formats.pixabay("foggy road", True), [])
 
     def test_horror_and_money_take_stock_clips_first_true_stories_take_the_real_place_first(self):
         clip, real = {**PHOTO("clip"), "video": True}, PHOTO("Roopkund lake")
-        with mock.patch.object(formats, "pexels", side_effect=lambda q, video: [clip] if video else []), \
+        with mock.patch.object(formats, "pixabay", side_effect=lambda q, video: [clip] if video else []), \
                 mock.patch.object(formats, "commons", return_value=[real]):
             horror, story = [{"text": "x", "image_query": "foggy road"}], [{"text": "x", "image_query": "lake"}]
             formats.illustrate(horror, [], stock_first=True)
@@ -103,6 +120,17 @@ class TestFormats(unittest.TestCase):
 
 
 class TestBuild(unittest.TestCase):
+    def test_a_failed_picture_download_borrows_the_nearest_photo(self):
+        beats = [{"t": 0, "photo": {"file": "a"}}, {"t": 2, "photo": {"file": "b"}}, {"t": 4}]
+
+        def fake(b, p, *_):
+            if p["file"] == "b":
+                raise build.requests.HTTPError("429")
+            b.update({"img": "run/img0.jpg", "bg": "", "fill": True})
+        with mock.patch.object(build, "_picture", side_effect=fake):
+            build.photos(beats, 6.0, None, "run")
+        self.assertEqual([b.get("img") for b in beats], ["run/img0.jpg", "run/img0.jpg", None])
+
     def test_quiz_becomes_question_answer_pairs_with_thinking_time(self):
         q = {"q": "सवाल?", "options": ["अ", "ब", "स"], "answer": 2, "why": "क्योंकि"}
         beats = build.spoken({"format": "quiz", "intro": "चलो", "questions": [q, q, q]})

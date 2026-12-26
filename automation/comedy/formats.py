@@ -20,18 +20,34 @@ from automation import llm
 log = logging.getLogger("viral_reels.comedy.formats")
 UA = {"User-Agent": "viral-reels-bot/1.0 (automated reel builder; github.com/hs16058922/viral-reels)"}
 EMOJI = re.compile(r"[\U0001F000-\U0001FAFF☀-➿]")
+NOT_A_PHOTO = re.compile(r"\bmaps?\b|locator|location|\bflag\b|logo|coat of arms|emblem|diagram|chart|graph|signature|seal of", re.I)
 FREE = re.compile(r"^(public domain|pd|cc0|cc by(-sa)?( \d\.\d)?)", re.I)
 
 FORMATS = {
     "story": {"label": "सच्ची कहानी", "tags": ["#sachchikahani", "#rahasya", "#mystery", "#hindistory", "#facts"],
               "brief": "strange true events, unsolved mysteries, bizarre history, incredible survival stories and "
-                       "mysterious places; mix India and the world"},
+                       "mysterious places; mix India and the world",
+              "payoff": "The last beat is the payoff: the twist, the unanswered question, or the number nobody expects."},
     "money": {"label": "पैसे का खेल", "tags": ["#business", "#businessstory", "#paisa", "#startup", "#hindi"],
               "brief": "business stories Indians love: how a famous company rose or crashed, big scams, brand "
-                       "rivalries, surprising money facts; Indian companies and people preferred"},
+                       "rivalries, surprising money facts; Indian companies and people preferred",
+              "payoff": "The last beat is the lesson a viewer can use with their own money, taken from the story: "
+                        "the kind of line people save and send to a friend."},
     "horror": {"label": "डरावनी कहानी", "tags": ["#horrorstory", "#bhoot", "#darrkikahani", "#hindihorror", "#scary"]},
     "quiz": {"label": "दिमाग़ लगाओ", "tags": ["#paheli", "#quiz", "#riddles", "#dimaag", "#brainteaser"]},
 }
+
+# Openings that stop the scroll: all 80 hook templates from the carousel in research_notes/ig_ideas, plus our own
+# for horror and quiz. Each script sees 6 drawn at random from its format's pools and picks the best fit.
+HOOKS = json.load(open(os.path.join(os.path.dirname(__file__), "hooks.json"), encoding="utf-8"))
+POOLS = {"story": ("instant", "storytelling"), "money": ("instant", "tips", "beginners", "storytelling"),
+         "horror": ("horror", "instant", "storytelling"), "quiz": ("quiz",)}
+
+
+def hooks(fmt: str) -> str:
+    pool = [h for k in POOLS[fmt] for h in HOOKS[k]]
+    return "\n".join(f"  - {h}" for h in random.sample(pool, min(6, len(pool))))
+
 
 TOPICS = """Suggest 12 English Wikipedia article titles for a Hindi Instagram Reels channel. Theme: {brief}.
 Each must be a real, existing English Wikipedia article with a gripping story an Indian viewer would stop scrolling
@@ -48,9 +64,10 @@ TODAY: {today}.
 {playbook}
 SHAPE:
 - Beat 1 is the hook: the single most shocking fact or question, said in the first 3 seconds. No greeting, no
-  "दोस्तों", no "आज हम बात करेंगे".
+  "दोस्तों", no "आज हम बात करेंगे". Shape it like the best fit of these openings, said in Hindi about this story ("I/my" becomes the story's person):
+{hooks}
 - Then the story in order, each beat raising the stakes. Every beat must make the viewer want the next one.
-- The last beat is the payoff: the twist, the unanswered question, or the number nobody expects.
+- {payoff}
 7-9 beats, 100-130 words in total, each beat 18 words at most.
 LANGUAGE: spoken Hindi as a sharp YouTuber narrates: casual Hinglish in Devanagari, English words where people use
 them. Never formal or literary Hindi. Numbers written in digits, exactly as in the source.
@@ -71,7 +88,9 @@ a hostel, an old haveli, a night train, a hill station). Not these settings/idea
 TODAY: {today}.
 {playbook}
 SHAPE:
-- Beat 1 is the hook: the creepiest moment teased in the first 3 seconds. No greeting.
+- Beat 1 is the hook: the creepiest moment teased in the first 3 seconds. No greeting. Shape it like the best fit of
+  these openings, said in Hindi:
+{hooks}
 - Build dread slowly with small concrete details (a sound, a smell, a door that was closed).
 - One beat is the scare ("scare": true), then the final beat is a twist that makes the viewer replay it.
 8-10 beats, 110-140 words in total, each beat 18 words at most.
@@ -89,6 +108,8 @@ Question 1 easy, question 2 medium, question 3 hard (most people get it wrong). 
 puzzle, a maths trick, an odd one out, a "what comes next" sequence. Every question has exactly ONE correct answer
 that anyone can check; no trivia that can go out of date. Family-friendly: no smoking, alcohol, drugs, weapons
 or violence in questions or answers. Not these (already done): {recent}.
+The intro and hook_text open like one of these, said in Hindi:
+{hooks}
 {playbook}
 Hindi in Devanagari, casual and clear; each question 20 words at most, each option 4 words at most.
 Return ONLY JSON: {{"title": "2-5 word Hindi title", "hook_text": "max 6 Hindi words on the first frame (a challenge,
@@ -147,7 +168,8 @@ def _photos(pages: dict) -> list[dict]:
         ii = (pg.get("imageinfo") or [{}])[0]
         meta = ii.get("extmetadata", {})
         lic = meta.get("LicenseShortName", {}).get("value", "")
-        if ii.get("mime") not in ("image/jpeg", "image/png") or (ii.get("width") or 0) < 700 or not FREE.match(lic):
+        if ii.get("mime") not in ("image/jpeg", "image/png") or (ii.get("width") or 0) < 700 or not FREE.match(lic) \
+                or NOT_A_PHOTO.search(pg["title"]):
             continue
         strip = lambda k: " ".join(html.unescape(re.sub("<[^>]+>", " ", meta.get(k, {}).get("value", ""))).split())  # noqa: E731
         out.append({"url": ii.get("thumburl") or ii["url"], "w": ii["width"], "h": ii["height"],
@@ -201,40 +223,40 @@ def relevant(photo: dict, words: list[str]) -> bool:
     return hits >= min(len(keys), 2)
 
 
-def pexels(query: str, video: bool) -> list[dict]:
-    """Free Pexels stock for a search (needs PEXELS_API_KEY; [] without it): vertical video clips (HD, at least
-    4 s) or photos cropped to 9:16. No credit is required; we still credit the creator."""
-    key = os.getenv("PEXELS_API_KEY")
+def pixabay(query: str, video: bool) -> list[dict]:
+    """Free Pixabay stock for a search (needs PIXABAY_API_KEY; [] without it): HD video clips of at least 4 s,
+    vertical ones first (a landscape clip is centre-cropped), or vertical photos. We credit the creator."""
+    key = os.getenv("PIXABAY_API_KEY")
     if not (key and query):
         return []
     try:
-        r = requests.get(f"https://api.pexels.com/{'videos/search' if video else 'v1/search'}",
-                         headers={"Authorization": key}, timeout=30,
-                         params={"query": query, "orientation": "portrait", "per_page": 8, "size": "medium"})
+        r = requests.get(f"https://pixabay.com/api/{'videos/' if video else ''}", headers=UA, timeout=30,
+                         params={"key": key, "q": query[:100], "per_page": 10, "safesearch": "true",
+                                 **({} if video else {"image_type": "photo", "orientation": "vertical"})})
         r.raise_for_status()
-        data = r.json()
+        hits = r.json().get("hits", [])
     except (requests.RequestException, ValueError) as e:
-        log.warning("pexels %r failed: %s", query, str(e)[:120])
+        log.warning("pixabay %r failed: %s", query, str(e)[:120])
         return []
     out = []
-    for v in data.get("videos", []) if video else []:
-        files = [f for f in v.get("video_files", []) if f.get("file_type") == "video/mp4"
-                 and (f.get("height") or 0) >= 1280 and (f.get("height") or 0) > (f.get("width") or 0)]
-        if files and (v.get("duration") or 0) >= 4:
-            f = min(files, key=lambda f: abs(f["height"] - 1920))
-            out.append({"url": f["link"], "w": f["width"], "h": f["height"], "video": True, "desc": query,
-                        "credit": f"{(v.get('user') or {}).get('name') or 'Pexels'} (Pexels)", "file": f"pexels-v{v['id']}"})
-    for ph in [] if video else data.get("photos", []):
-        out.append({"url": f"{ph['src']['original']}?auto=compress&cs=tinysrgb&fit=crop&w=1080&h=1920", "w": 1080,
-                    "h": 1920, "desc": ph.get("alt") or query, "credit": f"{ph.get('photographer') or 'Pexels'} (Pexels)",
-                    "file": f"pexels-p{ph['id']}"})
-    return out
+    for h in hits:
+        credit = f"{h.get('user') or 'Pixabay'} (Pixabay)"
+        if video:
+            files = [f for f in (h.get("videos") or {}).values() if f.get("url") and min(f.get("width") or 0, f.get("height") or 0) >= 1080]
+            if files and (h.get("duration") or 0) >= 4:
+                f = min(files, key=lambda f: f["width"] * f["height"])  # the smallest HD file: enough for 1080x1920
+                out.append({"url": f["url"], "w": f["width"], "h": f["height"], "video": True, "desc": query,
+                            "credit": credit, "file": f"pixabay-v{h['id']}"})
+        elif h.get("largeImageURL"):
+            out.append({"url": h["largeImageURL"], "w": h.get("imageWidth") or 720, "h": h.get("imageHeight") or 1280,
+                        "desc": h.get("tags") or query, "credit": credit, "file": f"pixabay-p{h['id']}"})
+    return sorted(out, key=lambda x: x["h"] <= x["w"])  # vertical first
 
 
 def illustrate(beats: list[dict], photos: list[dict], topic: str = "", stock_first: bool = False) -> None:
     """Give every beat its own picture. After the beat's chosen article photo:
-    true stories look for the real thing first (Commons photos of the topic, then of the beat), then Pexels stock;
-    stock_first (horror, money): a Pexels video clip for the beat, else a Pexels photo, then Commons.
+    true stories look for the real thing first (Commons photos of the beat, then of the topic), then Pixabay stock;
+    stock_first (horror, money): a Pixabay video clip for the beat, else a Pixabay photo, then Commons.
     Then an unused article photo; only then the nearest picture again."""
     used: set[str] = set()
     pool: list[dict] = []  # Commons results for the topic, fetched once
@@ -249,8 +271,8 @@ def illustrate(beats: list[dict], photos: list[dict], topic: str = "", stock_fir
         i = b.pop("image", None)
         q = b.get("image_query") or ""
         pick = photos[i] if isinstance(i, int) and 0 <= i < len(photos) and photos[i]["file"] not in used else None
-        stock = [lambda: pexels(q, True), lambda: pexels(q, False)]
-        wiki = [topic_photos, lambda: commons(q) if q else []]
+        stock = [lambda: pixabay(q, True), lambda: pixabay(q, False)]
+        wiki = [lambda: commons(q) if q else [], topic_photos]  # the beat's own search, then the topic
         for find in stock + wiki if stock_first else wiki + stock:
             if pick:
                 break
@@ -344,7 +366,8 @@ def true_story(fmt: str, recent: list[dict], playbook: str) -> dict:
 
     s = _ask(TRUE_STORY.format(label=FORMATS[fmt]["label"], title=art["title"], text=source, today=f"{dt.date.today():%d %B %Y}",
                                images="\n".join(f"{i}: {p['desc']}" for i, p in enumerate(art["photos"])) or "(none)",
-                               playbook=playbook, stat=STAT if fmt == "money" else '"stat": ""'), check, temperature=0.8)
+                               playbook=playbook, stat=STAT if fmt == "money" else '"stat": ""',
+                               hooks=hooks(fmt), payoff=FORMATS[fmt]["payoff"]), check, temperature=0.8)
     if fmt != "money":
         for b in s["beats"]:
             b["stat"] = ""
@@ -363,8 +386,8 @@ def horror(recent: list[dict], playbook: str) -> dict:
             raise ValueError("every beat needs an image_query")
         return {**finish(d, "horror"), "beats": beats, "topic": _clip(d.get("setting"), 160)}
 
-    s = _ask(HORROR.format(recent="; ".join(done) or "none", today=f"{dt.date.today():%d %B %Y}", playbook=playbook),
-             check, temperature=0.95)
+    s = _ask(HORROR.format(recent="; ".join(done) or "none", today=f"{dt.date.today():%d %B %Y}", playbook=playbook,
+                           hooks=hooks("horror")), check, temperature=0.95)
     illustrate(s["beats"], [], stock_first=True)
     return s
 
@@ -398,7 +421,7 @@ def quiz(recent: list[dict], playbook: str) -> dict:
         return {**finish(d, "quiz"), "intro": _clip(d.get("intro") or d.get("hook_text"), 120), "questions": qs,
                 "topic": " | ".join(q["q"][:40] for q in qs)}
 
-    return _ask(QUIZ.format(recent="; ".join(done) or "none", playbook=playbook), check, temperature=0.9)
+    return _ask(QUIZ.format(recent="; ".join(done) or "none", playbook=playbook, hooks=hooks("quiz")), check, temperature=0.9)
 
 
 def write(recent: list[dict]) -> dict:

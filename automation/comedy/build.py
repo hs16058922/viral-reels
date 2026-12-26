@@ -118,31 +118,46 @@ def photos(beats: list[dict], total: float, pub: Path, rel: str) -> None:
     (+ the crossfade), cropped and silenced; a tall photo fills the frame; a wide one sits sharp in the middle
     over a blurred, darkened copy of itself. A photo used by several beats is fetched once."""
     done: dict[str, dict] = {}
+    failed = []
     for i, b in enumerate(beats):
         p = b.pop("photo", None)
         if not p:
             continue
-        k = len(done)
-        if p.get("video"):
-            seconds = (beats[i + 1]["t"] if i + 1 < len(beats) else total) - b["t"] + 0.4
-            raw = pub / f"src{k}.mp4"
-            raw.write_bytes(download(p["url"]))
-            _ffmpeg("-stream_loop", "-1", "-i", str(raw), "-t", f"{seconds:.2f}", "-vf", f"{COVER},fps={FPS}", "-an",
-                    "-c:v", "libx264", "-preset", "veryfast", "-crf", "22", "-pix_fmt", "yuv420p", str(pub / f"vid{k}.mp4"))
-            raw.unlink()
-            done[f"{p['file']}#{i}"] = {"video": f"{rel}/vid{k}.mp4", "img": "", "bg": "", "fill": True}
-            b.update(done[f"{p['file']}#{i}"])
-            continue
-        if p["file"] not in done:
-            raw = pub / f"src{k}"
-            raw.write_bytes(download(p["url"]))
-            fill = p["h"] / p["w"] >= 1.2
-            _ffmpeg("-i", str(raw), "-vf", COVER if fill else "scale=1080:-2", "-q:v", "3", str(pub / f"img{k}.jpg"))
-            if not fill:
-                _ffmpeg("-i", str(raw), "-vf", f"{COVER},gblur=sigma=40,eq=brightness=-0.18", "-q:v", "4", str(pub / f"bg{k}.jpg"))
-            raw.unlink()
-            done[p["file"]] = {"img": f"{rel}/img{k}.jpg", "bg": "" if fill else f"{rel}/bg{k}.jpg", "fill": fill}
-        b.update(done[p["file"]])
+        try:
+            _picture(b, p, i, beats, total, pub, rel, done)
+        except requests.RequestException as e:  # one throttled download must not throw away the narration
+            log.warning("beat %d: picture failed (%s); reusing a neighbour's", i, str(e)[:100])
+            failed.append(i)
+    ok = [j for j, b in enumerate(beats) if b.get("img") or b.get("video")]
+    for i in failed:
+        if not ok:
+            raise ValueError("no picture could be downloaded")
+        j = min(ok, key=lambda j: (bool(beats[j].get("video")), abs(j - i)))  # a photo fits any length; a clip doesn't
+        beats[i].update({k: beats[j][k] for k in ("video", "img", "bg", "fill") if k in beats[j]})
+
+
+def _picture(b: dict, p: dict, i: int, beats: list[dict], total: float, pub: Path, rel: str, done: dict) -> None:
+    k = len(done)
+    if p.get("video"):
+        seconds = (beats[i + 1]["t"] if i + 1 < len(beats) else total) - b["t"] + 0.4
+        raw = pub / f"src{k}.mp4"
+        raw.write_bytes(download(p["url"]))
+        _ffmpeg("-stream_loop", "-1", "-i", str(raw), "-t", f"{seconds:.2f}", "-vf", f"{COVER},fps={FPS}", "-an",
+                "-c:v", "libx264", "-preset", "veryfast", "-crf", "22", "-pix_fmt", "yuv420p", str(pub / f"vid{k}.mp4"))
+        raw.unlink()
+        done[f"{p['file']}#{i}"] = {"video": f"{rel}/vid{k}.mp4", "img": "", "bg": "", "fill": True}
+        b.update(done[f"{p['file']}#{i}"])
+        return
+    if p["file"] not in done:
+        raw = pub / f"src{k}"
+        raw.write_bytes(download(p["url"]))
+        fill = p["h"] / p["w"] >= 1.2
+        _ffmpeg("-i", str(raw), "-vf", COVER if fill else "scale=1080:-2", "-q:v", "3", str(pub / f"img{k}.jpg"))
+        if not fill:
+            _ffmpeg("-i", str(raw), "-vf", f"{COVER},gblur=sigma=40,eq=brightness=-0.18", "-q:v", "4", str(pub / f"bg{k}.jpg"))
+        raw.unlink()
+        done[p["file"]] = {"img": f"{rel}/img{k}.jpg", "bg": "" if fill else f"{rel}/bg{k}.jpg", "fill": fill}
+    b.update(done[p["file"]])
 
 
 def props(s: dict, beats: list[dict], total: float, audio_rel: str) -> dict:
