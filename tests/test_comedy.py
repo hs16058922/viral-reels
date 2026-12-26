@@ -100,6 +100,11 @@ class TestFormats(unittest.TestCase):
         self.assertTrue(a[0]["url"].startswith("https://image.pollinations.ai/prompt/old%20bus%20on%20a%20foggy%20road%2C%20cinematic%20night"))
         self.assertEqual(build.download(a[0]["url"]), b"jpg")  # build takes the drawn picture, no second request
         self.assertEqual(formats.ai_image("", "money"), [])
+        with mock.patch.dict("os.environ", {"POLLINATIONS_KEY": "sk_test"}), mock.patch.object(formats, "_ai_fails", 0), \
+                mock.patch.object(formats.requests, "get", return_value=ok) as get:
+            keyed = formats.ai_image("a dark well", "horror")
+        self.assertTrue(keyed[0]["url"].startswith("https://gen.pollinations.ai/image/a%20dark%20well"))
+        self.assertEqual(get.call_args.kwargs["headers"]["Authorization"], "Bearer sk_test")
 
     def test_horror_and_money_take_stock_clips_first_true_stories_take_the_real_place_first(self):
         clip, real = {**PHOTO("clip"), "video": True}, PHOTO("Roopkund lake")

@@ -254,10 +254,14 @@ def ai_image(scene: str, fmt: str) -> list[dict]:
         return []
     prompt = f"{scene}, {AI_STYLE[fmt]}, vertical 9:16, no text, no logos, no famous people"
     seed = zlib.crc32(prompt.encode()) % 1_000_000
-    url = f"https://image.pollinations.ai/prompt/{quote(prompt)}?width=1080&height=1920&nologo=true&seed={seed}"
+    size = f"width=1080&height=1920&nologo=true&seed={seed}"
+    if key := os.getenv("POLLINATIONS_KEY"):  # a free account (enter.pollinations.ai): reliable, full size, no mark
+        url, headers = f"https://gen.pollinations.ai/image/{quote(prompt)}?model=flux&{size}", {**UA, "Authorization": f"Bearer {key}"}
+    else:
+        url, headers = f"https://image.pollinations.ai/prompt/{quote(prompt)}?{size}", UA
     for i in range(3):
         try:
-            r = requests.get(url, headers=UA, timeout=120)
+            r = requests.get(url, headers=headers, timeout=120)
             if r.status_code in (429, 503) and i < 2:
                 time.sleep(12 * (i + 1))
                 continue
