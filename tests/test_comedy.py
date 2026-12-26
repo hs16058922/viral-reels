@@ -53,7 +53,8 @@ class TestFormats(unittest.TestCase):
     def test_every_beat_gets_a_photo_and_photos_are_not_repeated_while_others_remain(self):
         photos = [PHOTO("a"), PHOTO("b")]
         beats = [{"text": "1", "image": 1}, {"text": "2", "image": 1}, {"text": "3", "image_query": "fort"}, {"text": "4"}]
-        with mock.patch.object(formats, "commons", return_value=[PHOTO("c")]):
+        with mock.patch.object(formats, "commons", return_value=[PHOTO("c")]), \
+                mock.patch.object(formats, "ai_image", return_value=[]):  # no AI picture: the beat's search is the last resort
             formats.illustrate(beats, photos)
         self.assertEqual([b["photo"]["file"][5] for b in beats], ["b", "a", "c", "c"])
         beats = [{"text": "1", "image": 0}, {"text": "2", "image": 0}]  # out of article photos: search the topic
@@ -61,6 +62,11 @@ class TestFormats(unittest.TestCase):
             formats.illustrate(beats, [PHOTO("a")], "Roopkund")
         self.assertEqual([b["photo"]["file"] for b in beats], ["File:a.jpg", "File:lake.jpg"])
         search.assert_called_once_with("Roopkund", 12)
+        beats = [{"text": "1", "image_query": "Indian girl", "scene": "a little girl in old Delhi"}]
+        with mock.patch.object(formats, "commons", return_value=[PHOTO("Trinidad 1914")]), \
+                mock.patch.object(formats, "ai_image", return_value=[PHOTO("ai")]):
+            formats.illustrate(beats, [])  # the loose search comes after the AI picture
+        self.assertEqual(beats[0]["photo"]["file"], "File:ai.jpg")
         with self.assertRaises(ValueError):
             formats.illustrate([{"text": "x"}], [])
 

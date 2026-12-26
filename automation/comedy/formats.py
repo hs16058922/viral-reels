@@ -270,8 +270,9 @@ def ai_image(scene: str, fmt: str) -> list[dict]:
 
 def illustrate(beats: list[dict], photos: list[dict], topic: str = "", fmt: str = "story") -> None:
     """Give every beat its own picture. After the beat's chosen article photo:
-    true stories look for the real thing first (Commons photos of the beat, then of the topic), then an AI picture;
-    horror and money get an AI picture of the beat's scene first, Commons only if that's missing.
+    true stories take real photos of the topic first, then an AI picture of the beat's scene; horror and money
+    the AI picture first. A loose Commons search for the beat is the last resort (it finds 1914 Trinidad for
+    "Indian girl").
     Then an unused article photo; only then the nearest picture again."""
     used: set[str] = set()
     pool: list[dict] = []  # Commons results for the topic, fetched once
@@ -287,8 +288,8 @@ def illustrate(beats: list[dict], photos: list[dict], topic: str = "", fmt: str 
         q = b.get("image_query") or ""
         pick = photos[i] if isinstance(i, int) and 0 <= i < len(photos) and photos[i]["file"] not in used else None
         stock = [lambda: ai_image(b.get("scene") or q, fmt)]
-        wiki = [lambda: commons(q) if q else [], topic_photos]  # the beat's own search, then the topic
-        for find in wiki + stock if fmt == "story" else stock + wiki:
+        order = [topic_photos] + stock if fmt == "story" else stock + [topic_photos]
+        for find in order + [lambda: commons(q) if q else []]:
             if pick:
                 break
             pick = fresh(find())
