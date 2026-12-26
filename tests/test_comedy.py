@@ -56,7 +56,12 @@ class TestFormats(unittest.TestCase):
         with mock.patch.object(formats, "commons", return_value=[PHOTO("c")]), \
                 mock.patch.object(formats, "ai_image", return_value=[]):  # no AI picture: the beat's search is the last resort
             formats.illustrate(beats, photos)
-        self.assertEqual([b["photo"]["file"][5] for b in beats], ["b", "a", "c", "c"])
+        self.assertEqual([b["photo"]["file"][5] for b in beats], ["b", "a", "c", "b"])  # no picture twice in a row
+        beats = [{"text": str(k), "image_query": "train"} for k in range(6)]  # searches find only 2 pictures
+        with mock.patch.object(formats, "commons", side_effect=[[PHOTO("x"), PHOTO("y")]] + [[]] * 5), \
+                mock.patch.object(formats, "ai_image", return_value=[]):
+            formats.illustrate(beats, [], fmt="horror")
+        self.assertEqual([b["photo"]["file"][5] for b in beats], ["x", "y", "x", "y", "x", "y"])  # never one for all
         beats = [{"text": "1", "image": 0}, {"text": "2", "image": 0}]  # out of article photos: search the topic
         with mock.patch.object(formats, "commons", return_value=[PHOTO("lake")]) as search:
             formats.illustrate(beats, [PHOTO("a")], "Roopkund")
@@ -80,10 +85,10 @@ class TestFormats(unittest.TestCase):
             "mime": "image/jpeg", "width": 1200, "height": 800, "url": p["url"],
             "extmetadata": {"LicenseShortName": {"value": "CC0"}, "ImageDescription": {"value": p["desc"]}}}]}
             for i, p in enumerate(ps)}}}
-        with mock.patch.object(formats, "_api", side_effect=[{}, pages([passbook, bus]), pages([passbook, bus])]) as api:
-            got = formats.commons("old bus foggy night")  # "old" doesn't count, so "old bus foggy" needs "foggy" too
+        with mock.patch.object(formats, "_api", side_effect=[{}, pages([passbook, bus])]) as api:
+            got = formats.commons("old bus foggy night")
         self.assertEqual([p["file"] for p in got], ["File:Old bus interior.jpg"])
-        self.assertIn("old bus filemime", api.call_args_list[2].kwargs["gsrsearch"])
+        self.assertIn("old bus foggy filemime", api.call_args_list[1].kwargs["gsrsearch"])
 
     def test_ai_image_is_drawn_up_front_and_a_refusal_gives_nothing(self):
         ok = mock.Mock(status_code=200, headers={"content-type": "image/jpeg"}, content=b"jpg", raise_for_status=mock.Mock())
@@ -125,6 +130,11 @@ class TestFormats(unittest.TestCase):
 
 
 class TestBuild(unittest.TestCase):
+    def test_a_repeated_picture_is_framed_as_a_new_shot(self):
+        beats = [{"t": i, "d": 0.5, "text": "x", "img": im} for i, im in enumerate(["a.jpg", "b.jpg", "a.jpg", "a.jpg"])]
+        p = build.props({"format": "horror", "label": "L", "hook_text": "H"}, beats, 5.0, "run/x/mix.wav")
+        self.assertEqual([x["shot"] for x in p["beats"]], [0, 0, 1, 2])
+
     def test_a_failed_picture_download_borrows_the_nearest_photo(self):
         beats = [{"t": 0, "photo": {"file": "a"}}, {"t": 2, "photo": {"file": "b"}}, {"t": 4}]
 
@@ -164,8 +174,26 @@ class TestVoice(unittest.TestCase):
         from automation.comedy import voice
         with mock.patch.dict("os.environ", {"GEMINI_API_KEY": "k"}), \
                 mock.patch.object(voice.requests, "post", side_effect=voice.requests.RequestException("quota")), \
-                mock.patch("pathlib.Path.read_bytes", return_value=b"RIFF"):
+                mock.patch("pathlib.Path.read_bytes", return_value=b"RIFF"), \
+                mock.patch.object(voice, "whisper_check", return_value=None):
             self.assertEqual(voice.verify([voice.Path("a.wav"), voice.Path("b.wav")], ["एक", "दो"]), [False, False])
+
+    def test_whisper_listens_when_gemini_cannot(self):
+        from automation.comedy import voice
+        with mock.patch.dict("os.environ", {"GEMINI_API_KEY": "k"}), \
+                mock.patch.object(voice.requests, "post", side_effect=voice.requests.RequestException("quota")), \
+                mock.patch("pathlib.Path.read_bytes", return_value=b"RIFF"), \
+                mock.patch.object(voice, "whisper_check", return_value=[True, False]):
+            self.assertEqual(voice.verify([voice.Path("a.wav"), voice.Path("b.wav")], ["एक", "दो"]), [True, False])
+
+    def test_whisper_match_rejects_garble_accepts_clean_speech_and_trusts_letter_runs(self):
+        from automation.comedy import voice  # real transcripts from the calibration
+        line = "1992 में एक आदमी ने भारत के हेल्थ और एजुकेशन बजट से भी बड़ा घोटाला किया"
+        self.assertFalse(voice.heard_right("तो अगर सब अद्रील, दुद्दी, और वादारा क्च्छाएदुव। वद्चाएद, वद", line))
+        self.assertTrue(voice.heard_right("उन्निस सौ बानवे में एक आद्मीने भारत के हेल्ठ और एजुकेशन बजट से भी बडा घोटाला किया", line))
+        self.assertTrue(voice.heard_right("जो पो मो औ मो जो जो औ सो", "इस सीरीज़ में अगला: ज, फ़, म, अ, म, ज, ज, अ, स, ओ, न"))
+        self.assertFalse(voice.heard_right("", line))
+        self.assertFalse(voice.heard_right("क्च्छाएदुव वद्चाएद", "वो है ही नहीं"))  # short words with vowel signs aren't letters
 
     def test_numbers_count_as_the_words_they_are_spoken_as(self):
         from automation.comedy import voice

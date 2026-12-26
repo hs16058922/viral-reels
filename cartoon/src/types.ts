@@ -16,6 +16,7 @@ export type Beat = {
   fill: boolean;
   stat: string; // big number on screen ("" for none)
   scare: boolean;
+  shot?: number; // how many earlier beats showed this picture: a repeat is framed as a different shot
   quiz?: Quiz;
 };
 

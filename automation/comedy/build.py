@@ -163,13 +163,15 @@ def _picture(b: dict, p: dict, i: int, beats: list[dict], total: float, pub: Pat
 
 
 def props(s: dict, beats: list[dict], total: float, audio_rel: str) -> dict:
-    out = []
+    out, seen = [], {}
     for i, b in enumerate(beats):
         start = round(b["t"] * FPS)
         end = round(beats[i + 1]["t"] * FPS) if i + 1 < len(beats) else round(total * FPS)
         x = {"start": start, "end": end, "talk_end": round((b["t"] + b["d"]) * FPS), "text": b["text"],
              "kind": b.get("kind", "say"), "video": b.get("video", ""), "img": b.get("img", ""), "bg": b.get("bg", ""), "fill": b.get("fill", False),
              "stat": b.get("stat", ""), "scare": b.get("scare", False)}
+        pic = x["video"] or x["img"]
+        x["shot"] = seen[pic] = seen.get(pic, -1) + 1 if pic else 0  # a repeated picture is framed as a new shot
         if b.get("quiz"):
             x["quiz"] = {k: b["quiz"][k] for k in ("q", "options", "answer", "level")}
         out.append(x)
@@ -197,7 +199,7 @@ def build(s: dict | None = None, strict: bool = False) -> dict:
     beats = spoken(s)
     wavs, engine = voice.narrate([b["text"] for b in beats], s["format"], work)
     if strict and engine != "gemini":
-        raise RuntimeError("Gemini narration unavailable: not storing a reel with the fallback voice")
+        raise RuntimeError("Gemini narration unavailable: no reel with the flat fallback voice")
     total = timeline(beats, wavs, s["format"])
     pub = CARTOON / "public" / "run" / s["id"]
     pub.mkdir(parents=True, exist_ok=True)

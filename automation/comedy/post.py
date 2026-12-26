@@ -167,7 +167,7 @@ def run(force: bool = False) -> int:
     if not r:
         learn.refresh()  # apply the latest analytics (our reels + the niche) to this reel
         from automation.comedy.build import build
-        r = build()
+        r = build(strict=True)  # never the flat Edge voice on the channel: the slot retries rather than post it
     if r.get("made"):
         from automation.comedy.build import remember
         remember(r["made"])

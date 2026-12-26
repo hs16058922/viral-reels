@@ -61,8 +61,12 @@ const Media: React.FC<{ b: Beat; i: number; format: Format }> = ({ b, i, format 
   const settle = i === 0 ? 1 : interpolate(t, [0, 10], [1.04, 1], { ...clamp, easing: Easing.out(Easing.quad) });
   const flicker = format === "horror" && random(`fl${Math.floor((b.start + t) / 2)}`) > 0.93 ? 0.55 : 1;
   const filter = THEME[format].filter;
-  const move = `scale(${zoom * settle}) translate(${x}px, ${y}px) rotate(${sway}deg)`;
-  const full: React.CSSProperties = { width: "100%", height: "100%", objectFit: "cover", filter, transform: move };
+  // a picture shown before is reframed: another part of it, closer in, so it reads as a new shot
+  const shot = b.shot ?? 0;
+  const focus = ["50% 50%", "18% 35%", "82% 65%", "30% 80%", "70% 20%"][shot % 5];
+  const closer = 1 + Math.min(shot, 3) * 0.14;
+  const move = `scale(${zoom * settle * closer}) translate(${x}px, ${y}px) rotate(${sway}deg)`;
+  const full: React.CSSProperties = { width: "100%", height: "100%", objectFit: "cover", objectPosition: focus, filter, transform: move, transformOrigin: focus };
   return (
     <AbsoluteFill style={{ opacity: fade * flicker }}>
       {b.video ? (

@@ -75,8 +75,8 @@ LANGUAGE: spoken Hindi as a sharp YouTuber narrates: casual Hinglish in Devanaga
 them. Never formal or literary Hindi. Numbers written in digits, exactly as in the source.
 Per beat: "text" (narration), "image" (an index from PHOTOS that fits and is not used by another beat, or null),
 "image_query" (always: 2-3 plain English words to search Wikimedia Commons for a real photo that fits this beat:
-a concrete place, building or object, with the city or country when it matters, e.g. "Bombay Stock Exchange",
-"Indian rupee notes", "Roopkund lake"; used when the photo is taken or missing),
+a common, often-photographed place or object, e.g. "Bombay Stock Exchange", "rupee notes", "Roopkund lake",
+"railway station", "court building"; no adjectives like dramatic or shocking; vary them across beats),
 "scene" (always: one English sentence describing a realistic photo of this beat for an AI image generator: place,
 objects, light, mood; no real or famous person, people only as silhouettes or from behind; no text or logos),
 {stat}
@@ -99,9 +99,9 @@ SHAPE:
 - One beat is the scare ("scare": true), then the final beat is a twist that makes the viewer replay it.
 8-10 beats, 110-140 words in total, each beat 18 words at most.
 LANGUAGE: casual spoken Hindi in Devanagari, like telling a friend at night. No gore, no religion, no real people.
-Per beat: "text" (narration), "image_query" (2-3 plain English words to search Wikimedia Commons for a moody real
-photo of the place or an object, e.g. "foggy mountain road", "old bus interior", "abandoned haveli": never people,
-faces or ghosts; vary them so every beat gets a different photo), "scene" (one English sentence describing a
+Per beat: "text" (narration), "image_query" (2 plain English words naming a common, often-photographed place or
+object in this beat, e.g. "railway platform", "train corridor", "oil lamp", "forest fog", "old haveli", "village
+well": never people, faces or ghosts; a different one for every beat), "scene" (one English sentence describing a
 dark, realistic photo of this beat's moment for an AI image generator: place, objects, light; people only as
 silhouettes or from behind, never faces, gore or ghosts; no text), "scare" (true on one beat only).
 Return ONLY JSON: {{"title": "2-5 word Hindi title", "hook_text": "max 6 Hindi words on the first frame",
@@ -223,8 +223,7 @@ def commons(query: str, n: int = 6) -> list[dict]:
     return []
 
 
-GENERIC = {"india", "indian", "old", "new", "the", "and", "with", "city", "photo", "image", "view", "night", "dark",
-           "big", "small", "modern", "ancient", "vintage", "empty", "people", "man", "woman"}
+GENERIC = {"india", "indian", "the", "and", "with", "photo", "image"}  # not "dark", "night", "old": horror needs them
 
 
 def relevant(photo: dict, words: list[str]) -> bool:
@@ -277,39 +276,55 @@ def ai_image(scene: str, fmt: str) -> list[dict]:
 
 
 def illustrate(beats: list[dict], photos: list[dict], topic: str = "", fmt: str = "story") -> None:
-    """Give every beat its own picture. After the beat's chosen article photo:
-    true stories take real photos of the topic first, then an AI picture of the beat's scene; horror and money
-    the AI picture first. A loose Commons search for the beat is the last resort (it finds 1914 Trinidad for
-    "Indian girl").
-    Then an unused article photo; only then the nearest picture again."""
+    """Give every beat a different picture. After the beat's chosen article photo:
+    true stories take real photos of the topic first, then an AI picture of the beat's scene, then the beat's own
+    Commons search; horror and money the AI picture first. Every picture any search turns up joins the reel's
+    pool, so a beat whose own search came back empty takes an unused one found for another beat (all on the
+    story's theme). Only when the reel has fewer pictures than beats are they cycled in turn (never one picture
+    for the whole reel, never the same one twice in a row); the renderer frames each repeat as a new shot."""
     used: set[str] = set()
-    pool: list[dict] = []  # Commons results for the topic, fetched once
+    found: list[dict] = []  # every picture this reel's searches turned up
+    topic_pool: list[dict] = []
+
+    def keep(ps: list[dict]) -> list[dict]:
+        found.extend(p for p in ps if all(p["file"] != f["file"] for f in found))
+        return ps
 
     def topic_photos() -> list[dict]:
-        nonlocal pool
-        pool = pool or (commons(topic, 12) if topic else [])
-        return pool
+        nonlocal topic_pool
+        topic_pool = topic_pool or (keep(commons(topic, 12)) if topic else [])
+        return topic_pool
 
     fresh = lambda ps: next((p for p in ps if p["file"] not in used), None)  # noqa: E731
     for b in beats:
         i = b.pop("image", None)
         q = b.get("image_query") or ""
         pick = photos[i] if isinstance(i, int) and 0 <= i < len(photos) and photos[i]["file"] not in used else None
-        stock = [lambda: ai_image(b.get("scene") or q, fmt)]
-        order = [topic_photos] + stock if fmt == "story" else stock + [topic_photos]
-        for find in order + [lambda: commons(q) if q else []]:
+        ai = lambda: ai_image(b.get("scene") or q, fmt)  # noqa: E731
+        own = lambda: keep(commons(q)) if q else []  # noqa: E731
+        for find in [topic_photos, ai, own] if fmt == "story" else [ai, own, topic_photos]:
             if pick:
                 break
             pick = fresh(find())
-        pick = pick or fresh(photos)
         if pick:
             used.add(pick["file"])
             b["photo"] = pick
-    have = [b.get("photo") for b in beats]
-    if not any(have):
+    spare = [p for p in found + photos if p["file"] not in used]
+    for b in beats:  # an empty search borrows what the other beats' searches found
+        if not b.get("photo") and spare:
+            b["photo"] = spare.pop(0)
+            used.add(b["photo"]["file"])
+    have = list({b["photo"]["file"]: b["photo"] for b in beats if b.get("photo")}.values())
+    if not have:
         raise ValueError("no usable photos")
-    for k, b in enumerate(beats):  # gaps reuse the nearest picture
-        b["photo"] = b.get("photo") or next(p for p in have[k::-1] + have[k:] if p)
+    k = 0
+    for j, b in enumerate(beats):  # fewer pictures than beats: take turns
+        if not b.get("photo"):
+            prev = beats[j - 1].get("photo") if j else None
+            while len(have) > 1 and have[k % len(have)] is prev:
+                k += 1
+            b["photo"] = have[k % len(have)]
+            k += 1
 
 
 # ---- guards -----------------------------------------------------------------------------------------------------

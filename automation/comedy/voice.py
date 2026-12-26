@@ -128,8 +128,47 @@ def verify(clips: list[Path], texts: list[str]) -> list[bool]:
                 return [bool(x) for x in ok]
         except Exception as e:  # noqa: BLE001
             log.warning("verify with %s failed: %s", model, str(e)[:120])
+    if (heard := whisper_check(clips, texts)) is not None:
+        return heard
     log.warning("nobody could listen to the take: not trusting it")
     return [False] * len(clips)  # a garbled take must never be posted unheard
+
+
+# ---- backup listener: Whisper on this machine, when no Gemini model can listen (quota, outage) ----------------
+_MARKS = re.compile(r"[\u093c\u0900-\u0903\u093a-\u094f\u0951-\u0957\u0962\u0963]")  # nukta, vowel signs, virama
+PASS = 0.45  # calibrated on saved takes: garbled beats scored 0.17-0.32, clean ones 0.53-0.91
+_whisper = None
+
+
+def skeleton(text: str) -> str:
+    """Devanagari letters without vowel signs: robust to Whisper's spelling ("हेल्ठ" for "हेल्थ")."""
+    return _MARKS.sub("", "".join(re.findall(r"[\u0900-\u097f]+", text)))
+
+
+def heard_right(heard: str, line: str) -> bool:
+    import difflib
+    words = [w for w in re.findall(r"[\u0900-\u097f]+", line)]
+    if not words or sum(bool(re.fullmatch("[\u0900-\u097f]\u093c?", w)) for w in words) > len(words) / 2:
+        return True  # a run of single letters ("ज, फ़, म, अ...") Whisper can't spell out: trust it
+    a, b = skeleton(heard), skeleton(line)
+    return bool(a) and difflib.SequenceMatcher(None, a, b).ratio() >= PASS
+
+
+def whisper_check(clips: list[Path], texts: list[str]) -> list[bool] | None:
+    """Transcribe each clip with Whisper (small, CPU) and compare it with its line; None if Whisper isn't here."""
+    global _whisper
+    try:
+        from faster_whisper import WhisperModel
+        _whisper = _whisper or WhisperModel(os.getenv("WHISPER_MODEL", "small"), device="cpu", compute_type="int8")
+        ok = []
+        for c, t in zip(clips, texts):
+            segs, _ = _whisper.transcribe(str(c), language="hi", beam_size=1, vad_filter=False)
+            ok.append(heard_right(" ".join(x.text for x in segs), t))
+        log.info("Whisper listened: %s", ok)
+        return ok
+    except Exception as e:  # noqa: BLE001
+        log.warning("Whisper check unavailable: %s", str(e)[:120])
+        return None
 
 
 def _best_cuts(gaps: list[tuple[int, int]], words: list[int], total: int) -> list[int] | None:
