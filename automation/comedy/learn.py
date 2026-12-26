@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Daily learning loop: what do OUR viewers and the Hindi comedy niche reward? -> data/comedy_playbook.json.
+"""Daily learning loop: what do OUR viewers and the niches reward? -> data/comedy_playbook.json.
 
 1. Our reels: live Instagram insights (views, skip rate, watch time vs length, sends, saves, comments) joined with
-   what we made (series, episode, game, pair, place, hook, length) from data/comedy_history.json.
-2. The niche: top posts under Hindi comedy hashtags right now (captions + likes/comments).
+   what we made (format, topic, hook, length) from data/comedy_history.json.
+2. The niches: top posts under our formats' hashtags right now (captions + likes/comments).
 3. A free Gemini model turns both into a playbook the writer, judge and stager read before every reel:
    which games / situations / hooks to lean into, what to drop, what's trending.
    Instagram ranks Reels on watch time, likes and sends (shares); sends count most for reaching new people.
@@ -34,7 +34,7 @@ POSTED = ROOT / "automation" / "published_history.json"
 STATS = ROOT / "data" / "comedy_stats.json"
 PLAYBOOK = ROOT / "data" / "comedy_playbook.json"
 # Unique hashtags count against Instagram's 30-per-week search limit: keep this list short and stable.
-NICHE_TAGS = [t for t in os.getenv("COMEDY_NICHE_TAGS", "desifamily,indianmom,hindicomedy,desicomedy,cartooncomedy").split(",") if t]
+NICHE_TAGS = [t for t in os.getenv("COMEDY_NICHE_TAGS", "rahasya,businessstory,hindihorror,paheli,hindifacts").split(",") if t]
 METRICS = "views,reach,viewers,saved,shares,comments,likes,reposts,ig_reels_avg_watch_time,reels_skip_rate"
 
 
@@ -48,7 +48,7 @@ def our_reels() -> list[dict]:
     """Every comedy reel we posted, with live stats and what it was made of."""
     made = {m["id"]: m for m in (json.loads(MADE.read_text()) if MADE.exists() else [])}
     by_link = {p.get("permalink", "").rstrip("/"): p for p in (json.loads(POSTED.read_text()) if POSTED.exists() else [])
-               if p.get("kind") == "hindi_comedy"}
+               if p.get("kind") == "hindi_mix"}
     uid = os.environ["INSTAGRAM_ACCOUNT_ID"]
     rows = []
     for it in _get(f"{uid}/media", fields="id,caption,permalink,timestamp", limit=50).get("data", []):
@@ -71,10 +71,9 @@ def our_reels() -> list[dict]:
             "reposts": m.get("reposts", 0), "skip_rate": m.get("reels_skip_rate"), "avg_watch_s": round(watch, 1),
             "completion": round(watch / secs, 2) if secs else None,
             "sends_per_1k": round(1000 * m.get("shares", 0) / views, 2) if views else 0,
-            # > 1: the average viewer heard the whole button; < 1: they left before it landed
+            # > 1: the average viewer reached the last beat (the payoff); < 1: they left before it
             "reached_punch": round(watch / info["punch_at"], 2) if info.get("punch_at") else None,
-            **{k: info.get(k) for k in ("series", "label", "game", "pair", "idea_family", "place", "hook_text",
-                                        "cover_text", "punchline", "words", "seconds", "tts", "engine", "world")},
+            **{k: info.get(k) for k in ("series", "label", "topic", "hook_text", "cover_text", "words", "seconds", "tts")},
         })
     return rows
 
@@ -104,7 +103,7 @@ def series_weights() -> dict[str, float]:
 
 
 def niche() -> list[dict]:
-    """What's winning in the Hindi comedy niche today (top posts per hashtag)."""
+    """What's winning in our formats' niches today (top posts per hashtag)."""
     uid, out = os.environ["INSTAGRAM_ACCOUNT_ID"], []
     for tag in NICHE_TAGS:
         try:
@@ -121,22 +120,24 @@ def niche() -> list[dict]:
     return out[:60]
 
 
-PROMPT = """You are the growth strategist for @ulti__hasi, an Instagram + YouTube Shorts channel: "बंटी का घर", a
-Hindi 2D-cartoon sitcom about one desi family (Mummy, Papa, Dadi, Bunty, Khabri Aunty, a pressure cooker) in four
-series: Mummy Logic, Dadi Ka Verdict, Ghar Ki Adalat (ends with no verdict) and Rishta Aaya Hai (a serial).
+PROMPT = """You are the growth strategist for @ulti__hasi, a Hindi Instagram + YouTube Shorts channel that posts a
+random mix of four formats (the "series" field): story (true stories and mysteries from Wikipedia, narrated over real
+photos), money (business stories: rises, crashes, scams, numbers), horror (fictional Hindi horror stories over dark
+photos) and quiz (three brain-teasers with a 3-second timer each).
 How Instagram ranks Reels: watch time, likes and sends (shares); sends count most for reaching non-followers.
 skip_rate = % who swipe away in the first 3 seconds (lower is better). completion = avg watch / length.
-Reels younger than 24 h are still being tested: weigh them less. Reels without a series are the OLD one-off joke
-format, kept only as the baseline to beat.
+reached_punch > 1 means the average viewer reached the final payoff beat.
+Reels younger than 24 h are still being tested: weigh them less. Reels without one of the four formats are the
+OLD cartoon-comedy format, kept only as the baseline to beat.
 
 OUR REELS (what we made + how they did):
 {ours}
 
-PER-SERIES AVERAGES, computed from the numbers above (episodes older than 24 h). Trust these over impressions,
-and draw no conclusion from a series with fewer than 3 episodes:
+PER-FORMAT AVERAGES, computed from the numbers above (reels older than 24 h). Trust these over impressions,
+and draw no conclusion from a format with fewer than 3 reels:
 {series}
 
-TOP POSTS IN THE DESI FAMILY / HINDI COMEDY NICHE RIGHT NOW (likes/comments only; Instagram hides their views):
+TOP POSTS IN THESE NICHES RIGHT NOW (likes/comments only; Instagram hides their views):
 {niche}
 
 PREVIOUS PLAYBOOK (keep what still holds, change what the numbers contradict):
@@ -145,17 +146,16 @@ PREVIOUS PLAYBOOK (keep what still holds, change what the numbers contradict):
 SMALL NUMBERS: shares and comments are 0-2 per reel; never claim a pattern from them alone. ~1000-1500 views is
 Instagram's first test batch: a reel breaks out only when its skip rate, completion and sends beat that batch.
 
-Write tomorrow's playbook for the writers: which kinds of GAMES and situations land (specific, true-to-life
-household moments people send to their family group), what makes the first 3 seconds stop the scroll, what to drop.
-Never prescribe one topic or formula to repeat; the feed must stay varied. Keep it affectionate: no innuendo,
-religion, caste, region, politics, body-shaming or real people. With fewer than 5 episodes, lean on the niche and
-comedy craft and say confidence is low.
+Write tomorrow's playbook for the writers of all four formats: which topics and angles land, what makes the first
+3 seconds stop the scroll, how to pace the story so viewers reach the payoff, what to drop. Never prescribe one
+topic or formula to repeat; the feed must stay varied. No religion, caste, politics or attacks on real people.
+With fewer than 5 reels, lean on the niche and storytelling craft and say confidence is low.
 Return ONLY JSON:
 {{"confidence": "low|medium|high",
   "evidence": "2-3 lines: what the numbers show",
-  "lean_into": ["max 6 short, concrete instructions for the writers"],
+  "lean_into": ["max 6 short, concrete instructions for the writers (name the format when it applies to one)"],
   "avoid": ["max 5 things that underperformed or feel stale"],
-  "trending_angles": ["max 5 everyday household situations the niche is laughing at now"],
+  "trending_angles": ["max 5 topics or angles these niches are reacting to now"],
   "hook_advice": "one line on what the first 3 seconds and the on-screen title should do"}}
 """
 

@@ -2,7 +2,10 @@
 # Commit the pipeline's data files and push them to main (retrying when another run pushed first).
 git config --local user.email "action@github.com"
 git config --local user.name "GitHub Action Bot"
-git add automation/published_history.json data/comedy_history.json data/comedy_playbook.json data/comedy_stats.json 2>/dev/null || true
+# one at a time: a single missing file must not stop the others from being saved
+for f in automation/published_history.json data/comedy_history.json data/comedy_playbook.json data/comedy_stats.json; do
+  [ -e "$f" ] && git add "$f"
+done
 git diff --staged --quiet && exit 0
 git commit -q -m "$1 [skip ci]"
 git checkout -- . && git clean -fdq -e export -e cartoon/node_modules

@@ -37,8 +37,8 @@ def enabled() -> bool:
 
 
 def ready() -> list[str]:
-    """Ids of the ready episodes, oldest first. Reels from before the series format are deleted from the stock."""
-    from automation.comedy.cast import SERIES
+    """Ids of the ready reels, oldest first. Reels in an old format are deleted from the stock."""
+    from automation.comedy.formats import FORMATS
     if not enabled():
         return []
     try:
@@ -47,7 +47,7 @@ def ready() -> list[str]:
         return []  # no release yet
     out = []
     for a in sorted(assets, key=lambda a: a["createdAt"]):
-        if a["name"].startswith(tuple(SERIES)):
+        if a["name"].split("_")[0] in FORMATS:
             out += [a["name"][:-5]] if a["name"].endswith(".json") else []
         else:
             log.info("dropping old-format reel file %s", a["name"])

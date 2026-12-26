@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""At each prime-time slot: post the next episode of "बंटी का घर" to Instagram + YouTube Shorts.
+"""At each prime-time slot: post the next reel (a story, money story, horror story or quiz) to Instagram + YouTube Shorts.
 
     python -m automation.comedy.post --sleep 5.5   # sleep until the next slot (at most 5.5 h), then exit
     python -m automation.comedy.post [--force]     # build + post now if it's a slot (or --force)
@@ -18,7 +18,6 @@ import time
 from pathlib import Path
 
 from automation.comedy.build import HANDLE
-from automation.comedy.cast import SHOW
 
 ROOT = Path(__file__).resolve().parents[2]
 if str(ROOT) not in sys.path:
@@ -76,10 +75,12 @@ def live_last_post() -> dt.datetime | None:
 
 
 def caption(r: dict) -> str:
-    """Title, an open question, the series. Never an ask for likes/shares/tags/comments: Instagram stops
-    recommending posts that ask."""
-    tags = " ".join(dict.fromkeys(["#hindicomedy", "#desifamily", "#cartoon", "#relatable", *r.get("hashtags", [])][:10]))
-    return f"{r['title']} | {r['label']}\n\n{r['caption']}\n\n{SHOW} • {HANDLE}\n\n{tags}"
+    """Title, an open question, the source and photo credits (their licences require it). Never an ask for
+    likes/shares/tags/comments: Instagram stops recommending posts that ask."""
+    tags = " ".join(dict.fromkeys(["#hindi", *r.get("hashtags", [])][:10]))
+    credit = "\n".join(x for x in (f"स्रोत: {r['source']}" if r.get("source") else "",
+                                   "Photos: " + "; ".join(r["credits"]) if r.get("credits") else "") if x)
+    return "\n\n".join(x for x in (f"{r['title']} | {r['label']}", r["caption"], HANDLE, tags, credit) if x)[:2200]
 
 
 def already_on_instagram(pub, first_line: str) -> str:
@@ -143,8 +144,8 @@ def post_youtube(r: dict) -> str:
         return ""
     tags = [t.lstrip("#") for t in r.get("hashtags", [])][:12]
     meta = {"snippet": {"title": f"{r['title']} | {r['label']} #shorts"[:100], "description": f"{r['caption']}\n\n#Shorts " +
-                        " ".join(r.get("hashtags", [])[:9]), "tags": tags + ["hindi comedy", "cartoon", "funny"],
-                        "categoryId": "23", "defaultLanguage": "hi", "defaultAudioLanguage": "hi"},
+                        " ".join(r.get("hashtags", [])[:9]) + "".join(f"\n\n{x}" for x in [r.get("source"), "; ".join(r.get("credits", []))] if x), "tags": tags + ["hindi", "hindi story", "shorts"],
+                        "categoryId": "24", "defaultLanguage": "hi", "defaultAudioLanguage": "hi"},
             "status": {"privacyStatus": os.getenv("YOUTUBE_PRIVACY") or "public", "selfDeclaredMadeForKids": False}}
     return f"https://youtube.com/shorts/{yt.upload(Path(r['video']), meta)}"
 
@@ -172,7 +173,7 @@ def run(force: bool = False) -> int:
         remember(r["made"])
     permalink = post_instagram(r)
     entry = {"id": r["id"], "title": r["title"], "permalink": permalink, "published_at": dt.datetime.utcnow().isoformat(),
-             "account": "ulti__hasi", "kind": "hindi_comedy"}
+             "account": "ulti__hasi", "kind": "hindi_mix"}
     history.append(entry)
     HISTORY.write_text(json.dumps(history, indent=2, ensure_ascii=False))  # saved before YouTube: IG is the record
     try:

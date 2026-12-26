@@ -1,193 +1,211 @@
 import React from "react";
-import { AbsoluteFill, Audio, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
-import { loadFont } from "@remotion/google-fonts/Baloo2";
-import { Background, FLOOR_Y, H, W } from "./Backgrounds";
-import { Puppet, headOf } from "./Puppet";
-import type { Action, Character, Emotion, Line, ReelProps, Shot } from "./types";
+import { AbsoluteFill, Audio, Img, interpolate, random, spring, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
+import { loadFont } from "@remotion/google-fonts/Mukta";
+import type { Beat, Format, ReelProps } from "./types";
 
 const { fontFamily } = loadFont("normal", { weights: ["600", "800"], subsets: ["devanagari", "latin"] });
 
-const PIVOT_Y = 1050; // wide shot: zoom around the middle so heads and feet both stay in frame
-const SCALE = 1.18; // puppets in the scene
-const FACE_Y = 800; // where a close-up puts the face on screen (between the title and the subtitles)
-const INK = "#1a1a1a";
+const W = 1080;
+const INK = "#0d0d12";
+const THEME: Record<Format, { accent: string; filter: string }> = {
+  story: { accent: "#ffc83d", filter: "saturate(0.95) contrast(1.05)" },
+  money: { accent: "#36d97f", filter: "saturate(1.05) contrast(1.05)" },
+  horror: { accent: "#ff3b3b", filter: "grayscale(0.75) sepia(0.15) contrast(1.3) brightness(0.72)" },
+  quiz: { accent: "#ffd23f", filter: "none" },
+};
+const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
+const stroke = (px: number): React.CSSProperties => ({ WebkitTextStroke: `${px}px ${INK}`, paintOrder: "stroke fill" });
 
-const lineAt = (lines: Line[], f: number) => lines.find((l) => f >= l.start && f < l.end);
-const shotAt = (shots: Shot[], f: number) => [...shots].reverse().find((s) => s.at <= f) ?? shots[0];
+const beatAt = (beats: Beat[], f: number) => beats.find((b) => f >= b.start && f < b.end) ?? beats[beats.length - 1];
 
-// The camera for this frame: hard cut to the current shot, a quick punch-in on every cut, then a slow push.
-const camera = (p: ReelProps, f: number, fps: number) => {
-  const shot = shotAt(p.shots, f);
-  const t = f - (shot?.at ?? 0);
-  const punchIn = (0.92 + 0.08 * spring({ frame: t, fps, config: { damping: 14, stiffness: 180 } })) * (1 + Math.min(t, 90) * 0.0008);
-  const shake = shot?.shake && t < 9 ? 14 * Math.sin(t * 2.4) * (1 - t / 9) : 0;
-  const c = shot && p.characters.find((x) => x.id === shot.on);
-  if (!c) return { ax: W / 2 + shake, ay: PIVOT_Y, z: 1.14 * punchIn, fx: W / 2, fy: PIVOT_Y };
-  const h = headOf(c.look);
-  const z = Math.max(1.6, Math.min(2.4, 200 / (h.r * SCALE))) * (shot.shake ? 1.08 : 1) * punchIn;
-  // keep the frame inside the set: no black edges beside or below it
-  const fx = Math.max(W / 2 / z, Math.min(W - W / 2 / z, c.x));
-  const fy = Math.max(FACE_Y / z, Math.min(H - (H - FACE_Y) / z, FLOOR_Y + 6 - SCALE * h.y));
-  return { ax: W / 2 + shake, ay: FACE_Y, z, fx, fy };
+// Subtitles: ~3 words at a time, timed across the beat's narration by length.
+const chunkAt = (b: Beat, f: number) => {
+  const words = b.text.split(/\s+/).filter(Boolean);
+  const chunks: string[] = [];
+  for (let i = 0; i < words.length; i += 3) chunks.push(words.slice(i, i + 3).join(" "));
+  const total = chunks.reduce((n, c) => n + c.length, 0) || 1;
+  let t = b.start;
+  for (let i = 0; i < chunks.length; i++) {
+    const end = b.start + ((b.talk_end - b.start) * chunks.slice(0, i + 1).reduce((n, c) => n + c.length, 0)) / total;
+    if (f < end) return { text: chunks[i], since: f - Math.round(t) };
+    t = end;
+  }
+  return f < b.talk_end + 6 ? { text: chunks[chunks.length - 1] ?? "", since: 99 } : null;
 };
 
-const Title: React.FC<{ p: ReelProps; f: number; fps: number }> = ({ p, f, fps }) => {
-  // Frame 1 states the series and the game; after the first line it shrinks to a strip that stays up.
-  const until = Math.min(p.lines[0]?.end ?? 75, 2.5 * fps);
-  const pop = spring({ frame: f, fps, config: { damping: 10, stiffness: 170 } });
-  const small = interpolate(f, [until, until + 8], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
-  if (f >= p.button_at + 18) return null;
+// One beat's photo: slow zoom (Ken Burns), alternating drift, fading in over the previous beat.
+const Photo: React.FC<{ b: Beat; i: number; f: number; format: Format }> = ({ b, i, f, format }) => {
+  const t = f - b.start;
+  const len = Math.max(1, b.end - b.start);
+  const zoom = interpolate(t, [0, len], [1.0, 1.12], clamp);
+  const drift = interpolate(t, [0, len], [0, i % 2 ? 30 : -30], clamp);
+  const fade = interpolate(t, [0, 8], [i === 0 ? 1 : 0, 1], clamp);
+  const flicker = format === "horror" && random(`fl${Math.floor(f / 2)}`) > 0.93 ? 0.55 : 1;
+  const filter = THEME[format].filter;
   return (
-    <div style={{ position: "absolute", top: 150 - 80 * small, left: 40, right: 40, display: "flex", flexDirection: "column", alignItems: "center", gap: 14 - 8 * small, transform: `scale(${(0.85 + 0.15 * pop) * (1 - 0.42 * small)})`, transformOrigin: "top center" }}>
-      <div style={{ background: "#c0172b", color: "#fff", fontFamily, fontWeight: 800, fontSize: 52, padding: "4px 30px", borderRadius: 18, border: `5px solid ${INK}`, transform: "rotate(-2deg)" }}>
-        {p.series_label}
-      </div>
-      <div style={{ background: "#ffd23f", color: INK, border: `8px solid ${INK}`, borderRadius: 34, padding: "18px 36px", fontFamily, fontWeight: 800, fontSize: 80, lineHeight: 1.22, textAlign: "center", boxShadow: `0 12px 0 ${INK}` }}>
-        {p.hook_text}
+    <AbsoluteFill style={{ opacity: fade * flicker }}>
+      {b.fill ? (
+        <Img src={staticFile(b.img)} style={{ width: "100%", height: "100%", objectFit: "cover", filter, transform: `scale(${zoom}) translateX(${drift}px)` }} />
+      ) : (
+        <>
+          <Img src={staticFile(b.bg)} style={{ width: "100%", height: "100%", objectFit: "cover", filter, transform: `scale(${1.05 + (zoom - 1) / 2})` }} />
+          <div style={{ position: "absolute", top: 330, left: 0, width: W, height: 900, overflow: "hidden", boxShadow: "0 20px 60px rgba(0,0,0,0.6)" }}>
+            <Img src={staticFile(b.img)} style={{ width: "100%", height: "100%", objectFit: "cover", filter, transform: `scale(${zoom}) translateX(${drift}px)` }} />
+          </div>
+        </>
+      )}
+    </AbsoluteFill>
+  );
+};
+
+const Grain: React.FC<{ f: number }> = ({ f }) => (
+  <AbsoluteFill style={{ mixBlendMode: "overlay", opacity: 0.35 }}>
+    <svg width="100%" height="100%">
+      <filter id="g">
+        <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves={2} seed={f % 30} />
+      </filter>
+      <rect width="100%" height="100%" filter="url(#g)" />
+    </svg>
+  </AbsoluteFill>
+);
+
+const Vignette: React.FC<{ strong: boolean }> = ({ strong }) => (
+  <AbsoluteFill style={{ background: `radial-gradient(ellipse at 50% 45%, transparent ${strong ? 35 : 55}%, rgba(0,0,0,${strong ? 0.92 : 0.6}) 100%)` }} />
+);
+
+const Pill: React.FC<{ text: string; accent: string }> = ({ text, accent }) => (
+  <div style={{ position: "absolute", top: 120, width: "100%", display: "flex", justifyContent: "center" }}>
+    <div style={{ background: accent, color: INK, fontFamily, fontWeight: 800, fontSize: 46, padding: "4px 30px", borderRadius: 40 }}>{text}</div>
+  </div>
+);
+
+// The hook: big on the first frame (stops the scroll), then gone so the story has the screen.
+const Hook: React.FC<{ text: string; f: number; until: number; fps: number; accent: string; top: number }> = ({ text, f, until, fps, accent, top }) => {
+  const pop = spring({ frame: f, fps, config: { damping: 12, stiffness: 160 } });
+  const out = interpolate(f, [until - 6, until], [1, 0], clamp);
+  if (f >= until) return null;
+  return (
+    <div style={{ position: "absolute", top, width: "100%", display: "flex", justifyContent: "center", opacity: out, transform: `scale(${0.85 + 0.15 * pop})` }}>
+      <div style={{ maxWidth: 960, background: "rgba(10,10,16,0.82)", border: `6px solid ${accent}`, borderRadius: 30, padding: "18px 40px", color: "#fff", fontFamily, fontWeight: 800, fontSize: 86, lineHeight: 1.2, textAlign: "center" }}>
+        {text}
       </div>
     </div>
   );
 };
 
-// The line being said, each word lighting up as it is spoken (timed across the line).
-const Subtitle: React.FC<{ p: ReelProps; f: number }> = ({ p, f }) => {
-  const l = lineAt(p.lines, f);
-  if (!l) return null;
-  const c = p.characters.find((x) => x.id === l.who);
-  const words = l.text.split(/\s+/);
-  const lit = Math.floor(((f - l.start) / Math.max(1, l.end - l.start)) * words.length * 1.15);
-  const k = interpolate(f - l.start, [0, 5], [0.85, 1], { extrapolateRight: "clamp" });
+const Subtitle: React.FC<{ b: Beat; f: number; fps: number; accent: string; top: number }> = ({ b, f, fps, accent, top }) => {
+  const c = chunkAt(b, f);
+  if (!c?.text) return null;
+  const pop = spring({ frame: c.since, fps, config: { damping: 14, stiffness: 220 } });
+  const words = c.text.split(" ");
   return (
-    <div style={{ position: "absolute", top: FLOOR_Y + 60, left: 36, right: 36, display: "flex", flexDirection: "column", alignItems: "center", transform: `scale(${k})` }}>
-      {c && (
-        <div style={{ background: c.color, color: "#fff", fontFamily, fontWeight: 800, fontSize: 44, padding: "2px 24px", borderRadius: 20, marginBottom: 10, border: `4px solid ${INK}` }}>
-          {c.name}
-        </div>
-      )}
-      <div style={{ fontFamily, fontWeight: 800, fontSize: 72, lineHeight: 1.28, textAlign: "center", WebkitTextStroke: `4px ${INK}`, paintOrder: "stroke fill", textShadow: `0 6px 0 ${INK}`, background: "rgba(20,16,30,0.5)", borderRadius: 28, padding: "8px 26px" }}>
+    <div style={{ position: "absolute", top, width: "100%", display: "flex", justifyContent: "center", transform: `scale(${0.9 + 0.1 * pop})` }}>
+      <div style={{ maxWidth: 980, textAlign: "center", fontFamily, fontWeight: 800, fontSize: 88, lineHeight: 1.18, color: "#fff", ...stroke(12), textShadow: "0 6px 18px rgba(0,0,0,0.7)" }}>
         {words.map((w, i) => (
-          <span key={i} style={{ color: i <= lit ? "#ffd23f" : "#ffffff" }}>
-            {w}{" "}
-          </span>
+          <span key={i} style={{ color: i === words.length - 1 ? accent : "#fff" }}>{w}{i < words.length - 1 ? " " : ""}</span>
         ))}
       </div>
     </div>
   );
 };
 
-// The household's pressure cooker: it never speaks, it whistles on every button.
-const Cooker: React.FC<{ f: number; at: number; fps: number }> = ({ f, at, fps }) => {
-  const t = f - at;
-  if (t < 0) return null;
-  const s = spring({ frame: t, fps, config: { damping: 9, stiffness: 200 } });
-  const jig = t < 30 ? 10 * Math.sin(t * 1.9) * (1 - t / 30) : 0;
+const Stat: React.FC<{ b: Beat; f: number; fps: number; accent: string }> = ({ b, f, fps, accent }) => {
+  if (!b.stat) return null;
+  const pop = spring({ frame: f - b.start - 4, fps, config: { damping: 9, stiffness: 140 } });
   return (
-    <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} style={{ position: "absolute" }}>
-      <g transform={`translate(${W / 2} ${1690}) scale(${s}) translate(${-W / 2} ${-1690})`}>
-        {[0, 1, 2, 3, 4].map((i) => {
-          const k = ((t * 2.2 + i * 16) % 80) / 80;
-          return <circle key={i} cx={W / 2 + (i % 2 ? 1 : -1) * (20 + 50 * k)} cy={1450 - 260 * k} r={26 + 40 * k} fill="#ffffff" opacity={0.85 * (1 - k)} />;
-        })}
-        <ellipse cx={W / 2} cy={1800} rx={170} ry={22} fill="#000" opacity={0.25} />
-        <path d={`M ${W / 2 - 150} 1590 Q ${W / 2 - 160} 1790 ${W / 2} 1795 Q ${W / 2 + 160} 1790 ${W / 2 + 150} 1590 Z`} fill="#c9ced6" stroke={INK} strokeWidth={8} />
-        <path d={`M ${W / 2 - 110} 1620 Q ${W / 2 - 115} 1740 ${W / 2 - 60} 1765`} stroke="#ffffff" strokeWidth={14} fill="none" opacity={0.7} strokeLinecap="round" />
-        <rect x={W / 2 - 165} y={1560} width={330} height={44} rx={20} fill="#aeb4bd" stroke={INK} strokeWidth={8} />
-        <rect x={W / 2 + 140} y={1568} width={190} height={30} rx={14} fill="#2b2b2b" stroke={INK} strokeWidth={6} />
-        <g transform={`rotate(${jig} ${W / 2} 1540)`}>
-          <rect x={W / 2 - 16} y={1500} width={32} height={60} rx={8} fill="#2b2b2b" stroke={INK} strokeWidth={6} />
-          <circle cx={W / 2} cy={1492} r={22} fill="#2b2b2b" stroke={INK} strokeWidth={6} />
-        </g>
-        <text x={W / 2 + 120} y={1440} fontFamily={fontFamily} fontWeight={800} fontSize={84} fill="#ffffff" stroke={INK} strokeWidth={10} paintOrder="stroke" transform={`rotate(-12 ${W / 2 + 120} 1440)`}>
-          सीटी!
-        </text>
-      </g>
-    </svg>
+    <div style={{ position: "absolute", top: 1040, width: "100%", display: "flex", justifyContent: "center", transform: `scale(${pop})` }}>
+      <div style={{ background: INK, border: `6px solid ${accent}`, color: accent, fontFamily, fontWeight: 800, fontSize: 120, padding: "0 44px", borderRadius: 28, boxShadow: `0 0 60px ${accent}66` }}>{b.stat}</div>
+    </div>
   );
 };
 
-// Show name + series + handle after the button. No "send / follow" ask: Instagram stops recommending posts that ask.
-const EndCard: React.FC<{ p: ReelProps; f: number; fps: number }> = ({ p, f, fps }) => {
-  const t = f - (p.button_at + 18);
-  if (t < 0) return null;
-  const s = spring({ frame: t, fps, config: { damping: 11 } });
+const LEVEL = ["", "आसान", "मीडियम", "मुश्किल"];
+
+const QuizCard: React.FC<{ b: Beat; f: number; fps: number }> = ({ b, f, fps }) => {
+  const q = b.quiz!;
+  const reveal = b.kind === "answer";
+  const enter = reveal ? 1 : spring({ frame: f - b.start, fps, config: { damping: 14, stiffness: 150 } });
+  const timerLen = b.end - b.talk_end;
+  const left = b.kind === "question" && f >= b.talk_end ? Math.max(0, 1 - (f - b.talk_end) / timerLen) : 1;
+  const secs = Math.ceil(left * (timerLen / fps));
   return (
-    <div style={{ position: "absolute", top: 120, left: 0, right: 0, display: "flex", justifyContent: "center", transform: `translateY(${(1 - s) * -280}px)` }}>
-      <div style={{ background: "#ffd23f", border: `6px solid ${INK}`, borderRadius: 36, padding: "12px 44px", textAlign: "center", fontFamily, fontWeight: 800, color: INK, boxShadow: `0 10px 0 ${INK}` }}>
-        <div style={{ fontSize: 76, lineHeight: 1.1 }}>{p.show}</div>
-        <div style={{ fontSize: 42, color: "#c0172b" }}>{p.series_label} • {p.follow}</div>
+    <AbsoluteFill style={{ alignItems: "center", justifyContent: "center", paddingBottom: 140, transform: `translateY(${(1 - enter) * 80}px)`, opacity: enter }}>
+      <div style={{ background: "#ffffff22", color: "#fff", fontFamily, fontWeight: 800, fontSize: 44, padding: "2px 28px", borderRadius: 30 }}>
+        सवाल {q.level}/3 • {LEVEL[q.level]}
       </div>
-    </div>
+      <div style={{ marginTop: 34, width: 960, background: "#fff", color: INK, borderRadius: 34, padding: "34px 40px", fontFamily, fontWeight: 800, fontSize: 68, lineHeight: 1.25, textAlign: "center", boxShadow: "0 16px 0 #00000055" }}>
+        {q.q}
+      </div>
+      <div style={{ marginTop: 40, display: "flex", flexDirection: "column", gap: 26 }}>
+        {q.options.map((o, i) => {
+          const right = reveal && i === q.answer;
+          const wrong = reveal && i !== q.answer;
+          return (
+            <div key={i} style={{ width: 900, display: "flex", alignItems: "center", gap: 26, background: right ? "#2ecc71" : "#ffffff1f", border: `5px solid ${right ? "#fff" : "#ffffff55"}`, borderRadius: 26, padding: "14px 30px", opacity: wrong ? 0.35 : 1, transform: right ? `scale(${1 + 0.06 * spring({ frame: f - b.start, fps, config: { damping: 8 } })})` : undefined }}>
+              <div style={{ width: 72, height: 72, borderRadius: 36, background: right ? "#fff" : "#ffd23f", color: INK, fontFamily, fontWeight: 800, fontSize: 46, display: "flex", alignItems: "center", justifyContent: "center" }}>{right ? "✓" : "ABC"[i]}</div>
+              <div style={{ color: "#fff", fontFamily, fontWeight: 800, fontSize: 60 }}>{o}</div>
+            </div>
+          );
+        })}
+      </div>
+      <div style={{ marginTop: 50, position: "relative", width: 190, height: 190 }}>
+      {b.kind === "question" && f >= b.talk_end ? (
+        <>
+          <svg width={190} height={190} style={{ position: "absolute", transform: "rotate(-90deg)" }}>
+            <circle cx={95} cy={95} r={80} stroke="#ffffff33" strokeWidth={16} fill="none" />
+            <circle cx={95} cy={95} r={80} stroke="#ffd23f" strokeWidth={16} fill="none" strokeDasharray={2 * Math.PI * 80} strokeDashoffset={2 * Math.PI * 80 * (1 - left)} strokeLinecap="round" />
+          </svg>
+          <div style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center", color: "#fff", fontFamily, fontWeight: 800, fontSize: 96 }}>{secs}</div>
+        </>
+      ) : null}
+      </div>
+    </AbsoluteFill>
   );
-};
-
-// Cover: the text sits low (over the body), so the reaction face above it stays visible in the 3:4 grid crop.
-const Cover: React.FC<{ p: ReelProps }> = ({ p }) => (
-  <div style={{ position: "absolute", top: 1130, left: 30, right: 30, display: "flex", flexDirection: "column", alignItems: "center", gap: 16, background: "rgba(18,12,28,0.82)", border: `6px solid ${INK}`, borderRadius: 44, padding: "26px 20px 38px" }}>
-    <div style={{ background: "#c0172b", color: "#fff", fontFamily, fontWeight: 800, fontSize: 50, padding: "6px 30px", borderRadius: 18, border: `5px solid ${INK}`, transform: "rotate(-3deg)" }}>
-      {p.series_label}
-    </div>
-    <div style={{ fontFamily, fontWeight: 800, fontSize: 124, lineHeight: 1.12, color: "#ffd23f", textAlign: "center", WebkitTextStroke: `10px ${INK}`, paintOrder: "stroke fill", textShadow: `0 12px 0 ${INK}` }}>
-      {p.cover_text}
-    </div>
-    <div style={{ fontFamily, fontWeight: 800, fontSize: 46, color: "#fff" }}>{p.show}</div>
-  </div>
-);
-
-const emotionOf = (p: ReelProps, c: Character, f: number, cur?: Line): Emotion => {
-  const mine = p.lines.filter((l) => l.who === c.id);
-  const last = [...mine].reverse().find((l) => l.start <= f);
-  if (cur?.who === c.id) return cur.emotion;
-  if (f >= p.punch) return p.lines[p.lines.length - 1]?.reactions?.[c.id] ?? "shocked";
-  return cur?.reactions?.[c.id] ?? (last && f < last.end + 15 ? last.emotion : "neutral");
 };
 
 export const Reel: React.FC<ReelProps> = (p) => {
   const f = useCurrentFrame();
   const { fps } = useVideoConfig();
-  const cur = lineAt(p.lines, f);
-  const cam = camera(p, f, fps);
+  const th = THEME[p.format];
+  const b = beatAt(p.beats, f);
+  const i = p.beats.indexOf(b);
+  const prev = i > 0 ? p.beats[i - 1] : null;
+  const quiz = p.format === "quiz";
+  const cover = Boolean(p.cover_text);
+  const hookUntil = Math.min(p.beats[0]?.talk_end ?? 75, Math.round(2.6 * fps));
+  const scare = p.beats.find((x) => x.scare && f >= x.start && f < x.start + 12);
+  const shake = scare ? 18 * Math.sin((f - scare.start) * 2.6) * (1 - (f - scare.start) / 12) : 0;
+  const capTop = b.fill || quiz ? 1300 : 1290;
   return (
-    <AbsoluteFill style={{ background: "#000" }}>
-      {p.audio ? <Audio src={staticFile(p.audio)} /> : null}
-      <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} style={{ position: "absolute" }}>
-        <g transform={`translate(${cam.ax} ${cam.ay}) scale(${cam.z}) translate(${-cam.fx} ${-cam.fy})`}>
-          <Background s={p.setting} font={fontFamily} />
-          {p.characters.map((c) => {
-            const mine = p.lines.filter((l) => l.who === c.id);
-            const last = [...mine].reverse().find((l) => l.start <= f);
-            const speaking = cur?.who === c.id;
-            const recent = last && f < last.end + 15 ? last : undefined;
-            const action: Action = recent?.action ?? "none";
-            const mouth = speaking ? cur!.mouth[f - cur!.start] ?? 0 : 0;
-            const facing = c.side === "left" ? 1 : -1;
-            let x = c.x;
-            const first = mine[0];
-            const off = c.side === "right" ? W + 380 : -380;
-            if (first?.action === "walk_in") {
-              x = f < first.start ? off : interpolate(f - first.start, [0, 24], [off, c.x], { extrapolateRight: "clamp" });
-            }
-            const exit = mine.find((l) => l.action === "run_away");
-            if (exit && f > exit.start + (exit.end - exit.start) * 0.5) {
-              x = interpolate(f, [exit.start + (exit.end - exit.start) * 0.5, exit.end], [c.x, c.x < W / 2 ? -500 : W + 500], { extrapolateRight: "clamp" });
-            }
-            return (
-              <g key={c.id} transform={`translate(${x} ${FLOOR_Y + 6}) scale(${SCALE})`}>
-                <Puppet c={c} frame={f} emotion={emotionOf(p, c, f, cur)} action={action} actionT={recent ? f - recent.start : 0} speaking={speaking} mouth={mouth} facing={facing} look={1} />
-              </g>
-            );
-          })}
-        </g>
-      </svg>
-      {p.cover_text ? (
-        <Cover p={p} />
+    <AbsoluteFill style={{ background: quiz ? "linear-gradient(160deg, #3a1c71 0%, #2b5876 100%)" : INK, overflow: "hidden" }}>
+      {p.audio && !cover ? <Audio src={staticFile(p.audio)} /> : null}
+      <AbsoluteFill style={{ transform: `translateX(${shake}px)` }}>
+        {prev?.img && f - b.start < 8 ? <Photo b={prev} i={i - 1} f={f} format={p.format} /> : null}
+        {b.img ? <Photo b={b} i={i} f={f} format={p.format} /> : null}
+      </AbsoluteFill>
+      {!quiz ? <Vignette strong={p.format === "horror"} /> : null}
+      {!quiz ? <AbsoluteFill style={{ background: "linear-gradient(to bottom, rgba(0,0,0,0.55) 0%, transparent 22%, transparent 55%, rgba(0,0,0,0.75) 100%)" }} /> : null}
+      {p.format === "horror" ? <Grain f={f} /> : null}
+      {scare && f - scare.start < 3 ? <AbsoluteFill style={{ background: "#fff", opacity: 0.85 }} /> : null}
+      {quiz && b.quiz ? <QuizCard b={b} f={f} fps={fps} /> : null}
+      <Pill text={p.label} accent={th.accent} />
+      {cover ? (
+        <AbsoluteFill style={{ alignItems: "center", justifyContent: "center" }}>
+          <div style={{ maxWidth: 1000, textAlign: "center", color: "#fff", fontFamily, fontWeight: 800, fontSize: 150, lineHeight: 1.1, ...stroke(16), textShadow: `0 10px 0 ${INK}` }}>
+            {p.cover_text}
+          </div>
+          <div style={{ marginTop: 30, background: th.accent, color: INK, fontFamily, fontWeight: 800, fontSize: 64, padding: "4px 36px", borderRadius: 24 }}>{p.hook_text}</div>
+        </AbsoluteFill>
       ) : (
         <>
-          <Title p={p} f={f} fps={fps} />
-          <Subtitle p={p} f={f} />
-          <Cooker f={f} at={p.button_at} fps={fps} />
-          <EndCard p={p} f={f} fps={fps} />
+          {!b.quiz ? <Hook text={p.hook_text} f={f} until={hookUntil} fps={fps} accent={th.accent} top={quiz ? 700 : 240} /> : null}
+          <Stat b={b} f={f} fps={fps} accent={th.accent} />
+          {!(b.kind === "question") && !(quiz && b.kind === "say" && f < hookUntil) ? (
+            <Subtitle b={b} f={f} fps={fps} accent={th.accent} top={quiz && b.quiz ? 1560 : capTop} />
+          ) : null}
         </>
       )}
+      <div style={{ position: "absolute", bottom: 70, width: "100%", textAlign: "center", color: "#ffffffb0", fontFamily, fontWeight: 600, fontSize: 36 }}>{p.handle}</div>
     </AbsoluteFill>
   );
 };
