@@ -1600,5 +1600,21 @@
   "punch_at": 34.7,
   "seconds": 39.2,
   "date": "2026-12-26"
+ },
+ {
+  "id": "money_1_12261534",
+  "series": "money",
+  "episode": 1,
+  "label": "पैसे का खेल #1",
+  "title": "1992 का महाघोटाला",
+  "topic": "1992 Indian stock market scam",
+  "source": "https://en.wikipedia.org/wiki/1992_Indian_stock_market_scam",
+  "hook_text": "बजट से बड़ा स्टॉक घोटाला!",
+  "cover_text": "1992 का महाघोटाला",
+  "words": 143,
+  "tts": "gemini",
+  "punch_at": 44.5,
+  "seconds": 49.5,
+  "date": "2026-12-26"
  }
 ]

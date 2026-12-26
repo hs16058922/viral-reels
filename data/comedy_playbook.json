@@ -1,27 +1,27 @@
 {
  "confidence": "low",
- "evidence": "Zero internal reels published so far, meaning baseline retention and skip data must still be gathered. Top external posts highlight massive engagement around grassroots-to-crorepati financial contrasts, atmospheric folklore horror, and high comment-to-like ratios on interactive brain-teasers.",
+ "evidence": "Both existing reels are under 4 hours old with zero mature metrics; the 48.5s Roopkund reel shows an okay 34.4% skip rate but steep mid-video drop-off (0.32 completion, 0.37 reached_punch). Niche trends confirm massive engagement on rupee-contrast business stories, dark rooted folklore, and high comment-to-like ratios on interactive riddles.",
  "lean_into": [
-  "Money: Highlight extreme numerical contrasts early (e.g., ₹2.50 street cart to ₹40 crore empire) to trigger shareability.",
-  "Horror: Anchor stories in rooted Indian folklore entities (Yakshini, Pishachini) or eerie transforms of mundane everyday spaces.",
-  "Story: Explore high-curiosity real-world anomalies and Wikipedia rabbit holes that make viewers question reality.",
-  "Quiz: Keep the visual question dead simple with an aggressive 3-second timer to prompt frantic comment debates.",
-  "Craft: Reveal the core twist or answer strictly in the last 2 seconds to ensure average view duration beats the punchline mark."
+  "Story: Tighten runtimes to 28-35 seconds (under 100 words) so viewers reach the punchline before dropping off.",
+  "Money: Anchor hooks to extreme, specific rupee contrasts (e.g., ₹2.50 cart to ₹40 crore mansion, or ₹297 cr budget turning into ₹70,000 cr).",
+  "Horror: Focus on specific entities from Indian folklore (Karn Pishachini, Yakshini, Betal) and unsettling nighttime shifts of ordinary objects.",
+  "Quiz: Deliver simple 'बूझो तो जानें' riddles on daily objects with a hard 3-second countdown to force comment debates.",
+  "Craft: Ensure scene/photo cuts occur every 2 to 2.5 seconds to sustain visual momentum throughout the middle beat."
  ],
  "avoid": [
-  "Slow narrative build-ups, greetings, or channel intros in the first 3 seconds.",
-  "Abstract corporate theory without relatable rupee figures or recognizable brand names.",
-  "Generic horror jump-scares lacking a distinct story premise or tension.",
-  "Obscure quizzes requiring niche academic knowledge rather than quick lateral thinking."
+  "Reels exceeding 45 seconds while internal retention baseline is still unproven.",
+  "Slow narrative backstories or geographic trivia before introducing the central mystery.",
+  "Corporate success stories devoid of scandalous mistakes, legal drama, or dramatic rupee amounts.",
+  "Academic or test-prep GK questions that lack playful lateral thinking."
  ],
  "trending_angles": [
-  "Grassroots Indian vendor to multi-crore business breakthroughs.",
-  "High-stakes brand battles and bizarre trademark/copyright fights.",
-  "Ancient Indian occult folklore, cursed places, and forbidden entities.",
-  "Bizarre, counterintuitive international civic facts and laws.",
-  "'बूझो तो जानें' lateral-thinking riddles framed as intelligence tests."
+  "Grassroots vendor breakthroughs to multi-crore fortunes.",
+  "Forbidden Indian folklore entities and occult bargains.",
+  "Massive financial blowouts, budget explosions, and trademark clashes.",
+  "Unbelievable international civic anomalies and weird state policies.",
+  "Quick deceptive riddles testing everyday common sense ('बूझो तो जानें')."
  ],
- "hook_advice": "Display a polarizing claim or impossible contrast in bold text within the first second, pairing spoken voiceover with immediate visual intrigue.",
- "updated": "2026-12-26T11:52+00:00",
- "reels_analysed": 0
+ "hook_advice": "Front-load an impossible numeric contrast or unsettling visual claim in bold on-screen Hindi text within the first 1.5 seconds.",
+ "updated": "2026-12-26T15:32+00:00",
+ "reels_analysed": 2
 }
