@@ -1,29 +1,29 @@
 {
  "confidence": "low",
- "evidence": "Mummy Logic leads overall performance with 1,912 average views, 74% completion, and a low 25.0% skip rate. Shorter reels (~11 seconds like 'मम्मी का गीज़र टाइमर') achieve peak completion (81%), but sends remain at 0.0 across all series because games rely on abstract tax/fine mechanics rather than organic, shareable family habits.",
+ "evidence": "Mummy Logic leads overall performance with 1,912 avg views, 74% completion, and a low 25% skip rate (boosted by tight 11s duration like 'मम्मी का गीज़र टाइमर'). However, sends remain at 0.0 across all structured series because mechanics rely on abstract fines/rules rather than shareable, real-life Desi family habits.",
  "lean_into": [
-  "Keep script length tight between 10.5–12 seconds (33–37 words) to consistently push completion rates above 75%.",
-  "Prioritize production on Mummy Logic and Dadi Ka Verdict, which lead in overall view count and retention.",
-  "Replace fine/tax gimmicks with universal Desi family hypocrisies that viewers naturally forward to family WhatsApp groups.",
-  "Contrast Bunty's modern apps and gadgets directly with Dadi/Mummy's unyielding, old-school household logic.",
-  "Deliver visual action and setup dialogue within the first 1 second to drop skip rates below 25%.",
-  "Ensure the punchline lands clearly at the 85–90% duration mark, driven by character reaction."
+  "Keep video duration strictly between 11.0–12.5 seconds to consistently maintain completion rates above 70%.",
+  "Double down on 'Mummy Logic' and 'Dadi Ka Verdict' which drive the lowest skip rates (25.0% and 27.8%).",
+  "Anchor story games in universal Desi family hypocrisies that viewers forward to WhatsApp family groups to drive sends.",
+  "Pair Bunty directly against Mummy or Dadi to maximize character clash and emotional resonance.",
+  "Deliver visual action and the core conflict within the first frame to force skip rates below 25%.",
+  "Ensure punchlines hit clearly around the 85-90% mark through sharp character reactions."
  ],
  "avoid": [
-  "Transactional 'tax', 'fine', or 'invoicing' tropes that ruin emotional relatability and keep sends at zero.",
-  "Video lengths exceeding 13.5 seconds, which drop completion rates down to 50–60%.",
-  "Generic non-family settings (office, bus stop, park) that dilutive the 'बंटी का घर' core sitcom format.",
-  "Abrupt cooker-whistle endings that replace a strong written character punchline.",
-  "Slow intros with silent setup time past 1 second."
+  "Over-using abstract 'fine', 'tax', or 'court' gimmicks that reduce emotional relatability and keep sends at zero.",
+  "Scripts extending past 14 seconds, which drop completion down to 50-60%.",
+  "Off-brand non-family settings like offices, parks, or bus stops that dilute the 'बंटी का घर' sitcom identity.",
+  "Relying on abrupt pressure cooker whistles to substitute for a satisfying narrative punchline.",
+  "Passive character setups in the opening frame that lead to skip rates above 30%."
  ],
  "trending_angles": [
-  "Mummy saving premium dry-fruit containers strictly for unseen 'khaas mehman' while serving Bunty broken biscuits.",
-  "Dadi pinning any physical ailment—from winter chills to toothaches—entirely on 'din bhar phone mein ghuse rehna'.",
-  "Mummy pulling off Bunty's razai at 7:00 AM while loudly announcing 'dopahar ke 11 baj gaye hain'.",
-  "Storing leftover frozen dal or hara dhaniya inside imported ice cream tubs to Bunty's utter disappointment.",
-  "Papa turning off the room heater, claiming walking around the living room builds natural body heat."
+  "Mummy reserving premium dry fruit boxes for non-existent 'khaas mehman' while serving Bunty stale biscuits.",
+  "Dadi attributing every illness—from winter chills to eye strain—solely to 'din bhar mobile chalaana'.",
+  "Mummy ripping off Bunty's razai at 7 AM claiming it is 'dopahar ke 11 baj gaye'.",
+  "The disappointment of opening an imported ice cream tub only to find frozen leftover dal.",
+  "Papa turning off the geyser early and arguing that cold water baths build natural immunity."
  ],
- "hook_advice": "Start mid-argument within frame 1 with bold Hindi on-screen text declaring an undeniable, absurd Desi household rule.",
- "updated": "2026-12-26T00:26+00:00",
+ "hook_advice": "Start frame 1 mid-argument with high visual motion and bold Hindi on-screen text calling out an undeniable household rule.",
+ "updated": "2026-12-26T07:41+00:00",
  "reels_analysed": 49
 }
