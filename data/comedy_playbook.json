@@ -1,27 +1,29 @@
 {
  "confidence": "low",
- "evidence": "Both existing reels are under 4 hours old with zero mature metrics; the 48.5s Roopkund reel shows an okay 34.4% skip rate but steep mid-video drop-off (0.32 completion, 0.37 reached_punch). Niche trends confirm massive engagement on rupee-contrast business stories, dark rooted folklore, and high comment-to-like ratios on interactive riddles.",
+ "evidence": "Initial story reels show a 33% skip rate and a sharp drop-off after 15 seconds; the shorter 39s version outperformed the 48s version in completion. Niche trends indicate high engagement for extreme rupee-value contrasts and specific folklore entities.",
  "lean_into": [
-  "Story: Tighten runtimes to 28-35 seconds (under 100 words) so viewers reach the punchline before dropping off.",
-  "Money: Anchor hooks to extreme, specific rupee contrasts (e.g., ₹2.50 cart to ₹40 crore mansion, or ₹297 cr budget turning into ₹70,000 cr).",
-  "Horror: Focus on specific entities from Indian folklore (Karn Pishachini, Yakshini, Betal) and unsettling nighttime shifts of ordinary objects.",
-  "Quiz: Deliver simple 'बूझो तो जानें' riddles on daily objects with a hard 3-second countdown to force comment debates.",
-  "Craft: Ensure scene/photo cuts occur every 2 to 2.5 seconds to sustain visual momentum throughout the middle beat."
+  "Money: Anchor stories to extreme financial contrasts (e.g., ₹2.50 vada-pav to ₹40 crore bungalow).",
+  "Horror: Focus on specific Indian folklore entities like Yakshini or Pishachini and their 'costs'.",
+  "Quiz: Use '90% fail' hooks for 'बूझो तो जानें' riddles to trigger comment-section debates.",
+  "Story: Limit runtimes to 30-35 seconds to boost the current 0.32-0.40 completion rate.",
+  "Money: Highlight 'David vs Goliath' legal battles, such as trademark or domain name disputes.",
+  "General: Implement visual scene cuts every 2 seconds to sustain momentum through the middle of the reel."
  ],
  "avoid": [
-  "Reels exceeding 45 seconds while internal retention baseline is still unproven.",
-  "Slow narrative backstories or geographic trivia before introducing the central mystery.",
-  "Corporate success stories devoid of scandalous mistakes, legal drama, or dramatic rupee amounts.",
-  "Academic or test-prep GK questions that lack playful lateral thinking."
+  "Runtimes exceeding 40 seconds until the reached_punch metric exceeds 0.6.",
+  "Generic geographic trivia that lacks a central mystery or scandalous hook.",
+  "Business profiles that focus on success without mentioning a specific failure or budget blowout.",
+  "Slow narrative setups; the core mystery must be introduced within the first 2 seconds.",
+  "Academic or GK-style questions that lack a playful or deceptive 'brain-teaser' element."
  ],
  "trending_angles": [
-  "Grassroots vendor breakthroughs to multi-crore fortunes.",
-  "Forbidden Indian folklore entities and occult bargains.",
-  "Massive financial blowouts, budget explosions, and trademark clashes.",
-  "Unbelievable international civic anomalies and weird state policies.",
-  "Quick deceptive riddles testing everyday common sense ('बूझो तो जानें')."
+  "Rags-to-riches stories involving street vendors and multi-crore assets.",
+  "International civic anomalies (e.g., free public fruit trees or unique population laws).",
+  "Massive government budget blowouts and financial 'scandals' involving specific numbers.",
+  "Eerie transformations of ordinary objects (swings, wheelchairs) during nighttime.",
+  "Trademark wars where a small individual takes on a global corporation."
  ],
- "hook_advice": "Front-load an impossible numeric contrast or unsettling visual claim in bold on-screen Hindi text within the first 1.5 seconds.",
- "updated": "2026-12-26T15:32+00:00",
- "reels_analysed": 2
+ "hook_advice": "Place a shocking numeric contrast or a specific folklore entity name in bold on-screen Hindi text within the first 1.5 seconds.",
+ "updated": "2026-12-27T07:39+00:00",
+ "reels_analysed": 3
 }
