@@ -1648,5 +1648,21 @@
   "punch_at": 39.1,
   "seconds": 45.2,
   "date": "2026-12-27"
+ },
+ {
+  "id": "horror_2_12270733",
+  "series": "horror",
+  "episode": 2,
+  "label": "डरावनी कहानी #2",
+  "title": "₹40 करोड़ की कीमत",
+  "topic": "A remote village road at dusk featuring an ancient, gnarled banyan tree believed to be the home of a Karn Pishachini.",
+  "source": null,
+  "hook_text": "₹2 की सुपारी, ₹40 करोड़",
+  "cover_text": "खौफनाक सौदा",
+  "words": 119,
+  "tts": "gemini",
+  "punch_at": 50.0,
+  "seconds": 56.7,
+  "date": "2026-12-27"
  }
 ]
