@@ -1632,5 +1632,21 @@
   "punch_at": 34.4,
   "seconds": 39.5,
   "date": "2026-12-26"
+ },
+ {
+  "id": "money_2_12271445",
+  "series": "money",
+  "episode": 2,
+  "label": "पैसे का खेल #2",
+  "title": "सत्यम घोटाले का सच",
+  "topic": "Satyam scandal",
+  "source": "https://en.wikipedia.org/wiki/Satyam_scandal",
+  "hook_text": "7,000 करोड़ का सत्यम घोटाला",
+  "cover_text": "पैसे का बड़ा खेल",
+  "words": 145,
+  "tts": "gemini",
+  "punch_at": 39.1,
+  "seconds": 45.2,
+  "date": "2026-12-27"
  }
 ]
