@@ -1,29 +1,29 @@
 {
  "confidence": "low",
- "evidence": "The 'story' format (Roopkund) shows a significantly lower skip rate (26%) than the 'quiz' format (45.8%). Money content is currently untested but niche trends show massive engagement for extreme financial contrasts.",
+ "evidence": "Only one reel has passed 24 hours (Roopkund story), showing a solid 26% skip rate and 40% completion. Younger reels in money and quiz show heavy scroll-away rates (~45%), and average reached_punch remains under 0.50 across all formats, showing early viewer drop-off before the climax.",
  "lean_into": [
-  "Money: Use extreme numeric contrasts like '₹2.50 to ₹40 Crore' to anchor business stories.",
-  "Story: Focus on visual mysteries that can be shown in the first frame, like the Roopkund skeletons.",
-  "Horror: Use the 'nighttime transformation' angle where ordinary objects like swings or wheelchairs become eerie.",
-  "Quiz: Shorten the intro; the 45% skip rate suggests the '3 questions' hook is too slow compared to a direct riddle.",
-  "Money: Highlight 'David vs Goliath' legal battles, such as the Nissan domain name dispute.",
-  "General: Incorporate 'useful' facts like official government fees for documents which see high saves/shares."
+  "Story: Frontload concrete visual mysteries in the first frame (like Roopkund's skeletons) to replicate the low 26% skip rate.",
+  "Money: Focus on sharp numeric contrasts and underdog stories (e.g., a ₹2.50 street vendor scaling to a ₹40 crore mansion).",
+  "Quiz: Display Riddle #1 immediately at second 0 to eliminate the ~45% skip rate caused by generic challenge preambles.",
+  "Horror: Tap into rooted regional folklore entities (Pishachini, Betal) and the eerie transformation of familiar nighttime locations.",
+  "Pacing: Keep total runtimes strictly under 38 seconds (~90-100 words) to push reached_punch past the 1.0 threshold.",
+  "Virality: End with explicit send-drivers ('Send this to someone who...') to trigger algorithmic recommendations to non-followers."
  ],
  "avoid": [
-  "Runtimes exceeding 45 seconds; the 49.5s 'money' reel risks low completion based on current averages.",
-  "Generic '3 questions' hooks for quizzes; they are currently underperforming 'story' hooks.",
-  "Business stories that lack a specific 'rags-to-riches' or 'scandal' angle.",
-  "Static photo narrations without a scene cut or visual change every 2-3 seconds.",
-  "Content that feels like a school textbook; keep the tone 'hairat' (astonishing)."
+  "Scripts extending beyond 45 seconds, which heavily depress completion rates down toward 24%.",
+  "Slow narrative build-ups that keep the primary subject or payoff hidden past the 3-second mark.",
+  "Generic quiz hooks ('90% will fail') that do not immediately present the actual puzzle visually.",
+  "Textbook corporate summaries lacking personal stakes, extreme numbers, or dramatic rivalries.",
+  "Religious conflicts, party politics, caste themes, or defamation of living public figures."
  ],
  "trending_angles": [
-  "Rags-to-riches: Street food vendors becoming multi-crore property owners.",
-  "International news for Indians: Visa-free travel or unique foreign laws.",
-  "Specific Indian entities: Deep dives into folklore like Pishachini or Yakshini.",
-  "Government document transparency: Real costs of PAN/Aadhar/Passport fees.",
-  "Nostalgic horror: References to 80s/90s Ramsay-style Indian horror aesthetics."
+  "Rags-to-riches street vendors turning modest stalls into multi-crore real estate.",
+  "David vs. Goliath trademark and domain battles between solo creators and global corporations.",
+  "Regional Indian folklore entities and eerie rural supernatural legends.",
+  "Hidden fees, surprising consumer rights, and everyday bureaucratic realities.",
+  "Deceptive lateral-thinking riddles that provoke immediate disagreements in the comments."
  ],
- "hook_advice": "Lead with a high-stakes noun and a number (e.g., '₹40 Crore Vada Pav' or '500 Skeletons') in bold yellow Hindi text within the first 1.5 seconds.",
- "updated": "2026-12-27T14:34+00:00",
- "reels_analysed": 3
+ "hook_advice": "Flash the central mystery or the extreme numeric contrast on screen in high-contrast text within the first 1.5 seconds without any introductory greeting.",
+ "updated": "2026-12-27T20:34+00:00",
+ "reels_analysed": 4
 }

@@ -1664,5 +1664,21 @@
   "punch_at": 50.0,
   "seconds": 56.7,
   "date": "2026-12-27"
+ },
+ {
+  "id": "money_3_12272039",
+  "series": "money",
+  "episode": 3,
+  "label": "पैसे का खेल #3",
+  "title": "किंगफ़िशर का कर्ज़ जाल",
+  "topic": "Kingfisher Airlines",
+  "source": "https://en.wikipedia.org/wiki/Kingfisher_Airlines",
+  "hook_text": "नंबर 2 से बर्बादी का सच",
+  "cover_text": "किंगफ़िशर का खेल",
+  "words": 137,
+  "tts": "gemini",
+  "punch_at": 32.6,
+  "seconds": 38.6,
+  "date": "2026-12-27"
  }
 ]
