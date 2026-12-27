@@ -206,6 +206,16 @@ class TestVoice(unittest.TestCase):
         self.assertEqual(voice.sentences("1942 में मिली। पर कैसे? ये रहस्य है"), ["1942 में मिली।", "पर कैसे?", "ये रहस्य है"])
 
 
+class TestPost(unittest.TestCase):
+    def test_a_ready_reel_whose_topic_was_already_posted_is_skipped(self):
+        made = [{"id": "story_1_a", "topic": "Roopkund"}, {"id": "story_1_b", "topic": "Roopkund"}, {"id": "money_1_c", "topic": "Harshad Mehta"}]
+        posted = [{"id": "story_1_a"}]
+        with mock.patch("automation.comedy.build.load_history", return_value=made):
+            self.assertTrue(post.told_before({"id": "story_1_b", "made": made[1]}, posted))
+            self.assertFalse(post.told_before({"id": "money_1_c", "made": made[2]}, posted))  # built, not posted
+            self.assertFalse(post.told_before({"id": "story_1_a", "made": made[0]}, []))
+
+
 class TestQueue(unittest.TestCase):
     def test_old_format_reels_leave_the_stock(self):
         from automation.comedy import queue

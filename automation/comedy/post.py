@@ -150,6 +150,15 @@ def post_youtube(r: dict) -> str:
     return f"https://youtube.com/shorts/{yt.upload(Path(r['video']), meta)}"
 
 
+def told_before(r: dict, history: list[dict]) -> bool:
+    """Was this reel's topic already posted? A reel built ahead of time can miss a post made minutes before it was
+    built (two Roopkund reels went out 3 hours apart on 26 Dec): checked again here, against the fresh history."""
+    from automation.comedy.build import load_history
+    topic, posted = (r.get("made") or {}).get("topic"), {e.get("id") for e in history}
+    return bool(topic) and any(m.get("topic") == topic and m.get("id") in posted and m.get("id") != r["id"]
+                               for m in load_history())
+
+
 def run(force: bool = False) -> int:
     history = _load_history()
     now = dt.datetime.now(dt.timezone.utc)
@@ -164,6 +173,9 @@ def run(force: bool = False) -> int:
         log.info("Instagram already has a post from %s UTC: this slot is done", f"{live:%H:%M}")
         return 0
     r = queue.take()  # a reel built ahead of time: the slot doesn't depend on Gemini or a render
+    while r and told_before(r, history):
+        log.warning("ready reel %s retells %r, already posted: skipped", r["id"], r["made"]["topic"])
+        r = queue.take()
     if not r:
         learn.refresh()  # apply the latest analytics (our reels + the niche) to this reel
         from automation.comedy.build import build
