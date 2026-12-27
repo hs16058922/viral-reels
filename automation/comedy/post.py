@@ -26,8 +26,8 @@ if str(ROOT) not in sys.path:
 log = logging.getLogger("viral_reels.comedy.post")
 HISTORY = ROOT / "automation" / "published_history.json"
 PAUSED = ROOT / "automation" / "PAUSED"
-# UTC. India: 1:30 PM lunch scroll and 9:00 PM evening scroll (IST). Two a day: quality over volume.
-SLOTS = os.getenv("POST_SLOTS_UTC", "08:00,15:30")
+# UTC. India (IST): 2:00 AM, 9:00 AM, 1:00 PM and 8:00 PM, as the user set on 27 Dec.
+SLOTS = os.getenv("POST_SLOTS_UTC", "20:30,03:30,07:30,14:30")
 EARLY, LATE = dt.timedelta(minutes=1), dt.timedelta(minutes=80)
 MIN_GAP = dt.timedelta(minutes=60)  # slots are >= 2 h apart; an extra post_now reel must not cost the next slot
 
