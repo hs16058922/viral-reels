@@ -1712,5 +1712,21 @@
   "punch_at": 32.2,
   "seconds": 37.3,
   "date": "2026-12-28"
+ },
+ {
+  "id": "money_4_12282032",
+  "series": "money",
+  "episode": 4,
+  "label": "पैसे का खेल #4",
+  "title": "Café Coffee Day का पतन",
+  "topic": "Café Coffee Day",
+  "source": "https://en.wikipedia.org/wiki/Café_Coffee_Day",
+  "hook_text": "CCD साम्राज्य का यह बड़ा सबक",
+  "cover_text": "CCD का बड़ा खेल",
+  "words": 139,
+  "tts": "gemini",
+  "punch_at": 43.6,
+  "seconds": 49.8,
+  "date": "2026-12-28"
  }
 ]
