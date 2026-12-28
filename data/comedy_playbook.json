@@ -1,29 +1,29 @@
 {
  "confidence": "low",
- "evidence": "Only one reel has passed 24 hours (Roopkund story), showing a solid 26% skip rate and 40% completion. Younger reels in money and quiz show heavy scroll-away rates (~45%), and average reached_punch remains under 0.50 across all formats, showing early viewer drop-off before the climax.",
+ "evidence": "With only one reel past 24 hours (Roopkund, 1,557 views, 26% skip rate), data remains sparse. Newer reels show high skip rates (40-45%) and reached_punch below 0.50, proving that videos over 40 seconds lose half their audience before the final payoff.",
  "lean_into": [
-  "Story: Frontload concrete visual mysteries in the first frame (like Roopkund's skeletons) to replicate the low 26% skip rate.",
-  "Money: Focus on sharp numeric contrasts and underdog stories (e.g., a ₹2.50 street vendor scaling to a ₹40 crore mansion).",
-  "Quiz: Display Riddle #1 immediately at second 0 to eliminate the ~45% skip rate caused by generic challenge preambles.",
-  "Horror: Tap into rooted regional folklore entities (Pishachini, Betal) and the eerie transformation of familiar nighttime locations.",
-  "Pacing: Keep total runtimes strictly under 38 seconds (~90-100 words) to push reached_punch past the 1.0 threshold.",
-  "Virality: End with explicit send-drivers ('Send this to someone who...') to trigger algorithmic recommendations to non-followers."
+  "Story: Frontload tangible, bizarre visual anomalies within frame one to sustain Roopkund's low 26% skip rate.",
+  "Money: Focus on shocking disparity metrics (e.g., ₹2.50 stall to ₹40 crore empire) rather than broad corporate fraud overviews.",
+  "Quiz: Display the actual first riddle text and visual puzzle immediately at 0:00 without setup banter.",
+  "Horror: Build dread around familiar rural landmarks and cursed folklore entities rather than long character dialogues.",
+  "Pacing: Cap all script lengths at 30-35 seconds (~75-90 words) so average watch time crosses the payoff punchline.",
+  "Virality: Include an open-ended debate or 'send to a friend who...' cue at the very end to ignite comment and share signals."
  ],
  "avoid": [
-  "Scripts extending beyond 45 seconds, which heavily depress completion rates down toward 24%.",
-  "Slow narrative build-ups that keep the primary subject or payoff hidden past the 3-second mark.",
-  "Generic quiz hooks ('90% will fail') that do not immediately present the actual puzzle visually.",
-  "Textbook corporate summaries lacking personal stakes, extreme numbers, or dramatic rivalries.",
-  "Religious conflicts, party politics, caste themes, or defamation of living public figures."
+  "Scripts exceeding 45 seconds, which tank completion rates down to 25%.",
+  "Generic title hooks like '90% will fail' or 'बड़ा घोटाला' that fail to tease a specific, concrete intrigue.",
+  "Slow narrative runway or introductory greeting screens before the core premise appears.",
+  "Dense balance-sheet or institutional explanations devoid of personal stakes or wild contrasts.",
+  "Topics touching religion, caste dynamics, political controversies, or living public figures."
  ],
  "trending_angles": [
-  "Rags-to-riches street vendors turning modest stalls into multi-crore real estate.",
-  "David vs. Goliath trademark and domain battles between solo creators and global corporations.",
-  "Regional Indian folklore entities and eerie rural supernatural legends.",
-  "Hidden fees, surprising consumer rights, and everyday bureaucratic realities.",
-  "Deceptive lateral-thinking riddles that provoke immediate disagreements in the comments."
+  "Micro-to-crorepati transformations (e.g., roadside food vendors building multimillion estates).",
+  "Ancient eerie folklore entities (Pishachini, Betal, local village curses) attached to specific Indian geography.",
+  "Consumer loopholes, official government document cost breakdowns, and hidden public charges.",
+  "Massive public project budget expansions (e.g., small budgets exploding into thousands of crores).",
+  "Lateral-thinking visual riddles with counter-intuitive solutions that spark debate."
  ],
- "hook_advice": "Flash the central mystery or the extreme numeric contrast on screen in high-contrast text within the first 1.5 seconds without any introductory greeting.",
- "updated": "2026-12-27T20:34+00:00",
- "reels_analysed": 4
+ "hook_advice": "Display the core paradox or extreme numeric shock visibly on-screen and state it in speech within the first 1.5 seconds without preamble.",
+ "updated": "2026-12-28T03:36+00:00",
+ "reels_analysed": 5
 }

@@ -1680,5 +1680,21 @@
   "punch_at": 32.6,
   "seconds": 38.6,
   "date": "2026-12-27"
+ },
+ {
+  "id": "horror_3_12280342",
+  "series": "horror",
+  "episode": 3,
+  "label": "डरावनी कहानी #3",
+  "title": "आधी रात का ढाबा",
+  "topic": "A desolate misty highway dhaba on a winding mountain pass late at night.",
+  "source": null,
+  "hook_text": "आधी रात के ढाबे का सच",
+  "cover_text": "सूनसान हाइवे का ढाबा",
+  "words": 131,
+  "tts": "gemini",
+  "punch_at": 55.7,
+  "seconds": 63.7,
+  "date": "2026-12-28"
  }
 ]
