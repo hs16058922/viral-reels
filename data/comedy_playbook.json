@@ -1,29 +1,29 @@
 {
  "confidence": "low",
- "evidence": "Only two reels have passed 24 hours (Story at 1,559 views, Quiz at 1,273 views), while sub-24h data shows Kingfisher hitting 963 views with a 23% skip rate. Reels longer than 45 seconds see completion crash to 25-30%, and every single reel currently has zero shares and comments.",
+ "evidence": "Only 3 reels have crossed the 24-hour mark. Story leads performance (1,559 views, 26% skip rate at 39s), while videos exceeding 49s drop to 0.25-0.27 completion regardless of format.",
  "lean_into": [
-  "Pacing: Keep all video runtimes strictly between 30 and 38 seconds (~95-115 words) to push completion and reached_punch above 0.7.",
-  "Story: Ground mysteries in eerie, tangible physical evidence or geographic oddities to preserve sub-26% skip rates.",
-  "Money: Focus on dramatic micro-to-crorepati journeys or consumer-facing cost disparities rather than abstract corporate accounting.",
-  "Quiz: Display the visual puzzle on-screen at 0:00 with no spoken intro, ending on an unresolved brain-teaser to force comment answers.",
-  "Horror: Jump straight into uncanny, relatable Indian settings (deserted highway, nocturnal train) without slow atmosphere-building.",
-  "Virality: Plant an explicit share trigger in the final 3 seconds ('Share this with your business partner / travel buddy') to kickstart sends."
+  "Runtime pacing: Keep duration strictly between 35 and 39 seconds (90-115 words) across all formats to protect retention.",
+  "Story format: Anchor scripts in tangible physical evidence or natural anomalies (e.g., Roopkund skeletons) to maintain sub-30% skip rates.",
+  "Money format: Highlight dramatic downfall triggers or consumer cost breakdowns rather than high-level corporate accounting.",
+  "Quiz format: Show the first puzzle on screen immediately at 0:00 with a high-stakes challenge claim.",
+  "Horror format: Place narrative hooks directly in relatable Indian settings (empty buses, rural roads) and keep under 40s.",
+  "Share triggers: End with an explicit prompt encouraging viewers to send the Reel to a friend or partner."
  ],
  "avoid": [
-  "Runtimes exceeding 45 seconds, which consistently tank retention and completion rates.",
-  "Vague, generic hook and cover text like 'पैसे का बड़ा खेल' that hides the specific drama.",
-  "Slow narrative introductions or channel greetings before revealing the core premise.",
-  "Pure balance-sheet business breakdowns that lack personal stakes or relatable currency contrasts.",
-  "Controversial political, religious, or personal attacks on living figures."
+  "Runtimes over 45 seconds, which consistently tank completion rates down to 0.25-0.27.",
+  "Vague cover and hook text like 'पैसे का बड़ा खेल' instead of specific numbers or names.",
+  "Slow intro narrations or channel greetings that delay the premise past the 2-second mark.",
+  "Dry corporate business summaries lacking personal stakes or currency figures.",
+  "Any references to living political figures, religion, or caste topics."
  ],
  "trending_angles": [
-  "Micro-entrepreneurs scaling from humble street setups to multi-crore assets.",
-  "Unexplained archaeological or natural anomalies with striking photographic evidence.",
-  "Hidden consumer fees, government document pricing truths, and everyday financial traps.",
-  "Regional Indian folklore entities set against ordinary, familiar travel routes.",
-  "Deceptive counter-intuitive math and word riddles that trigger arguments in the comments."
+  "Street-level to multi-crore business journeys and micro-entrepreneur scale-ups.",
+  "Essential everyday financial awareness, official document pricing, and civic fees.",
+  "Archaeological and geographical anomalies backed by visual evidence.",
+  "Regional Indian folklore creatures and haunted highway legends.",
+  "Counter-intuitive visual riddles and logic puzzles that encourage debate."
  ],
- "hook_advice": "Deliver the visual shock or extreme numeric paradox within the first 1.5 seconds paired with concrete Hindi text before any background explanation begins.",
- "updated": "2026-12-28T08:46+00:00",
- "reels_analysed": 6
+ "hook_advice": "Present a concrete numeric paradox or striking physical mystery within the first 1.5 seconds alongside bold, readable Hindi text.",
+ "updated": "2026-12-28T14:43+00:00",
+ "reels_analysed": 7
 }
