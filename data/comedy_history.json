@@ -1728,5 +1728,21 @@
   "punch_at": 43.6,
   "seconds": 49.8,
   "date": "2026-12-28"
+ },
+ {
+  "id": "story_3_12282233",
+  "series": "story",
+  "episode": 3,
+  "label": "सच्ची कहानी #3",
+  "title": "केरल की रहस्यमयी लाल बारिश",
+  "topic": "Red rain in Kerala",
+  "source": "https://en.wikipedia.org/wiki/Red_rain_in_Kerala",
+  "hook_text": "केरल की लाल बारिश का सच",
+  "cover_text": "खून जैसी लाल बारिश",
+  "words": 120,
+  "tts": "gemini",
+  "punch_at": 30.4,
+  "seconds": 35.7,
+  "date": "2026-12-28"
  }
 ]
