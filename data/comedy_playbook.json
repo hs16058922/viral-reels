@@ -1,29 +1,29 @@
 {
  "confidence": "low",
- "evidence": "Only 3 reels have crossed the 24-hour mark. Story leads performance (1,559 views, 26% skip rate at 39s), while videos exceeding 49s drop to 0.25-0.27 completion regardless of format.",
+ "evidence": "Only 3 reels have matured past 24 hours, though early data shows reels tightly paced around 37-39 seconds consistently break into the 1,300-2,100 view test tier. Videos stretching past 45 seconds collapse to sub-0.30 completion and fail to clear initial testing.",
  "lean_into": [
-  "Runtime pacing: Keep duration strictly between 35 and 39 seconds (90-115 words) across all formats to protect retention.",
-  "Story format: Anchor scripts in tangible physical evidence or natural anomalies (e.g., Roopkund skeletons) to maintain sub-30% skip rates.",
-  "Money format: Highlight dramatic downfall triggers or consumer cost breakdowns rather than high-level corporate accounting.",
-  "Quiz format: Show the first puzzle on screen immediately at 0:00 with a high-stakes challenge claim.",
-  "Horror format: Place narrative hooks directly in relatable Indian settings (empty buses, rural roads) and keep under 40s.",
-  "Share triggers: End with an explicit prompt encouraging viewers to send the Reel to a friend or partner."
+  "Runtime discipline: Restrict scripts strictly to 35-39 seconds (85-115 words) to maintain completion above 0.40 across all formats.",
+  "Quiz format: Flash the first puzzle at 0:00 and anchor the hook with a challenge to viewer ego ('90% fail on question 3').",
+  "Story format: Anchor scripts around physical, photographic evidence and bizarre anomalies (like Roopkund) to sustain sub-30% skip rates.",
+  "Money format: Focus on recognizable consumer brands or massive rupee disparities rather than complex balance-sheet fraud.",
+  "Horror format: Cut slow atmospheric buildup and drop the listener directly into an eerie, familiar setting within 2 seconds.",
+  "Payoff timing: Deliver the final punch or answer by second 34 so viewers actually hit reached_punch before swiping."
  ],
  "avoid": [
-  "Runtimes over 45 seconds, which consistently tank completion rates down to 0.25-0.27.",
-  "Vague cover and hook text like 'पैसे का बड़ा खेल' instead of specific numbers or names.",
-  "Slow intro narrations or channel greetings that delay the premise past the 2-second mark.",
-  "Dry corporate business summaries lacking personal stakes or currency figures.",
-  "Any references to living political figures, religion, or caste topics."
+  "Runtimes exceeding 42 seconds, which reliably crater completion rates down to 0.25-0.27.",
+  "Generic, low-urgency cover titles like 'पैसे का बड़ा खेल' instead of hard numbers or recognized entity names.",
+  "Slow narrative build-ups or atmospheric throat-clearing that delay the core premise past the 2-second mark.",
+  "Complex, multi-layered riddle explanations that drag down pacing and inflate video length.",
+  "Any topics touching religion, caste, living politicians, or personal attacks on public figures."
  ],
  "trending_angles": [
-  "Street-level to multi-crore business journeys and micro-entrepreneur scale-ups.",
-  "Essential everyday financial awareness, official document pricing, and civic fees.",
-  "Archaeological and geographical anomalies backed by visual evidence.",
-  "Regional Indian folklore creatures and haunted highway legends.",
-  "Counter-intuitive visual riddles and logic puzzles that encourage debate."
+  "Household consumer brand collapses and sudden bankruptcies.",
+  "Grassroots Indian vendors scaling from street stalls into multi-crore businesses.",
+  "Unexplained archaeological or natural phenomena with real archival imagery.",
+  "Quick-fire logic teasers and trick questions that provoke viewers to comment.",
+  "Folklore-adjacent modern eerie encounters on transit routes and deserted landmarks."
  ],
- "hook_advice": "Present a concrete numeric paradox or striking physical mystery within the first 1.5 seconds alongside bold, readable Hindi text.",
- "updated": "2026-12-28T14:43+00:00",
+ "hook_advice": "Present a specific name, numeric shock, or visual paradox alongside bold Hindi text within the first 1.5 seconds.",
+ "updated": "2026-12-28T19:03+00:00",
  "reels_analysed": 7
 }
