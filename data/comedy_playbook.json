@@ -1,27 +1,27 @@
 {
  "confidence": "low",
- "evidence": "Only Money has reached 3 mature reels (>24h), while Story, Quiz, and Horror still rely on single mature baselines. Reels strictly under 40 seconds (Kingfisher, Roopkund, Quiz #2) consistently clear the 1,200+ view test batch, whereas scripts over 45 seconds see completion drop below 30%.",
+ "evidence": "With all formats having fewer than 5 mature reels, data confidence remains low. Scripts under 40 seconds (Quiz #2, Kingfisher, Roopkund) consistently beat the 1,000-view test batch, while reels stretching past 45 seconds drop completion below 30%.",
  "lean_into": [
-  "Quiz: Use interactive brain-teasers with concise text to drive shares and high completion (Quiz #2 achieved 0.75 completion and 3.1 sends/1k).",
-  "Money: Target famous brand collapses or extreme street-to-wealth transitions (e.g., Kingfisher, Nokia, vada pav to bungalow) kept strictly under 38 seconds.",
-  "Story: Lead with visually striking physical mysteries (e.g., skeletons in ice, unusual rain) to keep skip rates below 30%.",
-  "Horror: Drop viewers directly into specific named entities or eerie everyday settings in sentence one rather than building slow atmosphere.",
-  "Pacing: Keep scripts strictly between 90-110 words (~35-38 seconds) so viewers reliably reach the final payoff beat."
+  "Quiz: Use ego-bait hooks ('90% fail question 3') and rapid 3-second timers to maximize completion and drive sends.",
+  "Story: Open with eerie, tangible physical phenomena (skeletons in ice, blood-red rain) to sustain sub-30% skip rates.",
+  "Money: Focus on sharp contrast narratives (street cart to ₹40Cr bungalow, #2 airline to bankruptcy) rather than accounting breakdowns.",
+  "Horror: Slash runtimes below 38 seconds and introduce the terrifying entity or cursed object in the very first sentence.",
+  "Pacing: Cap all script lengths at 85-105 words (34-38 seconds) to push reached_punch past the 0.50 threshold."
  ],
  "avoid": [
-  "Scripts exceeding 125 words or 42 seconds runtime, which consistently degrade completion.",
-  "Generic on-screen hook text like 'Paisse ka khel'—always name the specific brand, character, or monetary figure.",
-  "Complex accounting/corporate fraud breakdowns without emotional, relatable consumer stakes.",
-  "Multi-step math riddles that cannot be solved within a 3-second timer."
+  "Scripts running over 42 seconds or 120 words, which consistently see steep watch-time cliffing.",
+  "Generic cover text like 'पैसे का खेल' or 'खौफनाक सौदा'—always name the exact brand, rupee value, or entity.",
+  "Abstract corporate governance or complex financial scams without an emotional consumer hook.",
+  "Slow atmospheric world-building in horror that delays the threat past second 3."
  ],
  "trending_angles": [
-  "Unbelievable local rags-to-riches stories (street food vendors turning into multi-crore homeowners).",
-  "Tech pivot failures and corporate autopsies (Nokia ignoring smartphones, Zomato menu origin).",
-  "Massive Indian public budget blowouts and scam escalations (CWG 2010 spending).",
-  "Creepy transformations of familiar spaces at night (vacant hostels, empty buses, ancient trees).",
-  "Simple, brain-teaser riddles framed as intelligence challenges in the caption and cover."
+  "Extreme street-to-wealth leaps (street food carts growing into multi-crore mansions).",
+  "Famous corporate blindspots and downfall autopsies (e.g., Nokia ignoring smartphones).",
+  "Bizarre natural and geographical anomalies backed by real Wikipedia documentation.",
+  "Familiar, everyday spaces turning eerie at night (abandoned schoolrooms, midnight bus stops).",
+  "Deceptively simple lateral-thinking riddles with instant countdown timers."
  ],
- "hook_advice": "Feature a recognizable brand logo, exact rupee figure, or direct intellectual dare in bold text within the first 2 seconds.",
- "updated": "2026-12-29T08:46+00:00",
- "reels_analysed": 10
+ "hook_advice": "Display the specific brand logo, shocking rupee figure, or direct intellectual dare in bold on-screen text within the first 2 seconds.",
+ "updated": "2026-12-29T14:33+00:00",
+ "reels_analysed": 11
 }
