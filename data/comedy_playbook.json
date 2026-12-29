@@ -1,27 +1,27 @@
 {
  "confidence": "low",
- "evidence": "With all formats having fewer than 5 mature reels, data confidence remains low. Scripts under 40 seconds (Quiz #2, Kingfisher, Roopkund) consistently beat the 1,000-view test batch, while reels stretching past 45 seconds drop completion below 30%.",
+ "evidence": "Mature reels under 40 seconds (Kingfisher, Quiz #2, Roopkund) consistently break past the 1,200-view initial test threshold, boasting completion rates up to 75%. Conversely, reels exceeding 45 seconds collapse to ~25% completion regardless of topic, showing severe retention drop-off before the punchline.",
  "lean_into": [
-  "Quiz: Use ego-bait hooks ('90% fail question 3') and rapid 3-second timers to maximize completion and drive sends.",
-  "Story: Open with eerie, tangible physical phenomena (skeletons in ice, blood-red rain) to sustain sub-30% skip rates.",
-  "Money: Focus on sharp contrast narratives (street cart to ₹40Cr bungalow, #2 airline to bankruptcy) rather than accounting breakdowns.",
-  "Horror: Slash runtimes below 38 seconds and introduce the terrifying entity or cursed object in the very first sentence.",
-  "Pacing: Cap all script lengths at 85-105 words (34-38 seconds) to push reached_punch past the 0.50 threshold."
+  "Quiz: Maintain strict sub-38s runtimes with fast 3-second visual timers and ego-challenging hooks ('3rd question fails 90%') to drive retention and comments.",
+  "Story: Spotlight tangible, visually verifiable historical or natural anomalies (skeletons in glacial lakes, colored rain) with opening frames showing physical evidence.",
+  "Money: Anchor corporate sagas to extreme contrast metrics (e.g. ₹2.50 food cart to ₹40Cr mansion, or India's #2 airline crashing to zero) rather than abstract accounting.",
+  "Horror: Cut scripts to under 100 words (sub-38s) and introduce the entity or uncanny threat immediately in sentence one to stop early swiping.",
+  "Pacing: Keep total word counts strictly between 85-110 words so avg_watch_s reliably carries viewers across the payoff punch."
  ],
  "avoid": [
-  "Scripts running over 42 seconds or 120 words, which consistently see steep watch-time cliffing.",
-  "Generic cover text like 'पैसे का खेल' or 'खौफनाक सौदा'—always name the exact brand, rupee value, or entity.",
-  "Abstract corporate governance or complex financial scams without an emotional consumer hook.",
-  "Slow atmospheric world-building in horror that delays the threat past second 3."
+  "Scripts extending beyond 42 seconds or 125 words, which consistently tank completion under 30%.",
+  "Generic, vague cover text (e.g., 'पैसे का खेल' or 'खौफनाक सौदा'); always state the exact entity, figure, or paradox.",
+  "Complex regulatory/accounting jargon in Money that lacks immediate consumer-level relatability.",
+  "Slow atmospheric exposition in Horror that delays the scare beyond the first 3 seconds."
  ],
  "trending_angles": [
-  "Extreme street-to-wealth leaps (street food carts growing into multi-crore mansions).",
-  "Famous corporate blindspots and downfall autopsies (e.g., Nokia ignoring smartphones).",
-  "Bizarre natural and geographical anomalies backed by real Wikipedia documentation.",
-  "Familiar, everyday spaces turning eerie at night (abandoned schoolrooms, midnight bus stops).",
-  "Deceptively simple lateral-thinking riddles with instant countdown timers."
+  "Extreme rags-to-riches business flips (e.g., street vendor empires, sudden tech domain disputes like Nissan.com).",
+  "Real historical budget blowouts or corporate stubbornness autopsies (e.g., Nokia missing smartphones, Commonwealth Games budget explosions).",
+  "Folklore entities with high karmic costs (Karn Pishachini, Yakshini pacts, antique cursed heirlooms).",
+  "Deceptively simple lateral-thinking Paheliyan asking viewers to spot the logical flaw before the timer expires.",
+  "Unexplained natural phenomena backed by scientific mystery and documented photographic records."
  ],
- "hook_advice": "Display the specific brand logo, shocking rupee figure, or direct intellectual dare in bold on-screen text within the first 2 seconds.",
- "updated": "2026-12-29T14:33+00:00",
- "reels_analysed": 11
+ "hook_advice": "Flash the exact brand, rupee figure, or intellectual challenge prominently on-screen while delivering a sub-7-word question or bold paradox within the first 2 seconds.",
+ "updated": "2026-12-29T20:33+00:00",
+ "reels_analysed": 12
 }

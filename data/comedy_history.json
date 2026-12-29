@@ -1808,5 +1808,21 @@
   "punch_at": 33.0,
   "seconds": 37.4,
   "date": "2026-12-29"
+ },
+ {
+  "id": "money_6_12292037",
+  "series": "money",
+  "episode": 6,
+  "label": "पैसे का खेल #6",
+  "title": "Byju's का पतन",
+  "topic": "Byju's",
+  "source": "https://en.wikipedia.org/wiki/Byju's",
+  "hook_text": "Byju's की यह भारी गलती",
+  "cover_text": "$22B से शून्य",
+  "words": 128,
+  "tts": "gemini",
+  "punch_at": 35.5,
+  "seconds": 41.9,
+  "date": "2026-12-29"
  }
 ]
