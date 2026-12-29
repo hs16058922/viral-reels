@@ -1,29 +1,28 @@
 {
  "confidence": "low",
- "evidence": "Quizzes are the only format driving shares (3.12 sends/1k) and high completion (0.76). Money and Story reels under 40 seconds (Kingfisher, Roopkund) consistently outperform longer 50-second scripts which stall below 600 views.",
+ "evidence": "Only Money has 3 reels older than 24h, while Story, Quiz, and Horror have only 1 mature reel each. Reels under 40 seconds (Kingfisher, Roopkund, Quiz #2) consistently clear the 1,000-view test batch, while reels over 45 seconds suffer completion drops below 30%.",
  "lean_into": [
-  "Quiz: Use 'Ego-Challenge' hooks like '90% will fail' to maximize the 0.76 completion rate seen in recent hits.",
-  "Money: Focus on the 'Brand Autopsy' angle (Nokia, Kingfisher) rather than generic scams to lower skip rates.",
-  "Story: Lead with a 'Visual Impossible' (red rain, skeletons in ice) to keep skip rates below 30%.",
-  "Pacing: Cap scripts at 110 words and 38 seconds; the data shows a sharp drop-off after the 40-second mark.",
-  "Money: Explore 'Rags-to-Rich' street food success stories (e.g., Vada Pav vendors) which are currently viral in the niche.",
-  "Horror: Use specific entity names (Karn Pishachini, Prets) in the first 3 seconds to anchor the fictional narrative."
+  "Quiz: Frame the final question as an ego-trap ('90% fail question 3') to drive completion toward 70%+.",
+  "Money: Focus on relatable consumer brands and founder pivots (e.g., Kingfisher, Nokia, Zomato) capped strictly under 38 seconds.",
+  "Story: Open with visual impossibilities or unexplained physical phenomena (skeletons in ice, red rain) to keep skip rate under 30%.",
+  "Horror: Introduce specific folklore entities (Pishach, Chudail) or uncanny everyday settings right in the opening sentence.",
+  "Pacing: Keep scripts strictly between 90-115 words so the average viewer reaches the payoff before 35 seconds."
  ],
  "avoid": [
-  "Scripts exceeding 130 words or 45 seconds (CCD and 1992 Scam failed here).",
-  "Generic cover text like 'Paisa ka khel'; use specific brand names or rupee amounts.",
-  "Slow world-building in Horror; the '40 Crore' hook performed better than atmospheric setups.",
-  "Complex math riddles; stick to wordplay that viewers can solve within the 3-second timer.",
-  "Generic health or 'did you know' facts that lack a narrative punch."
+  "Scripts running over 125 words or 42 seconds, which drag completion down to ~25%.",
+  "Generic hook text like 'Paisa ka khel'—always name the specific entity, brand, or rupee amount.",
+  "Slow atmospheric world-building in Horror without an immediate visual or narrative threat.",
+  "Dry financial accounting breakdowns (like Satyam) that lack emotional consumer stakes.",
+  "Riddles requiring multi-step arithmetic that cannot be solved in a 3-second short-form timer."
  ],
  "trending_angles": [
-  "The 'Nokia/Zomato' style brand evolution or downfall stories.",
-  "Rags-to-riches stories of local Indian entrepreneurs (Surat Vada Pav model).",
-  "Official government document rules (Aadhaar/PAN) presented as 'Essential Knowledge'.",
-  "Archaeological mysteries involving ancient Indian sites or folklore.",
-  "Visual logic puzzles that spark debate in the comments."
+  "Brand autopsies and pivots (Nokia missing Android, Zomato menu origin).",
+  "Local Indian rags-to-riches wealth paradoxes (street food cart to crore bungalow).",
+  "Massive public project budget blowouts and scams (CWG 2010 expansion).",
+  "Eerie transformations of ordinary spaces after dark (abandoned buses, vacant hostels).",
+  "Deceptively simple wordplay riddles that provoke debate in the comments."
  ],
- "hook_advice": "The first 3 seconds must feature a recognizable brand logo, a shocking monetary figure, or a direct challenge to the viewer's intelligence.",
- "updated": "2026-12-29T03:32+00:00",
- "reels_analysed": 9
+ "hook_advice": "Show a recognized logo, exact rupee figure, or direct intellectual dare in bold Hindi text within the first 2 seconds.",
+ "updated": "2026-12-29T07:35+00:00",
+ "reels_analysed": 10
 }
