@@ -1,29 +1,28 @@
 {
  "confidence": "low",
- "evidence": "With only 4 reels matured past 24 hours (1 per format), data remains indicative rather than definitive. Videos kept strictly under 40 seconds (Roopkund, Kingfisher, Quiz #2) consistently cross 1,200–2,100 views with strong completion (0.37–0.76), while scripts running past 45 seconds collapse below 280 views and under 0.26 completion.",
+ "evidence": "Only 4 matured reels (>24h) exist. Videos kept under 40 seconds (Roopkund, Quiz #1, Kingfisher) reach 1,200–2,100+ views with completion rates above 0.37, while long scripts (>45s) drop to <250 views and <0.26 completion.",
  "lean_into": [
-  "Cap runtimes strictly between 35–39 seconds (under 115 words) across all series to protect completion and reach the punch.",
-  "Story: Anchor openings on concrete, visually bizarre physical discoveries (e.g., Roopkund skeletons) to maintain sub-30% skip rates.",
-  "Quiz: Maintain ultra-fast pacing with an ego-challenge hook ('तीसरे सवाल में सब फेल') to maximize replays and send rates.",
-  "Money: Focus on well-known household brands and rapid empire collapses, cutting straight to the fatal mistake.",
-  "Horror: Drop the viewer directly into the supernatural encounter or dark bargain within 2 seconds instead of slow world-building.",
-  "Payoff timing: Deliver the final answer or twist by second 33 so viewers register a completed punch before swiping."
+  "Keep runtimes strictly between 35–39 seconds across all formats to optimize completion rate and reach.",
+  "Quiz: Use bold ego-challenge hooks ('तीसरे सवाल में सब फेल') to drive replays, punch completion, and shares.",
+  "Story: Lead with tangible, strange visual anomalies (e.g., thawing lake of skeletons) to keep skip rates below 30%.",
+  "Money: Focus on dramatic downfalls of famous consumer brands, highlighting single fatal turning points.",
+  "Horror: Cut directly into the curse or high-stakes paranormal confrontation within the first 3 seconds.",
+  "On-screen text: Keep cover titles under 4 words with specific named figures or subjects instead of generic phrases."
  ],
  "avoid": [
-  "Runtimes stretching past 42 seconds or word counts exceeding 130 words.",
-  "Vague, generic cover text like 'पैसे का बड़ा खेल' instead of named entities or exact figures.",
-  "Slow narrative warm-ups that delay the core mystery past the 3-second mark.",
-  "Wordy riddle premises that require excessive reading time during quizzes.",
-  "Content involving religion, caste, living politicians, or personal attacks."
+  "Scripts exceeding 120 words or runtimes going beyond 42 seconds.",
+  "Vague cover text like 'पैसे का बड़ा खेल' that fails to identify the subject.",
+  "Slow backstory setups in story or horror formats before introducing the core threat or mystery.",
+  "Long winded riddles requiring heavy reading during quiz timers."
  ],
  "trending_angles": [
-  "Household brand collapses and unexpected startup crashes (e.g., Kingfisher, Nokia, CCD).",
-  "Extreme financial contrasts and grassroots Indian business success (e.g., cart vendor to crore bungalow).",
-  "Unexplained archaeological mysteries and eerie real-world geography (e.g., skeleton lakes, forbidden ruins).",
-  "Deceptive everyday wordplay and number riddles that provoke debate in the comments.",
-  "Folklore-rooted paranormal legends tied to isolated transit routes and cursed objects."
+  "Rags-to-riches street food vendors expanding into multi-crore businesses.",
+  "Budget overruns and financial chaos from massive national events.",
+  "The downfall story of market-dominating brands like Nokia or CCD.",
+  "Real-world archaeological mysteries and geographical urban legends.",
+  "Tricky wordplay riddles that prompt debate and comment shares."
  ],
- "hook_advice": "Flash a recognizable brand name, shocking rupee figure, or bizarre visual anomaly on-screen within the first 1.5 seconds.",
- "updated": "2026-12-28T22:31+00:00",
+ "hook_advice": "Show an iconic brand name, specific monetary value, or bizarre physical visual in the first 2 seconds with punchy cover text.",
+ "updated": "2026-12-29T00:49+00:00",
  "reels_analysed": 8
 }

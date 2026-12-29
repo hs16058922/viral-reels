@@ -1744,5 +1744,21 @@
   "punch_at": 30.4,
   "seconds": 35.7,
   "date": "2026-12-28"
+ },
+ {
+  "id": "horror_4_12290050",
+  "series": "horror",
+  "episode": 4,
+  "label": "डरावनी कहानी #4",
+  "title": "हॉस्टल का बंद कमरा",
+  "topic": "An old foggy hostel room in Shimla with a locked antique wooden wardrobe.",
+  "source": null,
+  "hook_text": "अलमारी कभी मत खोलना",
+  "cover_text": "हॉस्टल का वो शीशा",
+  "words": 132,
+  "tts": "gemini",
+  "punch_at": 45.6,
+  "seconds": 53.7,
+  "date": "2026-12-29"
  }
 ]
