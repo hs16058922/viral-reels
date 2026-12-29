@@ -1,28 +1,29 @@
 {
  "confidence": "low",
- "evidence": "Only 4 matured reels (>24h) exist. Videos kept under 40 seconds (Roopkund, Quiz #1, Kingfisher) reach 1,200–2,100+ views with completion rates above 0.37, while long scripts (>45s) drop to <250 views and <0.26 completion.",
+ "evidence": "Quizzes are the only format driving shares (3.12 sends/1k) and high completion (0.76). Money and Story reels under 40 seconds (Kingfisher, Roopkund) consistently outperform longer 50-second scripts which stall below 600 views.",
  "lean_into": [
-  "Keep runtimes strictly between 35–39 seconds across all formats to optimize completion rate and reach.",
-  "Quiz: Use bold ego-challenge hooks ('तीसरे सवाल में सब फेल') to drive replays, punch completion, and shares.",
-  "Story: Lead with tangible, strange visual anomalies (e.g., thawing lake of skeletons) to keep skip rates below 30%.",
-  "Money: Focus on dramatic downfalls of famous consumer brands, highlighting single fatal turning points.",
-  "Horror: Cut directly into the curse or high-stakes paranormal confrontation within the first 3 seconds.",
-  "On-screen text: Keep cover titles under 4 words with specific named figures or subjects instead of generic phrases."
+  "Quiz: Use 'Ego-Challenge' hooks like '90% will fail' to maximize the 0.76 completion rate seen in recent hits.",
+  "Money: Focus on the 'Brand Autopsy' angle (Nokia, Kingfisher) rather than generic scams to lower skip rates.",
+  "Story: Lead with a 'Visual Impossible' (red rain, skeletons in ice) to keep skip rates below 30%.",
+  "Pacing: Cap scripts at 110 words and 38 seconds; the data shows a sharp drop-off after the 40-second mark.",
+  "Money: Explore 'Rags-to-Rich' street food success stories (e.g., Vada Pav vendors) which are currently viral in the niche.",
+  "Horror: Use specific entity names (Karn Pishachini, Prets) in the first 3 seconds to anchor the fictional narrative."
  ],
  "avoid": [
-  "Scripts exceeding 120 words or runtimes going beyond 42 seconds.",
-  "Vague cover text like 'पैसे का बड़ा खेल' that fails to identify the subject.",
-  "Slow backstory setups in story or horror formats before introducing the core threat or mystery.",
-  "Long winded riddles requiring heavy reading during quiz timers."
+  "Scripts exceeding 130 words or 45 seconds (CCD and 1992 Scam failed here).",
+  "Generic cover text like 'Paisa ka khel'; use specific brand names or rupee amounts.",
+  "Slow world-building in Horror; the '40 Crore' hook performed better than atmospheric setups.",
+  "Complex math riddles; stick to wordplay that viewers can solve within the 3-second timer.",
+  "Generic health or 'did you know' facts that lack a narrative punch."
  ],
  "trending_angles": [
-  "Rags-to-riches street food vendors expanding into multi-crore businesses.",
-  "Budget overruns and financial chaos from massive national events.",
-  "The downfall story of market-dominating brands like Nokia or CCD.",
-  "Real-world archaeological mysteries and geographical urban legends.",
-  "Tricky wordplay riddles that prompt debate and comment shares."
+  "The 'Nokia/Zomato' style brand evolution or downfall stories.",
+  "Rags-to-riches stories of local Indian entrepreneurs (Surat Vada Pav model).",
+  "Official government document rules (Aadhaar/PAN) presented as 'Essential Knowledge'.",
+  "Archaeological mysteries involving ancient Indian sites or folklore.",
+  "Visual logic puzzles that spark debate in the comments."
  ],
- "hook_advice": "Show an iconic brand name, specific monetary value, or bizarre physical visual in the first 2 seconds with punchy cover text.",
- "updated": "2026-12-29T00:49+00:00",
- "reels_analysed": 8
+ "hook_advice": "The first 3 seconds must feature a recognizable brand logo, a shocking monetary figure, or a direct challenge to the viewer's intelligence.",
+ "updated": "2026-12-29T03:32+00:00",
+ "reels_analysed": 9
 }

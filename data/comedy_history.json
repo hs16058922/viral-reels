@@ -1760,5 +1760,21 @@
   "punch_at": 45.6,
   "seconds": 53.7,
   "date": "2026-12-29"
+ },
+ {
+  "id": "money_5_12290333",
+  "series": "money",
+  "episode": 5,
+  "label": "पैसे का खेल #5",
+  "title": "Sahara का साम्राज्य और पतन",
+  "topic": "Sahara India Pariwar",
+  "source": "https://en.wikipedia.org/wiki/Sahara_India_Pariwar",
+  "hook_text": "Sahara: India का Swiss Bank?",
+  "cover_text": "सहारा का असली खेल",
+  "words": 135,
+  "tts": "gemini",
+  "punch_at": 38.7,
+  "seconds": 44.6,
+  "date": "2026-12-29"
  }
 ]
