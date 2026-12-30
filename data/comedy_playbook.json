@@ -1,27 +1,27 @@
 {
  "confidence": "low",
- "evidence": "Shorter reels under 40s (Quiz #2, Kingfisher, Roopkund) reach 1,200–2,300+ views by keeping skip rates under 28% and completion near or above 40%. Scripts exceeding 45s or 130 words (CCD, Sahara, Horror #2) hit 48%+ skip rates and drop completion below 30%.",
+ "evidence": "Shorter reels under 40s (Quiz #1 & #2, Kingfisher, Roopkund) deliver top views (1,200–2,350+) by keeping skip rates under 30% and completion near or above 40%. Longer videos over 45s or 125+ words (Horror #2 & #4, CCD, Satyam) trigger 50–83% skip rates and fail to retain viewers.",
  "lean_into": [
-  "Quiz: Keep total duration under 38s with 3-second countdown timers and failure-rate hooks to maintain completion above 50%.",
-  "Money: Focus on iconic consumer brands or massive financial contrasts (e.g. ₹2.50 to ₹40 crore) kept under 40 seconds.",
-  "Story: Open with striking, verified visual anomalies in frame one to keep initial skip rates under 30%.",
-  "Horror: Compress scripts to under 100 words so the uncanny reveal occurs before the mid-point.",
-  "Pacing: Enforce a strict 85–110 word limit across all formats to keep reached_punch above 0.50."
+  "Quiz: Use 3-second timers per question with fail-rate hooks ('90% fail the 3rd question') to keep completion above 50%.",
+  "Money: Focus on well-known consumer brand downfalls (e.g. Kingfisher) or extreme financial contrast numbers under 40 seconds.",
+  "Story: Highlight highly visual, verified historical mysteries (e.g. Roopkund skeletons) narrated under 40s.",
+  "Horror: Cut scripts to under 100 words (~38s) so the uncanny reveal lands before the mid-point.",
+  "Pacing: Keep script target strictly between 90–110 words across all formats to maximize reached_punch."
  ],
  "avoid": [
-  "Scripts over 125 words or runtimes over 44 seconds, which consistently spike swipe-away rates above 50%.",
-  "Generic thumbnail cover titles like 'पैसे का खेल' that fail to name the specific brand or mystery.",
-  "Slow narrative build-ups that delay the main hook past the 3-second mark.",
-  "Corporate governance or accounting stories without a household brand or clear human element."
+  "Videos exceeding 44 seconds or 125 words, which consistently suffer >50% swipe-away rates.",
+  "Abstract corporate/accounting scandals without a household brand or visceral human hook.",
+  "Slow-burn horror setups that delay the creepy reveal past the first 3 seconds.",
+  "Generic cover titles that hide the specific topic name or core mystery."
  ],
  "trending_angles": [
-  "Street vendor to multi-crore empire transformations (e.g. ₹2.50 vada pav cart to ₹40Cr mansion).",
-  "David vs. Goliath brand and trademark legal disputes (e.g. Nissan.com domain court battle).",
-  "Regional folk occultism and pacts with severe consequences (e.g. Yakshini, Karn Pishachini).",
-  "Extreme government/event budget blowouts and scam numbers (e.g. Commonwealth Games 2010 cost overrun).",
-  "Trick logic riddles framed around high failure rates ('90% get the last question wrong')."
+  "David vs. Goliath brand and domain legal battles (e.g., small business vs tech giant trademark fights).",
+  "Massive event budget overruns and public money blowouts (e.g., Commonwealth Games budget skyrocket).",
+  "Regional Indian folk occultism and entity lore (e.g., Yakshini or Karn Pishachini tales).",
+  "Famous brand disruptions and refusal to adapt (e.g., Nokia vs Android downfall story).",
+  "Logic & math brain-teasers framed around high user failure rates."
  ],
- "hook_advice": "Show the specific brand, rupee total, or paradoxical claim visually in the first frame alongside a high-stakes vocal question.",
- "updated": "2026-12-30T08:29+00:00",
- "reels_analysed": 14
+ "hook_advice": "Display the specific brand name, extreme rupee metric, or visual paradox in frame 1 with high-contrast text and a direct vocal question.",
+ "updated": "2026-12-30T14:35+00:00",
+ "reels_analysed": 15
 }

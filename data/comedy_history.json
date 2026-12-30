@@ -1856,5 +1856,21 @@
   "punch_at": 38.6,
   "seconds": 44.5,
   "date": "2026-12-30"
+ },
+ {
+  "id": "horror_7_12301439",
+  "series": "horror",
+  "episode": 7,
+  "label": "डरावनी कहानी #7",
+  "title": "मुन्नार का कटा हुआ फोन",
+  "topic": "An isolated colonial tea plantation bungalow in foggy Munnar late at night.",
+  "source": null,
+  "hook_text": "कटा हुआ फोन बजा",
+  "cover_text": "आधी रात की कॉल",
+  "words": 126,
+  "tts": "gemini",
+  "punch_at": 44.3,
+  "seconds": 50.0,
+  "date": "2026-12-30"
  }
 ]
