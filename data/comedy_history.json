@@ -1824,5 +1824,21 @@
   "punch_at": 35.5,
   "seconds": 41.9,
   "date": "2026-12-29"
+ },
+ {
+  "id": "horror_6_12300642",
+  "series": "horror",
+  "episode": 6,
+  "label": "डरावनी कहानी #6",
+  "title": "बंद लिफ्ट का साया",
+  "topic": "An antique collapsible iron-cage elevator in a 1930s colonial office building at 2 AM.",
+  "source": null,
+  "hook_text": "पुरानी लिफ्ट का खौफनाक सच",
+  "cover_text": "दस साल पुरानी लिफ्ट",
+  "words": 107,
+  "tts": "gemini",
+  "punch_at": 43.7,
+  "seconds": 50.8,
+  "date": "2026-12-30"
  }
 ]

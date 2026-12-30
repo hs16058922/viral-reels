@@ -1,27 +1,27 @@
 {
  "confidence": "low",
- "evidence": "Runtimes under 40 seconds (Kingfisher, Quiz #2, Roopkund) reliably clear the 1,200+ view testing batch with completion rates up to 75% and active shares. In contrast, videos exceeding 45 seconds suffer severe drop-offs (completion falling to 11-28%), crippling horror and longer business retrospectives before the punchline.",
+ "evidence": "Videos under 40 seconds (Kingfisher 38.6s, Quiz #2 37.3s, Roopkund 39.2s) reliably hit 1,200–2,350 views with skip rates down to 26-28%. Scripts over 45s (Satyam, CCD, Horror #2) suffer drop-offs below 30% completion, getting stuck in initial test buckets.",
  "lean_into": [
-  "Quiz: Keep runtimes under 38s with 3-second visual timers and ego-driven hooks ('तीसरा सवाल 90% गलत करेंगे') to drive high completion and sends.",
-  "Money: Anchor narratives on extreme numeric contrasts (e.g., street cart to ₹40Cr mansion, ₹297Cr budget becoming ₹18,500Cr) under 40 seconds.",
-  "Story: Lead with tangible, scientifically baffling visual anomalies (skeletons in ice, blood-red rain) in the very first frame.",
-  "Horror: Cut scripts under 95 words (sub-38s), introducing the supernatural threat or uncanny element directly in sentence one.",
-  "Pacing: Maintain a strict 85–105 word ceiling across all formats so average watch duration pushes viewers past reached_punch > 1.0."
+  "Quiz: Keep total duration under 38s with 90-95 words, using 3-second countdown timers to drive 50%+ completion and active shares.",
+  "Money: Anchor scripts on famous consumer brands or huge financial figures under 40 seconds (like Kingfisher's debt trap).",
+  "Story: Open with verified, visual natural/ancient anomalies (e.g. skeleton lakes, red rain) in the first frame.",
+  "Horror: Slash script length to sub-100 words (under 40s) and introduce the threat beat immediately in sentence one.",
+  "Pacing: Maintain a strict 85-110 word ceiling across all formats to drive reached_punch rates past 0.50."
  ],
  "avoid": [
-  "Runtimes over 44 seconds or scripts exceeding 125 words, which consistently kill retention.",
-  "Vague cover text like 'पैसे का खेल' or 'खौफनाक सौदा' that omits the specific entity, paradox, or figure.",
-  "Slow, atmospheric build-ups in horror that delay the unsettling twist past the 3-second mark.",
-  "Dry financial or regulatory accounting recaps lacking a recognizable consumer brand or human stakes."
+  "Runtimes over 44 seconds or word counts over 125 words, which consistently trigger 50%+ skip rates.",
+  "Vague thumbnail cover texts like 'पैसे का खेल' or 'खौफनाक सौदा' that omit the specific brand or mystery.",
+  "Atmospheric horror intros that delay the main uncanny reveal beyond the 3-second mark.",
+  "Dry corporate governance accounting stories lacking a household brand name or human drama."
  ],
  "trending_angles": [
-  "Extreme financial flips: roadside vendors building multi-crore estates or David-vs-Goliath brand lawsuits (e.g. Nissan.com).",
-  "Massive public or corporate project cost overruns and stubborn downfalls (e.g., Commonwealth Games budget blowout, Nokia missing smartphones).",
-  "Folklore entities with high karmic costs (Yakshini pacts, Karn Pishachini, haunted antique heirlooms).",
-  "Trick lateral-thinking riddles that challenge adult logic under tight 3-second timers.",
-  "Bizarre, documented natural anomalies with verified visual records that science struggles to explain."
+  "David vs. Goliath brand domain/trademark battles (e.g. Nissan.com lawsuit).",
+  "Rags-to-riches street vendor transformations with massive crore figures (e.g. ₹2.50 vada pav to ₹40Cr mansion).",
+  "Regional folklore and occult pacts with strict consequences (Yakshini, Karn Pishachini).",
+  "Lateral thinking riddles framed as failure-rate challenges ('90% will get this wrong').",
+  "Verified geographical/scientific anomalies with tangible visual records."
  ],
- "hook_advice": "Display the exact brand name, crore figure, or test challenge boldly on screen while delivering an unresolved paradox in under 6 spoken words.",
- "updated": "2026-12-30T03:36+00:00",
+ "hook_advice": "Show the exact brand, rupee figure, or paradox visually on screen within 3 seconds alongside a high-stakes spoken question.",
+ "updated": "2026-12-30T06:41+00:00",
  "reels_analysed": 13
 }
