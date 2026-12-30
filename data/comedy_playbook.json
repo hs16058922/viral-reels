@@ -1,27 +1,27 @@
 {
  "confidence": "low",
- "evidence": "Quiz and Story lead performance (avg views 1,452 and 855) by maintaining under 40-second runtimes and skip rates under 45%. Money performs strongly on household names (Kingfisher: 2.3k views, 28% skip), but reels exceeding 45 seconds or 125 words (Satyam, CCD, Horror #2 & #4) suffer severe swipe-away rates of 50-83%.",
+ "evidence": "Quiz and Story drive the highest reach (avg 1,452 and 855 views) by keeping runtime under 40 seconds and skip rates low (26-44%). Money only hits breakout distribution when featuring iconic consumer brands under 39 seconds (Kingfisher: 2,373 views, 28% skip). Horror consistently stagnates under 200 views due to bloated 50s+ scripts and weak completion.",
  "lean_into": [
-  "Quiz: Keep duration under 38 seconds using 3-second countdown timers to maintain completion rates above 50%.",
-  "Money: Focus on recognizable household brands or shocking rupee figures scripted strictly under 40 seconds.",
-  "Story: Narrate visual historical mysteries around 110 words to keep 3-second skip rates below 35%.",
-  "Horror: Trim scripts to under 110 words (~35-40s) using eerie, everyday locations to drive send rates.",
-  "Formatting: Standardize video target length between 35-39 seconds across all formats to maximize reached_punch."
+  "Quiz: Keep duration strictly under 38s using rapid 3-second timers to sustain high completion (>50%) and prompt comments.",
+  "Money: Focus exclusively on familiar consumer brands and dramatic financial collapses, scripted under 115 words (35-39s).",
+  "Story: Center historical mysteries on bizarre, tangible anomalies (e.g., Roopkund skeletons) scripted under 110 words.",
+  "Horror: Slash duration from 55s down to 35-40s by revealing the uncanny threat in the opening 3 seconds rather than slow atmospheric setup.",
+  "Cross-format: Keep scripts between 95-115 words so avg watch time crosses the payoff punchline."
  ],
  "avoid": [
-  "Videos exceeding 44 seconds or 125 words, which consistently trigger >50% skip rates.",
-  "Obscure corporate scandals or accounting stories without a household brand hook.",
-  "Slow narrative build-ups in Horror that delay the uncanny visual past the first 3 seconds.",
-  "Generic cover text that fails to name the specific topic, riddle, or money metric."
+  "Runtimes longer than 42 seconds or word counts above 125, which push skip rates above 50%.",
+  "Abstract corporate balance sheet scandals (like Satyam) that lack everyday visual recognition.",
+  "Slow-burn cinematic horror intros that delay the eerie element past the first 3 seconds.",
+  "Generic cover text and captions without concrete numbers, names, or clear stakes."
  ],
  "trending_angles": [
-  "Massive budget overruns and public money blowouts (e.g., Commonwealth Games ₹18,500 Cr bill).",
-  "Iconic brand disruptions and refusal to adapt (e.g., Nokia vs Android/iPhone downfall).",
-  "David vs. Goliath trademark/legal fights and solo bootstrap stories (e.g., Nissan.com domain lawsuit).",
-  "Regional Indian folk entities and uncanny nocturnal locations (e.g., Yakshini lore, night transit depot).",
-  "High-contrast trick riddles claiming a 90% viewer failure rate."
+  "Iconic brand downfalls driven by missing major tech shifts (e.g., Nokia vs Android/iPhone).",
+  "Founder paradoxes and massive sports economy money (e.g., ₹1.5 lakh crore IPL valuation).",
+  "Indian occult folklore entities with eerie conditions (e.g., Yakshini or Karn Pishachini bargains).",
+  "Everyday logic brain-teasers with a provocative '90% fail on #3' challenge hook.",
+  "Unexplained geological anomalies and physical mystery discoveries across India."
  ],
- "hook_advice": "Display the specific brand name, extreme rupee amount, or visual riddle on screen in frame 1 alongside a direct vocal question.",
- "updated": "2026-12-30T20:37+00:00",
+ "hook_advice": "Put the recognizable brand name, shocking rupee metric, or visual riddle on screen in frame 1 backed by an urgent, spoken 1-sentence question.",
+ "updated": "2026-12-30T23:41+00:00",
  "reels_analysed": 16
 }
