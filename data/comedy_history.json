@@ -1840,5 +1840,21 @@
   "punch_at": 43.7,
   "seconds": 50.8,
   "date": "2026-12-30"
+ },
+ {
+  "id": "money_7_12300741",
+  "series": "money",
+  "episode": 7,
+  "label": "पैसे का खेल #7",
+  "title": "Thums Up का पैसे का खेल",
+  "topic": "Thums Up",
+  "source": "https://en.wikipedia.org/wiki/Thums_Up",
+  "hook_text": "Thums Up का असली सच",
+  "cover_text": "Thums Up का सच",
+  "words": 132,
+  "tts": "gemini",
+  "punch_at": 38.6,
+  "seconds": 44.5,
+  "date": "2026-12-30"
  }
 ]
