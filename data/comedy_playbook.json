@@ -1,27 +1,27 @@
 {
  "confidence": "low",
- "evidence": "Mature reels under 40 seconds (Kingfisher, Quiz #2, Roopkund) consistently break past the 1,200-view initial test threshold, boasting completion rates up to 75%. Conversely, reels exceeding 45 seconds collapse to ~25% completion regardless of topic, showing severe retention drop-off before the punchline.",
+ "evidence": "Runtimes under 40 seconds (Kingfisher, Quiz #2, Roopkund) reliably clear the 1,200+ view testing batch with completion rates up to 75% and active shares. In contrast, videos exceeding 45 seconds suffer severe drop-offs (completion falling to 11-28%), crippling horror and longer business retrospectives before the punchline.",
  "lean_into": [
-  "Quiz: Maintain strict sub-38s runtimes with fast 3-second visual timers and ego-challenging hooks ('3rd question fails 90%') to drive retention and comments.",
-  "Story: Spotlight tangible, visually verifiable historical or natural anomalies (skeletons in glacial lakes, colored rain) with opening frames showing physical evidence.",
-  "Money: Anchor corporate sagas to extreme contrast metrics (e.g. ₹2.50 food cart to ₹40Cr mansion, or India's #2 airline crashing to zero) rather than abstract accounting.",
-  "Horror: Cut scripts to under 100 words (sub-38s) and introduce the entity or uncanny threat immediately in sentence one to stop early swiping.",
-  "Pacing: Keep total word counts strictly between 85-110 words so avg_watch_s reliably carries viewers across the payoff punch."
+  "Quiz: Keep runtimes under 38s with 3-second visual timers and ego-driven hooks ('तीसरा सवाल 90% गलत करेंगे') to drive high completion and sends.",
+  "Money: Anchor narratives on extreme numeric contrasts (e.g., street cart to ₹40Cr mansion, ₹297Cr budget becoming ₹18,500Cr) under 40 seconds.",
+  "Story: Lead with tangible, scientifically baffling visual anomalies (skeletons in ice, blood-red rain) in the very first frame.",
+  "Horror: Cut scripts under 95 words (sub-38s), introducing the supernatural threat or uncanny element directly in sentence one.",
+  "Pacing: Maintain a strict 85–105 word ceiling across all formats so average watch duration pushes viewers past reached_punch > 1.0."
  ],
  "avoid": [
-  "Scripts extending beyond 42 seconds or 125 words, which consistently tank completion under 30%.",
-  "Generic, vague cover text (e.g., 'पैसे का खेल' or 'खौफनाक सौदा'); always state the exact entity, figure, or paradox.",
-  "Complex regulatory/accounting jargon in Money that lacks immediate consumer-level relatability.",
-  "Slow atmospheric exposition in Horror that delays the scare beyond the first 3 seconds."
+  "Runtimes over 44 seconds or scripts exceeding 125 words, which consistently kill retention.",
+  "Vague cover text like 'पैसे का खेल' or 'खौफनाक सौदा' that omits the specific entity, paradox, or figure.",
+  "Slow, atmospheric build-ups in horror that delay the unsettling twist past the 3-second mark.",
+  "Dry financial or regulatory accounting recaps lacking a recognizable consumer brand or human stakes."
  ],
  "trending_angles": [
-  "Extreme rags-to-riches business flips (e.g., street vendor empires, sudden tech domain disputes like Nissan.com).",
-  "Real historical budget blowouts or corporate stubbornness autopsies (e.g., Nokia missing smartphones, Commonwealth Games budget explosions).",
-  "Folklore entities with high karmic costs (Karn Pishachini, Yakshini pacts, antique cursed heirlooms).",
-  "Deceptively simple lateral-thinking Paheliyan asking viewers to spot the logical flaw before the timer expires.",
-  "Unexplained natural phenomena backed by scientific mystery and documented photographic records."
+  "Extreme financial flips: roadside vendors building multi-crore estates or David-vs-Goliath brand lawsuits (e.g. Nissan.com).",
+  "Massive public or corporate project cost overruns and stubborn downfalls (e.g., Commonwealth Games budget blowout, Nokia missing smartphones).",
+  "Folklore entities with high karmic costs (Yakshini pacts, Karn Pishachini, haunted antique heirlooms).",
+  "Trick lateral-thinking riddles that challenge adult logic under tight 3-second timers.",
+  "Bizarre, documented natural anomalies with verified visual records that science struggles to explain."
  ],
- "hook_advice": "Flash the exact brand, rupee figure, or intellectual challenge prominently on-screen while delivering a sub-7-word question or bold paradox within the first 2 seconds.",
- "updated": "2026-12-29T20:33+00:00",
- "reels_analysed": 12
+ "hook_advice": "Display the exact brand name, crore figure, or test challenge boldly on screen while delivering an unresolved paradox in under 6 spoken words.",
+ "updated": "2026-12-30T03:36+00:00",
+ "reels_analysed": 13
 }
