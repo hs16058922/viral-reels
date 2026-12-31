@@ -1,27 +1,27 @@
 {
  "confidence": "low",
- "evidence": "Quiz leads completion (53%) and reliably breaks into the 1k+ view tier by keeping runtime under 38s. Story achieves our lowest skip rate (34.5%) via visually verifiable Indian mysteries, while Money succeeds strictly on mass-market consumer brands under 40s (Kingfisher at 2.3k views). Horror is failing due to sluggish 50s+ runtimes and high skip rates (49%+).",
+ "evidence": "Quizzes dominate completion (53%) and average views (1,023) due to fast pacing under 38s, while Story maintains our lowest skip rates (34.5%) with visual Indian mysteries. Money performs best on iconic consumer brand collapses kept under 40s (Kingfisher at 2.4k views), whereas Horror severely lags (avg 67 views, 22% completion) due to bloated 50s+ durations and slow-burn intros.",
  "lean_into": [
-  "Quiz: Preserve the rapid 3-question cadence under 38s with the visual 3-second timer to maintain 50%+ completion.",
-  "Money: Focus exclusively on household consumer brands and dramatic rupee blowouts, keeping total video length under 40 seconds.",
-  "Story: Spotlight localized, photographic Indian mysteries and natural anomalies to keep skip rates below 30%.",
-  "Horror: Aggressively slash scripts under 100 words (30-35s max) and introduce the supernatural threat or jump in frame one.",
-  "Pacing: Position the primary twist, payoff, or final answer at the 80% timestamp to maximize watch time through the finish."
+  "Pacing: Cap all scripts strictly at 90-110 words to ensure total runtime stays under 38 seconds across all formats.",
+  "Quiz: Preserve the rapid 3-question visual timer format, but diversify the opening hook beyond the stale 'तीसरा सवाल' template.",
+  "Story: Prioritize visual, forensic, or photographic Indian anomalies (like Roopkund) where curiosity holds skip rates below 35%.",
+  "Money: Anchor stories on massive Rupee contrasts and consumer-facing brand failures that viewers recognize instantly.",
+  "Horror: Cut atmospheric setup entirely—drop viewers directly into the uncanny event or supernatural encounter in second one."
  ],
  "avoid": [
-  "Video durations exceeding 40 seconds or scripts over 125 words across all four formats.",
-  "Horror episodes relying on slow atmospheric landscape setups before introducing the entity.",
-  "Niche corporate B2B scandals lacking everyday household name recognition.",
-  "Repeating identical hook copy across consecutive quiz reels (e.g., repeating 'तीसरा सवाल 90%')."
+  "Runtimes exceeding 40 seconds or scripts over 120 words.",
+  "Slow atmospheric build-ups and distant scene-setting in Horror.",
+  "Copy-pasting identical hook formulas across consecutive quiz episodes.",
+  "B2B corporate topics that lack visceral consumer familiarity."
  ],
  "trending_angles": [
-  "Historic market disruptions where iconic legacy products collapsed (e.g. Nokia vs Android).",
-  "Astronomical infrastructure blowouts and spending scandals (e.g. CWG 2010 budgets).",
-  "Deeply localized Indian folklore entities and cursed objects (e.g. Karn Pishachini, haunted railway cabins).",
-  "Bizarre geographical phenomena and eerie real-world anomalies.",
-  "High-stakes lateral thinking riddles that bait debates in the comments."
+  "Astronomical Indian public budget vs. reality scandals (e.g., CWG 2010 ₹70,000 cr blowout).",
+  "Iconic brand complacency stories where titans were wiped out (e.g., Nokia vs. Android).",
+  "Deeply rooted Indian folklore entities and occult bargains (e.g., Yakshini sadhna, chudail folklore).",
+  "Documented natural anomalies and unexplained forensic discoveries across India.",
+  "Lateral thinking math and observation riddles that force viewer debate in comments."
  ],
- "hook_advice": "State a jarring number, famous logo, or visual anomaly in the first two seconds with high-contrast text to force the skip rate below 35%.",
- "updated": "2026-12-31T14:32+00:00",
- "reels_analysed": 19
+ "hook_advice": "Show the shocking visual climax, colossal Rupee figure, or visual contradiction in the first 2 seconds with high-contrast text to force skip rates below 35%.",
+ "updated": "2026-12-31T20:38+00:00",
+ "reels_analysed": 20
 }
