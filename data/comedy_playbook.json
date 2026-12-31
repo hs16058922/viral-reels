@@ -1,27 +1,27 @@
 {
  "confidence": "low",
- "evidence": "Quiz and Story drive the highest reach (avg 1,452 and 855 views) by keeping runtime under 40 seconds and skip rates low (26-44%). Money only hits breakout distribution when featuring iconic consumer brands under 39 seconds (Kingfisher: 2,373 views, 28% skip). Horror consistently stagnates under 200 views due to bloated 50s+ scripts and weak completion.",
+ "evidence": "Quiz (1,452 avg views, 56% completion) and Story (855 avg views, 34.5% skip) lead distribution by keeping scripts tight and intriguing. Money succeeds when profiling widely recognized consumer brands under 40s (Kingfisher: 2,373 views, 28.1% skip), whereas Horror underperforms (78 avg views) due to bloated 50s+ durations and high initial drop-offs.",
  "lean_into": [
-  "Quiz: Keep duration strictly under 38s using rapid 3-second timers to sustain high completion (>50%) and prompt comments.",
-  "Money: Focus exclusively on familiar consumer brands and dramatic financial collapses, scripted under 115 words (35-39s).",
-  "Story: Center historical mysteries on bizarre, tangible anomalies (e.g., Roopkund skeletons) scripted under 110 words.",
-  "Horror: Slash duration from 55s down to 35-40s by revealing the uncanny threat in the opening 3 seconds rather than slow atmospheric setup.",
-  "Cross-format: Keep scripts between 95-115 words so avg watch time crosses the payoff punchline."
+  "Quiz: Retain the 3-question rapid format under 38 seconds to maximize completion (>50%) and prompt comment responses.",
+  "Money: Focus on household brand downfalls and huge public money scandals scripted under 130 words (35-40s).",
+  "Story: Cover tangible Indian mysteries and unexplained physical anomalies with fast-paced narration under 120 words.",
+  "Horror: Cut script length to 35-40 seconds (under 115 words) and reveal the eerie threat in the first frame.",
+  "General Pacing: Target word counts between 95 and 120 words to ensure viewers reach the final payoff beat."
  ],
  "avoid": [
-  "Runtimes longer than 42 seconds or word counts above 125, which push skip rates above 50%.",
-  "Abstract corporate balance sheet scandals (like Satyam) that lack everyday visual recognition.",
-  "Slow-burn cinematic horror intros that delay the eerie element past the first 3 seconds.",
-  "Generic cover text and captions without concrete numbers, names, or clear stakes."
+  "Video lengths exceeding 45 seconds or scripts over 130 words, which elevate skip rates above 50%.",
+  "Abstract corporate balance-sheet scams lacking immediate brand recognition or consumer relatability.",
+  "Slow, atmospheric build-ups in horror that delay the supernatural element past 3 seconds.",
+  "Text overlays that lack concrete numbers, specific names, or direct stakes."
  ],
  "trending_angles": [
-  "Iconic brand downfalls driven by missing major tech shifts (e.g., Nokia vs Android/iPhone).",
-  "Founder paradoxes and massive sports economy money (e.g., ₹1.5 lakh crore IPL valuation).",
-  "Indian occult folklore entities with eerie conditions (e.g., Yakshini or Karn Pishachini bargains).",
-  "Everyday logic brain-teasers with a provocative '90% fail on #3' challenge hook.",
-  "Unexplained geological anomalies and physical mystery discoveries across India."
+  "Iconic brand collapses caused by missing tech shifts (e.g., Nokia vs. Android/iPhone).",
+  "Massive public budget blowouts and mega-event financial scandals (e.g., 2010 Commonwealth Games).",
+  "Esoteric Indian folklore entities and eerie ritual bargains (e.g., Yakshini or Karn Pishachini lore).",
+  "Mind-bending logic riddles featuring a provocative '90% fail on #3' challenge frame.",
+  "Unexplained Indian natural anomalies and historical mystery sites."
  ],
- "hook_advice": "Put the recognizable brand name, shocking rupee metric, or visual riddle on screen in frame 1 backed by an urgent, spoken 1-sentence question.",
- "updated": "2026-12-30T23:41+00:00",
+ "hook_advice": "Present a famous brand, high rupee figure, or uncanny mystery visual in frame 1 alongside a bold on-screen question to stop the scroll instantly.",
+ "updated": "2026-12-31T00:59+00:00",
  "reels_analysed": 16
 }
