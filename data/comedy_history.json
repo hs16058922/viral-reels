@@ -1936,5 +1936,21 @@
   "punch_at": 34.2,
   "seconds": 40.8,
   "date": "2026-12-31"
+ },
+ {
+  "id": "horror_8_12312344",
+  "series": "horror",
+  "episode": 8,
+  "label": "डरावनी कहानी #8",
+  "title": "आख़िरी शो का रहस्य",
+  "topic": "An eerie, abandoned single-screen cinema hall in an old Indian town after the midnight show.",
+  "source": null,
+  "hook_text": "आख़िरी शो के बाद मत रुकना",
+  "cover_text": "खाली टॉकीज का सच",
+  "words": 106,
+  "tts": "gemini",
+  "punch_at": 35.4,
+  "seconds": 42.7,
+  "date": "2026-12-31"
  }
 ]
