@@ -1,27 +1,27 @@
 {
  "confidence": "low",
- "evidence": "Quiz leads views (>1,000 avg) and completion (53%) by keeping durations under 38s. Story shows high potential when featuring real Indian anomalies (Roopkund hit 1.5k views, 26% skip rate), while Horror lags severely (78 avg views) due to bloated 50s+ durations and slow intros.",
+ "evidence": "Quiz drives the strongest completion (53%) and consistent initial algorithmic breakouts (>1,000 views) by remaining under 38s. Story earns the lowest skip rates (avg 34.5%) when covering tangible Indian mysteries, while Money demands household consumer brands over abstract corporate accounting; Horror severely underperforms due to dragging 50s+ durations.",
  "lean_into": [
-  "Quiz: Maintain the rapid 3-question visual format under 38 seconds to keep completion above 50% and spur comment engagement.",
-  "Money: Focus on household consumer brand crashes (e.g. Kingfisher, CCD) and restrict scripts to under 130 words (35-40 seconds).",
-  "Story: Script real Indian mysteries and natural anomalies with clear visual hooks, keeping total duration strictly under 40 seconds.",
-  "Horror: Cut script word counts below 115 words (35-40s total) and introduce the threat/ghost visually in frame 1.",
-  "Pacing: Position the primary punchline/twist at the 85-90% mark of the video duration to maximize viewers reaching the payoff."
+  "Quiz: Maintain the snappy 3-riddle cadence under 38 seconds with a visual 3-second timer to safeguard 50%+ completion.",
+  "Money: Focus scripts on recognizable everyday consumer brands or massive public financial blowouts, keeping scripts under 125 words.",
+  "Story: Spotlight verifiable Indian geographical mysteries and bizarre natural phenomena with photographic proof to keep skip rates below 35%.",
+  "Horror: Drastically cut duration to 32-38 seconds (under 100 words) and introduce the entity or threat visibly in the first 2 seconds.",
+  "Pacing: Deliver the primary twist or payoff between the 80-85% mark so viewers stay engaged through the resolution."
  ],
  "avoid": [
-  "Video durations over 45 seconds or scripts exceeding 130 words across all formats.",
-  "Obscure corporate accounting scams lacking immediate household brand recognition (e.g. Satyam).",
-  "Slow atmospheric build-ups in horror that delay the visual scare past the first 3 seconds.",
-  "Generic hook text lacking specific brand names, rupee amounts, or provocative stakes."
+  "Video durations running longer than 40 seconds or scripts exceeding 125 words across all series.",
+  "Horror scripts that rely on slow atmospheric scene-setting before introducing the scare.",
+  "Abstract corporate balance-sheet scams lacking broad household name recognition.",
+  "Vague video cover text lacking numbers, brand names, or specific mystery terms."
  ],
  "trending_angles": [
-  "Tech shifts destroying dominant legacy brands (e.g. Nokia failing to adopt Android/iPhone).",
-  "Mega public project budget explosions and government scams (e.g. 2010 Commonwealth Games blowout).",
-  "Indian regional folklore, dark rituals, and entity mythos (e.g. Karn Pishachini or local superstitions).",
-  "Interactive logic puzzles framed around extreme failure rates ('90% fail on question 3').",
-  "Bizarre global rules, unusual laws, and real unexplained geographic mysteries."
+  "Historic market disruptions where dominant legacy products collapsed (e.g. Nokia vs smartphones).",
+  "Astronomical infrastructure or event budget blowouts (e.g. CWG 2010 mega-spends).",
+  "Indigenous Indian folklore entities, cursed objects, and supernatural lore (e.g. Karn Pishachini).",
+  "Counter-intuitive lateral thinking brain-teasers with a competitive hook ('90% fail the 3rd question').",
+  "Bizarre natural anomalies and eerie real-world geographical wonders."
  ],
- "hook_advice": "Feature a recognizable brand, massive rupee figure, or uncanny visual anomaly in the first frame with high-contrast text to push skip rates below 35%.",
- "updated": "2026-12-31T07:36+00:00",
+ "hook_advice": "Present the visual anomaly, famous brand logo, or provocative dare in frame one with bold, contrasting text to force skip rates below 35%.",
+ "updated": "2026-12-31T08:32+00:00",
  "reels_analysed": 18
 }
