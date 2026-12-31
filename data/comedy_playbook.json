@@ -1,27 +1,27 @@
 {
  "confidence": "low",
- "evidence": "Quiz leads performance with 53% completion and over 1,000 average views. Money hits high reach when covering famous consumer brands under 39 seconds (Kingfisher: 2,378 views, 28% skip rate), whereas Horror severely underperforms (78 average views, 26% completion) due to bloated 50s+ durations.",
+ "evidence": "Quiz leads views (>1,000 avg) and completion (53%) by keeping durations under 38s. Story shows high potential when featuring real Indian anomalies (Roopkund hit 1.5k views, 26% skip rate), while Horror lags severely (78 avg views) due to bloated 50s+ durations and slow intros.",
  "lean_into": [
-  "Quiz: Maintain the rapid 3-question format under 38 seconds to push completion past 50% and spur comment engagement.",
-  "Money: Focus on well-known consumer brand downfalls and cap scripts under 135 words (35-40 seconds).",
-  "Story: Script real Indian mysteries and physical anomalies (like Roopkund) under 40 seconds to keep skip rates under 30%.",
-  "Horror: Cut durations down to 35-40 seconds (<110 words) and introduce the supernatural threat immediately in frame 1.",
-  "Pacing: Keep total video length between 35 and 40 seconds across all formats to maximize completion and payoff retention."
+  "Quiz: Maintain the rapid 3-question visual format under 38 seconds to keep completion above 50% and spur comment engagement.",
+  "Money: Focus on household consumer brand crashes (e.g. Kingfisher, CCD) and restrict scripts to under 130 words (35-40 seconds).",
+  "Story: Script real Indian mysteries and natural anomalies with clear visual hooks, keeping total duration strictly under 40 seconds.",
+  "Horror: Cut script word counts below 115 words (35-40s total) and introduce the threat/ghost visually in frame 1.",
+  "Pacing: Position the primary punchline/twist at the 85-90% mark of the video duration to maximize viewers reaching the payoff."
  ],
  "avoid": [
-  "Video durations over 45 seconds or script word counts exceeding 130 words.",
-  "Obscure financial audit scams lacking household brand recognition or immediate consumer relevance.",
-  "Slow, atmospheric build-ups in horror that delay the visual ghost/threat past the 3-second mark.",
-  "Generic hook text lacking specific brand names, large rupee amounts, or clear stakes."
+  "Video durations over 45 seconds or scripts exceeding 130 words across all formats.",
+  "Obscure corporate accounting scams lacking immediate household brand recognition (e.g. Satyam).",
+  "Slow atmospheric build-ups in horror that delay the visual scare past the first 3 seconds.",
+  "Generic hook text lacking specific brand names, rupee amounts, or provocative stakes."
  ],
  "trending_angles": [
-  "Tech shifts destroying iconic legacy brands (e.g., Nokia failing to adopt Android/iPhone).",
-  "Public mega-event budget explosions and financial blowouts (e.g., 2010 Commonwealth Games).",
-  "Esoteric Indian folklore entities and eerie ritual bargains (e.g., Yakshini or Karn Pishachini lore).",
-  "Rapid logic riddles framed around a high-challenge callout ('90% fail on question 3').",
-  "Unexplained natural anomalies and mysterious historical sites across India."
+  "Tech shifts destroying dominant legacy brands (e.g. Nokia failing to adopt Android/iPhone).",
+  "Mega public project budget explosions and government scams (e.g. 2010 Commonwealth Games blowout).",
+  "Indian regional folklore, dark rituals, and entity mythos (e.g. Karn Pishachini or local superstitions).",
+  "Interactive logic puzzles framed around extreme failure rates ('90% fail on question 3').",
+  "Bizarre global rules, unusual laws, and real unexplained geographic mysteries."
  ],
- "hook_advice": "Display recognizable brand logos, dramatic rupee amounts, or creepy uncanny visuals in the first 3 seconds with a high-stakes bold title.",
- "updated": "2026-12-31T03:32+00:00",
- "reels_analysed": 17
+ "hook_advice": "Feature a recognizable brand, massive rupee figure, or uncanny visual anomaly in the first frame with high-contrast text to push skip rates below 35%.",
+ "updated": "2026-12-31T07:36+00:00",
+ "reels_analysed": 18
 }

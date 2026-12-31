@@ -1904,5 +1904,21 @@
   "punch_at": 38.0,
   "seconds": 43.5,
   "date": "2026-12-31"
+ },
+ {
+  "id": "story_5_12310737",
+  "series": "story",
+  "episode": 5,
+  "label": "सच्ची कहानी #5",
+  "title": "Bhangarh Fort का रहस्य",
+  "topic": "Bhangarh Fort",
+  "source": "https://en.wikipedia.org/wiki/Bhangarh_Fort",
+  "hook_text": "Bhangarh Fort का खौफनाक सच",
+  "cover_text": "भानगढ़ का सच",
+  "words": 117,
+  "tts": "gemini",
+  "punch_at": 27.2,
+  "seconds": 32.2,
+  "date": "2026-12-31"
  }
 ]
