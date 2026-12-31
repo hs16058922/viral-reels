@@ -1,27 +1,27 @@
 {
  "confidence": "low",
- "evidence": "Quiz (1,452 avg views, 56% completion) and Story (855 avg views, 34.5% skip) lead distribution by keeping scripts tight and intriguing. Money succeeds when profiling widely recognized consumer brands under 40s (Kingfisher: 2,373 views, 28.1% skip), whereas Horror underperforms (78 avg views) due to bloated 50s+ durations and high initial drop-offs.",
+ "evidence": "Quiz leads performance with 53% completion and over 1,000 average views. Money hits high reach when covering famous consumer brands under 39 seconds (Kingfisher: 2,378 views, 28% skip rate), whereas Horror severely underperforms (78 average views, 26% completion) due to bloated 50s+ durations.",
  "lean_into": [
-  "Quiz: Retain the 3-question rapid format under 38 seconds to maximize completion (>50%) and prompt comment responses.",
-  "Money: Focus on household brand downfalls and huge public money scandals scripted under 130 words (35-40s).",
-  "Story: Cover tangible Indian mysteries and unexplained physical anomalies with fast-paced narration under 120 words.",
-  "Horror: Cut script length to 35-40 seconds (under 115 words) and reveal the eerie threat in the first frame.",
-  "General Pacing: Target word counts between 95 and 120 words to ensure viewers reach the final payoff beat."
+  "Quiz: Maintain the rapid 3-question format under 38 seconds to push completion past 50% and spur comment engagement.",
+  "Money: Focus on well-known consumer brand downfalls and cap scripts under 135 words (35-40 seconds).",
+  "Story: Script real Indian mysteries and physical anomalies (like Roopkund) under 40 seconds to keep skip rates under 30%.",
+  "Horror: Cut durations down to 35-40 seconds (<110 words) and introduce the supernatural threat immediately in frame 1.",
+  "Pacing: Keep total video length between 35 and 40 seconds across all formats to maximize completion and payoff retention."
  ],
  "avoid": [
-  "Video lengths exceeding 45 seconds or scripts over 130 words, which elevate skip rates above 50%.",
-  "Abstract corporate balance-sheet scams lacking immediate brand recognition or consumer relatability.",
-  "Slow, atmospheric build-ups in horror that delay the supernatural element past 3 seconds.",
-  "Text overlays that lack concrete numbers, specific names, or direct stakes."
+  "Video durations over 45 seconds or script word counts exceeding 130 words.",
+  "Obscure financial audit scams lacking household brand recognition or immediate consumer relevance.",
+  "Slow, atmospheric build-ups in horror that delay the visual ghost/threat past the 3-second mark.",
+  "Generic hook text lacking specific brand names, large rupee amounts, or clear stakes."
  ],
  "trending_angles": [
-  "Iconic brand collapses caused by missing tech shifts (e.g., Nokia vs. Android/iPhone).",
-  "Massive public budget blowouts and mega-event financial scandals (e.g., 2010 Commonwealth Games).",
+  "Tech shifts destroying iconic legacy brands (e.g., Nokia failing to adopt Android/iPhone).",
+  "Public mega-event budget explosions and financial blowouts (e.g., 2010 Commonwealth Games).",
   "Esoteric Indian folklore entities and eerie ritual bargains (e.g., Yakshini or Karn Pishachini lore).",
-  "Mind-bending logic riddles featuring a provocative '90% fail on #3' challenge frame.",
-  "Unexplained Indian natural anomalies and historical mystery sites."
+  "Rapid logic riddles framed around a high-challenge callout ('90% fail on question 3').",
+  "Unexplained natural anomalies and mysterious historical sites across India."
  ],
- "hook_advice": "Present a famous brand, high rupee figure, or uncanny mystery visual in frame 1 alongside a bold on-screen question to stop the scroll instantly.",
- "updated": "2026-12-31T00:59+00:00",
- "reels_analysed": 16
+ "hook_advice": "Display recognizable brand logos, dramatic rupee amounts, or creepy uncanny visuals in the first 3 seconds with a high-stakes bold title.",
+ "updated": "2026-12-31T03:32+00:00",
+ "reels_analysed": 17
 }

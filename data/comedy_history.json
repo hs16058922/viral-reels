@@ -1872,5 +1872,37 @@
   "punch_at": 44.3,
   "seconds": 50.0,
   "date": "2026-12-30"
+ },
+ {
+  "id": "story_4_12310335",
+  "series": "story",
+  "episode": 4,
+  "label": "सच्ची कहानी #4",
+  "title": "जतिंगा का खौफनाक सच",
+  "topic": "Jatinga",
+  "source": "https://en.wikipedia.org/wiki/Jatinga",
+  "hook_text": "Jatinga का खौफनाक रहस्य",
+  "cover_text": "Jatinga Bird Mystery",
+  "words": 129,
+  "tts": "gemini",
+  "punch_at": 34.9,
+  "seconds": 40.2,
+  "date": "2026-12-31"
+ },
+ {
+  "id": "quiz_4_12310339",
+  "series": "quiz",
+  "episode": 4,
+  "label": "दिमाग़ लगाओ #4",
+  "title": "दिमाग घुमा देने वाले सवाल",
+  "topic": "ऐसी कौन सी चीज़ है जो आपके पास जितनी ज़् | पिता और बेटे की कुल उम्र 60 साल है। पिता | एक दौड़ में आपने दूसरे नंबर के धावक को ओ",
+  "source": null,
+  "hook_text": "तीसरा सवाल 90% गलत करेंगे",
+  "cover_text": "3 सेकंड चैलेंज",
+  "words": 107,
+  "tts": "gemini",
+  "punch_at": 38.0,
+  "seconds": 43.5,
+  "date": "2026-12-31"
  }
 ]
