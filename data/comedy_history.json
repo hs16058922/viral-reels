@@ -1920,5 +1920,21 @@
   "punch_at": 27.2,
   "seconds": 32.2,
   "date": "2026-12-31"
+ },
+ {
+  "id": "money_8_12311434",
+  "series": "money",
+  "episode": 8,
+  "label": "पैसे का खेल #8",
+  "title": "केतन पारेख का K-10 खेल",
+  "topic": "Ketan Parekh",
+  "source": "https://en.wikipedia.org/wiki/Ketan_Parekh",
+  "hook_text": "केतन पारेख का K-10 घोटाला",
+  "cover_text": "K-10 घोटाला",
+  "words": 125,
+  "tts": "gemini",
+  "punch_at": 34.2,
+  "seconds": 40.8,
+  "date": "2026-12-31"
  }
 ]
