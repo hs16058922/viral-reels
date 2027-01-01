@@ -2000,5 +2000,21 @@
   "punch_at": 33.2,
   "seconds": 38.5,
   "date": "2027-01-01"
+ },
+ {
+  "id": "story_7_01012036",
+  "series": "story",
+  "episode": 7,
+  "label": "सच्ची कहानी #7",
+  "title": "बुराड़ी का रहस्य",
+  "topic": "Burari deaths",
+  "source": "https://en.wikipedia.org/wiki/Burari_deaths",
+  "hook_text": "बुराड़ी कांड का पूरा सच",
+  "cover_text": "बुराड़ी 11 मौतें",
+  "words": 113,
+  "tts": "gemini",
+  "punch_at": 26.9,
+  "seconds": 32.3,
+  "date": "2027-01-01"
  }
 ]
