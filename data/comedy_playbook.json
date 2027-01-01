@@ -1,28 +1,29 @@
 {
  "confidence": "medium",
- "evidence": "Runtimes under 40s remain the primary filter to breach the 1k-view test pool (Kingfisher, Quiz #2, Roopkund), whereas long scripts (>45s) suffer disastrous drop-offs. Quiz generates peak completion (53%) and Money commands strong raw volume (avg 555 views), while Horror stagnates at 56 average views due to bloated durations and high skip rates (53.2%).",
+ "evidence": "Runtimes under 40s remain essential to clear the ~1,000 view distribution gate (Quiz #2 at 1,632 views, Roopkund at 1,563, Kingfisher at 2,417). Quiz dominates completion (53%) and Story boasts the lowest skip rate (35.1%), whereas Horror chronically underperforms (avg 56 views, 53.2% skip) due to slow atmospheric wind-ups and bloated 50s+ durations.",
  "lean_into": [
-  "Cap all scripts at 95–110 words and strictly under 38 seconds so the reached_punch metric can break past 0.5.",
-  "Quiz: Retain 3 quick puzzles under 38s, but vary the hook text beyond '90% fail' to provoke fresh curiosity.",
-  "Money: Focus on dramatic consumer brand downfalls (e.g., Nokia, Kingfisher) with concrete numbers over complex financial mechanics.",
-  "Story: Lean into tangible, visual Indian anomalies and historical curiosities (e.g., Roopkund, weird geographic events) to keep skip rates near 30%.",
-  "Horror: Radically cut runtimes to under 35s and start immediately on the active entity or taboo rule, skipping scenic build-ups.",
-  "Visual pacing: Cut visual framing or text every 2–3 seconds to pull viewers past the critical 3-second drop-off window."
+  "Hard runtime ceiling: Keep all scripts strictly between 90-110 words and under 38 seconds to boost reached_punch above 0.5.",
+  "Quiz: Maintain fast 3-second puzzle pacing but refresh the hook wording to avoid fatigue from '90% fail'.",
+  "Story: Double down on physical, visual mysteries with striking tangible evidence (skeletons, red rain) which yield our best retention.",
+  "Money: Focus on well-known consumer empire downfalls with clear loss numbers rather than intricate financial schemes.",
+  "Horror: Cut atmospheric setup entirely; introduce the active entity, forbidden object, or curse rule in frame 1 under 32 seconds.",
+  "Shareability trigger: Frame endings with open debate or unexpected reveals to cultivate organic sends."
  ],
  "avoid": [
-  "Scripts exceeding 120 words or 42 seconds total runtime.",
-  "Horror setups reliant on ambient setting descriptions (depots, foggy bungalows, antique elevators).",
-  "Repeated copy-paste hook templates across consecutive episodes in any format.",
-  "Abstract stock or banking schemes without recognizable consumer brands or relatable stakes."
+  "Scripts exceeding 115 words or runtimes pushing past 40 seconds.",
+  "Slow atmospheric mood-setting in Horror (empty halls, foggy nights, quiet elevators).",
+  "Repetitive, copy-paste hook templates like 'तीसरा सवाल 90% गलत करेंगे' across consecutive episodes.",
+  "Complex corporate/stock accounting jargon without relatable consumer impact.",
+  "Passive Wikipedia narrations that don't reveal a twist within the first 12 seconds."
  ],
  "trending_angles": [
-  "Iconic brand blindsides: How consumer giants ignored emerging tech and collapsed (e.g., Nokia vs Android).",
-  "Massive public expenditure blowouts and financial leaks (e.g., CWG 2010 budget ballooning).",
-  "Occult Indian contracts and folklore curses with severe rules (e.g., Yakshini Sadhna consequences).",
-  "Curious historical and geographic anomalies across India with physical artifacts.",
-  "Deceptively simple lateral logic riddles that drive viewer debate in the comments."
+  "Consumer tech & brand blindsides: How giants crumbled by ignoring obvious shifts (e.g., Nokia vs Android).",
+  "Astonishing budget escalations and financial missteps (e.g., CWG 2010 ₹297 Cr to ₹70,000 Cr blowout).",
+  "Indian occult legends and high-stakes folklore entities (e.g., Yakshini sadhna warnings, forbidden rituals).",
+  "Visual natural anomalies and bizarre real-world discoveries across the subcontinent.",
+  "Intuitive lateral-thinking riddles with counter-intuitive answers that drive comment debate."
  ],
- "hook_advice": "State a high-stakes contradiction or startling metric within 2 seconds using bold on-screen text to drive skip rates below 35%.",
- "updated": "2027-01-01T07:32+00:00",
+ "hook_advice": "Present a bold visual contradiction or startling hard metric in under 2 seconds to force skip rates below 35%.",
+ "updated": "2027-01-01T08:49+00:00",
  "reels_analysed": 22
 }
