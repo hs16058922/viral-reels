@@ -1968,5 +1968,37 @@
   "punch_at": 26.3,
   "seconds": 31.4,
   "date": "2027-01-01"
+ },
+ {
+  "id": "money_9_01011442",
+  "series": "money",
+  "episode": 9,
+  "label": "पैसे का खेल #9",
+  "title": "Old Monk का साम्राज्य",
+  "topic": "Old Monk",
+  "source": "https://en.wikipedia.org/wiki/Old_Monk",
+  "hook_text": "$240 Million बिना ऐड ब्रांड!",
+  "cover_text": "पैसे का खेल",
+  "words": 122,
+  "tts": "gemini",
+  "punch_at": 33.4,
+  "seconds": 38.7,
+  "date": "2027-01-01"
+ },
+ {
+  "id": "quiz_5_01011444",
+  "series": "quiz",
+  "episode": 5,
+  "label": "दिमाग़ लगाओ #5",
+  "title": "दिमाग की परीक्षा",
+  "topic": "ऐसी कौन सी चीज़ है जो हमेशा बढ़ती है, कभ | डॉक्टर ने 3 गोलियां दीं, हर आधे घंटे में | बैट और गेंद 110 रुपये के हैं। बैट 100 रु",
+  "source": null,
+  "hook_text": "तीसरे सवाल पर सब अटकेंगे",
+  "cover_text": "दिमागी पहेली टेस्ट",
+  "words": 97,
+  "tts": "gemini",
+  "punch_at": 33.2,
+  "seconds": 38.5,
+  "date": "2027-01-01"
  }
 ]

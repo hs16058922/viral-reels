@@ -1,29 +1,29 @@
 {
  "confidence": "medium",
- "evidence": "Runtimes under 40s and word counts under 115 remain mandatory to clear the ~1,000-view distribution hurdle (Kingfisher at 2,420, Quiz #2 at 1,632, Roopkund at 1,563). Quiz drives the highest completion (53%) and Story retains viewers best (35.1% skip rate), whereas Horror flatlines (avg 56 views, 53.2% skip) whenever scripts drag past 50s with slow atmospheric buildup.",
+ "evidence": "Runtimes under 40s (90-110 words) remain the clear dividing line for breaking past the 1,000-view gate (Kingfisher at 2,422, Quiz #2 at 1,632, Roopkund at 1,563). Quiz maintains the highest completion (47%) and Story delivers the lowest skip rate (35.1%), while Horror continues to fail (avg 56 views, 53.2% skip) by dragging past 50s with sluggish atmospheric pacing.",
  "lean_into": [
-  "Strict length cap: Keep all scripts strictly between 90-110 words and under 38 seconds to push completion past 40%.",
-  "Story: Center plots on tangible, photographic physical anomalies (skeletons, blood rain, bizarre artifacts) to keep skip rates low.",
-  "Quiz: Retain rapid 3-second pacing but vary hook wording to prevent audience fatigue from identical challenge templates.",
-  "Money: Focus on massive brand downfalls and staggering budget blowouts (e.g., ₹297 Cr to ₹70,000 Cr) rather than balance-sheet jargon.",
-  "Horror: Eliminate slow atmospheric wind-ups; reveal the cursed object or active entity within the first 5 seconds and wrap under 35s.",
-  "Audience interaction: End with a contentious lateral question or open mystery to trigger comments and organic sends."
+  "Hard runtime ceiling: Restrict all formats strictly under 38 seconds and 90-110 words to protect completion rates.",
+  "Quiz: Frame the final teaser as a lateral logic trap that divides opinion to maintain high completion (0.47+) and drive comments.",
+  "Money: Anchor hooks to consumer brand betrayals or extreme financial contrasts (e.g., ₹297 Cr to ₹70,000 Cr) rather than dry corporate restructuring.",
+  "Story: Spotlight tangible, visual anomalies (unexplained relics, red rain, physical footprints) to exploit Story's low 35.1% skip rate.",
+  "Horror: Ditch long ambient introductions; reveal the threat or cursed encounter in the first 4 seconds and resolve within 35 seconds.",
+  "Audio delivery: Maintain brisk narration pacing with Gemini TTS to prevent mid-reel drop-offs before the punch beat."
  ],
  "avoid": [
-  "Scripts exceeding 115 words or videos crossing 40 seconds.",
-  "Atmospheric horror premises based on empty settings (foggy tea estates, dark bus depots, silent elevators) with zero early stakes.",
-  "Copy-pasting identical hook formulas like 'तीसरा सवाल 90% गलत करेंगे' across consecutive quiz episodes.",
-  "Complex stock market accounting explanations that lack relatable consumer context.",
-  "Passive Wikipedia style intros that delay the core hook beyond 5 seconds."
+  "Horror scripts exceeding 40 seconds featuring slow, empty atmospheric descriptions (abandoned depots, silent hallways).",
+  "Repeating identical hook text like 'तीसरा सवाल 90% गलत करेंगे' across consecutive Quiz episodes.",
+  "Abstract stock or scam explanations devoid of a shocking core number or identifiable Indian brand.",
+  "Cover text that uses generic labels ('पैसे का खेल') instead of the specific scandal or subject name.",
+  "Delayed punchlines where the central payoff occurs after the 30-second mark."
  ],
  "trending_angles": [
-  "Extreme budget blowouts: Initial small estimates spiraling into multi-thousand-crore disasters.",
-  "Brand blind spots: How dominant household giants vanished overnight by rejecting modern shifts.",
-  "Indian occult legends: High-stakes folklore entities and cautionary ritual consequences.",
-  "Unexplained geographic and natural phenomena with visible physical traces.",
-  "Counter-intuitive lateral riddles that mislead common intuition and fuel comment arguments."
+  "Crazy budget blowouts: Small initial projections spiraling into massive multi-thousand-crore scandals.",
+  "Household brand blunders: How dominant giants (Nokia, Kingfisher) collapsed through arrogance or single missteps.",
+  "Documented regional folklore: Specific occult legends and forbidden rituals (Yakshini, Karn Pishachini) rooted in Indian lore.",
+  "Real-world bizarre anomalies: Natural phenomena and historical events leaving physical, photographic evidence.",
+  "Intuition-trap riddles: Wordplay and lateral brain-teasers where common sense produces the wrong answer."
  ],
- "hook_advice": "Deliver a stark visual contradiction or a jarring financial figure in the first 2 seconds alongside a punchy 3-word title.",
- "updated": "2027-01-01T11:47+00:00",
- "reels_analysed": 22
+ "hook_advice": "Flash a jarring financial scale or eerie visual claim in under 2 seconds with bold 3-word Hindi text.",
+ "updated": "2027-01-01T14:34+00:00",
+ "reels_analysed": 23
 }
