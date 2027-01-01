@@ -1952,5 +1952,21 @@
   "punch_at": 35.4,
   "seconds": 42.7,
   "date": "2026-12-31"
+ },
+ {
+  "id": "story_6_01010336",
+  "series": "story",
+  "episode": 6,
+  "label": "सच्ची कहानी #6",
+  "title": "दिल्ली का मंकी-मैन रहस्य",
+  "topic": "Monkey-man of Delhi",
+  "source": "https://en.wikipedia.org/wiki/Monkey-man_of_Delhi",
+  "hook_text": "दिल्ली का खौफनाक मंकी-मैन",
+  "cover_text": "मंकी-मैन का खौफ",
+  "words": 105,
+  "tts": "gemini",
+  "punch_at": 26.3,
+  "seconds": 31.4,
+  "date": "2027-01-01"
  }
 ]

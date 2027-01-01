@@ -1,28 +1,28 @@
 {
- "confidence": "low",
- "evidence": "Runtimes under 40 seconds (Kingfisher at 38.6s, Quiz #2 at 37.3s, Roopkund at 39.2s) reliably cross the 1k-view test threshold, while all 45s+ uploads stall out. Quiz holds the strongest completion (53%) and Story keeps skip rates lowest (34.5%), whereas Horror trails badly (avg 67 views) due to 50s+ durations and slow intros.",
+ "confidence": "medium",
+ "evidence": "Runtimes strictly under 40 seconds (Kingfisher 38.6s, Quiz #2 37.3s, Roopkund 39.2s) consistently crack Instagram's 1k+ initial test batch. Quiz leads retention with 53% completion, while Story drives the lowest skip rates (sub-35%); conversely, Horror averages just 56 views due to dragging 50s+ scripts and slow setups.",
  "lean_into": [
-  "Cap all scripts strictly between 90-110 words to ensure total runtime stays under 38 seconds across every series.",
-  "Quiz: Maintain the fast 3-question visual countdown, but write varied, high-stakes opening hooks instead of repeating the same template.",
-  "Money: Focus on dramatic scale contrasts and household consumer brands (e.g., Kingfisher, CCD) rather than abstract corporate scams.",
-  "Story: Double down on bizarre, tangible Indian mysteries backed by physical evidence (skeletons, red rain) to preserve sub-35% skip rates.",
-  "Horror: Cut all ambient atmospheric setup; open on the terrifying rule or visual anomaly within the first 1.5 seconds.",
-  "Pacing: Ensure the punch/payoff lands by second 33 so the average viewer reaches completion before swiping."
+  "Strictly enforce 95–115 words and sub-38s runtimes across all formats to guarantee punchline payoff within 32 seconds.",
+  "Quiz: Keep the fast 3-question cadence with 3-second timers, but introduce a share trigger on Question 3 (e.g., 'Challenge a friend to solve #3').",
+  "Story: Prioritize bizarre, tangible Indian mysteries with photographic evidence (like Roopkund skeletons) to lock skip rates below 30%.",
+  "Money: Anchor scripts to household Indian brands and relatable consumer falls (e.g., Kingfisher, CCD, Byju's) rather than dry financial mechanics.",
+  "Horror: Eliminate all atmospheric exposition; trigger the supernatural incident or chilling rule within the first 2 seconds.",
+  "Pacing: Ensure the visual cut occurs every 2.5–3 seconds to maintain forward momentum and reduce early drop-offs."
  ],
  "avoid": [
-  "Runtimes over 42 seconds and word counts over 125 words.",
-  "Reusing identical hook lines like 'तीसरा सवाल 90% गलत करेंगे' across consecutive Quiz episodes.",
-  "Horror scripts starting with location scenery instead of immediate tension.",
-  "Niche corporate scandals lacking everyday consumer name recognition."
+  "Runtimes over 42 seconds or scripts exceeding 120 words.",
+  "Reusing the identical 'तीसरा सवाल 90% गलत करेंगे' hook line across consecutive quiz reels.",
+  "Horror scripts starting with ambient scene descriptions (foggy roads, old rooms) instead of an active threat.",
+  "Abstract B2B corporate scandals that lack emotional resonance with everyday consumers."
  ],
  "trending_angles": [
-  "Mega-event budget inflations vs. ground reality (e.g., CWG 2010 ₹70,000 crore makeover).",
-  "Household brand missteps and tech arrogance (e.g., Nokia ignoring Android).",
-  "Ancient Indian occult folklore and eerie pacts (e.g., Yakshini sadhna, forbidden rituals).",
-  "Documented geographical oddities and unexplainable natural events across India.",
-  "Optical illusion logic riddles that spark debate in comments."
+  "Iconic brand disruptions and collapse points (e.g., Nokia ignoring Android touchscreens).",
+  "Shocking budget escalations and public fund blunders (e.g., CWG 2010 ₹70,000 crore balloon).",
+  "Forbidden Indian occult folklore and contracts with consequences (e.g., Yakshini Sadhna, Karn Pishachini).",
+  "Unexplained natural phenomena and geographical anomalies across India.",
+  "Lateral thinking math and observation riddles that force viewers to pause and debate in comments."
  ],
- "hook_advice": "Frame an undeniable visual mystery or jarring Rupee contrast with high-contrast text in the opening 2 seconds to force skip rates below 35%.",
- "updated": "2026-12-31T23:41+00:00",
- "reels_analysed": 20
+ "hook_advice": "Display a high-contrast dilemma, impossible number, or jarring visual contradiction in the first 2 seconds to force skip rates under 35%.",
+ "updated": "2027-01-01T03:33+00:00",
+ "reels_analysed": 21
 }
