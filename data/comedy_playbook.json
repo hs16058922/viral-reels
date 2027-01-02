@@ -1,28 +1,28 @@
 {
  "confidence": "high",
- "evidence": "Quiz and Money consistently crack the 1k-1.5k algorithmic test threshold, with Quiz delivering the channel's highest retention (47% completion) and Money driving peak raw views (up to 2.4k) when scripts stay under 40s. Story retains strong baseline appeal with the lowest skip rate (41.2%), while Horror completely stalls at an average of 68 views and 19% completion due to bloated 50s+ scripts lacking immediate stakes.",
+ "evidence": "Quiz and Money formats consistently push past Instagram's 1k+ view threshold, with Quiz delivering peak retention (47% avg completion) and Money driving top reach (up to 2.4k views). Story holds the lowest skip rate (41.2%), while Horror severely lags (avg 68 views, 19% completion) due to long 50s+ durations and slow narrative setups.",
  "lean_into": [
-  "Quiz: Cap scripts strictly under 38 seconds (<95 words), making riddle #3 an intuitive cognitive trap that demands an immediate rewatch.",
-  "Money: Anchor hooks to household Indian consumer products or shocking monetary drops (e.g., Kingfisher, Old Monk) under 125 words.",
-  "Story: Spotlight tangible, visual physical mysteries with photographic proof (e.g., Roopkund skeletons) to maintain sub-30% skip rates.",
-  "Horror: Radically condense scripts to sub-35 seconds, revealing the supernatural consequence or entity in the opening 2 seconds instead of setting atmospheric mood.",
-  "Pacing: Keep all video lengths between 30-38 seconds; any script surpassing 45 seconds suffers an immediate drop in completion below 25%."
+  "Quiz: Limit video duration strictly to 35-38 seconds (<100 words), placing the third riddle as a high-retention brain teaser that encourages immediate rewatches.",
+  "Money: Focus on well-known consumer brands, iconic market crashes, or shocking financial figures (e.g., Kingfisher, Old Monk) keeping scripts under 125 words.",
+  "Story: Cover visually intriguing real-world mysteries backed by photographic evidence (e.g., Roopkund skeletons) to maintain sub-30% skip rates.",
+  "Horror: Cut script lengths aggressively under 35 seconds, introducing the supernatural threat or core horror element within the first 2 seconds.",
+  "Pacing: Keep overall video lengths strictly between 30 and 38 seconds across all formats to prevent completion rates from dropping below 30%."
  ],
  "avoid": [
-  "Horror episodes exceeding 40 seconds set in generic urban spaces like empty buses, dark elevators, or quiet hostels.",
-  "Repeating the exact 'तीसरा सवाल 90%...' quiz hook across consecutive episodes.",
-  "Complex, abstract corporate balance-sheet scams without an iconic public figure or relatable daily brand.",
-  "Generic cover text labels like 'पैसे का खेल' or 'सच्ची कहानी' instead of the specific mystery or entity name.",
-  "Slow narrative build-ups that delay the main conflict or revelation past the first 3 seconds."
+  "Horror scripts exceeding 40 seconds set in quiet or generic urban locations like empty buses or dark elevators.",
+  "Generic, non-descript cover titles like 'पैसे का खेल' or 'सच्ची कहानी' instead of naming the explicit brand, entity, or mystery.",
+  "Repeating identical hook templates across consecutive Quiz episodes (e.g., 'तीसरा सवाल...').",
+  "Complex corporate scams lacking a clear, recognizable public figure or consumer connection.",
+  "Narrative build-ups that delay the main conflict past the 3-second mark."
  ],
  "trending_angles": [
-  "Beloved Indian legacy brands crushed by rapid market shifts or consumer habits (e.g., Boroline, Nokia, classic drinks).",
-  "Bizarre public expenditure blowouts where initial budgets exploded by thousands of crores (e.g., CWG 2010).",
-  "Specific Indian mythological occult entities with strict pacts and penalties (e.g., Karn Pishachini, Yakshini).",
-  "Lateral-thinking counting and logic riddles with counter-intuitive, trick answers.",
-  "Baffling natural phenomena backed by strange real-world physical evidence."
+  "Beloved Indian heritage brands facing sudden downfall or market shifts (e.g., Nokia, Boroline).",
+  "Enormous government or public event budget overruns and financial controversies (e.g., CWG 2010).",
+  "Specific folklore occult entities with clear rules or warnings (e.g., Karn Pishachini, Yakshini).",
+  "Counter-intuitive logic and counting riddles with unexpected lateral answers.",
+  "Documented natural anomalies with physical real-world footprints."
  ],
- "hook_advice": "Display the specific brand, rupee loss, or eerie subject in bold 3-word on-screen text within the first 2 seconds while stating the core paradox aloud immediately.",
- "updated": "2027-01-02T08:17+00:00",
+ "hook_advice": "Feature the specific entity, loss amount, or paradox in a bold 3-word on-screen callout within the first 2 seconds while stating the core hook immediately.",
+ "updated": "2027-01-02T11:43+00:00",
  "reels_analysed": 26
 }

@@ -2016,5 +2016,37 @@
   "punch_at": 26.9,
   "seconds": 32.3,
   "date": "2027-01-01"
+ },
+ {
+  "id": "quiz_6_01021153",
+  "series": "quiz",
+  "episode": 6,
+  "label": "दिमाग़ लगाओ #6",
+  "title": "दिमागी पहेली चैलेंज",
+  "topic": "साल के किस महीने में 28 दिन होते हैं? | 1 से 100 तक की गिनती में अंक '9' कुल कित | 30 को आधे से भाग दें और 10 जोड़ें, बताइए",
+  "source": null,
+  "hook_text": "दिमाग का पहला जवाब गलत होगा!",
+  "cover_text": "3 सेकंड पहेली टेस्ट",
+  "words": 89,
+  "tts": "gemini",
+  "punch_at": 29.5,
+  "seconds": 36.3,
+  "date": "2027-01-02"
+ },
+ {
+  "id": "story_8_01021158",
+  "series": "story",
+  "episode": 8,
+  "label": "सच्ची कहानी #8",
+  "title": "द्यातलोव पास का रहस्य",
+  "topic": "Dyatlov Pass incident",
+  "source": "https://en.wikipedia.org/wiki/Dyatlov_Pass_incident",
+  "hook_text": "माइनस 40 में टेंट क्यों काटा?",
+  "cover_text": "द्यातलोव पास रहस्य",
+  "words": 120,
+  "tts": "gemini",
+  "punch_at": 29.4,
+  "seconds": 35.3,
+  "date": "2027-01-02"
  }
 ]
