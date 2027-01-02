@@ -1,28 +1,27 @@
 {
- "confidence": "medium",
- "evidence": "Quiz leads completion (47%) and consistently breaks 1k views, while Money succeeds only when kept under 40s with sharp brand hooks (Kingfisher 2.4k, Ketan Parekh 1.2k). Horror is completely stalled (56 avg views, 53% skip rate) due to slow atmospheric runtimes exceeding 50 seconds.",
+ "confidence": "high",
+ "evidence": "Quiz dominates completion (47%) and reliably breaches 1k views, while Money breaks out (Kingfisher 2.4k, Ketan Parekh 1.3k) whenever scripts stay under 40 seconds. Horror remains trapped under 100 views with dismal 19% completion due to bloated 50s+ atmospheric runtimes.",
  "lean_into": [
-  "Quiz: Cap runtime under 38s and design the final riddle as an intuition trap to maintain 45%+ completion and trigger comments.",
-  "Money: Anchor hooks to extreme rupee contrasts or sudden falls of iconic Indian brands, keeping scripts strictly under 125 words.",
-  "Story: Center mysteries on tangible physical evidence (skeletons, red rain, strange tracks) to maintain sub-40% skip rates.",
-  "Horror: Radically cut runtimes to under 35s, introducing the supernatural threat or cursed premise in the first 4 seconds.",
-  "Pacing: Keep narration between 95-115 words so the average viewer reaches the punch beat well before 35 seconds."
+  "Quiz: Keep runtime strictly under 38s with a 3-part escalating format, making the last puzzle an intuition trap to provoke debate in comments.",
+  "Money: Anchor hooks to dramatic rupee contrasts and sudden downfalls of familiar Indian household brands, keeping scripts under 125 words.",
+  "Story: Center mysteries around verified physical anomalies and bizarre historical remnants (like Roopkund skeletons) to maintain sub-30% skip rates.",
+  "Horror: Radically cut scripts to under 35s (max 95 words) and reveal the supernatural entity or curse within the first 4 seconds.",
+  "Pacing: Keep narration between 90-115 words across all formats to push reached_punch above 0.50 before algorithmic test drop-offs."
  ],
  "avoid": [
-  "Horror scripts exceeding 40 seconds built around quiet, empty atmospheric descriptions (depots, hostels, elevators).",
-  "Repeating the verbatim hook 'तीसरा सवाल 90% गलत करेंगे' across consecutive Quiz episodes.",
-  "Generic cover overlays like 'पैसे का खेल' or 'डरावनी कहानी' instead of specific subject names and shocking numbers.",
-  "Abstract corporate balance-sheet breakdowns that lack a relatable consumer-facing angle.",
-  "Slow-burn introductions that hold back the core premise past the 5-second mark."
+  "Horror scripts exceeding 40s that rely on slow, atmospheric mood-building around empty depots, rooms, or elevators.",
+  "Generic cover stickers like 'पैसे का खेल' or 'सच्ची कहानी' instead of brand names, entity names, or hard numbers.",
+  "Reusing the exact hook formula 'तीसरा सवाल 90%...' across consecutive quiz episodes.",
+  "Abstract corporate balance-sheet breakdowns that lack a tangible consumer-facing hook."
  ],
  "trending_angles": [
-  "Shocking budget escalations: Small initial projections blowing out into massive multi-thousand-crore scandals.",
-  "Household brand blunders: How dominant giants collapsed through single critical miscalculations.",
-  "Documented regional folklore: Dark occult pacts and specific mythical entities (Yakshini, Karn Pishachini) from Indian lore.",
-  "Bizarre physical anomalies: Real-world mysteries featuring unexplained photographic or scientific evidence.",
-  "Deceptive lateral riddles: Brain-teasers where common sense instantly leads to the wrong answer."
+  "Shocking budget blowouts: Modest project estimates ballooning into astronomical multi-thousand-crore scandals.",
+  "The sudden death of market leaders: How ubiquitous Indian brands vanished due to a single strategic mistake.",
+  "Regional dark folklore: Specific mythical occult entities and binding pacts (Yakshini, Karn Pishachini) rooted in Indian lore.",
+  "Unexplained tangible anomalies: Mysterious geographic phenomena backed by documented scientific confusion.",
+  "Deceptive speed-riddles: Quick lateral brain-teasers that trick common intuition into obvious wrong answers."
  ],
- "hook_advice": "Display a shocking rupee scale or visual anomaly with 3 bold Hindi words and voice the core stakes within 2 seconds.",
- "updated": "2027-01-01T20:34+00:00",
- "reels_analysed": 24
+ "hook_advice": "Flash a startling rupee figure or an impossible visual anomaly with 3 bold Hindi words voiced within the first 2 seconds.",
+ "updated": "2027-01-02T03:33+00:00",
+ "reels_analysed": 25
 }
