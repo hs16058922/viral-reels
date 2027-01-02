@@ -1,28 +1,28 @@
 {
  "confidence": "high",
- "evidence": "Quiz consistently drives top-tier completion (47%) and crosses 1k views on 37-39s runtimes. Money reliably breaks out past 1.2k-2.4k views when paired with concrete brand hooks under 40s (Kingfisher, Ketan Parekh, Old Monk), while Horror remains dead on arrival (avg 56 views, 19% completion) due to bloated 50s+ atmospheric setups.",
+ "evidence": "Money and Quiz repeatedly break Instagram's 1k-view test threshold (peaking at 1.6k-2.4k views) when scripts stay under 40s with sharp numerical anchors. Story achieves the lowest skip rate (41.2%) when grounded in tangible physical anomalies (Roopkund), while Horror consistently collapses (avg 68 views, 19% completion) due to over-extended 50s+ ambient setups.",
  "lean_into": [
-  "Quiz: Keep runtime strictly under 38s (sub-100 words) with the third question designed as an intuitive trap to spur comment debates and rewinds.",
-  "Money: Anchor hooks directly to recognizable consumer brands or staggering rupee discrepancies, keeping script lengths under 125 words.",
-  "Story: Prioritize verified physical anomalies and tangible remnants (e.g., Roopkund's 26% skip rate) over familiar architectural ghost lore like Bhangarh.",
-  "Horror: Radically compress scripts under 35s (max 95 words), introducing the supernatural threat or entity within the first 3 seconds instead of building slow ambient dread.",
-  "Covers: Feature the explicit brand name, entity, or shocking stat directly in the cover text rather than repeating series labels."
+  "Quiz: Keep duration strictly under 38s (<100 words), engineering the final riddle as an intuitive trap to force rewatches and comment debates.",
+  "Money: Anchor hooks to recognizable consumer brand pivots or shocking rupee contrasts, keeping scripts strictly under 125 words (sub-40s).",
+  "Story: Center topics on tangible, photographable physical anomalies (strange artifacts, real site discoveries) rather than generic travelogue lore.",
+  "Horror: Cut script length to sub-35s (under 95 words) and introduce the active threat within the first 3 seconds instead of building slow ambient dread.",
+  "Covers: Put the specific subject name, shocking metric, or entity directly on the cover image instead of recurring series labels."
  ],
  "avoid": [
-  "Horror scripts exceeding 40 seconds built around mundane, slow setups like empty depots, lifts, or tea estates.",
-  "Generic cover stickers like 'पैसे का खेल' or 'सच्ची कहानी' that hide the actual subject.",
-  "Overusing identical hook templates like 'तीसरा सवाल 90%...' across consecutive quiz episodes.",
-  "Scripts exceeding 130 words, which consistently push skip rates above 50% and crash completion.",
-  "Abstract balance-sheet accounting scandals lacking relatable consumer impact."
+  "Horror scripts running over 40 seconds built around mundane locations like empty buses, lifts, or tea bungalows.",
+  "Identical quiz hook framing ('तीसरा सवाल 90%...') across back-to-back episodes.",
+  "Abstract accounting scandals lacking relatable consumer products or clear lifestyle impact.",
+  "Generic cover stickers that reiterate series titles like 'पैसे का खेल' or 'सच्ची कहानी'.",
+  "Pacing scripts beyond 130 words, which consistently elevates skip rates above 50% and degrades completion."
  ],
  "trending_angles": [
-  "Household brand missteps: How iconic Indian products lost everything to one bad pivot.",
-  "Crazy budget blowouts: Modest initial project estimates ballooning into astronomical multi-thousand-crore disasters.",
-  "Specific occult entities and folklore pacts (Yakshini, Karn Pishachini) rather than generic haunted rooms.",
-  "Counter-intuitive speed riddles that trick instant common sense.",
-  "Bizarre physical discoveries backed by real photographic evidence and unsolved science."
+  "Iconic product wipeouts: Beloved legacy brands overtaken overnight by shifts in tech or consumer habit.",
+  "Crazy budget blowouts: Small initial estimates ballooning into massive multi-thousand-crore expenditures.",
+  "Specific Indian folklore entities and occult pacts (e.g., Yakshini, Betal) with clear rules and consequences.",
+  "Instant common-sense riddles where intuition leads 90% of people to the wrong initial answer.",
+  "Unexplained natural anomalies supported by photographic evidence and baffling science."
  ],
- "hook_advice": "State the subject name and a jaw-dropping numerical or visual contrast in the first 2 seconds, reinforced with bold 3-4 word on-screen text.",
- "updated": "2027-01-02T06:26+00:00",
- "reels_analysed": 25
+ "hook_advice": "Present the specific entity, brand name, or striking number within the first 2 seconds accompanied by bold 3-word on-screen text.",
+ "updated": "2027-01-02T07:33+00:00",
+ "reels_analysed": 26
 }
